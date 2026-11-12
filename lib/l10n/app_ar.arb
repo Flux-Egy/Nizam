@@ -1,0 +1,313 @@
+{
+  "@@locale": "ar",
+  "appName": "نظام",
+  "appTagline": "رفيقك لحياة أحسن",
+  "navHome": "الرئيسية",
+  "navTasks": "المهام",
+  "navHabits": "العادات",
+  "navSettings": "الإعدادات",
+  "add": "ضيف",
+  "save": "حفظ",
+  "cancel": "إلغاء",
+  "delete": "مسح",
+  "edit": "تعديل",
+  "undo": "تراجع",
+  "enable": "فعّل",
+  "seeAll": "الكل",
+  "genericError": "حصلت مشكلة. جرّب تاني.",
+  "today": "النهارده",
+  "tomorrow": "بكرة",
+  "yesterday": "امبارح",
+  "noDate": "من غير ميعاد",
+  "daysCount": "{count, plural, =0{0 يوم} =1{يوم واحد} =2{يومين} few{{count} أيام} many{{count} يوم} other{{count} يوم}}",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weeksCount": "{count, plural, =0{0 أسبوع} =1{أسبوع واحد} =2{أسبوعين} few{{count} أسابيع} many{{count} أسبوع} other{{count} أسبوع}}",
+  "@weeksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "greetingMorning": "صباح الفل",
+  "greetingAfternoon": "نهارك سعيد",
+  "greetingEvening": "مساء الخير",
+  "greetingWithName": "{greeting} يا {name}",
+  "@greetingWithName": {
+    "placeholders": {
+      "greeting": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeScoreTitle": "سكور يومك",
+  "scoreEmpty": "ضيف مهمة أو عادة وابدأ يومك",
+  "scoreZero": "يلا نبدأ.. أول خطوة أهم خطوة",
+  "scoreStarted": "بداية حلوة، كمّل",
+  "scoreGood": "ماشي كويس، شد حيلك",
+  "scoreGreat": "يوم جامد! قرّبت تقفّله",
+  "scorePerfect": "يوم مثالي.. عاش يا بطل",
+  "quoteAyah": "آية اليوم",
+  "quoteHadith": "حديث اليوم",
+  "quoteWisdom": "كلمة اليوم",
+  "quoteAnother": "واحدة تانية",
+  "todayTasksTitle": "مهام النهارده",
+  "todayHabitsTitle": "عادات النهارده",
+  "noHabitsToday": "مفيش عادات مطلوبة النهارده. ارتاح شوية.",
+  "andMore": "و{count} كمان",
+  "@andMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "streakOf": "مستمر بقالك {streak}",
+  "@streakOf": {
+    "placeholders": {
+      "streak": {
+        "type": "String"
+      }
+    }
+  },
+  "tasksTitle": "المهام",
+  "tabToday": "النهارده",
+  "tabUpcoming": "الجاي",
+  "tabMatrix": "المصفوفة",
+  "tabCompleted": "خلصت",
+  "quickAddHint": "ضيف مهمة سريعة…",
+  "newTask": "مهمة جديدة",
+  "editTask": "تعديل المهمة",
+  "taskTitleHint": "هتعمل إيه؟",
+  "taskNotesHint": "ملاحظات (اختياري)",
+  "addDate": "ميعاد",
+  "addTime": "ساعة",
+  "priority": "الأولوية",
+  "priorityNone": "بدون",
+  "priorityLow": "قليلة",
+  "priorityMedium": "متوسطة",
+  "priorityHigh": "عالية",
+  "category": "التصنيف",
+  "categoryStudy": "مذاكرة",
+  "categoryGym": "جيم",
+  "categoryHome": "البيت",
+  "categoryPersonal": "شخصي",
+  "categoryDeen": "دين",
+  "matrixSection": "مصفوفة أيزنهاور",
+  "urgent": "مستعجلة",
+  "important": "مهمة",
+  "repeat": "التكرار",
+  "repeatNone": "مرة واحدة",
+  "repeatDaily": "كل يوم",
+  "repeatWeekdays": "أيام محددة",
+  "repeatWeekly": "كل أسبوع",
+  "repeatMonthly": "كل شهر",
+  "reminder": "تذكير",
+  "reminderNone": "بدون",
+  "reminderAtTime": "في الميعاد",
+  "reminder10Min": "قبلها بـ10 دقايق",
+  "reminder30Min": "قبلها بنص ساعة",
+  "reminder1Hour": "قبلها بساعة",
+  "reminder1Day": "قبلها بيوم",
+  "reminderNeedsDate": "حدد ميعاد للمهمة عشان تقدر تضيف تذكير.",
+  "subtasks": "خطوات المهمة",
+  "addSubtaskHint": "ضيف خطوة…",
+  "taskCompletedMessage": "عاش! المهمة خلصت",
+  "taskDeletedMessage": "المهمة اتمسحت",
+  "taskDoneAction": "خلّص المهمة",
+  "tasksProgress": "خلصت {done} من {total}",
+  "@tasksProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todayEmptyTitle": "مفيش مهام النهارده",
+  "todayEmptyMessage": "مفيش مهام للنهارده لسه.",
+  "todayAllDoneTitle": "خلصت كل مهام النهارده!",
+  "todayAllDoneMessage": "{count, plural, =1{خلصت مهمة واحدة النهارده. عاش!} =2{خلصت مهمتين النهارده. عاش!} few{خلصت {count} مهام النهارده. عاش!} many{خلصت {count} مهمة النهارده. عاش!} other{خلصت {count} مهمة النهارده. عاش!}}",
+  "@todayAllDoneMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upcomingEmptyTitle": "مفيش حاجة جاية",
+  "upcomingEmptyMessage": "المهام اللي ميعادها بعد النهارده أو من غير ميعاد هتظهر هنا.",
+  "completedEmptyTitle": "لسه مفيش مهام خلصت",
+  "completedEmptyMessage": "كل مهمة تخلّصها هتلاقيها هنا.",
+  "clearCompleted": "امسح الكل",
+  "clearCompletedTitle": "تمسح المهام اللي خلصت؟",
+  "clearCompletedMessage": "كل المهام اللي خلصت هتتمسح نهائي.",
+  "quadrantDoNow": "مهم ومستعجل",
+  "quadrantDoNowHint": "اعملها دلوقتي",
+  "quadrantSchedule": "مهم مش مستعجل",
+  "quadrantScheduleHint": "حدد لها وقت",
+  "quadrantQuick": "مستعجل مش مهم",
+  "quadrantQuickHint": "خلّصها بسرعة",
+  "quadrantLater": "لا مهم ولا مستعجل",
+  "quadrantLaterHint": "سيبها لبعدين",
+  "matrixDragHint": "دوس مطوّل على المهمة واسحبها لمربع تاني.",
+  "taskReminderBody": "ميعادها: {when}",
+  "@taskReminderBody": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "habitsTitle": "العادات",
+  "newHabit": "عادة جديدة",
+  "editHabit": "تعديل العادة",
+  "habitsEmptyTitle": "ابدأ أول عادة",
+  "habitsEmptyMessage": "العادات الصغيرة هي اللي بتغيّر حياتك. ضيف عادة وابدأ.",
+  "habitsGoodSection": "عادات بكسبها",
+  "habitsBadSection": "عادات ببطّلها",
+  "habitKindGood": "أكسبها",
+  "habitKindBad": "أبطّلها",
+  "badHabitLabel": "عادة ببطّلها",
+  "habitNameHint": "اسم العادة",
+  "suggestions": "اقتراحات",
+  "frequency": "كام مرة؟",
+  "frequencyDaily": "كل يوم",
+  "frequencySpecificDays": "أيام محددة",
+  "frequencyTimesPerWeek": "مرات في الأسبوع",
+  "timesPerWeek": "{count, plural, =1{مرة في الأسبوع} =2{مرتين في الأسبوع} few{{count} مرات في الأسبوع} many{{count} مرة في الأسبوع} other{{count} مرة في الأسبوع}}",
+  "@timesPerWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekProgress": "{done} من {target} الأسبوع ده",
+  "@weekProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "icon": "الأيقونة",
+  "color": "اللون",
+  "dailyReminder": "تذكير",
+  "changeTime": "غيّر الوقت",
+  "reminderAt": "تذكير الساعة {time}",
+  "@reminderAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trackingSince": "بدأت من {date}",
+  "@trackingSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "habitDoneAction": "علّم إنها اتعملت",
+  "logSlip": "وقعت",
+  "slippedToday": "وقعت النهارده.. بكرة بداية جديدة",
+  "daysClean": "{count, plural, =0{أول يوم.. شد حيلك} =1{يوم واحد نضيف} =2{يومين نضيف} few{{count} أيام نضيف} many{{count} يوم نضيف} other{{count} يوم نضيف}}",
+  "@daysClean": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "archive": "أرشفة",
+  "unarchive": "رجّعها",
+  "archivedHabits": "العادات المؤرشفة",
+  "archiveEmpty": "الأرشيف فاضي",
+  "deleteHabitTitle": "تمسح العادة؟",
+  "deleteHabitMessage": "«{name}» وكل سجلها هيتمسحوا. متأكد؟",
+  "@deleteHabitMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "currentStreak": "مستمر بقالك",
+  "cleanStreak": "نضيف بقالك",
+  "bestStreak": "أحسن رقم",
+  "completionRate": "الالتزام (آخر 30 يوم)",
+  "cleanRate": "أيام نضيفة (آخر 30 يوم)",
+  "totalDone": "إجمالي المرات",
+  "totalSlips": "مرات الوقوع",
+  "history": "السجل",
+  "heatmapHintGood": "دوس على أي يوم عشان تعلّمه أو تشيل العلامة.",
+  "heatmapHintBad": "دوس على اليوم اللي وقعت فيه عشان تسجّله.",
+  "habitReminderBody": "وقت عادتك.. خليك مستمر 💪",
+  "habitReminderBodyBad": "افتكر هدفك.. انت قدّها 💪",
+  "settingsTitle": "الإعدادات",
+  "settingsProfile": "الملف الشخصي",
+  "yourName": "اسمك",
+  "yourNameHint": "عشان نناديك بيه",
+  "settingsAppearance": "المظهر",
+  "theme": "الثيم",
+  "themeSystem": "تلقائي",
+  "themeLight": "فاتح",
+  "themeDark": "غامق",
+  "language": "اللغة",
+  "settingsNotifications": "الإشعارات",
+  "notificationsBlocked": "الإشعارات مقفولة",
+  "notificationsBlockedHint": "فعّلها عشان التذكيرات توصلك.",
+  "taskReminders": "تذكير المهام",
+  "taskRemindersHint": "إشعار في ميعاد المهمة أو قبلها",
+  "habitReminders": "تذكير العادات",
+  "habitRemindersHint": "إشعار يومي في وقت كل عادة",
+  "settingsBackup": "النسخ الاحتياطي",
+  "backupShare": "شارك نسخة احتياطية",
+  "backupShareHint": "ابعتها لجوجل درايف أو واتساب أو إيميل",
+  "backupSave": "احفظ نسخة على الموبايل",
+  "backupSaveHint": "ملف JSON فيه كل بياناتك",
+  "backupSaved": "النسخة اتحفظت",
+  "backupRestore": "استرجع من نسخة",
+  "backupRestoreHint": "بيستبدل البيانات الحالية ببيانات الملف",
+  "restoreConfirmTitle": "تسترجع نسخة احتياطية؟",
+  "restoreConfirmMessage": "كل البيانات الموجودة دلوقتي هتتبدل ببيانات النسخة، ومش هينفع ترجع في الخطوة دي.",
+  "chooseFile": "اختار الملف",
+  "restoreDone": "تم استرجاع {count} عنصر",
+  "@restoreDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreInvalidFile": "الملف ده مش نسخة احتياطية سليمة من نظام.",
+  "restoreNewerVersion": "النسخة دي معمولة بإصدار أحدث من التطبيق. حدّث التطبيق الأول.",
+  "settingsAbout": "عن التطبيق",
+  "versionLabel": "الإصدار {version}",
+  "@versionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineFirst": "بيشتغل من غير نت",
+  "offlineFirstHint": "كل بياناتك متخزنة على موبايلك."
+}

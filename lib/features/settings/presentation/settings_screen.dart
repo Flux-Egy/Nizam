@@ -1,0 +1,381 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/backup/backup_files.dart';
+import '../../../core/backup/backup_service.dart';
+import '../../../core/providers.dart';
+import '../../../core/widgets/app_card.dart';
+import '../../../l10n/l10n.dart';
+import '../../habits/presentation/habit_providers.dart';
+import '../../tasks/presentation/task_providers.dart';
+import '../domain/app_settings.dart';
+import 'settings_controller.dart';
+
+/// Shown in the About row. Keep in step with `version:` in pubspec.yaml.
+const String appVersion = '1.0.0';
+
+/// Whether the system currently lets the app post notifications.
+final notificationPermissionProvider = FutureProvider<bool>(
+  (ref) => ref.watch(notificationGatewayProvider).hasPermission(),
+);
+
+class SettingsScreen extends ConsumerWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final settings = ref.watch(settingsProvider);
+    final controller = ref.read(settingsProvider.notifier);
+    final hasPermission =
+        ref.watch(notificationPermissionProvider).value ?? true;
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.settingsTitle)),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        children: [
+          // ── Profile ─────────────────────────────────────────────────────
+          _Group(
+            title: l10n.settingsProfile,
+            children: [
+              ListTile(
+                leading: const Icon(Icons.person_outline_rounded),
+                title: Text(l10n.yourName),
+                subtitle: Text(
+                  settings.displayName.isEmpty
+                      ? l10n.yourNameHint
+                      : settings.displayName,
+                ),
+                trailing: const Icon(Icons.edit_outlined, size: 20),
+                onTap: () => _editName(context, ref, settings.displayName),
+              ),
+            ],
+          ),
+
+          // ── Appearance ──────────────────────────────────────────────────
+          _Group(
+            title: l10n.settingsAppearance,
+            children: [
+              _Choice<AppThemeMode>(
+                icon: Icons.palette_outlined,
+                title: l10n.theme,
+                selected: settings.themeMode,
+                options: {
+                  AppThemeMode.system: l10n.themeSystem,
+                  AppThemeMode.light: l10n.themeLight,
+                  AppThemeMode.dark: l10n.themeDark,
+                },
+                onChanged: controller.setThemeMode,
+              ),
+              _Choice<String>(
+                icon: Icons.language_rounded,
+                title: l10n.language,
+                selected: settings.languageCode,
+                options: const {'ar': 'العربية', 'en': 'English'},
+                onChanged: (code) async {
+                  await controller.setLanguage(code);
+                  // Reminder texts are written at scheduling time, so
+                  // re-create them in the new language.
+                  await _resyncReminders(ref);
+                },
+              ),
+            ],
+          ),
+
+          // ── Notifications ───────────────────────────────────────────────
+          _Group(
+            title: l10n.settingsNotifications,
+            children: [
+              if (!hasPermission)
+                ListTile(
+                  leading: Icon(
+                    Icons.notifications_off_outlined,
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                  title: Text(l10n.notificationsBlocked),
+                  subtitle: Text(l10n.notificationsBlockedHint),
+                  trailing: FilledButton.tonal(
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(0, 40),
+                    ),
+                    onPressed: () => _requestPermission(ref),
+                    child: Text(l10n.enable),
+                  ),
+                ),
+              SwitchListTile(
+                secondary: const Icon(Icons.checklist_rounded),
+                title: Text(l10n.taskReminders),
+                subtitle: Text(l10n.taskRemindersHint),
+                value: settings.taskReminders,
+                onChanged: (enabled) async {
+                  await controller.setTaskReminders(enabled);
+                  if (enabled) await _requestPermission(ref);
+                  await ref.read(taskControllerProvider).resyncReminders();
+                },
+              ),
+              SwitchListTile(
+                secondary: const Icon(Icons.track_changes_rounded),
+                title: Text(l10n.habitReminders),
+                subtitle: Text(l10n.habitRemindersHint),
+                value: settings.habitReminders,
+                onChanged: (enabled) async {
+                  await controller.setHabitReminders(enabled);
+                  if (enabled) await _requestPermission(ref);
+                  await ref.read(habitControllerProvider).resyncReminders();
+                },
+              ),
+            ],
+          ),
+
+          // ── Backup ──────────────────────────────────────────────────────
+          _Group(
+            title: l10n.settingsBackup,
+            children: [
+              ListTile(
+                leading: const Icon(Icons.ios_share_rounded),
+                title: Text(l10n.backupShare),
+                subtitle: Text(l10n.backupShareHint),
+                onTap: () => _export(context, ref, share: true),
+              ),
+              ListTile(
+                leading: const Icon(Icons.save_alt_rounded),
+                title: Text(l10n.backupSave),
+                subtitle: Text(l10n.backupSaveHint),
+                onTap: () => _export(context, ref, share: false),
+              ),
+              ListTile(
+                leading: const Icon(Icons.settings_backup_restore_rounded),
+                title: Text(l10n.backupRestore),
+                subtitle: Text(l10n.backupRestoreHint),
+                onTap: () => _restore(context, ref),
+              ),
+            ],
+          ),
+
+          // ── About ───────────────────────────────────────────────────────
+          _Group(
+            title: l10n.settingsAbout,
+            children: [
+              ListTile(
+                leading: const Icon(Icons.info_outline_rounded),
+                title: Text(l10n.appName),
+                subtitle: Text(l10n.appTagline),
+                trailing: Text(l10n.versionLabel(appVersion)),
+              ),
+              ListTile(
+                leading: const Icon(Icons.cloud_off_rounded),
+                title: Text(l10n.offlineFirst),
+                subtitle: Text(l10n.offlineFirstHint),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _requestPermission(WidgetRef ref) async {
+    await ref.read(notificationGatewayProvider).requestPermission();
+    ref.invalidate(notificationPermissionProvider);
+  }
+
+  Future<void> _resyncReminders(WidgetRef ref) async {
+    await ref.read(taskControllerProvider).resyncReminders();
+    await ref.read(habitControllerProvider).resyncReminders();
+  }
+
+  Future<void> _editName(
+    BuildContext context,
+    WidgetRef ref,
+    String current,
+  ) async {
+    final l10n = context.l10n;
+    final controller = TextEditingController(text: current);
+    final name = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.yourName),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          textCapitalization: TextCapitalization.words,
+          decoration: InputDecoration(hintText: l10n.yourNameHint),
+          onSubmitted: (value) => Navigator.of(context).pop(value),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(controller.text),
+            child: Text(l10n.save),
+          ),
+        ],
+      ),
+    );
+    if (name != null) {
+      await ref.read(settingsProvider.notifier).setDisplayName(name);
+    }
+  }
+
+  Future<void> _export(
+    BuildContext context,
+    WidgetRef ref, {
+    required bool share,
+  }) async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final now = ref.read(clockProvider)();
+      final json = await ref
+          .read(backupServiceProvider)
+          .exportJson(settings: ref.read(settingsProvider).toJson(), now: now);
+      if (share) {
+        await BackupFiles.share(json, now);
+      } else if (await BackupFiles.saveToDevice(json, now)) {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.backupSaved)));
+      }
+    } on Object catch (error) {
+      messenger.showSnackBar(
+        SnackBar(content: Text('${l10n.genericError}\n$error')),
+      );
+    }
+  }
+
+  Future<void> _restore(BuildContext context, WidgetRef ref) async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+
+    // Restoring replaces everything, so ask first.
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: const Icon(Icons.warning_amber_rounded),
+        title: Text(l10n.restoreConfirmTitle),
+        content: Text(l10n.restoreConfirmMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.chooseFile),
+          ),
+        ],
+      ),
+    );
+    if (!(confirmed ?? false)) return;
+
+    try {
+      final json = await BackupFiles.pick();
+      if (json == null) return;
+      final result = await ref.read(backupServiceProvider).restoreJson(json);
+      if (result.settings.isNotEmpty) {
+        await ref
+            .read(settingsProvider.notifier)
+            .replace(AppSettings.fromJson(result.settings));
+      }
+      await _resyncReminders(ref);
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.restoreDone(result.rowCount))),
+      );
+    } on BackupException catch (error) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(switch (error.error) {
+            BackupError.invalidFile => l10n.restoreInvalidFile,
+            BackupError.newerVersion => l10n.restoreNewerVersion,
+          }),
+        ),
+      );
+    } on Object catch (error) {
+      messenger.showSnackBar(
+        SnackBar(content: Text('${l10n.genericError}\n$error')),
+      );
+    }
+  }
+}
+
+/// A titled card of settings rows.
+class _Group extends StatelessWidget {
+  const _Group({required this.title, required this.children});
+
+  final String title;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
+            child: Text(
+              title,
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: theme.colorScheme.primary,
+              ),
+            ),
+          ),
+          AppCard(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Column(children: children),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A settings row with a segmented choice underneath its title.
+class _Choice<T> extends StatelessWidget {
+  const _Choice({
+    required this.icon,
+    required this.title,
+    required this.selected,
+    required this.options,
+    required this.onChanged,
+  });
+
+  final IconData icon;
+  final String title;
+  final T selected;
+  final Map<T, String> options;
+  final ValueChanged<T> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(icon, color: Theme.of(context).colorScheme.onSurfaceVariant),
+              const SizedBox(width: 16),
+              Text(title, style: Theme.of(context).textTheme.bodyLarge),
+            ],
+          ),
+          const SizedBox(height: 10),
+          SegmentedButton<T>(
+            showSelectedIcon: false,
+            segments: [
+              for (final entry in options.entries)
+                ButtonSegment(value: entry.key, label: Text(entry.value)),
+            ],
+            selected: {selected},
+            onSelectionChanged: (value) => onChanged(value.first),
+          ),
+        ],
+      ),
+    );
+  }
+}

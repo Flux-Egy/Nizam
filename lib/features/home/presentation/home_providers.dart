@@ -1,0 +1,44 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/providers.dart';
+import '../../habits/presentation/habit_providers.dart';
+import '../../tasks/presentation/task_providers.dart';
+import '../data/quotes.dart';
+import '../domain/daily_quote.dart';
+import '../domain/life_score.dart';
+
+/// Today's life score, recomputed whenever a task or habit changes.
+final lifeScoreProvider = Provider<LifeScore>((ref) {
+  final habits = ref.watch(habitOverviewsProvider).value ?? const [];
+  final openToday = ref.watch(todayTasksProvider).value ?? const [];
+  final doneToday = ref.watch(completedTodayProvider).value ?? const [];
+
+  final dueHabits = habits.where((h) => h.dueToday).toList();
+  return LifeScore.from(
+    habitsDone: dueHabits.where((h) => h.successToday).length,
+    habitsTotal: dueHabits.length,
+    tasksDone: doneToday.length,
+    tasksTotal: doneToday.length + openToday.length,
+  );
+});
+
+/// How many times the user tapped "another one" on the quote card today.
+final quoteOffsetProvider = NotifierProvider<QuoteOffset, int>(QuoteOffset.new);
+
+class QuoteOffset extends Notifier<int> {
+  @override
+  int build() {
+    // Start over with the quote of the day when the date changes.
+    ref.watch(todayProvider);
+    return 0;
+  }
+
+  void next() => state++;
+}
+
+/// The quote currently shown on the Home screen.
+final dailyQuoteProvider = Provider<DailyQuote>((ref) {
+  final today = ref.watch(todayProvider);
+  final offset = ref.watch(quoteOffsetProvider);
+  return quoteForDay(bundledQuotes, today, offset: offset);
+});

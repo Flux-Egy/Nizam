@@ -1,0 +1,98 @@
+import 'package:drift/drift.dart';
+
+import '../../features/habits/domain/habit.dart';
+import '../../features/tasks/domain/task.dart';
+
+/// Columns every synced table shares.
+///
+/// The app is offline-first: rows are written locally and pushed to the
+/// server later. These columns are what makes that possible:
+///
+/// * [id] – a client-generated id, so rows can be created with no network.
+/// * [updatedAt] – used for last-write-wins conflict resolution.
+/// * [deletedAt] – a "tombstone". Rows are never physically deleted while
+///   they still need to tell the server about the deletion.
+/// * [isDirty] – true while the row has local changes not yet pushed.
+mixin SyncColumns on Table {
+  TextColumn get id => text()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+  BoolColumn get isDirty => boolean().withDefault(const Constant(true))();
+}
+
+@DataClassName('TaskRow')
+@TableIndex(name: 'tasks_due_at', columns: {#dueAt})
+class Tasks extends Table with SyncColumns {
+  TextColumn get title => text()();
+  TextColumn get notes => text().withDefault(const Constant(''))();
+  DateTimeColumn get dueAt => dateTime().nullable()();
+  BoolColumn get hasDueTime => boolean().withDefault(const Constant(false))();
+  TextColumn get priority => textEnum<TaskPriority>()();
+  TextColumn get category => textEnum<TaskCategory>()();
+  BoolColumn get isUrgent => boolean().withDefault(const Constant(false))();
+  BoolColumn get isImportant => boolean().withDefault(const Constant(false))();
+  TextColumn get recurrence => textEnum<RecurrenceType>()();
+
+  /// Bitmask of weekdays, see `weekdaysToMask`.
+  IntColumn get recurrenceWeekdays =>
+      integer().withDefault(const Constant(0))();
+  IntColumn get reminderMinutesBefore => integer().nullable()();
+  DateTimeColumn get completedAt => dateTime().nullable()();
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('SubtaskRow')
+@TableIndex(name: 'subtasks_task_id', columns: {#taskId})
+class Subtasks extends Table with SyncColumns {
+  TextColumn get taskId => text().references(Tasks, #id)();
+  TextColumn get title => text()();
+  BoolColumn get isDone => boolean().withDefault(const Constant(false))();
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('HabitRow')
+class Habits extends Table with SyncColumns {
+  TextColumn get name => text()();
+  TextColumn get iconKey => text()();
+  IntColumn get colorValue => integer()();
+  TextColumn get kind => textEnum<HabitKind>()();
+  TextColumn get frequency => textEnum<HabitFrequency>()();
+
+  /// Bitmask of weekdays, see `weekdaysToMask`.
+  IntColumn get weekdays => integer().withDefault(const Constant(0))();
+  IntColumn get timesPerWeek => integer().withDefault(const Constant(3))();
+
+  /// Minutes after midnight, or null for no reminder.
+  IntColumn get reminderMinutes => integer().nullable()();
+
+  /// `yyyy-MM-dd`.
+  TextColumn get startDay => text()();
+  BoolColumn get isArchived => boolean().withDefault(const Constant(false))();
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// One row per habit per day on which it was logged.
+///
+/// The id is deterministic (`<habitId>_<day>`), so the same tick made on two
+/// devices merges into a single row when syncing.
+@DataClassName('HabitLogRow')
+@TableIndex(name: 'habit_logs_habit_day', columns: {#habitId, #day})
+class HabitLogs extends Table with SyncColumns {
+  TextColumn get habitId => text().references(Habits, #id)();
+
+  /// `yyyy-MM-dd`.
+  TextColumn get day => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}

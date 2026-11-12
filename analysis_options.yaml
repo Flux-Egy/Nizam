@@ -1,0 +1,10 @@
+# Static analysis rules. Run `flutter analyze` to check the project.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    # Generated code (Drift database + translations) is not ours to lint.
+    - "**/*.g.dart"
+    - lib/l10n/app_localizations*.dart
+    - build/**
+    - android/**

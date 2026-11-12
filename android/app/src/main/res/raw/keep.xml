@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Release builds strip resources that no Java/Kotlin code refers to. The
+     notification icon is only looked up by name from Dart, so it has to be
+     kept explicitly or notifications would silently stop appearing. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_nizam" />

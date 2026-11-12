@@ -1,0 +1,86 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:nizam/app.dart';
+import 'package:nizam/core/database/app_database.dart';
+import 'package:nizam/core/providers.dart';
+import 'package:nizam/core/time/date_formatting.dart';
+import 'package:nizam/features/settings/domain/app_settings.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'fake_notification_gateway.dart';
+import 'test_database.dart';
+
+/// Everything a widget test needs to poke at the running app.
+class TestApp {
+  TestApp(this.db, this.notifications);
+
+  final AppDatabase db;
+  final FakeNotificationGateway notifications;
+}
+
+/// Starts the whole app on top of an in-memory database, a fixed clock and a
+/// fake notification gateway.
+Future<TestApp> pumpNizamApp(
+  WidgetTester tester, {
+  required DateTime now,
+  AppSettings settings = const AppSettings(),
+  AppDatabase? database,
+}) async {
+  // Lay the app out on a phone-sized screen (about 411 × 914 dp).
+  tester.view.physicalSize = const Size(1080, 2400);
+  tester.view.devicePixelRatio = 2.625;
+  addTearDown(tester.view.reset);
+
+  await initializeDateFormatting();
+  configureDateFormatting();
+  SharedPreferences.setMockInitialValues({
+    'app_settings': jsonEncode(settings.toJson()),
+  });
+  final prefs = await SharedPreferences.getInstance();
+  final db = database ?? createTestDatabase();
+  final notifications = FakeNotificationGateway();
+
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        appDatabaseProvider.overrideWithValue(db),
+        notificationGatewayProvider.overrideWithValue(notifications),
+        clockProvider.overrideWithValue(() => now),
+      ],
+      child: const NizamApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return TestApp(db, notifications);
+}
+
+/// Unmounts the app and closes [app]'s database. Call at the end of a test
+/// so no timers or streams outlive it.
+///
+/// Widget tests run on a fake clock, so the short timers Drift starts while
+/// its streams shut down only fire when the clock is advanced with `pump`.
+Future<void> disposeNizamApp(WidgetTester tester, TestApp app) async {
+  await tester.pumpWidget(const SizedBox.shrink());
+  await tester.pump(const Duration(milliseconds: 10));
+  await app.db.close();
+  await tester.pump(const Duration(milliseconds: 10));
+}
+
+/// Loads the real fonts (Cairo + Material icons) so that text renders as it
+/// does on a phone instead of as placeholder boxes.
+Future<void> loadAppFonts() async {
+  final manifest =
+      jsonDecode(await rootBundle.loadString('FontManifest.json')) as List;
+  for (final entry in manifest.cast<Map<String, Object?>>()) {
+    final loader = FontLoader(entry['family']! as String);
+    for (final font in (entry['fonts']! as List).cast<Map<String, Object?>>()) {
+      loader.addFont(rootBundle.load(font['asset']! as String));
+    }
+    await loader.load();
+  }
+}

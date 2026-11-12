@@ -1,0 +1,85 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/providers.dart';
+import '../../../core/widgets/fade_slide_in.dart';
+import '../../../l10n/l10n.dart';
+import '../../settings/presentation/settings_controller.dart';
+import 'widgets/life_score_card.dart';
+import 'widgets/quote_card.dart';
+import 'widgets/today_habits_card.dart';
+import 'widgets/today_tasks_card.dart';
+
+/// The "Today" dashboard: one glance at how the day is going.
+///
+/// Each app module contributes a card here. Cards are plain widgets in a
+/// list, so adding a module's card is a one-line change.
+class HomeScreen extends ConsumerWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    const cards = <Widget>[
+      _Header(),
+      LifeScoreCard(),
+      QuoteCard(),
+      TodayTasksCard(),
+      TodayHabitsCard(),
+    ];
+
+    return Scaffold(
+      body: SafeArea(
+        child: ListView.separated(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+          itemCount: cards.length,
+          separatorBuilder: (_, _) => const SizedBox(height: 14),
+          itemBuilder: (context, index) =>
+              FadeSlideIn(index: index, child: cards[index]),
+        ),
+      ),
+    );
+  }
+}
+
+/// Greeting and today's date.
+class _Header extends ConsumerWidget {
+  const _Header();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final today = ref.watch(todayProvider);
+    final hour = ref.watch(clockProvider)().hour;
+    final name = ref.watch(settingsProvider.select((s) => s.displayName));
+
+    final greeting = switch (hour) {
+      >= 4 && < 12 => l10n.greetingMorning,
+      >= 12 && < 17 => l10n.greetingAfternoon,
+      _ => l10n.greetingEvening,
+    };
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            DateFormat.MMMMEEEEd(l10n.localeName).format(today),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+          Text(
+            name.isEmpty ? greeting : l10n.greetingWithName(greeting, name),
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

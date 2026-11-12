@@ -1,0 +1,6 @@
+# Arabic is the source language; English is a secondary translation.
+arb-dir: lib/l10n
+template-arb-file: app_ar.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false

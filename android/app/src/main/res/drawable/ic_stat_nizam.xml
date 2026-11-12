@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status-bar icon for notifications. Android only uses its shape (alpha),
+     so it must be a simple single-colour silhouette. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M21.72,15.25 A10.67,10.67 0 1 1 10.61,1.37 A8.89,8.89 0 1 0 21.72,15.25 Z" />
+    <path
+        android:pathData="M12.44,8.44 L15.56,11.56 L21.78,4.44"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+</vector>

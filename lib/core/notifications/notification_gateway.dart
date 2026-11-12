@@ -1,0 +1,130 @@
+/// The Android notification channels the app posts to. Users can mute each
+/// one separately from the system settings.
+enum NotificationChannel {
+  tasks('nizam_tasks', 'المهام · Tasks', 'تذكير بمواعيد المهام'),
+  habits('nizam_habits', 'العادات · Habits', 'تذكير يومي بالعادات');
+
+  const NotificationChannel(this.id, this.label, this.description);
+
+  final String id;
+  final String label;
+  final String description;
+}
+
+/// What the app needs from a notification system.
+///
+/// Feature code depends on this interface rather than on the plugin, so it
+/// can run in unit tests (see [NoopNotificationGateway]) and so the plugin
+/// can be swapped without touching the features.
+///
+/// Every scheduled notification carries a [payload] that is the in-app route
+/// to open when it is tapped (for example `/tasks`). The same payload is used
+/// to find and cancel a whole group of reminders.
+abstract interface class NotificationGateway {
+  /// Whether the user has allowed the app to post notifications.
+  Future<bool> hasPermission();
+
+  /// Shows the system permission prompts (notifications + exact alarms).
+  /// Returns true when notifications are allowed afterwards.
+  Future<bool> requestPermission();
+
+  /// A one-off notification at [when] (local time). Ignored if [when] has
+  /// already passed.
+  Future<void> scheduleOnce({
+    required int id,
+    required NotificationChannel channel,
+    required String title,
+    required DateTime when,
+    required String payload,
+    String? body,
+  });
+
+  /// Repeats every day at [minutesOfDay] minutes after midnight.
+  Future<void> scheduleDaily({
+    required int id,
+    required NotificationChannel channel,
+    required String title,
+    required int minutesOfDay,
+    required String payload,
+    String? body,
+  });
+
+  /// Repeats every week on [weekday] (Monday = 1 … Sunday = 7).
+  Future<void> scheduleWeekly({
+    required int id,
+    required NotificationChannel channel,
+    required String title,
+    required int weekday,
+    required int minutesOfDay,
+    required String payload,
+    String? body,
+  });
+
+  Future<void> cancel(int id);
+
+  /// Cancels every pending notification whose payload starts with [prefix].
+  Future<void> cancelByPayloadPrefix(String prefix);
+}
+
+/// A gateway that does nothing. Used in tests and as a safe fallback when the
+/// notification plugin fails to start.
+class NoopNotificationGateway implements NotificationGateway {
+  const NoopNotificationGateway();
+
+  @override
+  Future<bool> hasPermission() async => false;
+
+  @override
+  Future<bool> requestPermission() async => false;
+
+  @override
+  Future<void> scheduleOnce({
+    required int id,
+    required NotificationChannel channel,
+    required String title,
+    required DateTime when,
+    required String payload,
+    String? body,
+  }) async {}
+
+  @override
+  Future<void> scheduleDaily({
+    required int id,
+    required NotificationChannel channel,
+    required String title,
+    required int minutesOfDay,
+    required String payload,
+    String? body,
+  }) async {}
+
+  @override
+  Future<void> scheduleWeekly({
+    required int id,
+    required NotificationChannel channel,
+    required String title,
+    required int weekday,
+    required int minutesOfDay,
+    required String payload,
+    String? body,
+  }) async {}
+
+  @override
+  Future<void> cancel(int id) async {}
+
+  @override
+  Future<void> cancelByPayloadPrefix(String prefix) async {}
+}
+
+/// Turns a string key into a stable, positive 31-bit notification id.
+///
+/// Android identifies notifications by int, while our rows use string ids.
+/// `String.hashCode` is not guaranteed to be stable between app launches, so
+/// this uses the FNV-1a hash instead.
+int stableNotificationId(String key) {
+  var hash = 0x811c9dc5;
+  for (final unit in key.codeUnits) {
+    hash ^= unit;
+    hash = (hash * 0x01000193) & 0xffffffff;
+  }
+  return hash & 0x7fffffff;
+}

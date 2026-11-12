@@ -1,0 +1,647 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'Nizam';
+
+  @override
+  String get appTagline => 'Your companion for a better life';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navTasks => 'Tasks';
+
+  @override
+  String get navHabits => 'Habits';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get enable => 'Enable';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get genericError => 'Something went wrong. Please try again.';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get noDate => 'No date';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weeksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks',
+      one: '1 week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get greetingMorning => 'Good morning';
+
+  @override
+  String get greetingAfternoon => 'Good afternoon';
+
+  @override
+  String get greetingEvening => 'Good evening';
+
+  @override
+  String greetingWithName(String greeting, String name) {
+    return '$greeting, $name';
+  }
+
+  @override
+  String get lifeScoreTitle => 'Today\'s life score';
+
+  @override
+  String get scoreEmpty => 'Add a task or a habit to start your day';
+
+  @override
+  String get scoreZero => 'Let\'s go — the first step matters most';
+
+  @override
+  String get scoreStarted => 'Good start, keep going';
+
+  @override
+  String get scoreGood => 'You\'re doing well, keep it up';
+
+  @override
+  String get scoreGreat => 'Great day! Almost there';
+
+  @override
+  String get scorePerfect => 'A perfect day. Well done!';
+
+  @override
+  String get quoteAyah => 'Ayah of the day';
+
+  @override
+  String get quoteHadith => 'Hadith of the day';
+
+  @override
+  String get quoteWisdom => 'Thought of the day';
+
+  @override
+  String get quoteAnother => 'Another one';
+
+  @override
+  String get todayTasksTitle => 'Today\'s tasks';
+
+  @override
+  String get todayHabitsTitle => 'Today\'s habits';
+
+  @override
+  String get noHabitsToday => 'No habits scheduled for today. Enjoy the rest.';
+
+  @override
+  String andMore(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String streakOf(String streak) {
+    return 'Streak: $streak';
+  }
+
+  @override
+  String get tasksTitle => 'Tasks';
+
+  @override
+  String get tabToday => 'Today';
+
+  @override
+  String get tabUpcoming => 'Upcoming';
+
+  @override
+  String get tabMatrix => 'Matrix';
+
+  @override
+  String get tabCompleted => 'Done';
+
+  @override
+  String get quickAddHint => 'Quick add a task…';
+
+  @override
+  String get newTask => 'New task';
+
+  @override
+  String get editTask => 'Edit task';
+
+  @override
+  String get taskTitleHint => 'What needs doing?';
+
+  @override
+  String get taskNotesHint => 'Notes (optional)';
+
+  @override
+  String get addDate => 'Date';
+
+  @override
+  String get addTime => 'Time';
+
+  @override
+  String get priority => 'Priority';
+
+  @override
+  String get priorityNone => 'None';
+
+  @override
+  String get priorityLow => 'Low';
+
+  @override
+  String get priorityMedium => 'Medium';
+
+  @override
+  String get priorityHigh => 'High';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get categoryStudy => 'Study';
+
+  @override
+  String get categoryGym => 'Gym';
+
+  @override
+  String get categoryHome => 'Home';
+
+  @override
+  String get categoryPersonal => 'Personal';
+
+  @override
+  String get categoryDeen => 'Deen';
+
+  @override
+  String get matrixSection => 'Eisenhower matrix';
+
+  @override
+  String get urgent => 'Urgent';
+
+  @override
+  String get important => 'Important';
+
+  @override
+  String get repeat => 'Repeat';
+
+  @override
+  String get repeatNone => 'Once';
+
+  @override
+  String get repeatDaily => 'Every day';
+
+  @override
+  String get repeatWeekdays => 'Specific days';
+
+  @override
+  String get repeatWeekly => 'Every week';
+
+  @override
+  String get repeatMonthly => 'Every month';
+
+  @override
+  String get reminder => 'Reminder';
+
+  @override
+  String get reminderNone => 'None';
+
+  @override
+  String get reminderAtTime => 'At due time';
+
+  @override
+  String get reminder10Min => '10 min before';
+
+  @override
+  String get reminder30Min => '30 min before';
+
+  @override
+  String get reminder1Hour => '1 hour before';
+
+  @override
+  String get reminder1Day => '1 day before';
+
+  @override
+  String get reminderNeedsDate => 'Set a date to add a reminder.';
+
+  @override
+  String get subtasks => 'Subtasks';
+
+  @override
+  String get addSubtaskHint => 'Add a step…';
+
+  @override
+  String get taskCompletedMessage => 'Nice! Task done';
+
+  @override
+  String get taskDeletedMessage => 'Task deleted';
+
+  @override
+  String get taskDoneAction => 'Complete task';
+
+  @override
+  String tasksProgress(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get todayEmptyTitle => 'Nothing due today';
+
+  @override
+  String get todayEmptyMessage => 'No tasks for today yet.';
+
+  @override
+  String get todayAllDoneTitle => 'All done for today!';
+
+  @override
+  String todayAllDoneMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You finished $count tasks today. Nice!',
+      one: 'You finished 1 task today. Nice!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get upcomingEmptyTitle => 'Nothing upcoming';
+
+  @override
+  String get upcomingEmptyMessage =>
+      'Tasks due later, or with no date, show up here.';
+
+  @override
+  String get completedEmptyTitle => 'No completed tasks yet';
+
+  @override
+  String get completedEmptyMessage => 'Tasks you finish will appear here.';
+
+  @override
+  String get clearCompleted => 'Clear all';
+
+  @override
+  String get clearCompletedTitle => 'Clear completed tasks?';
+
+  @override
+  String get clearCompletedMessage => 'All completed tasks will be removed.';
+
+  @override
+  String get quadrantDoNow => 'Urgent & important';
+
+  @override
+  String get quadrantDoNowHint => 'Do it now';
+
+  @override
+  String get quadrantSchedule => 'Important, not urgent';
+
+  @override
+  String get quadrantScheduleHint => 'Schedule it';
+
+  @override
+  String get quadrantQuick => 'Urgent, not important';
+
+  @override
+  String get quadrantQuickHint => 'Get it done quickly';
+
+  @override
+  String get quadrantLater => 'Neither';
+
+  @override
+  String get quadrantLaterHint => 'Leave it for later';
+
+  @override
+  String get matrixDragHint => 'Long-press a task and drag it to another box.';
+
+  @override
+  String taskReminderBody(String when) {
+    return 'Due: $when';
+  }
+
+  @override
+  String get habitsTitle => 'Habits';
+
+  @override
+  String get newHabit => 'New habit';
+
+  @override
+  String get editHabit => 'Edit habit';
+
+  @override
+  String get habitsEmptyTitle => 'Start your first habit';
+
+  @override
+  String get habitsEmptyMessage =>
+      'Small habits change your life. Add one and get going.';
+
+  @override
+  String get habitsGoodSection => 'Habits I\'m building';
+
+  @override
+  String get habitsBadSection => 'Habits I\'m quitting';
+
+  @override
+  String get habitKindGood => 'Build';
+
+  @override
+  String get habitKindBad => 'Quit';
+
+  @override
+  String get badHabitLabel => 'Habit to quit';
+
+  @override
+  String get habitNameHint => 'Habit name';
+
+  @override
+  String get suggestions => 'Suggestions';
+
+  @override
+  String get frequency => 'How often?';
+
+  @override
+  String get frequencyDaily => 'Every day';
+
+  @override
+  String get frequencySpecificDays => 'Specific days';
+
+  @override
+  String get frequencyTimesPerWeek => 'Times a week';
+
+  @override
+  String timesPerWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times a week',
+      one: 'Once a week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weekProgress(int done, int target) {
+    return '$done of $target this week';
+  }
+
+  @override
+  String get icon => 'Icon';
+
+  @override
+  String get color => 'Colour';
+
+  @override
+  String get dailyReminder => 'Reminder';
+
+  @override
+  String get changeTime => 'Change time';
+
+  @override
+  String reminderAt(String time) {
+    return 'Reminder at $time';
+  }
+
+  @override
+  String trackingSince(String date) {
+    return 'Tracking since $date';
+  }
+
+  @override
+  String get habitDoneAction => 'Mark as done';
+
+  @override
+  String get logSlip => 'I slipped';
+
+  @override
+  String get slippedToday => 'Slipped today — tomorrow is a fresh start';
+
+  @override
+  String daysClean(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days clean',
+      one: '1 day clean',
+      zero: 'Day one — you\'ve got this',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get archive => 'Archive';
+
+  @override
+  String get unarchive => 'Restore';
+
+  @override
+  String get archivedHabits => 'Archived habits';
+
+  @override
+  String get archiveEmpty => 'The archive is empty';
+
+  @override
+  String get deleteHabitTitle => 'Delete habit?';
+
+  @override
+  String deleteHabitMessage(String name) {
+    return '“$name” and all of its history will be deleted. Are you sure?';
+  }
+
+  @override
+  String get currentStreak => 'Current streak';
+
+  @override
+  String get cleanStreak => 'Clean for';
+
+  @override
+  String get bestStreak => 'Best streak';
+
+  @override
+  String get completionRate => 'Completion (last 30 days)';
+
+  @override
+  String get cleanRate => 'Clean days (last 30 days)';
+
+  @override
+  String get totalDone => 'Total check-ins';
+
+  @override
+  String get totalSlips => 'Total slips';
+
+  @override
+  String get history => 'History';
+
+  @override
+  String get heatmapHintGood => 'Tap any day to tick or untick it.';
+
+  @override
+  String get heatmapHintBad => 'Tap a day to log (or remove) a slip.';
+
+  @override
+  String get habitReminderBody =>
+      'Time for your habit — keep the streak going 💪';
+
+  @override
+  String get habitReminderBodyBad => 'Remember your goal — you\'ve got this 💪';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsProfile => 'Profile';
+
+  @override
+  String get yourName => 'Your name';
+
+  @override
+  String get yourNameHint => 'So we can greet you';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get settingsNotifications => 'Notifications';
+
+  @override
+  String get notificationsBlocked => 'Notifications are off';
+
+  @override
+  String get notificationsBlockedHint => 'Turn them on to receive reminders.';
+
+  @override
+  String get taskReminders => 'Task reminders';
+
+  @override
+  String get taskRemindersHint =>
+      'A notification at or before a task\'s due time';
+
+  @override
+  String get habitReminders => 'Habit reminders';
+
+  @override
+  String get habitRemindersHint => 'A daily notification at each habit\'s time';
+
+  @override
+  String get settingsBackup => 'Backup';
+
+  @override
+  String get backupShare => 'Share a backup';
+
+  @override
+  String get backupShareHint => 'Send it to Drive, WhatsApp or email';
+
+  @override
+  String get backupSave => 'Save a backup to this device';
+
+  @override
+  String get backupSaveHint => 'A JSON file with all your data';
+
+  @override
+  String get backupSaved => 'Backup saved';
+
+  @override
+  String get backupRestore => 'Restore from a backup';
+
+  @override
+  String get backupRestoreHint => 'Replaces current data with the file\'s data';
+
+  @override
+  String get restoreConfirmTitle => 'Restore a backup?';
+
+  @override
+  String get restoreConfirmMessage =>
+      'All current data will be replaced by the backup. This cannot be undone.';
+
+  @override
+  String get chooseFile => 'Choose file';
+
+  @override
+  String restoreDone(int count) {
+    return 'Restored $count items';
+  }
+
+  @override
+  String get restoreInvalidFile => 'This file is not a valid Nizam backup.';
+
+  @override
+  String get restoreNewerVersion =>
+      'This backup was made by a newer version of the app. Update the app first.';
+
+  @override
+  String get settingsAbout => 'About';
+
+  @override
+  String versionLabel(String version) {
+    return 'v$version';
+  }
+
+  @override
+  String get offlineFirst => 'Works offline';
+
+  @override
+  String get offlineFirstHint => 'All your data is stored on your phone.';
+}

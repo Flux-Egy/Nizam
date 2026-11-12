@@ -1,0 +1,10 @@
+# Code-generation options for Drift (the local SQLite database).
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          # Store DateTime values as ISO-8601 text instead of unix seconds.
+          # This keeps millisecond precision (needed for last-write-wins sync)
+          # and maps 1:1 onto Postgres `timestamptz` on Supabase.
+          store_date_time_values_as_text: true

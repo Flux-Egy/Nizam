@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App icon artwork: a crescent with a "done" tick. Drawn as a vector so it
+     stays sharp at every size. Only the middle 66dp is guaranteed visible. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Crescent -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M74.86,61.32 A24,24 0 1 1 49.88,30.09 A20,20 0 1 0 74.86,61.32 Z" />
+    <!-- Tick -->
+    <path
+        android:pathData="M54,46 L61,53 L75,37"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="5.5" />
+</vector>
