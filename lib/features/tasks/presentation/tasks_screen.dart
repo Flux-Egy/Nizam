@@ -45,6 +45,9 @@ class _TasksScreenState extends ConsumerState<TasksScreen>
         title: Text(l10n.tasksTitle),
         bottom: TabBar(
           controller: _tabs,
+          // Tighter than the default so four Arabic labels fit a 360dp
+          // screen without being clipped.
+          labelPadding: const EdgeInsets.symmetric(horizontal: 4),
           tabs: [
             Tab(text: l10n.tabToday),
             Tab(text: l10n.tabUpcoming),

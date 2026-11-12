@@ -72,7 +72,7 @@ class _QuadrantCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final tasks = TaskFilters.inQuadrant(open, quadrant);
-    final color = quadrant.color;
+    final color = quadrant.color(context);
 
     return Expanded(
       child: DragTarget<Task>(

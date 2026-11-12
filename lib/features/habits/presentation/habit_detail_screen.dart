@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/providers.dart';
+import '../../../core/theme/nizam_theme.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/async_view.dart';
 import '../../../l10n/l10n.dart';
@@ -120,7 +121,7 @@ class _Body extends ConsumerWidget {
     final habit = overview.habit;
     final stats = overview.stats;
     final today = ref.watch(todayProvider);
-    final color = Color(habit.colorValue);
+    final color = context.colors.readable(Color(habit.colorValue));
     final percent = (stats.completionRate * 100).round();
 
     return ListView(
@@ -180,14 +181,14 @@ class _Body extends ConsumerWidget {
           children: [
             _Stat(
               icon: Icons.local_fire_department_rounded,
-              color: const Color(0xFFFB8C00),
+              color: context.colors.streak,
               value: streakLabel(l10n, stats.currentStreak, stats.unit),
               label: habit.isGood ? l10n.currentStreak : l10n.cleanStreak,
             ),
             const SizedBox(width: 10),
             _Stat(
               icon: Icons.emoji_events_rounded,
-              color: const Color(0xFFFFB300),
+              color: context.colors.gold,
               value: streakLabel(l10n, stats.bestStreak, stats.unit),
               label: l10n.bestStreak,
             ),
@@ -207,7 +208,7 @@ class _Body extends ConsumerWidget {
               icon: habit.isGood
                   ? Icons.done_all_rounded
                   : Icons.report_gmailerrorred_rounded,
-              color: habit.isGood ? const Color(0xFF2E9E6B) : scheme.error,
+              color: habit.isGood ? context.colors.success : scheme.error,
               value: '${stats.totalLogged}',
               label: habit.isGood ? l10n.totalDone : l10n.totalSlips,
             ),

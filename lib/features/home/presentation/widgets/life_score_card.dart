@@ -17,9 +17,11 @@ class LifeScoreCard extends ConsumerWidget {
     final scheme = theme.colorScheme;
     final score = ref.watch(lifeScoreProvider);
     final percent = score.percent;
+    // Small phones get a slightly smaller ring so the text has room.
+    final compact = MediaQuery.sizeOf(context).width < 380;
 
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.all(compact ? 16 : 20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(26),
         gradient: LinearGradient(
@@ -41,7 +43,8 @@ class LifeScoreCard extends ConsumerWidget {
             progress: score.isEmpty ? 0 : percent / 100,
             color: scheme.onPrimary,
             trackColor: scheme.onPrimary.withValues(alpha: 0.22),
-            size: 104,
+            size: compact ? 88 : 104,
+            strokeWidth: compact ? 8 : 10,
             child: score.isEmpty
                 ? Icon(
                     Icons.rocket_launch_rounded,
@@ -61,7 +64,7 @@ class LifeScoreCard extends ConsumerWidget {
                     ),
                   ),
           ),
-          const SizedBox(width: 18),
+          SizedBox(width: compact ? 14 : 18),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,7 +72,7 @@ class LifeScoreCard extends ConsumerWidget {
                 Text(
                   l10n.lifeScoreTitle,
                   style: theme.textTheme.titleMedium?.copyWith(
-                    color: scheme.onPrimary.withValues(alpha: 0.85),
+                    color: scheme.onPrimary,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -128,7 +131,9 @@ class _ComponentChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: scheme.onPrimary.withValues(alpha: 0.18),
+        // Outlined rather than filled, so the label keeps the full contrast
+        // of the card behind it.
+        border: Border.all(color: scheme.onPrimary.withValues(alpha: 0.55)),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
@@ -136,11 +141,17 @@ class _ComponentChip extends StatelessWidget {
         children: [
           Icon(icon, size: 15, color: scheme.onPrimary),
           const SizedBox(width: 5),
-          Text(
-            '$label ${component.done}/${component.total}',
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: scheme.onPrimary,
-              fontWeight: FontWeight.w700,
+          // Flexible, so a large system font size shortens the label
+          // instead of overflowing the card.
+          Flexible(
+            child: Text(
+              '$label ${component.done}/${component.total}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                color: scheme.onPrimary,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ],

@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/theme/nizam_theme.dart';
 import '../../../core/time/day.dart';
 import '../../../l10n/l10n.dart';
 import '../domain/task.dart';
@@ -15,11 +16,11 @@ extension TaskPriorityUi on TaskPriority {
     TaskPriority.high => l10n.priorityHigh,
   };
 
-  Color color(ColorScheme scheme) => switch (this) {
-    TaskPriority.none => scheme.outline,
-    TaskPriority.low => const Color(0xFF1E88E5),
-    TaskPriority.medium => const Color(0xFFFB8C00),
-    TaskPriority.high => const Color(0xFFE53935),
+  Color color(BuildContext context) => switch (this) {
+    TaskPriority.none => Theme.of(context).colorScheme.outline,
+    TaskPriority.low => context.colors.blue,
+    TaskPriority.medium => context.colors.orange,
+    TaskPriority.high => context.colors.red,
   };
 }
 
@@ -40,12 +41,12 @@ extension TaskCategoryUi on TaskCategory {
     TaskCategory.deen => Icons.mosque_rounded,
   };
 
-  Color get color => switch (this) {
-    TaskCategory.study => const Color(0xFF8E24AA),
-    TaskCategory.gym => const Color(0xFFE53935),
-    TaskCategory.home => const Color(0xFF6D4C41),
-    TaskCategory.personal => const Color(0xFF1E88E5),
-    TaskCategory.deen => const Color(0xFF0E8A6E),
+  Color color(BuildContext context) => switch (this) {
+    TaskCategory.study => context.colors.purple,
+    TaskCategory.gym => context.colors.red,
+    TaskCategory.home => context.colors.brown,
+    TaskCategory.personal => context.colors.blue,
+    TaskCategory.deen => context.colors.green,
   };
 }
 
@@ -74,11 +75,11 @@ extension QuadrantUi on Quadrant {
     Quadrant.later => l10n.quadrantLaterHint,
   };
 
-  Color get color => switch (this) {
-    Quadrant.doNow => const Color(0xFFE53935),
-    Quadrant.schedule => const Color(0xFF0E8A6E),
-    Quadrant.quick => const Color(0xFFFB8C00),
-    Quadrant.later => const Color(0xFF78909C),
+  Color color(BuildContext context) => switch (this) {
+    Quadrant.doNow => context.colors.red,
+    Quadrant.schedule => context.colors.green,
+    Quadrant.quick => context.colors.orange,
+    Quadrant.later => context.colors.slate,
   };
 }
 

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/providers.dart';
+import '../../../../core/theme/nizam_theme.dart';
 import '../../../../l10n/l10n.dart';
 import '../../domain/task.dart';
 import '../task_editor_sheet.dart';
@@ -77,8 +78,7 @@ class TaskCheckbox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final color = task.priority.color(scheme);
+    final color = task.priority.color(context);
     final done = task.isCompleted;
     return Semantics(
       checked: done,
@@ -102,7 +102,7 @@ class TaskCheckbox extends StatelessWidget {
                 ? Icon(
                     Icons.check_rounded,
                     size: size * 0.65,
-                    color: Colors.white,
+                    color: context.colors.onFill(color),
                   )
                 : null,
           ),
@@ -179,7 +179,7 @@ class TaskTile extends ConsumerWidget {
                             _Detail(
                               icon: task.category.icon,
                               label: task.category.label(l10n),
-                              color: task.category.color,
+                              color: task.category.color(context),
                             ),
                             if (task.subtasks.isNotEmpty)
                               _Detail(
@@ -224,9 +224,15 @@ class _Detail extends StatelessWidget {
         Icon(icon, size: 14, color: tint),
         if (label != null) ...[
           const SizedBox(width: 3),
-          Text(
-            label!,
-            style: theme.textTheme.labelMedium?.copyWith(color: tint),
+          // Flexible, so a very long label (or a large system font) is cut
+          // short rather than pushed off the edge of the screen.
+          Flexible(
+            child: Text(
+              label!,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.labelMedium?.copyWith(color: tint),
+            ),
           ),
         ],
       ],
@@ -247,7 +253,7 @@ class SwipeableTaskTile extends ConsumerWidget {
     return Dismissible(
       key: ValueKey('swipe-${task.id}'),
       background: _SwipeBackground(
-        color: const Color(0xFF2E9E6B),
+        color: context.colors.success,
         icon: task.isCompleted ? Icons.undo_rounded : Icons.check_rounded,
         alignment: AlignmentDirectional.centerStart,
       ),
@@ -292,7 +298,7 @@ class _SwipeBackground extends StatelessWidget {
         color: color,
         borderRadius: BorderRadius.circular(16),
       ),
-      child: Icon(icon, color: Colors.white),
+      child: Icon(icon, color: context.colors.onFill(color)),
     );
   }
 }

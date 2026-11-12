@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/theme/nizam_theme.dart';
 import '../../../../core/time/day.dart';
 import '../../../../l10n/l10n.dart';
 import '../../domain/habit.dart';
@@ -157,11 +158,11 @@ class _DayCell extends StatelessWidget {
     final isToday = isSameDay(day, today);
     final logged = logs.contains(dayKey(day));
     final tracked = !day.isBefore(dateOnly(habit.startDay));
-    final habitColor = Color(habit.colorValue);
+    final habitColor = context.colors.readable(Color(habit.colorValue));
 
     final Color fill;
     if (isFuture) {
-      fill = Colors.transparent;
+      fill = scheme.surface.withValues(alpha: 0);
     } else if (habit.isBad) {
       fill = logged
           ? scheme.error

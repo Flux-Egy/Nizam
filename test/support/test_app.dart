@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nizam/app.dart';
 import 'package:nizam/core/database/app_database.dart';
+import 'package:nizam/core/platform/system_colors.dart';
 import 'package:nizam/core/providers.dart';
 import 'package:nizam/core/time/date_formatting.dart';
 import 'package:nizam/features/settings/domain/app_settings.dart';
@@ -13,6 +14,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_notification_gateway.dart';
 import 'test_database.dart';
+
+/// A small, cheap Android phone (360 × 800 dp). Tests run at this size by
+/// default: a layout that fits here fits everywhere.
+const Size lowEndPhone = Size(360, 800);
+
+/// A typical mid-range phone (about 411 × 914 dp).
+const Size midRangePhone = Size(411, 914);
 
 /// Everything a widget test needs to poke at the running app.
 class TestApp {
@@ -29,10 +37,12 @@ Future<TestApp> pumpNizamApp(
   required DateTime now,
   AppSettings settings = const AppSettings(),
   AppDatabase? database,
+  int? wallpaperAccent,
+  Size screen = lowEndPhone,
 }) async {
-  // Lay the app out on a phone-sized screen (about 411 × 914 dp).
-  tester.view.physicalSize = const Size(1080, 2400);
-  tester.view.devicePixelRatio = 2.625;
+  // Lay the app out on a phone-sized screen, drawn at 2 pixels per dp.
+  tester.view.physicalSize = screen * 2;
+  tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
 
   await initializeDateFormatting();
@@ -51,6 +61,7 @@ Future<TestApp> pumpNizamApp(
         appDatabaseProvider.overrideWithValue(db),
         notificationGatewayProvider.overrideWithValue(notifications),
         clockProvider.overrideWithValue(() => now),
+        wallpaperAccentProvider.overrideWith((ref) => wallpaperAccent),
       ],
       child: const NizamApp(),
     ),
@@ -69,6 +80,13 @@ Future<void> disposeNizamApp(WidgetTester tester, TestApp app) async {
   await tester.pump(const Duration(milliseconds: 10));
   await app.db.close();
   await tester.pump(const Duration(milliseconds: 10));
+}
+
+/// Goes back one step (closes a sheet or a pushed page), as the Android
+/// back button would.
+Future<void> goBack(WidgetTester tester) async {
+  tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+  await tester.pumpAndSettle();
 }
 
 /// Loads the real fonts (Cairo + Material icons) so that text renders as it

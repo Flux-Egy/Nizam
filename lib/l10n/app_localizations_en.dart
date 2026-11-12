@@ -552,15 +552,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get theme => 'Theme';
 
   @override
-  String get themeSystem => 'System';
-
-  @override
-  String get themeLight => 'Light';
-
-  @override
-  String get themeDark => 'Dark';
-
-  @override
   String get language => 'Language';
 
   @override
@@ -644,4 +635,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineFirstHint => 'All your data is stored on your phone.';
+
+  @override
+  String get appearanceTitle => 'Theme & colours';
+
+  @override
+  String get themeAuto => 'Automatic';
+
+  @override
+  String get themeClassicLight => 'Classic Light';
+
+  @override
+  String get themeClassicDark => 'Classic Dark';
+
+  @override
+  String get themeGlass => 'Glass';
+
+  @override
+  String get themeMidnight => 'Midnight';
+
+  @override
+  String get themeSand => 'Sand';
+
+  @override
+  String get themeOcean => 'Ocean';
+
+  @override
+  String get accentColor => 'Accent colour';
+
+  @override
+  String get accentDefault => 'Theme\'s own colour';
+
+  @override
+  String get accentWallpaper => 'Wallpaper colours';
+
+  @override
+  String get accentWallpaperHint =>
+      'Material You: the accent follows your wallpaper';
+
+  @override
+  String get accentWallpaperUnavailable => 'Available on Android 12 and newer';
+
+  @override
+  String get font => 'Font';
+
+  @override
+  String get fontSample => 'Plan your day, win your life';
+
+  @override
+  String get performance => 'Performance';
+
+  @override
+  String get reduceBlur => 'Reduce blur';
+
+  @override
+  String get reduceBlurHint =>
+      'Turn on if the Glass theme feels slow on your phone';
+
+  @override
+  String get previewTask => 'Study';
+
+  @override
+  String get previewDetail => 'Today · 5:00 PM';
 }

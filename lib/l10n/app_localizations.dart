@@ -1058,24 +1058,6 @@ abstract class AppLocalizations {
   /// **'الثيم'**
   String get theme;
 
-  /// No description provided for @themeSystem.
-  ///
-  /// In ar, this message translates to:
-  /// **'تلقائي'**
-  String get themeSystem;
-
-  /// No description provided for @themeLight.
-  ///
-  /// In ar, this message translates to:
-  /// **'فاتح'**
-  String get themeLight;
-
-  /// No description provided for @themeDark.
-  ///
-  /// In ar, this message translates to:
-  /// **'غامق'**
-  String get themeDark;
-
   /// No description provided for @language.
   ///
   /// In ar, this message translates to:
@@ -1231,6 +1213,126 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'كل بياناتك متخزنة على موبايلك.'**
   String get offlineFirstHint;
+
+  /// No description provided for @appearanceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الثيم والألوان'**
+  String get appearanceTitle;
+
+  /// No description provided for @themeAuto.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلقائي'**
+  String get themeAuto;
+
+  /// No description provided for @themeClassicLight.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلاسيك فاتح'**
+  String get themeClassicLight;
+
+  /// No description provided for @themeClassicDark.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلاسيك غامق'**
+  String get themeClassicDark;
+
+  /// No description provided for @themeGlass.
+  ///
+  /// In ar, this message translates to:
+  /// **'زجاجي'**
+  String get themeGlass;
+
+  /// No description provided for @themeMidnight.
+  ///
+  /// In ar, this message translates to:
+  /// **'منتصف الليل'**
+  String get themeMidnight;
+
+  /// No description provided for @themeSand.
+  ///
+  /// In ar, this message translates to:
+  /// **'رملي'**
+  String get themeSand;
+
+  /// No description provided for @themeOcean.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحيط'**
+  String get themeOcean;
+
+  /// No description provided for @accentColor.
+  ///
+  /// In ar, this message translates to:
+  /// **'لون التمييز'**
+  String get accentColor;
+
+  /// No description provided for @accentDefault.
+  ///
+  /// In ar, this message translates to:
+  /// **'لون الثيم الأصلي'**
+  String get accentDefault;
+
+  /// No description provided for @accentWallpaper.
+  ///
+  /// In ar, this message translates to:
+  /// **'ألوان خلفية الموبايل'**
+  String get accentWallpaper;
+
+  /// No description provided for @accentWallpaperHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'Material You: اللون بييجي من خلفية موبايلك'**
+  String get accentWallpaperHint;
+
+  /// No description provided for @accentWallpaperUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'متاحة على أندرويد 12 وأحدث'**
+  String get accentWallpaperUnavailable;
+
+  /// No description provided for @font.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخط'**
+  String get font;
+
+  /// No description provided for @fontSample.
+  ///
+  /// In ar, this message translates to:
+  /// **'نظّم يومك، تكسب حياتك'**
+  String get fontSample;
+
+  /// No description provided for @performance.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأداء'**
+  String get performance;
+
+  /// No description provided for @reduceBlur.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقليل التمويه'**
+  String get reduceBlur;
+
+  /// No description provided for @reduceBlurHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'شغّله لو الثيم الزجاجي تقيل على موبايلك'**
+  String get reduceBlurHint;
+
+  /// No description provided for @previewTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'مذاكرة'**
+  String get previewTask;
+
+  /// No description provided for @previewDetail.
+  ///
+  /// In ar, this message translates to:
+  /// **'النهارده · 5:00 م'**
+  String get previewDetail;
 }
 
 class _AppLocalizationsDelegate

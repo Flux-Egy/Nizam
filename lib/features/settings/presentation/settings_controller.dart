@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/platform/system_colors.dart';
 import '../../../core/providers.dart';
+import '../../../core/theme/theme_options.dart';
 import '../data/settings_repository.dart';
 import '../domain/app_settings.dart';
 
@@ -23,8 +25,21 @@ class SettingsController extends Notifier<AppSettings> {
     await ref.read(settingsRepositoryProvider).save(next);
   }
 
-  Future<void> setThemeMode(AppThemeMode mode) =>
-      _update(state.copyWith(themeMode: mode));
+  Future<void> setThemeStyle(AppThemeStyle style) =>
+      _update(state.copyWith(themeStyle: style));
+
+  /// Picks a fixed accent colour, or `null` for the theme's own. Either way
+  /// this turns "Material You" off, since the user chose something else.
+  Future<void> setAccent(int? accent) =>
+      _update(state.copyWith(accent: accent, useWallpaperColors: false));
+
+  Future<void> setUseWallpaperColors(bool enabled) =>
+      _update(state.copyWith(useWallpaperColors: enabled));
+
+  Future<void> setFont(AppFont font) => _update(state.copyWith(font: font));
+
+  Future<void> setReduceBlur(bool enabled) =>
+      _update(state.copyWith(reduceBlur: enabled));
 
   Future<void> setLanguage(String code) =>
       _update(state.copyWith(languageCode: code));
@@ -41,3 +56,18 @@ class SettingsController extends Notifier<AppSettings> {
   /// Replaces everything, e.g. with the settings from a restored backup.
   Future<void> replace(AppSettings settings) => _update(settings);
 }
+
+/// How the app should look right now: the saved choices, with the wallpaper
+/// accent swapped in when "Material You" is on and the phone supports it.
+final themeConfigProvider = Provider<ThemeConfig>((ref) {
+  final settings = ref.watch(settingsProvider);
+  final wallpaper = settings.useWallpaperColors
+      ? ref.watch(wallpaperAccentProvider).value
+      : null;
+  return ThemeConfig(
+    style: settings.themeStyle,
+    accent: wallpaper ?? settings.accent,
+    font: settings.font,
+    reduceBlur: settings.reduceBlur,
+  );
+});

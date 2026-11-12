@@ -4,6 +4,7 @@ import 'package:drift/drift.dart' show Value;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nizam/core/backup/backup_service.dart';
 import 'package:nizam/core/database/app_database.dart';
+import 'package:nizam/core/theme/theme_options.dart';
 import 'package:nizam/features/habits/data/drift_habit_repository.dart';
 import 'package:nizam/features/habits/domain/habit.dart';
 import 'package:nizam/features/settings/domain/app_settings.dart';
@@ -83,7 +84,7 @@ void main() {
   test('a backup restores into an empty database unchanged', () async {
     await seed(db);
     final json = await BackupService(db).exportJson(
-      settings: const AppSettings(themeMode: AppThemeMode.dark).toJson(),
+      settings: const AppSettings(themeStyle: AppThemeStyle.midnight).toJson(),
     );
 
     final other = createTestDatabase();
@@ -91,7 +92,10 @@ void main() {
     final result = await BackupService(other).restoreJson(json);
 
     expect(result.rowCount, 6);
-    expect(AppSettings.fromJson(result.settings).themeMode, AppThemeMode.dark);
+    expect(
+      AppSettings.fromJson(result.settings).themeStyle,
+      AppThemeStyle.midnight,
+    );
 
     final task = (await DriftTaskRepository(other).getOpen()).single;
     expect(task.title, 'مذاكرة فيزياء');
@@ -221,7 +225,11 @@ void main() {
 
   test('settings survive a JSON round trip and tolerate junk', () {
     const settings = AppSettings(
-      themeMode: AppThemeMode.dark,
+      themeStyle: AppThemeStyle.glass,
+      accent: 0xFF8E24AA,
+      useWallpaperColors: true,
+      font: AppFont.tajawal,
+      reduceBlur: true,
       languageCode: 'en',
       displayName: 'Omar',
       taskReminders: false,
@@ -229,21 +237,43 @@ void main() {
     final copy = AppSettings.fromJson(
       jsonDecode(jsonEncode(settings.toJson())) as Map<String, Object?>,
     );
-    expect(copy.themeMode, AppThemeMode.dark);
+    expect(copy.themeStyle, AppThemeStyle.glass);
+    expect(copy.accent, 0xFF8E24AA);
+    expect(copy.useWallpaperColors, isTrue);
+    expect(copy.font, AppFont.tajawal);
+    expect(copy.reduceBlur, isTrue);
     expect(copy.languageCode, 'en');
     expect(copy.displayName, 'Omar');
     expect(copy.taskReminders, isFalse);
     expect(copy.habitReminders, isTrue);
 
     final junk = AppSettings.fromJson(const {
-      'themeMode': 'neon',
+      'themeStyle': 'neon',
+      'accent': 'red',
+      'font': 'comic',
       'languageCode': 'fr',
       'displayName': 42,
       'taskReminders': 'yes',
     });
-    expect(junk.themeMode, AppThemeMode.system);
+    expect(junk.themeStyle, AppThemeStyle.system);
+    expect(junk.accent, isNull);
+    expect(junk.font, AppFont.cairo);
     expect(junk.languageCode, 'ar');
     expect(junk.displayName, '');
     expect(junk.taskReminders, isTrue);
+  });
+
+  test('settings saved before the theme picker are migrated', () {
+    AppThemeStyle styleOf(String mode) =>
+        AppSettings.fromJson({'themeMode': mode}).themeStyle;
+    expect(styleOf('light'), AppThemeStyle.classicLight);
+    expect(styleOf('dark'), AppThemeStyle.classicDark);
+    expect(styleOf('system'), AppThemeStyle.system);
+  });
+
+  test('copyWith can clear the accent', () {
+    const settings = AppSettings(accent: 0xFF112233);
+    expect(settings.copyWith(accent: null).accent, isNull);
+    expect(settings.copyWith(reduceBlur: true).accent, 0xFF112233);
   });
 }

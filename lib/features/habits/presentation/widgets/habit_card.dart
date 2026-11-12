@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/providers.dart';
+import '../../../../core/theme/nizam_theme.dart';
 import '../../../../core/time/day.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../l10n/l10n.dart';
@@ -32,7 +33,7 @@ class HabitAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = Color(habit.colorValue);
+    final color = context.colors.readable(Color(habit.colorValue));
     return Container(
       width: size,
       height: size,
@@ -77,7 +78,7 @@ class HabitCheckButton extends StatelessWidget {
           height: size,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: done ? color : Colors.transparent,
+            color: done ? color : color.withValues(alpha: 0),
             border: Border.all(color: color, width: 2.2),
           ),
           child: AnimatedScale(
@@ -86,7 +87,7 @@ class HabitCheckButton extends StatelessWidget {
             curve: Curves.easeOutBack,
             child: Icon(
               Icons.check_rounded,
-              color: Colors.white,
+              color: context.colors.onFill(color),
               size: size * 0.6,
             ),
           ),
@@ -125,7 +126,7 @@ class _GoodHabit extends ConsumerWidget {
     final scheme = theme.colorScheme;
     final habit = overview.habit;
     final stats = overview.stats;
-    final color = Color(habit.colorValue);
+    final color = context.colors.readable(Color(habit.colorValue));
     final today = ref.watch(todayProvider);
 
     return Column(
@@ -146,28 +147,42 @@ class _GoodHabit extends ConsumerWidget {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  Text(
-                    habit.frequency == HabitFrequency.timesPerWeek
-                        ? l10n.weekProgress(
-                            stats.loggedThisWeek,
-                            habit.timesPerWeek,
-                          )
-                        : frequencyLabel(l10n, habit),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                    ),
+                  const SizedBox(height: 2),
+                  // The streak sits under the name, so on a narrow phone the
+                  // name keeps the full width of the card.
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          habit.frequency == HabitFrequency.timesPerWeek
+                              ? l10n.weekProgress(
+                                  stats.loggedThisWeek,
+                                  habit.timesPerWeek,
+                                )
+                              : frequencyLabel(l10n, habit),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                      if (stats.currentStreak > 0) ...[
+                        const SizedBox(width: 8),
+                        _StreakBadge(
+                          label: streakLabel(
+                            l10n,
+                            stats.currentStreak,
+                            stats.unit,
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                 ],
               ),
             ),
-            if (stats.currentStreak > 0) ...[
-              _StreakBadge(
-                label: streakLabel(l10n, stats.currentStreak, stats.unit),
-              ),
-              const SizedBox(width: 10),
-            ],
+            const SizedBox(width: 10),
             HabitCheckButton(
               done: overview.loggedToday,
               color: color,
@@ -217,7 +232,7 @@ class _BadHabit extends ConsumerWidget {
                     : l10n.daysClean(overview.stats.currentStreak),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: slipped ? scheme.error : const Color(0xFF2E9E6B),
+                  color: slipped ? scheme.error : context.colors.success,
                 ),
               ),
             ],
@@ -250,7 +265,7 @@ class _StreakBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const flame = Color(0xFFFB8C00);
+    final flame = context.colors.streak;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
@@ -260,11 +275,7 @@ class _StreakBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(
-            Icons.local_fire_department_rounded,
-            size: 15,
-            color: flame,
-          ),
+          Icon(Icons.local_fire_department_rounded, size: 15, color: flame),
           const SizedBox(width: 2),
           Text(
             label,
@@ -293,7 +304,7 @@ class _WeekStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final color = Color(habit.colorValue);
+    final color = context.colors.readable(Color(habit.colorValue));
     final weekStart = startOfWeek(today);
 
     return Row(

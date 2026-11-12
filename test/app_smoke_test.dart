@@ -166,20 +166,4 @@ void main() {
 
     await disposeNizamApp(tester, app);
   });
-
-  testWidgets('dark theme can be selected', (tester) async {
-    final app = await pumpNizamApp(tester, now: now);
-
-    await tester.tap(find.text('الإعدادات'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('غامق'));
-    await tester.pumpAndSettle();
-
-    expect(
-      Theme.of(tester.element(find.text('المظهر'))).brightness,
-      Brightness.dark,
-    );
-
-    await disposeNizamApp(tester, app);
-  });
 }

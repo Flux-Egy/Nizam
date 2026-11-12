@@ -5,9 +5,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/habits/presentation/habit_detail_screen.dart';
 import '../../features/habits/presentation/habits_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/settings/presentation/appearance_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/tasks/presentation/tasks_screen.dart';
 import '../providers.dart';
+import '../theme/page_background.dart';
 import 'app_shell.dart';
 
 /// Paths of the main tabs. Notification payloads use these too.
@@ -16,6 +18,7 @@ abstract final class AppRoutes {
   static const String tasks = '/tasks';
   static const String habits = '/habits';
   static const String settings = '/settings';
+  static const String appearance = '/settings/appearance';
 }
 
 /// The app's navigation: four tabs inside a shell with a bottom bar, plus
@@ -28,7 +31,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     initialLocation: ref.watch(launchRouteProvider) ?? AppRoutes.home,
     routes: [
       StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) => AppShell(navigationShell: shell),
+        builder: (context, state, shell) =>
+            PageBackground(child: AppShell(navigationShell: shell)),
         branches: [
           StatefulShellBranch(
             routes: [
@@ -56,8 +60,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     path: ':id',
                     // Cover the bottom bar while a habit is open.
                     parentNavigatorKey: rootKey,
-                    builder: (context, state) =>
-                        HabitDetailScreen(habitId: state.pathParameters['id']!),
+                    builder: (context, state) => PageBackground(
+                      child: HabitDetailScreen(
+                        habitId: state.pathParameters['id']!,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -68,6 +75,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.settings,
                 builder: (context, state) => const SettingsScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'appearance',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) =>
+                        const PageBackground(child: AppearanceScreen()),
+                  ),
+                ],
               ),
             ],
           ),

@@ -1,14 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/backup/backup_files.dart';
 import '../../../core/backup/backup_service.dart';
 import '../../../core/providers.dart';
+import '../../../core/router/app_router.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../l10n/l10n.dart';
 import '../../habits/presentation/habit_providers.dart';
 import '../../tasks/presentation/task_providers.dart';
 import '../domain/app_settings.dart';
+import 'appearance_screen.dart';
 import 'settings_controller.dart';
 
 /// Shown in the About row. Keep in step with `version:` in pubspec.yaml.
@@ -57,16 +60,12 @@ class SettingsScreen extends ConsumerWidget {
           _Group(
             title: l10n.settingsAppearance,
             children: [
-              _Choice<AppThemeMode>(
-                icon: Icons.palette_outlined,
-                title: l10n.theme,
-                selected: settings.themeMode,
-                options: {
-                  AppThemeMode.system: l10n.themeSystem,
-                  AppThemeMode.light: l10n.themeLight,
-                  AppThemeMode.dark: l10n.themeDark,
-                },
-                onChanged: controller.setThemeMode,
+              ListTile(
+                leading: const Icon(Icons.palette_outlined),
+                title: Text(l10n.appearanceTitle),
+                subtitle: Text(themeStyleLabel(l10n, settings.themeStyle)),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => context.push(AppRoutes.appearance),
               ),
               _Choice<String>(
                 icon: Icons.language_rounded,

@@ -44,8 +44,30 @@ flutter:
   # Generates lib/l10n/app_localizations*.dart from the .arb files (see l10n.yaml).
   generate: true
 
-  # Cairo is bundled (not downloaded) so the Arabic UI looks right offline.
+  # The three Arabic-friendly typefaces are bundled (not downloaded) so the
+  # UI looks right with no internet. Licences are next to the font files.
   fonts:
     - family: Cairo
       fonts:
+        # A variable font: one file covers every weight.
         - asset: assets/fonts/Cairo.ttf
+    - family: Tajawal
+      fonts:
+        - asset: assets/fonts/Tajawal-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Tajawal-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Tajawal-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Tajawal-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/Tajawal-Black.ttf
+          weight: 900
+    - family: IBM Plex Sans Arabic
+      fonts:
+        - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexSansArabic-Bold.ttf
+          weight: 700

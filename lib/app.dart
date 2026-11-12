@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/platform/system_colors.dart';
 import 'core/providers.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/theme_options.dart';
 import 'features/habits/presentation/habit_providers.dart';
 import 'features/settings/domain/app_settings.dart';
 import 'features/settings/presentation/settings_controller.dart';
@@ -26,7 +28,11 @@ class _NizamAppState extends ConsumerState<NizamApp> {
     super.initState();
     // The date may have changed while the app sat in the background.
     _lifecycle = AppLifecycleListener(
-      onResume: () => ref.read(todayProvider.notifier).refresh(),
+      onResume: () {
+        ref.read(todayProvider.notifier).refresh();
+        // The wallpaper (and so the "Material You" accent) may have changed.
+        ref.invalidate(wallpaperAccentProvider);
+      },
     );
     // Make sure the scheduled reminders match the database. This repairs
     // them after things the app cannot observe, like a time-zone change.
@@ -51,14 +57,22 @@ class _NizamAppState extends ConsumerState<NizamApp> {
   @override
   Widget build(BuildContext context) {
     final settings = ref.watch(settingsProvider);
+    final config = ref.watch(themeConfigProvider);
 
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => context.l10n.appName,
       routerConfig: ref.watch(appRouterProvider),
-      theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
-      themeMode: AppTheme.modeOf(settings.themeMode),
+      // Only the "system" style has separate light and dark versions; every
+      // other style returns the same theme for both.
+      theme: AppTheme.build(config),
+      darkTheme: AppTheme.build(config, platformBrightness: Brightness.dark),
+      themeMode: config.style == AppThemeStyle.system
+          ? ThemeMode.system
+          : ThemeMode.light,
+      // Switching themes fades from one to the other instead of snapping.
+      themeAnimationDuration: const Duration(milliseconds: 450),
+      themeAnimationCurve: Curves.easeInOutCubic,
       // Arabic makes the whole UI right-to-left automatically.
       locale: Locale(settings.languageCode),
       supportedLocales: [

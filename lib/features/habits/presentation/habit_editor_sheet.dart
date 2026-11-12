@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/theme/nizam_theme.dart';
 import '../../../core/widgets/weekday_selector.dart';
 import '../../../l10n/l10n.dart';
 import '../domain/habit.dart';
@@ -118,7 +119,7 @@ class _HabitEditorSheetState extends ConsumerState<HabitEditorSheet> {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final color = Color(_colorValue);
+    final color = context.colors.readable(Color(_colorValue));
     final isGood = _kind == HabitKind.good;
 
     return Padding(
@@ -274,7 +275,7 @@ class _HabitEditorSheetState extends ConsumerState<HabitEditorSheet> {
                         border: Border.all(
                           color: entry.key == _iconKey
                               ? color
-                              : Colors.transparent,
+                              : scheme.surface.withValues(alpha: 0),
                           width: 1.8,
                         ),
                       ),
@@ -310,15 +311,15 @@ class _HabitEditorSheetState extends ConsumerState<HabitEditorSheet> {
                         border: Border.all(
                           color: value == _colorValue
                               ? scheme.onSurface
-                              : Colors.transparent,
+                              : scheme.surface.withValues(alpha: 0),
                           width: 2.5,
                         ),
                       ),
                       child: value == _colorValue
-                          ? const Icon(
+                          ? Icon(
                               Icons.check_rounded,
                               size: 18,
-                              color: Colors.white,
+                              color: context.colors.onFill(Color(value)),
                             )
                           : null,
                     ),

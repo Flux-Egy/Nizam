@@ -325,7 +325,7 @@ class _TaskEditorSheetState extends ConsumerState<TaskEditorSheet> {
                     avatar: Icon(
                       category.icon,
                       size: 18,
-                      color: category.color,
+                      color: category.color(context),
                     ),
                     label: Text(category.label(l10n)),
                     showCheckmark: false,

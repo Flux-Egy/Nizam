@@ -568,15 +568,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get theme => 'الثيم';
 
   @override
-  String get themeSystem => 'تلقائي';
-
-  @override
-  String get themeLight => 'فاتح';
-
-  @override
-  String get themeDark => 'غامق';
-
-  @override
   String get language => 'اللغة';
 
   @override
@@ -659,4 +650,65 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get offlineFirstHint => 'كل بياناتك متخزنة على موبايلك.';
+
+  @override
+  String get appearanceTitle => 'الثيم والألوان';
+
+  @override
+  String get themeAuto => 'تلقائي';
+
+  @override
+  String get themeClassicLight => 'كلاسيك فاتح';
+
+  @override
+  String get themeClassicDark => 'كلاسيك غامق';
+
+  @override
+  String get themeGlass => 'زجاجي';
+
+  @override
+  String get themeMidnight => 'منتصف الليل';
+
+  @override
+  String get themeSand => 'رملي';
+
+  @override
+  String get themeOcean => 'المحيط';
+
+  @override
+  String get accentColor => 'لون التمييز';
+
+  @override
+  String get accentDefault => 'لون الثيم الأصلي';
+
+  @override
+  String get accentWallpaper => 'ألوان خلفية الموبايل';
+
+  @override
+  String get accentWallpaperHint =>
+      'Material You: اللون بييجي من خلفية موبايلك';
+
+  @override
+  String get accentWallpaperUnavailable => 'متاحة على أندرويد 12 وأحدث';
+
+  @override
+  String get font => 'الخط';
+
+  @override
+  String get fontSample => 'نظّم يومك، تكسب حياتك';
+
+  @override
+  String get performance => 'الأداء';
+
+  @override
+  String get reduceBlur => 'تقليل التمويه';
+
+  @override
+  String get reduceBlurHint => 'شغّله لو الثيم الزجاجي تقيل على موبايلك';
+
+  @override
+  String get previewTask => 'مذاكرة';
+
+  @override
+  String get previewDetail => 'النهارده · 5:00 م';
 }

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/theme/nizam_theme.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../l10n/l10n.dart';
 import '../../domain/daily_quote.dart';
@@ -14,7 +15,7 @@ class QuoteCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
+    final ink = context.decor.onAccentCard;
     final quote = ref.watch(dailyQuoteProvider);
 
     final (icon, label) = switch (quote.kind) {
@@ -28,20 +29,20 @@ class QuoteCard extends ConsumerWidget {
         : quote.text;
 
     return AppCard(
-      color: scheme.secondaryContainer.withValues(alpha: 0.55),
+      highlighted: true,
       padding: const EdgeInsets.fromLTRB(16, 8, 8, 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              Icon(icon, size: 18, color: scheme.secondary),
+              Icon(icon, size: 18, color: ink),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
                   label,
                   style: theme.textTheme.labelLarge?.copyWith(
-                    color: scheme.secondary,
+                    color: ink,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -49,7 +50,7 @@ class QuoteCard extends ConsumerWidget {
               IconButton(
                 tooltip: l10n.quoteAnother,
                 visualDensity: VisualDensity.compact,
-                icon: const Icon(Icons.refresh_rounded, size: 20),
+                icon: Icon(Icons.refresh_rounded, size: 20, color: ink),
                 onPressed: () => ref.read(quoteOffsetProvider.notifier).next(),
               ),
             ],
@@ -71,7 +72,7 @@ class QuoteCard extends ConsumerWidget {
                       style: theme.textTheme.titleMedium?.copyWith(
                         height: 1.9,
                         fontWeight: FontWeight.w700,
-                        color: scheme.onSecondaryContainer,
+                        color: ink,
                       ),
                     ),
                   ),
@@ -80,9 +81,7 @@ class QuoteCard extends ConsumerWidget {
                     Text(
                       quote.source,
                       textAlign: TextAlign.center,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                      ),
+                      style: theme.textTheme.bodySmall?.copyWith(color: ink),
                     ),
                   ],
                 ],

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/theme/nizam_theme.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../habits/presentation/habit_providers.dart';
@@ -61,7 +62,7 @@ class _HabitRow extends ConsumerWidget {
     final scheme = theme.colorScheme;
     final habit = overview.habit;
     final stats = overview.stats;
-    final color = Color(habit.colorValue);
+    final color = context.colors.readable(Color(habit.colorValue));
 
     final String subtitle;
     final Color subtitleColor;
@@ -71,7 +72,7 @@ class _HabitRow extends ConsumerWidget {
           : l10n.daysClean(stats.currentStreak);
       subtitleColor = overview.loggedToday
           ? scheme.error
-          : const Color(0xFF2E9E6B);
+          : context.colors.success;
     } else {
       subtitle = stats.currentStreak > 0
           ? l10n.streakOf(streakLabel(l10n, stats.currentStreak, stats.unit))

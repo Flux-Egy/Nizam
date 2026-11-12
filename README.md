@@ -9,11 +9,20 @@ Everything is saved on the phone in a local database, so the app works with
 no internet at all.
 
 <p>
-  <img src="docs/screenshots/home.png" width="24%" alt="Home" />
+  <img src="docs/screenshots/home.png" width="24%" alt="Home, Classic Light" />
+  <img src="docs/screenshots/theme_glass_home.png" width="24%" alt="Home, Glass theme" />
+  <img src="docs/screenshots/theme_midnight_habits.png" width="24%" alt="Habits, Midnight theme" />
+  <img src="docs/screenshots/theme_sand_home.png" width="24%" alt="Home, Sand theme" />
+</p>
+<p>
+  <img src="docs/screenshots/appearance.png" width="24%" alt="Theme picker" />
   <img src="docs/screenshots/tasks_matrix.png" width="24%" alt="Eisenhower matrix" />
   <img src="docs/screenshots/habit_detail.png" width="24%" alt="Habit details" />
-  <img src="docs/screenshots/habits_dark.png" width="24%" alt="Habits, dark theme" />
+  <img src="docs/screenshots/theme_ocean_home.png" width="24%" alt="Home, Ocean theme" />
 </p>
+
+All screenshots are rendered at 360 × 800 dp, the size of a small budget
+Android phone. There are more in `docs/screenshots/`.
 
 ## What is built so far
 
@@ -22,6 +31,7 @@ The app is being built in six phases. **Phase 1 is done.**
 | Phase | Contents | Status |
 | --- | --- | --- |
 | 1 | Project setup, database, Home, To-Do, Habits, backup | Done |
+| – | Theme system: six themes, accent colours, fonts | Done |
 | 2 | Prayer tracker, adhkar, Quran wird, Qibla | Not started |
 | 3 | Study, Smart Planner | Not started |
 | 4 | Gym, Nutrition, Sleep and mood | Not started |
@@ -56,9 +66,37 @@ The app is being built in six phases. **Phase 1 is done.**
 - Archive and restore.
 
 **Settings**
-- Theme (system / light / dark), language (Arabic / English), your name.
+- Language (Arabic / English), your name.
 - Notification switch per module.
 - JSON backup: share it, save it to the phone, and restore from a file.
+
+### Themes
+
+Open **Settings → Theme & colours**. Every choice is applied to the whole
+app the moment you tap it, with an animated transition.
+
+| Theme | Look |
+| --- | --- |
+| Automatic | Classic Light or Dark, following the phone |
+| Classic Light / Classic Dark | Standard Material 3 |
+| Glass | Frosted, blurred cards over a soft gradient mesh |
+| Midnight | True black for AMOLED screens with one neon accent |
+| Sand | Warm beige with an Islamic geometric star pattern |
+| Ocean | Deep blue fading into teal |
+
+- **Accent colour:** ten colours, the theme's own, or *wallpaper colours*
+  (Material You, Android 12 and newer).
+- **Fonts:** Cairo, Tajawal and IBM Plex Sans Arabic, all bundled so they
+  work offline.
+- **Reduce blur:** turns off the Glass theme's live blur on slower phones.
+  (The blurred cards already share a single backdrop layer to stay cheap.)
+- **Readable everywhere:** every theme is checked by automated tests to keep
+  text at a contrast of at least 4.5:1, with every accent colour, including
+  awkward ones a wallpaper could produce. In Glass the background is kept
+  dark enough that text stays readable wherever a card happens to sit.
+- **No hard-coded colours:** widgets take every colour from the theme
+  (`lib/core/theme/`), which is what makes adding another theme a matter of
+  one function.
 
 ---
 
@@ -223,7 +261,8 @@ lib/
 │   ├── backup/                   JSON export / restore
 │   ├── notifications/            Local notifications behind an interface
 │   ├── router/                   Navigation (go_router) + bottom bar
-│   ├── theme/                    Material 3 theme, light and dark
+│   ├── theme/                    Themes, contrast checks, backgrounds
+│   ├── platform/                 Small bridges to Android (wallpaper colour)
 │   ├── time/                     Date helpers (weeks start on Saturday)
 │   ├── utils/                    Id generation
 │   ├── widgets/                  Reusable widgets (cards, progress ring…)
@@ -280,5 +319,8 @@ To add or change UI text, edit `lib/l10n/app_ar.arb` and
 
 ## Credits
 
-- Typeface: [Cairo](https://fonts.google.com/specimen/Cairo), SIL Open Font
-  License (see `assets/fonts/OFL.txt`).
+- Typefaces, all under the SIL Open Font License (the licence texts are next
+  to the font files in `assets/fonts/`):
+  [Cairo](https://fonts.google.com/specimen/Cairo),
+  [Tajawal](https://fonts.google.com/specimen/Tajawal) and
+  [IBM Plex Sans Arabic](https://fonts.google.com/specimen/IBM+Plex+Sans+Arabic).
