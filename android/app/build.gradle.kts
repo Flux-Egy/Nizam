@@ -19,7 +19,10 @@ if (hasReleaseKey) {
 
 android {
     namespace = "com.fluxegy.nizam"
-    compileSdk = flutter.compileSdkVersion
+    // The notification plugin needs to be compiled against Android SDK 37,
+    // which is newer than Flutter's default. This only affects which APIs are
+    // available at build time, not which phones the app runs on (see minSdk).
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
