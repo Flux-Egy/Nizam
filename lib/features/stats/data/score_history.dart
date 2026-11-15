@@ -11,7 +11,7 @@ class ScoreHistory {
   static const String _key = 'score_history';
 
   /// How many days are kept.
-  static const int keepDays = 90;
+  static const int keepDays = 800;
 
   final SharedPreferences _prefs;
 

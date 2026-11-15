@@ -129,10 +129,14 @@ void main() {
       expect(theme.colorScheme.primary, const Color(0xFF00F5A0));
     });
 
-    test('only Glass blurs, and "reduce blur" switches it off', () {
+    test('only the Glass themes blur, and "reduce blur" switches it off', () {
+      const glassy = {AppThemeStyle.glass, AppThemeStyle.glassLight};
       for (final style in AppThemeStyle.values) {
         final decor = build(style).extension<NizamDecor>()!;
-        expect(decor.hasBlur, style == AppThemeStyle.glass, reason: style.name);
+        expect(decor.hasBlur, glassy.contains(style), reason: style.name);
+        // Liquid Glass: rim light and a floating tab bar.
+        expect(decor.hasSpecular, glassy.contains(style), reason: style.name);
+        expect(decor.floatingNav, glassy.contains(style), reason: style.name);
       }
       final reduced = build(AppThemeStyle.glass, reduceBlur: true);
       expect(reduced.extension<NizamDecor>()!.hasBlur, isFalse);
@@ -165,6 +169,31 @@ void main() {
       expect(kind(AppThemeStyle.glass), BackgroundKind.mesh);
       expect(kind(AppThemeStyle.sand), BackgroundKind.pattern);
       expect(kind(AppThemeStyle.ocean), BackgroundKind.gradient);
+    });
+
+    test('the corner style sets the card radius', () {
+      final round = AppTheme.build(
+        const ThemeConfig(style: AppThemeStyle.rose, cornerRadius: 30),
+      );
+      expect(round.extension<NizamDecor>()!.cardRadius, 30);
+    });
+
+    test('new themes report the right brightness', () {
+      for (final style in [
+        AppThemeStyle.glassLight,
+        AppThemeStyle.rose,
+        AppThemeStyle.lavender,
+      ]) {
+        expect(build(style).brightness, Brightness.light, reason: style.name);
+      }
+      for (final style in [
+        AppThemeStyle.forest,
+        AppThemeStyle.mocha,
+        AppThemeStyle.nord,
+        AppThemeStyle.sunset,
+      ]) {
+        expect(build(style).brightness, Brightness.dark, reason: style.name);
+      }
     });
 
     test('light and dark themes report the right brightness', () {

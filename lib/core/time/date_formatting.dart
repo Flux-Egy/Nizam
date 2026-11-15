@@ -13,3 +13,20 @@ Future<void> initializeDateFormatting() => symbols.initializeDateFormatting();
 void configureDateFormatting() {
   DateFormat.useNativeDigitsByDefaultFor('ar', false);
 }
+
+/// A weekday name short enough for a narrow chart column. Arabic weekday
+/// names have no standard abbreviation, so these are the everyday Egyptian
+/// short forms.
+String shortWeekday(DateTime day, String localeName) {
+  if (!localeName.startsWith('ar')) return DateFormat.E(localeName).format(day);
+  const names = {
+    DateTime.saturday: 'سبت',
+    DateTime.sunday: 'حد',
+    DateTime.monday: 'اتنين',
+    DateTime.tuesday: 'تلات',
+    DateTime.wednesday: 'أربع',
+    DateTime.thursday: 'خميس',
+    DateTime.friday: 'جمعة',
+  };
+  return names[day.weekday]!;
+}

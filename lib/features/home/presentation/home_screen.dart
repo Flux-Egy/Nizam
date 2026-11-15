@@ -7,6 +7,10 @@ import '../../../core/widgets/fade_slide_in.dart';
 import '../../../l10n/l10n.dart';
 import '../../prayer/presentation/widgets/today_prayers_card.dart';
 import '../../settings/presentation/settings_controller.dart';
+import '../../growth/presentation/growth_providers.dart';
+import '../../growth/presentation/widgets/challenge_card.dart';
+import '../../growth/presentation/widgets/streaks_strip.dart';
+import 'home_cards.dart';
 import 'widgets/life_score_card.dart';
 import 'widgets/modules_card.dart';
 import 'widgets/quote_card.dart';
@@ -25,16 +29,25 @@ class HomeScreen extends ConsumerWidget {
     final hasLocation = ref.watch(
       settingsProvider.select((s) => s.prayerLocation != null),
     );
+    // The streak strip only appears once there is a streak to show.
+    final hasStreak = ref.watch(
+      streaksProvider.select((s) => s.values.any((v) => v.current > 0)),
+    );
+    final hidden = ref.watch(settingsProvider.select((s) => s.hiddenHomeCards));
+    bool show(HomeCard card) => !hidden.contains(card.name);
     final cards = <Widget>[
       const _Header(),
       const LifeScoreCard(),
+      if (hasStreak && show(HomeCard.streaks)) const StreaksStrip(),
       // Prayer times need a location; until one is set the worship tab
       // asks for it instead.
-      if (hasLocation) const TodayPrayersCard(showSeeAll: true),
-      const QuoteCard(),
-      const TodayTasksCard(),
-      const TodayHabitsCard(),
-      const ModulesCard(),
+      if (hasLocation && show(HomeCard.prayers))
+        const TodayPrayersCard(showSeeAll: true, compact: true),
+      if (show(HomeCard.quote)) const QuoteCard(),
+      if (show(HomeCard.tasks)) const TodayTasksCard(),
+      if (show(HomeCard.habits)) const TodayHabitsCard(),
+      if (show(HomeCard.challenge)) const ChallengeCard(),
+      if (show(HomeCard.modules)) const ModulesCard(),
     ];
 
     return Scaffold(

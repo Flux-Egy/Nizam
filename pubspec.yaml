@@ -2,7 +2,7 @@ name: nizam
 description: "Nizam – رفيقك لحياة أحسن. An offline-first life companion (prayer, tasks, habits, study, gym, nutrition)."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 2.0.0+2
 
 environment:
   sdk: ^3.14.0
@@ -46,7 +46,16 @@ flutter:
 
   # The three Arabic-friendly typefaces are bundled (not downloaded) so the
   # UI looks right with no internet. Licences are next to the font files.
+  # The full Quran text and its English translation (Tanzil Project), read
+  # by the mushaf. Shipped verbatim, as their licence requires.
+  assets:
+    - assets/quran/
+
   fonts:
+    # Quran typeface with proper ayah markers (SIL Open Font License).
+    - family: Amiri Quran
+      fonts:
+        - asset: assets/fonts/AmiriQuran-Regular.ttf
     - family: Cairo
       fonts:
         # A variable font: one file covers every weight.

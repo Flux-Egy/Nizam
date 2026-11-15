@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../../../core/time/date_formatting.dart';
 
 import '../../../../core/providers.dart';
 import '../../../../core/theme/nizam_theme.dart';
@@ -90,7 +91,7 @@ class PrayerWeekCard extends ConsumerWidget {
                       SizedBox(
                         height: 22,
                         child: Text(
-                          DateFormat.E(l10n.localeName).format(day),
+                          shortWeekday(day, l10n.localeName),
                           maxLines: 1,
                           overflow: TextOverflow.clip,
                           style: theme.textTheme.labelSmall?.copyWith(

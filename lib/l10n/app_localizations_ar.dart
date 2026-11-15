@@ -1553,4 +1553,369 @@ class AppLocalizationsAr extends AppLocalizations {
   String habitsRate(int rate) {
     return 'التزامك بالعادات آخر 30 يوم $rate%';
   }
+
+  @override
+  String get achievementsTitle => 'الإنجازات';
+
+  @override
+  String get streaksTitle => 'سلاسلك';
+
+  @override
+  String bestStreakValue(String value) {
+    return 'أحسن: $value';
+  }
+
+  @override
+  String badgesUnlocked(int count, int total) {
+    return 'فتحت $count من $total وسام';
+  }
+
+  @override
+  String progressOf(String value, String target) {
+    return '$value / $target';
+  }
+
+  @override
+  String hoursCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ساعة',
+      few: '$count ساعات',
+      two: 'ساعتين',
+      one: 'ساعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get badgePrayerStreak => 'الصلوات الخمس ورا بعض';
+
+  @override
+  String get badgePrayersOnTime => 'صلوات في وقتها';
+
+  @override
+  String get badgeCongregation => 'صلاة الجماعة';
+
+  @override
+  String get badgeKhatmas => 'ختمات القرآن';
+
+  @override
+  String get badgeStudyHours => 'ساعات مذاكرة';
+
+  @override
+  String get badgeStudyStreak => 'مذاكرة كل يوم';
+
+  @override
+  String get badgeWorkouts => 'تمارين';
+
+  @override
+  String get badgeGymWeeks => 'أسابيع جيم ورا بعض';
+
+  @override
+  String get badgeAdhkarStreak => 'أذكار الصباح والمساء';
+
+  @override
+  String get badgeHabitStreak => 'أطول سلسلة عادة';
+
+  @override
+  String get badgeTasksDone => 'مهام خلصت';
+
+  @override
+  String get badgeChallenges => 'تحديات كسبتها';
+
+  @override
+  String get tierLocked => 'مقفول';
+
+  @override
+  String get tierBronze => 'برونزي';
+
+  @override
+  String get tierSilver => 'فضي';
+
+  @override
+  String get tierGold => 'ذهبي';
+
+  @override
+  String get tierPlatinum => 'بلاتيني';
+
+  @override
+  String get tierDiamond => 'ألماظ';
+
+  @override
+  String tierLegend(int level) {
+    return 'أسطورة $level';
+  }
+
+  @override
+  String get streakPrayers => 'الصلوات الخمس';
+
+  @override
+  String get streakStudy => 'المذاكرة';
+
+  @override
+  String get streakQuran => 'القرآن';
+
+  @override
+  String get streakAdhkar => 'الأذكار';
+
+  @override
+  String get streakGym => 'الجيم (أسابيع)';
+
+  @override
+  String get streakHabits => 'أطول عادة';
+
+  @override
+  String get streakGoodDays => 'أيام فوق 70%';
+
+  @override
+  String get weeklyChallenge => 'تحدي الأسبوع';
+
+  @override
+  String get acceptChallenge => 'قبلت التحدي';
+
+  @override
+  String get anotherChallenge => 'تحدي تاني';
+
+  @override
+  String get challengeDone => 'كسبت التحدي! 🏆';
+
+  @override
+  String get challengeFiveOnTime => 'صلي الخمس صلوات في وقتها 5 أيام';
+
+  @override
+  String get challengeFajr => 'الفجر في وقته كل يوم';
+
+  @override
+  String get challengeQuran => 'اقرا 50 صفحة قرآن';
+
+  @override
+  String get challengeStudy => 'ذاكر 10 ساعات';
+
+  @override
+  String get challengeWorkouts => 'اتمرن 3 مرات';
+
+  @override
+  String get challengeAdhkar => 'أذكار الصباح والمساء 5 أيام';
+
+  @override
+  String get challengeWater => 'اشرب هدفك من المية 5 أيام';
+
+  @override
+  String get challengeSleep => 'نام 7 ساعات أو أكتر 5 ليالي';
+
+  @override
+  String get challengeCongregation => 'صلي 10 صلوات جماعة';
+
+  @override
+  String get revisionTitle => 'المراجعة المتباعدة';
+
+  @override
+  String get revisionEmpty =>
+      'ضيف أي درس خلصته، وهنفكرك تراجعه بعد يوم و3 و7 و21 و60 يوم عشان يثبت في دماغك.';
+
+  @override
+  String revisionSummary(int due, int learnt) {
+    return '$due للمراجعة النهارده · $learnt اتثبتوا';
+  }
+
+  @override
+  String revisionStage(int stage, int total) {
+    return 'مراجعة $stage من $total';
+  }
+
+  @override
+  String get revisionAdd => 'درس للمراجعة';
+
+  @override
+  String get revisionTopicHint => 'اسم الدرس أو الجزء';
+
+  @override
+  String get reviewedAction => 'راجعته';
+
+  @override
+  String planRevision(String topic) {
+    return 'مراجعة: $topic';
+  }
+
+  @override
+  String get reportTitle => 'تقرير الشهر';
+
+  @override
+  String get previousMonth => 'الشهر اللي فات';
+
+  @override
+  String get nextMonth => 'الشهر اللي بعده';
+
+  @override
+  String reportHeadline(int better, int total) {
+    return 'اتحسنت في $better من $total حاجات عن الشهر اللي فات';
+  }
+
+  @override
+  String reportScore(int score, int previous) {
+    return 'متوسط سكورك $score% (الشهر اللي فات $previous%)';
+  }
+
+  @override
+  String reportBestDay(String day, int score) {
+    return 'أحسن يوم: $day بسكور $score%';
+  }
+
+  @override
+  String get reportPrayersOnTime => 'الصلاة في وقتها';
+
+  @override
+  String get reportQuranPages => 'صفحات القرآن';
+
+  @override
+  String get reportStudy => 'المذاكرة';
+
+  @override
+  String get reportWorkouts => 'التمارين';
+
+  @override
+  String get reportHabits => 'العادات اللي اتعملت';
+
+  @override
+  String get reportTasks => 'المهام اللي خلصت';
+
+  @override
+  String get reportSleep => 'متوسط النوم (ساعات)';
+
+  @override
+  String get reportHint => 'قارن نفسك بنفسك بس. كل شهر أحسن من اللي قبله.';
+
+  @override
+  String beatLastTime(String kg, int reps) {
+    return 'آخر مرة: $kg كجم × $reps، اكسرها!';
+  }
+
+  @override
+  String insightNeverMissTwice(int count) {
+    return 'فوّت $count عادة امبارح. فوّت مرة عادي، بس ماتفوّتش مرتين ورا بعض!';
+  }
+
+  @override
+  String get insightReflection =>
+      'آخر الأسبوع: اكتب جملة واحدة في ملاحظة النهارده، هتعمل إيه أحسن الأسبوع الجاي؟';
+
+  @override
+  String get mushafTitle => 'المصحف';
+
+  @override
+  String get openMushaf => 'افتح المصحف';
+
+  @override
+  String get surahsTab => 'السور';
+
+  @override
+  String get juzTab => 'الأجزاء';
+
+  @override
+  String get continueReading => 'كمّل القراءة';
+
+  @override
+  String mushafPageOf(String surah, int page) {
+    return '$surah · صفحة $page';
+  }
+
+  @override
+  String get searchSurah => 'دوّر على سورة…';
+
+  @override
+  String juzNumber(int number) {
+    return 'الجزء $number';
+  }
+
+  @override
+  String get meccan => 'مكية';
+
+  @override
+  String get medinan => 'مدنية';
+
+  @override
+  String ayahCount(int count) {
+    return '$count آية';
+  }
+
+  @override
+  String pageShort(int page) {
+    return 'ص $page';
+  }
+
+  @override
+  String get mushafMode => 'عربي / ترجمة';
+
+  @override
+  String get textSize => 'حجم الخط';
+
+  @override
+  String get readUpToHere => 'قريت لحد هنا';
+
+  @override
+  String mushafLogged(int count) {
+    return 'اتسجّل $count صفحة في وِردك';
+  }
+
+  @override
+  String ayahNumber(int number) {
+    return 'آية $number';
+  }
+
+  @override
+  String get copyAyah => 'انسخ الآية';
+
+  @override
+  String get themeGlassLight => 'زجاجي فاتح';
+
+  @override
+  String get themeRose => 'وردي';
+
+  @override
+  String get themeLavender => 'لافندر';
+
+  @override
+  String get themeForest => 'غابة';
+
+  @override
+  String get themeMocha => 'موكا';
+
+  @override
+  String get themeNord => 'نورد';
+
+  @override
+  String get themeSunset => 'غروب';
+
+  @override
+  String get customize => 'تخصيص';
+
+  @override
+  String get cornerStyle => 'شكل الأركان';
+
+  @override
+  String get cornerSharp => 'حادة';
+
+  @override
+  String get cornerRounded => 'مدوّرة';
+
+  @override
+  String get cornerRound => 'مدوّرة جدًا';
+
+  @override
+  String textSizeValue(int percent) {
+    return 'حجم الخط: $percent%';
+  }
+
+  @override
+  String get reduceMotion => 'تقليل الحركة';
+
+  @override
+  String get reduceMotionHint => 'حركات أقل وأسرع في التطبيق';
+
+  @override
+  String get homeLayout => 'شكل الرئيسية';
+
+  @override
+  String get homeCardQuote => 'آية / حديث اليوم';
 }

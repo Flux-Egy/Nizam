@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/time/date_formatting.dart';
+
 import '../../../core/providers.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/nizam_theme.dart';
@@ -12,6 +14,8 @@ import '../../../core/widgets/mini_bars.dart';
 import '../../../l10n/l10n.dart';
 import '../../prayer/presentation/prayer_labels.dart';
 import '../domain/study.dart';
+import '../../growth/presentation/growth_providers.dart';
+import '../../growth/presentation/widgets/revision_card.dart';
 import 'study_providers.dart';
 import 'study_sheets.dart';
 
@@ -63,7 +67,7 @@ class StudyScreen extends ConsumerWidget {
                       label: l10n.thisWeek,
                     ),
                     _Figure(
-                      value: '${stats.streak}',
+                      value: '${ref.watch(streaksProvider)[StreakKind.study]!.current}',
                       label: l10n.studyStreak,
                       color: context.colors.streak,
                     ),
@@ -75,7 +79,7 @@ class StudyScreen extends ConsumerWidget {
                   color: scheme.primary,
                   labels: [
                     for (var i = 6; i >= 0; i--)
-                      DateFormat.E(l10n.localeName).format(addDays(today, -i)),
+                      shortWeekday(addDays(today, -i), l10n.localeName),
                   ],
                 ),
                 const SizedBox(height: 8),
@@ -123,6 +127,7 @@ class StudyScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 14),
+          const RevisionCard(),          const SizedBox(height: 14),
           AppCard(
             padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
             child: Column(

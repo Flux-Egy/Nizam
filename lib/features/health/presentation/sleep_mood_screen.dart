@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/time/date_formatting.dart';
+
 import '../../../core/providers.dart';
 import '../../../core/theme/nizam_theme.dart';
 import '../../../core/time/day.dart';
@@ -159,7 +161,7 @@ class SleepMoodScreen extends ConsumerWidget {
                   color: context.colors.purple,
                   labels: [
                     for (final d in week)
-                      DateFormat.E(l10n.localeName).format(d),
+                      shortWeekday(d, l10n.localeName),
                   ],
                 ),
                 const SizedBox(height: 12),

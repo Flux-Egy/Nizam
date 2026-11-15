@@ -122,6 +122,9 @@ void main() {
 
     await tester.tap(find.text('العبادات'));
     await tester.pumpAndSettle();
+    await scrollPageTo(tester, DeenScreen, find.text('أذكار الصباح'));
+    await tester.ensureVisible(find.text('أذكار الصباح'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('أذكار الصباح'));
     await tester.pumpAndSettle();
 

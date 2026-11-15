@@ -2724,6 +2724,636 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'التزامك بالعادات آخر 30 يوم {rate}%'**
   String habitsRate(int rate);
+
+  /// No description provided for @achievementsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإنجازات'**
+  String get achievementsTitle;
+
+  /// No description provided for @streaksTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلاسلك'**
+  String get streaksTitle;
+
+  /// No description provided for @bestStreakValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحسن: {value}'**
+  String bestStreakValue(String value);
+
+  /// No description provided for @badgesUnlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتحت {count} من {total} وسام'**
+  String badgesUnlocked(int count, int total);
+
+  /// No description provided for @progressOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'{value} / {target}'**
+  String progressOf(String value, String target);
+
+  /// No description provided for @hoursCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{ساعة} =2{ساعتين} few{{count} ساعات} other{{count} ساعة}}'**
+  String hoursCount(int count);
+
+  /// No description provided for @badgePrayerStreak.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلوات الخمس ورا بعض'**
+  String get badgePrayerStreak;
+
+  /// No description provided for @badgePrayersOnTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلوات في وقتها'**
+  String get badgePrayersOnTime;
+
+  /// No description provided for @badgeCongregation.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلاة الجماعة'**
+  String get badgeCongregation;
+
+  /// No description provided for @badgeKhatmas.
+  ///
+  /// In ar, this message translates to:
+  /// **'ختمات القرآن'**
+  String get badgeKhatmas;
+
+  /// No description provided for @badgeStudyHours.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعات مذاكرة'**
+  String get badgeStudyHours;
+
+  /// No description provided for @badgeStudyStreak.
+  ///
+  /// In ar, this message translates to:
+  /// **'مذاكرة كل يوم'**
+  String get badgeStudyStreak;
+
+  /// No description provided for @badgeWorkouts.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمارين'**
+  String get badgeWorkouts;
+
+  /// No description provided for @badgeGymWeeks.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسابيع جيم ورا بعض'**
+  String get badgeGymWeeks;
+
+  /// No description provided for @badgeAdhkarStreak.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار الصباح والمساء'**
+  String get badgeAdhkarStreak;
+
+  /// No description provided for @badgeHabitStreak.
+  ///
+  /// In ar, this message translates to:
+  /// **'أطول سلسلة عادة'**
+  String get badgeHabitStreak;
+
+  /// No description provided for @badgeTasksDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهام خلصت'**
+  String get badgeTasksDone;
+
+  /// No description provided for @badgeChallenges.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديات كسبتها'**
+  String get badgeChallenges;
+
+  /// No description provided for @tierLocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقفول'**
+  String get tierLocked;
+
+  /// No description provided for @tierBronze.
+  ///
+  /// In ar, this message translates to:
+  /// **'برونزي'**
+  String get tierBronze;
+
+  /// No description provided for @tierSilver.
+  ///
+  /// In ar, this message translates to:
+  /// **'فضي'**
+  String get tierSilver;
+
+  /// No description provided for @tierGold.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذهبي'**
+  String get tierGold;
+
+  /// No description provided for @tierPlatinum.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاتيني'**
+  String get tierPlatinum;
+
+  /// No description provided for @tierDiamond.
+  ///
+  /// In ar, this message translates to:
+  /// **'ألماظ'**
+  String get tierDiamond;
+
+  /// No description provided for @tierLegend.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسطورة {level}'**
+  String tierLegend(int level);
+
+  /// No description provided for @streakPrayers.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلوات الخمس'**
+  String get streakPrayers;
+
+  /// No description provided for @streakStudy.
+  ///
+  /// In ar, this message translates to:
+  /// **'المذاكرة'**
+  String get streakStudy;
+
+  /// No description provided for @streakQuran.
+  ///
+  /// In ar, this message translates to:
+  /// **'القرآن'**
+  String get streakQuran;
+
+  /// No description provided for @streakAdhkar.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأذكار'**
+  String get streakAdhkar;
+
+  /// No description provided for @streakGym.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجيم (أسابيع)'**
+  String get streakGym;
+
+  /// No description provided for @streakHabits.
+  ///
+  /// In ar, this message translates to:
+  /// **'أطول عادة'**
+  String get streakHabits;
+
+  /// No description provided for @streakGoodDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام فوق 70%'**
+  String get streakGoodDays;
+
+  /// No description provided for @weeklyChallenge.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحدي الأسبوع'**
+  String get weeklyChallenge;
+
+  /// No description provided for @acceptChallenge.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبلت التحدي'**
+  String get acceptChallenge;
+
+  /// No description provided for @anotherChallenge.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحدي تاني'**
+  String get anotherChallenge;
+
+  /// No description provided for @challengeDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'كسبت التحدي! 🏆'**
+  String get challengeDone;
+
+  /// No description provided for @challengeFiveOnTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلي الخمس صلوات في وقتها 5 أيام'**
+  String get challengeFiveOnTime;
+
+  /// No description provided for @challengeFajr.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفجر في وقته كل يوم'**
+  String get challengeFajr;
+
+  /// No description provided for @challengeQuran.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقرا 50 صفحة قرآن'**
+  String get challengeQuran;
+
+  /// No description provided for @challengeStudy.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذاكر 10 ساعات'**
+  String get challengeStudy;
+
+  /// No description provided for @challengeWorkouts.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتمرن 3 مرات'**
+  String get challengeWorkouts;
+
+  /// No description provided for @challengeAdhkar.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار الصباح والمساء 5 أيام'**
+  String get challengeAdhkar;
+
+  /// No description provided for @challengeWater.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشرب هدفك من المية 5 أيام'**
+  String get challengeWater;
+
+  /// No description provided for @challengeSleep.
+  ///
+  /// In ar, this message translates to:
+  /// **'نام 7 ساعات أو أكتر 5 ليالي'**
+  String get challengeSleep;
+
+  /// No description provided for @challengeCongregation.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلي 10 صلوات جماعة'**
+  String get challengeCongregation;
+
+  /// No description provided for @revisionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة المتباعدة'**
+  String get revisionTitle;
+
+  /// No description provided for @revisionEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف أي درس خلصته، وهنفكرك تراجعه بعد يوم و3 و7 و21 و60 يوم عشان يثبت في دماغك.'**
+  String get revisionEmpty;
+
+  /// No description provided for @revisionSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'{due} للمراجعة النهارده · {learnt} اتثبتوا'**
+  String revisionSummary(int due, int learnt);
+
+  /// No description provided for @revisionStage.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة {stage} من {total}'**
+  String revisionStage(int stage, int total);
+
+  /// No description provided for @revisionAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'درس للمراجعة'**
+  String get revisionAdd;
+
+  /// No description provided for @revisionTopicHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الدرس أو الجزء'**
+  String get revisionTopicHint;
+
+  /// No description provided for @reviewedAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجعته'**
+  String get reviewedAction;
+
+  /// No description provided for @planRevision.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة: {topic}'**
+  String planRevision(String topic);
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقرير الشهر'**
+  String get reportTitle;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشهر اللي فات'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشهر اللي بعده'**
+  String get nextMonth;
+
+  /// No description provided for @reportHeadline.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتحسنت في {better} من {total} حاجات عن الشهر اللي فات'**
+  String reportHeadline(int better, int total);
+
+  /// No description provided for @reportScore.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط سكورك {score}% (الشهر اللي فات {previous}%)'**
+  String reportScore(int score, int previous);
+
+  /// No description provided for @reportBestDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحسن يوم: {day} بسكور {score}%'**
+  String reportBestDay(String day, int score);
+
+  /// No description provided for @reportPrayersOnTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاة في وقتها'**
+  String get reportPrayersOnTime;
+
+  /// No description provided for @reportQuranPages.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحات القرآن'**
+  String get reportQuranPages;
+
+  /// No description provided for @reportStudy.
+  ///
+  /// In ar, this message translates to:
+  /// **'المذاكرة'**
+  String get reportStudy;
+
+  /// No description provided for @reportWorkouts.
+  ///
+  /// In ar, this message translates to:
+  /// **'التمارين'**
+  String get reportWorkouts;
+
+  /// No description provided for @reportHabits.
+  ///
+  /// In ar, this message translates to:
+  /// **'العادات اللي اتعملت'**
+  String get reportHabits;
+
+  /// No description provided for @reportTasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهام اللي خلصت'**
+  String get reportTasks;
+
+  /// No description provided for @reportSleep.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط النوم (ساعات)'**
+  String get reportSleep;
+
+  /// No description provided for @reportHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'قارن نفسك بنفسك بس. كل شهر أحسن من اللي قبله.'**
+  String get reportHint;
+
+  /// No description provided for @beatLastTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر مرة: {kg} كجم × {reps}، اكسرها!'**
+  String beatLastTime(String kg, int reps);
+
+  /// No description provided for @insightNeverMissTwice.
+  ///
+  /// In ar, this message translates to:
+  /// **'فوّت {count} عادة امبارح. فوّت مرة عادي، بس ماتفوّتش مرتين ورا بعض!'**
+  String insightNeverMissTwice(int count);
+
+  /// No description provided for @insightReflection.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر الأسبوع: اكتب جملة واحدة في ملاحظة النهارده، هتعمل إيه أحسن الأسبوع الجاي؟'**
+  String get insightReflection;
+
+  /// No description provided for @mushafTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصحف'**
+  String get mushafTitle;
+
+  /// No description provided for @openMushaf.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح المصحف'**
+  String get openMushaf;
+
+  /// No description provided for @surahsTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'السور'**
+  String get surahsTab;
+
+  /// No description provided for @juzTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأجزاء'**
+  String get juzTab;
+
+  /// No description provided for @continueReading.
+  ///
+  /// In ar, this message translates to:
+  /// **'كمّل القراءة'**
+  String get continueReading;
+
+  /// No description provided for @mushafPageOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'{surah} · صفحة {page}'**
+  String mushafPageOf(String surah, int page);
+
+  /// No description provided for @searchSurah.
+  ///
+  /// In ar, this message translates to:
+  /// **'دوّر على سورة…'**
+  String get searchSurah;
+
+  /// No description provided for @juzNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجزء {number}'**
+  String juzNumber(int number);
+
+  /// No description provided for @meccan.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكية'**
+  String get meccan;
+
+  /// No description provided for @medinan.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدنية'**
+  String get medinan;
+
+  /// No description provided for @ayahCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} آية'**
+  String ayahCount(int count);
+
+  /// No description provided for @pageShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'ص {page}'**
+  String pageShort(int page);
+
+  /// No description provided for @mushafMode.
+  ///
+  /// In ar, this message translates to:
+  /// **'عربي / ترجمة'**
+  String get mushafMode;
+
+  /// No description provided for @textSize.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجم الخط'**
+  String get textSize;
+
+  /// No description provided for @readUpToHere.
+  ///
+  /// In ar, this message translates to:
+  /// **'قريت لحد هنا'**
+  String get readUpToHere;
+
+  /// No description provided for @mushafLogged.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتسجّل {count} صفحة في وِردك'**
+  String mushafLogged(int count);
+
+  /// No description provided for @ayahNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'آية {number}'**
+  String ayahNumber(int number);
+
+  /// No description provided for @copyAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'انسخ الآية'**
+  String get copyAyah;
+
+  /// No description provided for @themeGlassLight.
+  ///
+  /// In ar, this message translates to:
+  /// **'زجاجي فاتح'**
+  String get themeGlassLight;
+
+  /// No description provided for @themeRose.
+  ///
+  /// In ar, this message translates to:
+  /// **'وردي'**
+  String get themeRose;
+
+  /// No description provided for @themeLavender.
+  ///
+  /// In ar, this message translates to:
+  /// **'لافندر'**
+  String get themeLavender;
+
+  /// No description provided for @themeForest.
+  ///
+  /// In ar, this message translates to:
+  /// **'غابة'**
+  String get themeForest;
+
+  /// No description provided for @themeMocha.
+  ///
+  /// In ar, this message translates to:
+  /// **'موكا'**
+  String get themeMocha;
+
+  /// No description provided for @themeNord.
+  ///
+  /// In ar, this message translates to:
+  /// **'نورد'**
+  String get themeNord;
+
+  /// No description provided for @themeSunset.
+  ///
+  /// In ar, this message translates to:
+  /// **'غروب'**
+  String get themeSunset;
+
+  /// No description provided for @customize.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخصيص'**
+  String get customize;
+
+  /// No description provided for @cornerStyle.
+  ///
+  /// In ar, this message translates to:
+  /// **'شكل الأركان'**
+  String get cornerStyle;
+
+  /// No description provided for @cornerSharp.
+  ///
+  /// In ar, this message translates to:
+  /// **'حادة'**
+  String get cornerSharp;
+
+  /// No description provided for @cornerRounded.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدوّرة'**
+  String get cornerRounded;
+
+  /// No description provided for @cornerRound.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدوّرة جدًا'**
+  String get cornerRound;
+
+  /// No description provided for @textSizeValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجم الخط: {percent}%'**
+  String textSizeValue(int percent);
+
+  /// No description provided for @reduceMotion.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقليل الحركة'**
+  String get reduceMotion;
+
+  /// No description provided for @reduceMotionHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'حركات أقل وأسرع في التطبيق'**
+  String get reduceMotionHint;
+
+  /// No description provided for @homeLayout.
+  ///
+  /// In ar, this message translates to:
+  /// **'شكل الرئيسية'**
+  String get homeLayout;
+
+  /// No description provided for @homeCardQuote.
+  ///
+  /// In ar, this message translates to:
+  /// **'آية / حديث اليوم'**
+  String get homeCardQuote;
 }
 
 class _AppLocalizationsDelegate

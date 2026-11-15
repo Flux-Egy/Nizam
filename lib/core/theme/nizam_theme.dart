@@ -116,6 +116,9 @@ class NizamDecor extends ThemeExtension<NizamDecor> {
     required this.barColor,
     required this.glow,
     required this.blurSigma,
+    this.cardRadius = 22,
+    this.floatingNav = false,
+    this.specular = const Color(0x00FFFFFF),
   });
 
   final BackgroundKind background;
@@ -148,10 +151,36 @@ class NizamDecor extends ThemeExtension<NizamDecor> {
   /// (every theme except Glass, and Glass with "reduce blur" on).
   final double blurSigma;
 
+  /// Corner radius of cards, from the user's corner style.
+  final double cardRadius;
+
+  /// The tab bar floats above the page as a frosted pill (Liquid Glass).
+  final bool floatingNav;
+
+  /// The bright rim light along a glass card's edge; transparent when the
+  /// theme has none.
+  final Color specular;
+
   bool get hasBlur => blurSigma > 0;
+  bool get hasSpecular => specular.a > 0;
 
   @override
-  NizamDecor copyWith() => this;
+  NizamDecor copyWith({double? cardRadius}) => NizamDecor(
+    background: background,
+    backgroundColors: backgroundColors,
+    patternColor: patternColor,
+    cardColor: cardColor,
+    cardBorder: cardBorder,
+    cardHighlight: cardHighlight,
+    accentCardColor: accentCardColor,
+    onAccentCard: onAccentCard,
+    barColor: barColor,
+    glow: glow,
+    blurSigma: blurSigma,
+    cardRadius: cardRadius ?? this.cardRadius,
+    floatingNav: floatingNav,
+    specular: specular,
+  );
 
   @override
   NizamDecor lerp(NizamDecor? other, double t) {
@@ -169,6 +198,9 @@ class NizamDecor extends ThemeExtension<NizamDecor> {
       barColor: Color.lerp(barColor, other.barColor, t)!,
       glow: Color.lerp(glow, other.glow, t)!,
       blurSigma: later.blurSigma,
+      cardRadius: cardRadius + (other.cardRadius - cardRadius) * t,
+      floatingNav: later.floatingNav,
+      specular: Color.lerp(specular, other.specular, t)!,
     );
   }
 }

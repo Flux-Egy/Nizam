@@ -1,13 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/router/app_router.dart';
 import '../../../core/theme/nizam_theme.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../l10n/l10n.dart';
 import '../../settings/presentation/settings_controller.dart';
 import '../domain/quran_index.dart';
 import '../domain/quran_reading.dart';
+import '../../growth/presentation/growth_providers.dart';
 import 'quran_log_sheet.dart';
 import 'quran_providers.dart';
 
@@ -33,7 +36,16 @@ class QuranScreen extends ConsumerWidget {
         .toList();
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.quranTitle)),
+      appBar: AppBar(
+        title: Text(l10n.quranTitle),
+        actions: [
+          IconButton(
+            tooltip: l10n.mushafTitle,
+            icon: const Icon(Icons.auto_stories_rounded),
+            onPressed: () => context.push(AppRoutes.mushaf),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => showQuranLogSheet(context),
         icon: const Icon(Icons.add_rounded),
@@ -121,7 +133,7 @@ class QuranScreen extends ConsumerWidget {
                       child: _Stat(
                         icon: Icons.local_fire_department_rounded,
                         color: context.colors.streak,
-                        value: '${progress.streak}',
+                        value: '${ref.watch(streaksProvider)[StreakKind.quran]!.current}',
                         label: l10n.quranStreak,
                       ),
                     ),

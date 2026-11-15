@@ -7,6 +7,8 @@ import '../../features/adhkar/presentation/adhkar_screen.dart';
 import '../../features/deen/presentation/deen_screen.dart';
 import '../../features/habits/presentation/habit_detail_screen.dart';
 import '../../features/habits/presentation/habits_screen.dart';
+import '../../features/growth/presentation/achievements_screen.dart';
+import '../../features/growth/presentation/monthly_report_screen.dart';
 import '../../features/gym/presentation/gym_screen.dart';
 import '../../features/gym/presentation/workout_editor_screen.dart';
 import '../../features/health/presentation/nutrition_screen.dart';
@@ -18,6 +20,8 @@ import '../../features/stats/presentation/stats_screen.dart';
 import '../../features/study/presentation/focus_screen.dart';
 import '../../features/study/presentation/study_screen.dart';
 import '../../features/prayer/presentation/prayer_settings_screen.dart';
+import '../../features/quran/presentation/mushaf/mushaf_index_screen.dart';
+import '../../features/quran/presentation/mushaf/mushaf_reader_screen.dart';
 import '../../features/prayer/presentation/qibla_screen.dart';
 import '../../features/quran/presentation/quran_screen.dart';
 import '../../features/settings/presentation/appearance_screen.dart';
@@ -38,6 +42,8 @@ abstract final class AppRoutes {
   static const String nutrition = '/home/nutrition';
   static const String sleep = '/home/sleep';
   static const String stats = '/home/stats';
+  static const String achievements = '/home/achievements';
+  static const String report = '/home/report';
   static const String goals = '/settings/goals';
   static const String tasks = '/tasks';
   static const String habits = '/habits';
@@ -45,6 +51,8 @@ abstract final class AppRoutes {
   static const String prayerSettings = '/deen/prayer-settings';
   static const String quran = '/deen/quran';
   static const String qibla = '/deen/qibla';
+  static const String mushaf = '/deen/mushaf';
+  static String mushafPage(int page) => '/deen/mushaf/$page';
   static String adhkar(AdhkarCategory category) =>
       '/deen/adhkar/${category.name}';
   static const String settings = '/settings';
@@ -98,6 +106,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   _page(rootKey, 'nutrition', (_) => const NutritionScreen()),
                   _page(rootKey, 'sleep', (_) => const SleepMoodScreen()),
                   _page(rootKey, 'stats', (_) => const StatsScreen()),
+                  _page(
+                    rootKey,
+                    'achievements',
+                    (_) => const AchievementsScreen(),
+                  ),
+                  _page(rootKey, 'report', (_) => const MonthlyReportScreen()),
                 ],
               ),
             ],
@@ -141,6 +155,22 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     parentNavigatorKey: rootKey,
                     builder: (context, state) =>
                         const PageBackground(child: PrayerSettingsScreen()),
+                  ),
+                  GoRoute(
+                    path: 'mushaf',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) =>
+                        const PageBackground(child: MushafIndexScreen()),
+                    routes: [
+                      _page(
+                        rootKey,
+                        ':page',
+                        (state) => MushafReaderScreen(
+                          initialPage:
+                              int.tryParse(state.pathParameters['page']!) ?? 1,
+                        ),
+                      ),
+                    ],
                   ),
                   GoRoute(
                     path: 'qibla',

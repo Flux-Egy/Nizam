@@ -98,5 +98,6 @@ final themeConfigProvider = Provider<ThemeConfig>((ref) {
     accent: wallpaper ?? settings.accent,
     font: settings.font,
     reduceBlur: settings.reduceBlur,
+    cornerRadius: settings.cornerRadius.toDouble(),
   );
 });

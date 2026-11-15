@@ -5,9 +5,16 @@
 //
 // The images are written to docs/screenshots/ at 360 × 800 dp, the size of a
 // small budget Android phone.
+import 'dart:async';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nizam/app.dart';
+import 'package:nizam/core/platform/system_compass.dart';
+import 'package:nizam/features/deen/presentation/deen_screen.dart';
+import 'package:nizam/features/home/presentation/home_screen.dart';
+import 'package:nizam/features/quran/data/mushaf.dart';
 import 'package:nizam/core/theme/theme_options.dart';
 import 'package:nizam/features/settings/domain/app_settings.dart';
 
@@ -33,16 +40,49 @@ Future<void> _withRealShadows(Future<void> Function() body) async {
   }
 }
 
+late Mushaf _mushaf;
+
 Future<TestApp> _start(WidgetTester tester, AppSettings settings) async =>
     pumpNizamApp(
       tester,
       now: demoNow,
       database: await createDemoDatabase(),
       settings: settings,
+      mushaf: _mushaf,
+      // A phone held 20° off the Qibla.
+      compass: (_, _) => Stream.value(
+        const CompassReading(heading: 116, accuracy: 3),
+      ),
     );
 
+/// Demo settings with every module switched on.
+AppSettings _full(AppThemeStyle style, {String language = 'ar'}) =>
+    AppSettings(
+      displayName: language == 'ar' ? 'عمر' : 'Omar',
+      languageCode: language,
+      themeStyle: style,
+      prayerLocation: demoLocation,
+      quranDailyPages: 4,
+      studyDailyMinutes: 120,
+      waterTargetGlasses: 8,
+      calorieTarget: 2400,
+      proteinTarget: 120,
+    );
+
+/// Opens a module from the grid at the bottom of Home.
+Future<void> _openModule(WidgetTester tester, String name) async {
+  await tester.tap(find.text('الرئيسية'));
+  await tester.pumpAndSettle();
+  await scrollPageTo(tester, HomeScreen, find.text(name));
+  await tester.tap(find.text(name));
+  await tester.pumpAndSettle();
+}
+
 void main() {
-  setUpAll(loadAppFonts);
+  setUpAll(() async {
+    await loadAppFonts();
+    _mushaf = await Mushaf.load(rootBundle);
+  });
 
   testWidgets('every screen, classic light', (tester) {
     return _withRealShadows(() async {
@@ -95,9 +135,16 @@ void main() {
   for (final style in [
     AppThemeStyle.classicDark,
     AppThemeStyle.glass,
+    AppThemeStyle.glassLight,
     AppThemeStyle.midnight,
     AppThemeStyle.sand,
     AppThemeStyle.ocean,
+    AppThemeStyle.rose,
+    AppThemeStyle.lavender,
+    AppThemeStyle.forest,
+    AppThemeStyle.mocha,
+    AppThemeStyle.nord,
+    AppThemeStyle.sunset,
   ]) {
     testWidgets('theme: ${style.name}', (tester) {
       return _withRealShadows(() async {
@@ -112,6 +159,82 @@ void main() {
 
         await tester.tap(find.text('العادات'));
         await _shot(tester, 'theme_${style.name}_habits');
+
+        await disposeNizamApp(tester, app);
+      });
+    });
+  }
+
+  // Phases 2 to 5, every screen, in a light and a dark theme.
+  for (final style in [AppThemeStyle.classicLight, AppThemeStyle.midnight]) {
+    testWidgets('modules: ${style.name}', (tester) {
+      return _withRealShadows(() async {
+        final app = await _start(tester, _full(style));
+        final tag = style.name;
+        await _shot(tester, 'm_${tag}_home');
+        await scrollPageTo(tester, HomeScreen, find.text('أقسامك'));
+        await _shot(tester, 'm_${tag}_home_bottom');
+
+        await tester.tap(find.text('العبادات'));
+        await _shot(tester, 'm_${tag}_deen');
+        await scrollPageTo(tester, DeenScreen, find.text('اتجاه القبلة'));
+        await tester.ensureVisible(find.text('اتجاه القبلة'));
+        await _shot(tester, 'm_${tag}_deen_bottom');
+        await tester.tap(find.text('اتجاه القبلة'));
+        await _shot(tester, 'm_${tag}_qibla');
+        await goBack(tester);
+        await scrollPageTo(tester, DeenScreen, find.text('أذكار الصباح'));
+        await tester.ensureVisible(find.text('أذكار الصباح'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('أذكار الصباح'));
+        await _shot(tester, 'm_${tag}_adhkar');
+        await goBack(tester);
+        await scrollPageTo(tester, DeenScreen, find.text('وِردي من القرآن'));
+        await tester.ensureVisible(find.text('وِردي من القرآن'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('وِردي من القرآن'));
+        await _shot(tester, 'm_${tag}_quran');
+        await goBack(tester);
+
+        for (final (module, name) in [
+          ('خطة اليوم', 'planner'),
+          ('المذاكرة', 'study'),
+          ('الجيم', 'gym'),
+          ('الأكل والمية', 'nutrition'),
+          ('النوم والمزاج', 'sleep'),
+          ('الإحصائيات', 'stats'),
+          ('الإنجازات', 'achievements'),
+          ('تقرير الشهر', 'report'),
+        ]) {
+          await _openModule(tester, module);
+          await _shot(tester, 'm_${tag}_$name');
+          await goBack(tester);
+        }
+
+        // The mushaf: the index, a page in Arabic, then with translation.
+        await tester.tap(find.text('العبادات'));
+        await tester.pumpAndSettle();
+        await scrollPageTo(tester, DeenScreen, find.text('افتح المصحف'));
+        await tester.ensureVisible(find.text('افتح المصحف'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('افتح المصحف'));
+        await _shot(tester, 'm_${tag}_mushaf_both');
+        await tester.tap(find.byTooltip('عربي / ترجمة'));
+        await _shot(tester, 'm_${tag}_mushaf_english');
+        await tester.tap(find.byTooltip('عربي / ترجمة'));
+        await _shot(tester, 'm_${tag}_mushaf_arabic');
+        await goBack(tester);
+
+        await _openModule(tester, 'المذاكرة');
+        await tester.tap(find.byType(FloatingActionButton));
+        await _shot(tester, 'm_${tag}_focus');
+        await goBack(tester);
+        await goBack(tester);
+
+        await tester.tap(find.text('الإعدادات'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('أهدافي').last);
+        await _shot(tester, 'm_${tag}_goals');
 
         await disposeNizamApp(tester, app);
       });

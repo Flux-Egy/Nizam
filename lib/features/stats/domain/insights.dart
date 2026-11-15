@@ -35,6 +35,12 @@ enum InsightKind {
 
   /// args: number of days with a score this week, average score.
   steadyWeek,
+
+  /// args: habits missed yesterday and not done yet today.
+  neverMissTwice,
+
+  /// args: none. Friday evening: one sentence about the week.
+  weeklyReflection,
 }
 
 class Insight {
@@ -64,6 +70,7 @@ class InsightInput {
     this.waterLast7 = const [],
     this.waterTarget = 0,
     this.habitsOpenToday = 0,
+    this.habitsMissedYesterday = 0,
   });
 
   final DateTime today;
@@ -88,6 +95,10 @@ class InsightInput {
   final List<int> waterLast7;
   final int waterTarget;
   final int habitsOpenToday;
+
+  /// Good habits that were due yesterday, were missed, and are still open
+  /// today.
+  final int habitsMissedYesterday;
 }
 
 /// A small, fully offline coach: simple rules over the user's own data that
@@ -104,6 +115,20 @@ abstract final class InsightEngine {
           input.habitsOpenToday,
         ]),
       );
+    }
+
+    // Missing once is human; missing twice starts a new habit.
+    if (input.habitsMissedYesterday > 0) {
+      out.add(
+        Insight(InsightKind.neverMissTwice, InsightTone.warning, [
+          input.habitsMissedYesterday,
+        ]),
+      );
+    }
+
+    // The week ends on Friday: a moment to reflect.
+    if (input.today.weekday == DateTime.friday && input.now.hour >= 17) {
+      out.add(const Insight(InsightKind.weeklyReflection, InsightTone.tip));
     }
 
     // Prayer trend, week on week.

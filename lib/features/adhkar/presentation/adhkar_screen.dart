@@ -122,7 +122,13 @@ class _DhikrCard extends StatelessWidget {
               child: Text(
                 dhikr.text,
                 textAlign: TextAlign.center,
-                style: theme.textTheme.titleMedium?.copyWith(height: 1.9),
+                // The Quran typeface: it has the ayah-end ornament (۝) and
+                // reads like the printed adhkar books.
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontFamily: 'Amiri Quran',
+                  fontSize: 21,
+                  height: 2,
+                ),
               ),
             ),
             if (virtue != null) ...[

@@ -1,4 +1,6 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nizam/features/quran/data/mushaf.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nizam/features/settings/domain/app_settings.dart';
 
@@ -53,6 +55,31 @@ void main() {
       find.text('20 صفحة في اليوم = ختمة كل 31 يوم تقريبًا'),
       findsOneWidget,
     );
+
+    await disposeNizamApp(tester, app);
+  });
+
+  testWidgets('open the mushaf, read page 1 and log it', (tester) async {
+    // Read the bundled files for real, outside the test's fake clock.
+    final mushaf = (await tester.runAsync(() => Mushaf.load(rootBundle)))!;
+    final app = await pumpNizamApp(
+      tester,
+      now: now,
+      settings: const AppSettings(quranDailyPages: 2, quranReaderMode: 0),
+      mushaf: mushaf,
+    );
+    await tester.tap(find.text('العبادات'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('افتح المصحف'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('افتح المصحف'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('سُورَةُ الفاتحة'), findsOneWidget);
+    await tester.tap(find.text('قريت لحد هنا'));
+    await tester.pumpAndSettle();
+    final rows = await app.db.select(app.db.quranReadings).get();
+    expect((rows.single.fromPage, rows.single.toPage), (1, 1));
 
     await disposeNizamApp(tester, app);
   });
