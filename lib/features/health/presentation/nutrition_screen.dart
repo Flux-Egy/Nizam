@@ -368,8 +368,10 @@ class _MacroBar extends StatelessWidget {
               curve: Curves.easeOutCubic,
               builder: (context, v, _) => ClipRRect(
                 borderRadius: BorderRadius.circular(4),
+                // No target: an empty track (an indeterminate bar would
+                // animate forever and waste battery).
                 child: LinearProgressIndicator(
-                  value: target == 0 ? null : v,
+                  value: target == 0 ? 0 : v,
                   minHeight: 8,
                   color: color,
                   backgroundColor: theme.colorScheme.surfaceContainerHighest,

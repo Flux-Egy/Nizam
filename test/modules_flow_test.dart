@@ -155,6 +155,8 @@ void main() {
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, 'كاليسثنكس');
+    await tester.ensureVisible(find.text('تمرين من المكتبة'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('تمرين من المكتبة'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('عقلة'));

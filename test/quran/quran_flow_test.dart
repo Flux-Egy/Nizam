@@ -101,6 +101,8 @@ void main() {
 
     await tester.tap(find.byTooltip('روح لصفحة'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, '30'));
+    await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, '30'));
     await tester.pumpAndSettle();
     // Juz 30 starts on page 582 (An-Naba).
