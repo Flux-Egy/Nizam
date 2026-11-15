@@ -1,4 +1,5 @@
 import '../../../core/theme/theme_options.dart';
+import '../../prayer/domain/prayer_times.dart';
 
 /// Marker used by [AppSettings.copyWith] to tell "leave unchanged" apart
 /// from "set to null".
@@ -17,6 +18,12 @@ class AppSettings {
     this.displayName = '',
     this.taskReminders = true,
     this.habitReminders = true,
+    this.prayerReminders = true,
+    this.adhkarReminders = true,
+    this.prayerLocation,
+    this.calculationMethod = CalculationMethod.egyptian,
+    this.asrMethod = AsrMethod.standard,
+    this.quranDailyPages = 0,
   });
 
   /// Which look the app uses.
@@ -43,6 +50,20 @@ class AppSettings {
   /// Per-module notification switches.
   final bool taskReminders;
   final bool habitReminders;
+  final bool prayerReminders;
+
+  /// Morning and evening adhkar reminders (after Fajr and after Asr).
+  final bool adhkarReminders;
+
+  /// Where prayer times are calculated for; `null` until the user picks a
+  /// city or uses their location. Prayers only count towards the life score
+  /// once this is set.
+  final PrayerLocation? prayerLocation;
+  final CalculationMethod calculationMethod;
+  final AsrMethod asrMethod;
+
+  /// Daily Quran reading goal in mushaf pages; 0 = no goal.
+  final int quranDailyPages;
 
   static const List<String> supportedLanguages = ['ar', 'en'];
 
@@ -56,6 +77,12 @@ class AppSettings {
     String? displayName,
     bool? taskReminders,
     bool? habitReminders,
+    bool? prayerReminders,
+    bool? adhkarReminders,
+    Object? prayerLocation = _unset,
+    CalculationMethod? calculationMethod,
+    AsrMethod? asrMethod,
+    int? quranDailyPages,
   }) => AppSettings(
     themeStyle: themeStyle ?? this.themeStyle,
     accent: identical(accent, _unset) ? this.accent : accent as int?,
@@ -66,6 +93,14 @@ class AppSettings {
     displayName: displayName ?? this.displayName,
     taskReminders: taskReminders ?? this.taskReminders,
     habitReminders: habitReminders ?? this.habitReminders,
+    prayerReminders: prayerReminders ?? this.prayerReminders,
+    adhkarReminders: adhkarReminders ?? this.adhkarReminders,
+    prayerLocation: identical(prayerLocation, _unset)
+        ? this.prayerLocation
+        : prayerLocation as PrayerLocation?,
+    calculationMethod: calculationMethod ?? this.calculationMethod,
+    asrMethod: asrMethod ?? this.asrMethod,
+    quranDailyPages: quranDailyPages ?? this.quranDailyPages,
   );
 
   Map<String, Object?> toJson() => {
@@ -78,6 +113,12 @@ class AppSettings {
     'displayName': displayName,
     'taskReminders': taskReminders,
     'habitReminders': habitReminders,
+    'prayerReminders': prayerReminders,
+    'adhkarReminders': adhkarReminders,
+    'prayerLocation': prayerLocation?.toJson(),
+    'calculationMethod': calculationMethod.name,
+    'asrMethod': asrMethod.name,
+    'quranDailyPages': quranDailyPages,
   };
 
   /// Tolerant parser: unknown or missing values fall back to the defaults, so
@@ -113,6 +154,21 @@ class AppSettings {
       },
       taskReminders: flag('taskReminders', defaults.taskReminders),
       habitReminders: flag('habitReminders', defaults.habitReminders),
+      prayerReminders: flag('prayerReminders', defaults.prayerReminders),
+      adhkarReminders: flag('adhkarReminders', defaults.adhkarReminders),
+      prayerLocation: PrayerLocation.fromJson(json['prayerLocation']),
+      calculationMethod: CalculationMethod.values.firstWhere(
+        (m) => m.name == json['calculationMethod'],
+        orElse: () => defaults.calculationMethod,
+      ),
+      asrMethod: AsrMethod.values.firstWhere(
+        (m) => m.name == json['asrMethod'],
+        orElse: () => defaults.asrMethod,
+      ),
+      quranDailyPages: switch (json['quranDailyPages']) {
+        final int pages when pages >= 0 && pages <= 604 => pages,
+        _ => defaults.quranDailyPages,
+      },
     );
   }
 

@@ -7,6 +7,7 @@ import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_options.dart';
 import 'features/habits/presentation/habit_providers.dart';
+import 'features/prayer/presentation/prayer_providers.dart';
 import 'features/settings/domain/app_settings.dart';
 import 'features/settings/presentation/settings_controller.dart';
 import 'features/tasks/presentation/task_providers.dart';
@@ -30,6 +31,9 @@ class _NizamAppState extends ConsumerState<NizamApp> {
     _lifecycle = AppLifecycleListener(
       onResume: () {
         ref.read(todayProvider.notifier).refresh();
+        ref.read(prayerNowProvider.notifier).refresh();
+        // Prayer alerts are scheduled a week ahead; roll the window on.
+        _resyncPrayerReminders();
         // The wallpaper (and so the "Material You" accent) may have changed.
         ref.invalidate(wallpaperAccentProvider);
       },
@@ -45,6 +49,15 @@ class _NizamAppState extends ConsumerState<NizamApp> {
       await ref.read(habitControllerProvider).resyncReminders();
     } on Object catch (error) {
       debugPrint('Could not resync reminders: $error');
+    }
+    await _resyncPrayerReminders();
+  }
+
+  Future<void> _resyncPrayerReminders() async {
+    try {
+      await ref.read(prayerControllerProvider).resyncReminders();
+    } on Object catch (error) {
+      debugPrint('Could not resync prayer reminders: $error');
     }
   }
 

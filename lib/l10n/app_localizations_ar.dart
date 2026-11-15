@@ -711,4 +711,370 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get previewDetail => 'النهارده · 5:00 م';
+
+  @override
+  String get navDeen => 'العبادات';
+
+  @override
+  String get deenTitle => 'عباداتي';
+
+  @override
+  String get settingsWorship => 'الصلاة والعبادات';
+
+  @override
+  String get scorePrayers => 'الصلاة';
+
+  @override
+  String get scoreQuran => 'القرآن';
+
+  @override
+  String get prayerFajr => 'الفجر';
+
+  @override
+  String get prayerSunrise => 'الشروق';
+
+  @override
+  String get prayerDhuhr => 'الظهر';
+
+  @override
+  String get prayerJumuah => 'الجمعة';
+
+  @override
+  String get prayerAsr => 'العصر';
+
+  @override
+  String get prayerMaghrib => 'المغرب';
+
+  @override
+  String get prayerIsha => 'العشاء';
+
+  @override
+  String get nextPrayer => 'الصلاة الجاية';
+
+  @override
+  String timeLeft(String time) {
+    return 'باقي $time';
+  }
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes د';
+  }
+
+  @override
+  String hoursMinutesShort(int hours, int minutes) {
+    return '$hours س $minutes د';
+  }
+
+  @override
+  String get todayPrayersTitle => 'صلوات النهارده';
+
+  @override
+  String prayersProgress(int done, int total) {
+    return 'صليت $done من $total';
+  }
+
+  @override
+  String get prayerStatusOnTime => 'في وقتها';
+
+  @override
+  String get prayerOnTimeInCongregation => 'في وقتها، جماعة';
+
+  @override
+  String get prayerStatusLate => 'قضاء (متأخر)';
+
+  @override
+  String get prayerStatusMissed => 'فاتتني';
+
+  @override
+  String get prayerNotLogged => 'لسه متسجلتش';
+
+  @override
+  String get prayerNotYet => 'لسه وقتها مجاش';
+
+  @override
+  String get prayerClear => 'امسح التسجيل';
+
+  @override
+  String get prayerMarkPrayed => 'علّم إنك صليت';
+
+  @override
+  String prayerRecordTitle(String prayer) {
+    return 'صلاة $prayer';
+  }
+
+  @override
+  String get inCongregation => 'جماعة';
+
+  @override
+  String get inCongregationHint => 'صليتها في جماعة أو في المسجد';
+
+  @override
+  String get prayerWeekTitle => 'آخر 7 أيام';
+
+  @override
+  String prayerWeekSummary(int prayed, int total, int onTime) {
+    return 'صليت $prayed من $total، منهم $onTime في وقتها';
+  }
+
+  @override
+  String get prayerSetupTitle => 'اعرف مواعيد الصلاة';
+
+  @override
+  String get prayerSetupMessage =>
+      'اختار مدينتك أو استخدم موقعك، والمواعيد بتتحسب على الموبايل من غير نت.';
+
+  @override
+  String get chooseCity => 'اختار مدينتك';
+
+  @override
+  String get noLocationYet => 'لسه ماختارتش مكان';
+
+  @override
+  String get prayerSettingsTitle => 'مواعيد الصلاة';
+
+  @override
+  String get location => 'المكان';
+
+  @override
+  String get useMyLocation => 'استخدم موقعي';
+
+  @override
+  String get useMyLocationHint => 'مرة واحدة بس، والمكان بيتحفظ على موبايلك';
+
+  @override
+  String get myLocation => 'موقعي';
+
+  @override
+  String get findingLocation => 'بندوّر على موقعك…';
+
+  @override
+  String get locationFailed =>
+      'معرفناش نحدد موقعك. اتأكد إن الموقع شغال، أو اختار مدينتك.';
+
+  @override
+  String get searchCity => 'دوّر على مدينة…';
+
+  @override
+  String get calculationMethod => 'طريقة الحساب';
+
+  @override
+  String get methodEgyptian => 'الهيئة المصرية العامة للمساحة';
+
+  @override
+  String get methodMwl => 'رابطة العالم الإسلامي';
+
+  @override
+  String get methodUmmAlQura => 'أم القرى (مكة المكرمة)';
+
+  @override
+  String get methodKarachi => 'جامعة العلوم الإسلامية، كراتشي';
+
+  @override
+  String get methodIsna => 'أمريكا الشمالية (ISNA)';
+
+  @override
+  String get asrMethod => 'حساب العصر';
+
+  @override
+  String get asrStandard => 'الجمهور';
+
+  @override
+  String get asrHanafi => 'الحنفي';
+
+  @override
+  String get todayTimes => 'مواعيد النهارده';
+
+  @override
+  String get prayerReminders => 'تنبيه الصلاة';
+
+  @override
+  String get prayerRemindersHint => 'إشعار أول ما يدخل وقت كل صلاة';
+
+  @override
+  String get adhkarReminders => 'تذكير الأذكار';
+
+  @override
+  String get adhkarRemindersHint =>
+      'أذكار الصباح بعد الفجر، وأذكار المسا بعد العصر';
+
+  @override
+  String prayerReminderTitle(String prayer) {
+    return 'حان الآن موعد صلاة $prayer';
+  }
+
+  @override
+  String prayerReminderBody(String place) {
+    return 'حسب توقيت $place';
+  }
+
+  @override
+  String get adhkarMorning => 'أذكار الصباح';
+
+  @override
+  String get adhkarEvening => 'أذكار المساء';
+
+  @override
+  String get adhkarReminderBody => 'دقايق بسيطة تحفظك طول اليوم';
+
+  @override
+  String get adhkarTitle => 'الأذكار';
+
+  @override
+  String get adhkarAfterPrayer => 'أذكار بعد الصلاة';
+
+  @override
+  String get adhkarSleep => 'أذكار النوم';
+
+  @override
+  String get adhkarRestart => 'ابدأ من الأول';
+
+  @override
+  String get adhkarCompleted => 'تقبّل الله منك 🤍';
+
+  @override
+  String get adhkarDoneToday => 'خلصتها النهارده، تقبّل الله';
+
+  @override
+  String adhkarProgress(int done, int total) {
+    return 'خلصت $done من $total، دوس على الذكر عشان تعدّ';
+  }
+
+  @override
+  String adhkarCountLabel(int count, int total) {
+    return '$count من $total';
+  }
+
+  @override
+  String adhkarDoneCount(int count) {
+    return 'خلصت $count من 4 النهارده';
+  }
+
+  @override
+  String get quranTitle => 'وِردي من القرآن';
+
+  @override
+  String get quranNoGoal => 'حدد وِرد يومي عشان تتابعه';
+
+  @override
+  String quranTodayProgress(int done, int goal) {
+    return 'قريت $done من $goal صفحة النهارده';
+  }
+
+  @override
+  String quranContinueFrom(String surah, int juz, int page) {
+    return 'تكمّل من: $surah · جزء $juz · صفحة $page';
+  }
+
+  @override
+  String get quranLogAction => 'سجّل قراءة';
+
+  @override
+  String get quranLogTitle => 'قريت كام صفحة؟';
+
+  @override
+  String get quranFromPage => 'من صفحة';
+
+  @override
+  String get quranPagesRead => 'عدد الصفحات';
+
+  @override
+  String quranRangeSummary(
+    String fromSurah,
+    int fromPage,
+    String toSurah,
+    int toPage,
+  ) {
+    return '$fromSurah ص $fromPage ← $toSurah ص $toPage';
+  }
+
+  @override
+  String quranPagesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صفحة',
+      few: '$count صفحات',
+      two: 'صفحتين',
+      one: 'صفحة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quranDailyGoal => 'الوِرد اليومي (صفحات)';
+
+  @override
+  String get quranGoalNone => 'من غير';
+
+  @override
+  String get quranGoalNoneHint =>
+      'مفيش هدف يومي، والقرآن مش بيدخل في سكور يومك.';
+
+  @override
+  String quranGoalHint(int pages, int days) {
+    return '$pages صفحة في اليوم = ختمة كل $days يوم تقريبًا';
+  }
+
+  @override
+  String get quranKhatmaProgress => 'الختمة الحالية';
+
+  @override
+  String get quranKhatmas => 'ختمات';
+
+  @override
+  String get quranStreak => 'أيام ورا بعض';
+
+  @override
+  String get quranNoReadings => 'لسه مفيش قراءات متسجلة.';
+
+  @override
+  String get increase => 'زوّد';
+
+  @override
+  String get decrease => 'قلّل';
+
+  @override
+  String get qiblaTitle => 'اتجاه القبلة';
+
+  @override
+  String get qiblaNeedsLocation => 'اختار مدينتك الأول عشان نحسب اتجاه القبلة.';
+
+  @override
+  String qiblaBearing(int degrees) {
+    return '$degrees° من الشمال';
+  }
+
+  @override
+  String qiblaDistance(int km, String place) {
+    return 'مكة على بعد $km كم من $place';
+  }
+
+  @override
+  String get qiblaWaiting => 'حط الموبايل مفرود قدامك…';
+
+  @override
+  String get qiblaFacing => 'إنت متجه للقبلة ✓';
+
+  @override
+  String qiblaTurnRight(int degrees) {
+    return 'لف يمين $degrees°';
+  }
+
+  @override
+  String qiblaTurnLeft(int degrees) {
+    return 'لف شمال $degrees°';
+  }
+
+  @override
+  String get qiblaNoCompass =>
+      'موبايلك مفيهوش بوصلة. استخدم الزاوية اللي تحت مع بوصلة أو خريطة.';
+
+  @override
+  String get qiblaCalibrate =>
+      'البوصلة محتاجة معايرة: حرّك الموبايل على شكل رقم 8 كام مرة.';
+
+  @override
+  String get qiblaHint =>
+      'ابعد عن الحديد والأجهزة الكهربا عشان البوصلة تبقى دقيقة.';
 }

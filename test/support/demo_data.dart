@@ -2,6 +2,9 @@ import 'package:nizam/core/database/app_database.dart';
 import 'package:nizam/core/time/day.dart';
 import 'package:nizam/features/habits/data/drift_habit_repository.dart';
 import 'package:nizam/features/habits/domain/habit.dart';
+import 'package:nizam/features/prayer/data/drift_prayer_repository.dart';
+import 'package:nizam/features/prayer/domain/prayer.dart';
+import 'package:nizam/features/prayer/domain/prayer_times.dart';
 import 'package:nizam/features/tasks/data/drift_task_repository.dart';
 import 'package:nizam/features/tasks/domain/task.dart';
 
@@ -9,6 +12,13 @@ import 'test_database.dart';
 
 // Wednesday 14 January 2026, 10:00.
 final DateTime demoNow = DateTime(2026, 1, 14, 10);
+
+/// The prayer-times location used by screenshots and theme tests.
+const PrayerLocation demoLocation = PrayerLocation(
+  name: 'القاهرة',
+  latitude: 30.0444,
+  longitude: 31.2357,
+);
 final DateTime _today = dateOnly(demoNow);
 
 /// A database filled with believable sample data: a mix of tasks in every
@@ -167,5 +177,34 @@ Future<AppDatabase> createDemoDatabase() async {
   for (final back in [9, 31, 47, 52]) {
     await habits.setLogged('h5', addDays(_today, -back), true);
   }
+
+  // A week of prayers: mostly on time, some in congregation, a few late or
+  // missed. Today only Fajr has begun by 10:00.
+  final prayers = DriftPrayerRepository(db, clock: () => demoNow);
+  for (var back = 6; back >= 1; back--) {
+    final day = addDays(_today, -back);
+    for (final prayer in Prayer.values) {
+      final status = switch ((back + prayer.index) % 9) {
+        4 => PrayerStatus.late,
+        7 when back > 3 => PrayerStatus.missed,
+        _ => PrayerStatus.onTime,
+      };
+      await prayers.setRecord(
+        day,
+        prayer,
+        PrayerRecord(
+          status: status,
+          inCongregation:
+              status == PrayerStatus.onTime &&
+              (prayer == Prayer.maghrib || prayer == Prayer.isha),
+        ),
+      );
+    }
+  }
+  await prayers.setRecord(
+    _today,
+    Prayer.fajr,
+    const PrayerRecord(status: PrayerStatus.onTime),
+  );
   return db;
 }

@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nizam/app.dart';
 import 'package:nizam/core/database/app_database.dart';
 import 'package:nizam/core/platform/system_colors.dart';
+import 'package:nizam/core/platform/system_compass.dart';
 import 'package:nizam/core/providers.dart';
 import 'package:nizam/core/time/date_formatting.dart';
 import 'package:nizam/features/settings/domain/app_settings.dart';
@@ -39,6 +40,7 @@ Future<TestApp> pumpNizamApp(
   AppDatabase? database,
   int? wallpaperAccent,
   Size screen = lowEndPhone,
+  Stream<CompassReading> Function(double, double)? compass,
 }) async {
   // Lay the app out on a phone-sized screen, drawn at 2 pixels per dp.
   tester.view.physicalSize = screen * 2;
@@ -62,6 +64,7 @@ Future<TestApp> pumpNizamApp(
         notificationGatewayProvider.overrideWithValue(notifications),
         clockProvider.overrideWithValue(() => now),
         wallpaperAccentProvider.overrideWith((ref) => wallpaperAccent),
+        if (compass != null) compassSourceProvider.overrideWithValue(compass),
       ],
       child: const NizamApp(),
     ),
@@ -101,4 +104,22 @@ Future<void> loadAppFonts() async {
     }
     await loader.load();
   }
+}
+
+/// Scrolls the main list of the [page] widget type until [target] shows.
+/// Needed on pages that hold more than one scrollable (a grid inside a
+/// list, for example).
+Future<void> scrollPageTo(
+  WidgetTester tester,
+  Type page,
+  Finder target,
+) async {
+  await tester.scrollUntilVisible(
+    target,
+    200,
+    scrollable: find
+        .descendant(of: find.byType(page), matching: find.byType(Scrollable))
+        .first,
+  );
+  await tester.pumpAndSettle();
 }

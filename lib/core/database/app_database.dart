@@ -1,7 +1,9 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
+import '../../features/adhkar/domain/dhikr.dart';
 import '../../features/habits/domain/habit.dart';
+import '../../features/prayer/domain/prayer.dart';
 import '../../features/tasks/domain/task.dart';
 import 'tables.dart';
 
@@ -13,7 +15,17 @@ part 'app_database.g.dart';
 ///
 /// Everything the user creates is stored here first, which is what lets the
 /// app work with no internet at all.
-@DriftDatabase(tables: [Tasks, Subtasks, Habits, HabitLogs])
+@DriftDatabase(
+  tables: [
+    Tasks,
+    Subtasks,
+    Habits,
+    HabitLogs,
+    PrayerLogs,
+    AdhkarLogs,
+    QuranReadings,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   /// Takes any executor – unit tests pass an in-memory database.
   AppDatabase(super.executor);
@@ -23,11 +35,22 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump this and add a step to [migration] whenever the tables change.
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      // Version 2 (Phase 2): prayer, adhkar and Quran logs.
+      if (from < 2) {
+        await m.createTable(prayerLogs);
+        await m.createIndex(prayerLogsDay);
+        await m.createTable(adhkarLogs);
+        await m.createIndex(adhkarLogsDay);
+        await m.createTable(quranReadings);
+        await m.createIndex(quranReadingsDay);
+      }
+    },
     beforeOpen: (details) async {
       // SQLite ignores foreign keys unless asked not to.
       await customStatement('PRAGMA foreign_keys = ON');

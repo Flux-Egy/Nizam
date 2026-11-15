@@ -2,6 +2,7 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:nizam/features/deen/presentation/deen_screen.dart';
 import 'package:nizam/core/theme/app_theme.dart';
 import 'package:nizam/core/theme/nizam_theme.dart';
 import 'package:nizam/core/theme/theme_options.dart';
@@ -53,9 +54,14 @@ void main() {
           tester,
           now: demoNow,
           database: await createDemoDatabase(),
-          settings: AppSettings(themeStyle: style, displayName: 'عمر'),
+          settings: AppSettings(
+            themeStyle: style,
+            displayName: 'عمر',
+            prayerLocation: demoLocation,
+          ),
         );
         expect(find.text('صباح الفل يا عمر'), findsOneWidget);
+        expect(find.text('صلوات النهارده'), findsOneWidget);
 
         await tester.tap(find.text('المهام'));
         await tester.pumpAndSettle();
@@ -78,6 +84,15 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('اقتراحات'), findsOneWidget);
         await goBack(tester);
+
+        await tester.tap(find.text('العبادات'));
+        await tester.pumpAndSettle();
+        expect(find.text('الصلاة الجاية'), findsWidgets);
+        await tester.tap(find.byTooltip('مواعيد الصلاة'));
+        await tester.pumpAndSettle();
+        expect(find.text('طريقة الحساب'), findsOneWidget);
+        await goBack(tester);
+        await scrollPageTo(tester, DeenScreen, find.text('آخر 7 أيام'));
 
         await _openAppearance(tester);
         // Every theme is on offer, each with its own preview.

@@ -1,6 +1,8 @@
 import 'package:drift/drift.dart';
 
+import '../../features/adhkar/domain/dhikr.dart';
 import '../../features/habits/domain/habit.dart';
+import '../../features/prayer/domain/prayer.dart';
 import '../../features/tasks/domain/task.dart';
 
 /// Columns every synced table shares.
@@ -92,6 +94,51 @@ class HabitLogs extends Table with SyncColumns {
 
   /// `yyyy-MM-dd`.
   TextColumn get day => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// One row per prayer per day that the user logged.
+///
+/// Like habit logs, the id is deterministic (`<prayer>_<day>`), so logging
+/// the same prayer on two devices merges into a single row when syncing.
+@DataClassName('PrayerLogRow')
+@TableIndex(name: 'prayer_logs_day', columns: {#day})
+class PrayerLogs extends Table with SyncColumns {
+  /// `yyyy-MM-dd`.
+  TextColumn get day => text()();
+  TextColumn get prayer => textEnum<Prayer>()();
+  TextColumn get status => textEnum<PrayerStatus>()();
+  BoolColumn get inCongregation =>
+      boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// One row per adhkar collection finished on a day (id `<category>_<day>`).
+@DataClassName('AdhkarLogRow')
+@TableIndex(name: 'adhkar_logs_day', columns: {#day})
+class AdhkarLogs extends Table with SyncColumns {
+  /// `yyyy-MM-dd`.
+  TextColumn get day => text()();
+  TextColumn get category => textEnum<AdhkarCategory>()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// A stretch of the Quran read in one sitting, as mushaf pages (1–604).
+@DataClassName('QuranReadingRow')
+@TableIndex(name: 'quran_readings_day', columns: {#day})
+class QuranReadings extends Table with SyncColumns {
+  /// `yyyy-MM-dd`.
+  TextColumn get day => text()();
+
+  /// First and last page read, inclusive.
+  IntColumn get fromPage => integer()();
+  IntColumn get toPage => integer()();
 
   @override
   Set<Column> get primaryKey => {id};

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/providers.dart';
 import '../../../core/widgets/fade_slide_in.dart';
 import '../../../l10n/l10n.dart';
+import '../../prayer/presentation/widgets/today_prayers_card.dart';
 import '../../settings/presentation/settings_controller.dart';
 import 'widgets/life_score_card.dart';
 import 'widgets/quote_card.dart';
@@ -20,12 +21,18 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    const cards = <Widget>[
-      _Header(),
-      LifeScoreCard(),
-      QuoteCard(),
-      TodayTasksCard(),
-      TodayHabitsCard(),
+    final hasLocation = ref.watch(
+      settingsProvider.select((s) => s.prayerLocation != null),
+    );
+    final cards = <Widget>[
+      const _Header(),
+      const LifeScoreCard(),
+      // Prayer times need a location; until one is set the worship tab
+      // asks for it instead.
+      if (hasLocation) const TodayPrayersCard(showSeeAll: true),
+      const QuoteCard(),
+      const TodayTasksCard(),
+      const TodayHabitsCard(),
     ];
 
     return Scaffold(

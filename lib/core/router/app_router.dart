@@ -2,9 +2,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/adhkar/domain/dhikr.dart';
+import '../../features/adhkar/presentation/adhkar_screen.dart';
+import '../../features/deen/presentation/deen_screen.dart';
 import '../../features/habits/presentation/habit_detail_screen.dart';
 import '../../features/habits/presentation/habits_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/prayer/presentation/prayer_settings_screen.dart';
+import '../../features/prayer/presentation/qibla_screen.dart';
+import '../../features/quran/presentation/quran_screen.dart';
 import '../../features/settings/presentation/appearance_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/tasks/presentation/tasks_screen.dart';
@@ -17,11 +23,17 @@ abstract final class AppRoutes {
   static const String home = '/home';
   static const String tasks = '/tasks';
   static const String habits = '/habits';
+  static const String deen = '/deen';
+  static const String prayerSettings = '/deen/prayer-settings';
+  static const String quran = '/deen/quran';
+  static const String qibla = '/deen/qibla';
+  static String adhkar(AdhkarCategory category) =>
+      '/deen/adhkar/${category.name}';
   static const String settings = '/settings';
   static const String appearance = '/settings/appearance';
 }
 
-/// The app's navigation: four tabs inside a shell with a bottom bar, plus
+/// The app's navigation: five tabs inside a shell with a bottom bar, plus
 /// full-screen detail pages on top of it.
 final appRouterProvider = Provider<GoRouter>((ref) {
   final rootKey = GlobalKey<NavigatorState>();
@@ -65,6 +77,48 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                         habitId: state.pathParameters['id']!,
                       ),
                     ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.deen,
+                builder: (context, state) => const DeenScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'prayer-settings',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) =>
+                        const PageBackground(child: PrayerSettingsScreen()),
+                  ),
+                  GoRoute(
+                    path: 'qibla',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) =>
+                        const PageBackground(child: QiblaScreen()),
+                  ),
+                  GoRoute(
+                    path: 'quran',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) =>
+                        const PageBackground(child: QuranScreen()),
+                  ),
+                  GoRoute(
+                    path: 'adhkar/:category',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) {
+                      final name = state.pathParameters['category'];
+                      final category = AdhkarCategory.values.firstWhere(
+                        (c) => c.name == name,
+                        orElse: () => AdhkarCategory.morning,
+                      );
+                      return PageBackground(
+                        child: AdhkarScreen(category: category),
+                      );
+                    },
                   ),
                 ],
               ),

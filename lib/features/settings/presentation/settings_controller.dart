@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/platform/system_colors.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/theme_options.dart';
+import '../../prayer/domain/prayer_times.dart';
 import '../data/settings_repository.dart';
 import '../domain/app_settings.dart';
 
@@ -52,6 +53,30 @@ class SettingsController extends Notifier<AppSettings> {
 
   Future<void> setHabitReminders(bool enabled) =>
       _update(state.copyWith(habitReminders: enabled));
+
+  Future<void> setPrayerReminders(bool enabled) =>
+      _update(state.copyWith(prayerReminders: enabled));
+
+  Future<void> setAdhkarReminders(bool enabled) =>
+      _update(state.copyWith(adhkarReminders: enabled));
+
+  /// Sets where prayer times are calculated for, and optionally the
+  /// calculation method used there.
+  Future<void> setPrayerLocation(
+    PrayerLocation location, {
+    CalculationMethod? method,
+  }) => _update(
+    state.copyWith(prayerLocation: location, calculationMethod: method),
+  );
+
+  Future<void> setCalculationMethod(CalculationMethod method) =>
+      _update(state.copyWith(calculationMethod: method));
+
+  Future<void> setAsrMethod(AsrMethod method) =>
+      _update(state.copyWith(asrMethod: method));
+
+  Future<void> setQuranDailyPages(int pages) =>
+      _update(state.copyWith(quranDailyPages: pages.clamp(0, 604)));
 
   /// Replaces everything, e.g. with the settings from a restored backup.
   Future<void> replace(AppSettings settings) => _update(settings);

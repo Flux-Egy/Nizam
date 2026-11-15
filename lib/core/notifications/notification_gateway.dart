@@ -2,7 +2,9 @@
 /// one separately from the system settings.
 enum NotificationChannel {
   tasks('nizam_tasks', 'المهام · Tasks', 'تذكير بمواعيد المهام'),
-  habits('nizam_habits', 'العادات · Habits', 'تذكير يومي بالعادات');
+  habits('nizam_habits', 'العادات · Habits', 'تذكير يومي بالعادات'),
+  prayers('nizam_prayers', 'الصلاة · Prayers', 'تنبيه بدخول وقت كل صلاة'),
+  adhkar('nizam_adhkar', 'الأذكار · Adhkar', 'تذكير بأذكار الصباح والمساء');
 
   const NotificationChannel(this.id, this.label, this.description);
 

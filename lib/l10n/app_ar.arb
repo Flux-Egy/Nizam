@@ -326,5 +326,289 @@
   "reduceBlur": "تقليل التمويه",
   "reduceBlurHint": "شغّله لو الثيم الزجاجي تقيل على موبايلك",
   "previewTask": "مذاكرة",
-  "previewDetail": "النهارده · 5:00 م"
+  "previewDetail": "النهارده · 5:00 م",
+  "navDeen": "العبادات",
+  "deenTitle": "عباداتي",
+  "settingsWorship": "الصلاة والعبادات",
+  "scorePrayers": "الصلاة",
+  "scoreQuran": "القرآن",
+  "prayerFajr": "الفجر",
+  "prayerSunrise": "الشروق",
+  "prayerDhuhr": "الظهر",
+  "prayerJumuah": "الجمعة",
+  "prayerAsr": "العصر",
+  "prayerMaghrib": "المغرب",
+  "prayerIsha": "العشاء",
+  "nextPrayer": "الصلاة الجاية",
+  "timeLeft": "باقي {time}",
+  "@timeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "minutesShort": "{minutes} د",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursMinutesShort": "{hours} س {minutes} د",
+  "@hoursMinutesShort": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "todayPrayersTitle": "صلوات النهارده",
+  "prayersProgress": "صليت {done} من {total}",
+  "@prayersProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "prayerStatusOnTime": "في وقتها",
+  "prayerOnTimeInCongregation": "في وقتها، جماعة",
+  "prayerStatusLate": "قضاء (متأخر)",
+  "prayerStatusMissed": "فاتتني",
+  "prayerNotLogged": "لسه متسجلتش",
+  "prayerNotYet": "لسه وقتها مجاش",
+  "prayerClear": "امسح التسجيل",
+  "prayerMarkPrayed": "علّم إنك صليت",
+  "prayerRecordTitle": "صلاة {prayer}",
+  "@prayerRecordTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "inCongregation": "جماعة",
+  "inCongregationHint": "صليتها في جماعة أو في المسجد",
+  "prayerWeekTitle": "آخر 7 أيام",
+  "prayerWeekSummary": "صليت {prayed} من {total}، منهم {onTime} في وقتها",
+  "@prayerWeekSummary": {
+    "placeholders": {
+      "prayed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "onTime": {
+        "type": "int"
+      }
+    }
+  },
+  "prayerSetupTitle": "اعرف مواعيد الصلاة",
+  "prayerSetupMessage": "اختار مدينتك أو استخدم موقعك، والمواعيد بتتحسب على الموبايل من غير نت.",
+  "chooseCity": "اختار مدينتك",
+  "noLocationYet": "لسه ماختارتش مكان",
+  "prayerSettingsTitle": "مواعيد الصلاة",
+  "location": "المكان",
+  "useMyLocation": "استخدم موقعي",
+  "useMyLocationHint": "مرة واحدة بس، والمكان بيتحفظ على موبايلك",
+  "myLocation": "موقعي",
+  "findingLocation": "بندوّر على موقعك…",
+  "locationFailed": "معرفناش نحدد موقعك. اتأكد إن الموقع شغال، أو اختار مدينتك.",
+  "searchCity": "دوّر على مدينة…",
+  "calculationMethod": "طريقة الحساب",
+  "methodEgyptian": "الهيئة المصرية العامة للمساحة",
+  "methodMwl": "رابطة العالم الإسلامي",
+  "methodUmmAlQura": "أم القرى (مكة المكرمة)",
+  "methodKarachi": "جامعة العلوم الإسلامية، كراتشي",
+  "methodIsna": "أمريكا الشمالية (ISNA)",
+  "asrMethod": "حساب العصر",
+  "asrStandard": "الجمهور",
+  "asrHanafi": "الحنفي",
+  "todayTimes": "مواعيد النهارده",
+  "prayerReminders": "تنبيه الصلاة",
+  "prayerRemindersHint": "إشعار أول ما يدخل وقت كل صلاة",
+  "adhkarReminders": "تذكير الأذكار",
+  "adhkarRemindersHint": "أذكار الصباح بعد الفجر، وأذكار المسا بعد العصر",
+  "prayerReminderTitle": "حان الآن موعد صلاة {prayer}",
+  "@prayerReminderTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerReminderBody": "حسب توقيت {place}",
+  "@prayerReminderBody": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "adhkarMorning": "أذكار الصباح",
+  "adhkarEvening": "أذكار المساء",
+  "adhkarReminderBody": "دقايق بسيطة تحفظك طول اليوم",
+  "adhkarTitle": "الأذكار",
+  "adhkarAfterPrayer": "أذكار بعد الصلاة",
+  "adhkarSleep": "أذكار النوم",
+  "adhkarRestart": "ابدأ من الأول",
+  "adhkarCompleted": "تقبّل الله منك 🤍",
+  "adhkarDoneToday": "خلصتها النهارده، تقبّل الله",
+  "adhkarProgress": "خلصت {done} من {total}، دوس على الذكر عشان تعدّ",
+  "@adhkarProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "adhkarCountLabel": "{count} من {total}",
+  "@adhkarCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "adhkarDoneCount": "خلصت {count} من 4 النهارده",
+  "@adhkarDoneCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quranTitle": "وِردي من القرآن",
+  "quranNoGoal": "حدد وِرد يومي عشان تتابعه",
+  "quranTodayProgress": "قريت {done} من {goal} صفحة النهارده",
+  "@quranTodayProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "quranContinueFrom": "تكمّل من: {surah} · جزء {juz} · صفحة {page}",
+  "@quranContinueFrom": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "juz": {
+        "type": "int"
+      },
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "quranLogAction": "سجّل قراءة",
+  "quranLogTitle": "قريت كام صفحة؟",
+  "quranFromPage": "من صفحة",
+  "quranPagesRead": "عدد الصفحات",
+  "quranRangeSummary": "{fromSurah} ص {fromPage} ← {toSurah} ص {toPage}",
+  "@quranRangeSummary": {
+    "placeholders": {
+      "fromSurah": {
+        "type": "String"
+      },
+      "fromPage": {
+        "type": "int"
+      },
+      "toSurah": {
+        "type": "String"
+      },
+      "toPage": {
+        "type": "int"
+      }
+    }
+  },
+  "quranPagesCount": "{count, plural, =1{صفحة واحدة} =2{صفحتين} few{{count} صفحات} other{{count} صفحة}}",
+  "@quranPagesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quranDailyGoal": "الوِرد اليومي (صفحات)",
+  "quranGoalNone": "من غير",
+  "quranGoalNoneHint": "مفيش هدف يومي، والقرآن مش بيدخل في سكور يومك.",
+  "quranGoalHint": "{pages} صفحة في اليوم = ختمة كل {days} يوم تقريبًا",
+  "@quranGoalHint": {
+    "placeholders": {
+      "pages": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "quranKhatmaProgress": "الختمة الحالية",
+  "quranKhatmas": "ختمات",
+  "quranStreak": "أيام ورا بعض",
+  "quranNoReadings": "لسه مفيش قراءات متسجلة.",
+  "increase": "زوّد",
+  "decrease": "قلّل",
+  "qiblaTitle": "اتجاه القبلة",
+  "qiblaNeedsLocation": "اختار مدينتك الأول عشان نحسب اتجاه القبلة.",
+  "qiblaBearing": "{degrees}° من الشمال",
+  "@qiblaBearing": {
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "qiblaDistance": "مكة على بعد {km} كم من {place}",
+  "@qiblaDistance": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaWaiting": "حط الموبايل مفرود قدامك…",
+  "qiblaFacing": "إنت متجه للقبلة ✓",
+  "qiblaTurnRight": "لف يمين {degrees}°",
+  "@qiblaTurnRight": {
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "qiblaTurnLeft": "لف شمال {degrees}°",
+  "@qiblaTurnLeft": {
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "qiblaNoCompass": "موبايلك مفيهوش بوصلة. استخدم الزاوية اللي تحت مع بوصلة أو خريطة.",
+  "qiblaCalibrate": "البوصلة محتاجة معايرة: حرّك الموبايل على شكل رقم 8 كام مرة.",
+  "qiblaHint": "ابعد عن الحديد والأجهزة الكهربا عشان البوصلة تبقى دقيقة."
 }
