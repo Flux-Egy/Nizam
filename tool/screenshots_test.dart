@@ -183,6 +183,8 @@ void main() {
           ('الأكل والمية', 'nutrition'),
           ('النوم والمزاج', 'sleep'),
           ('الإحصائيات', 'stats'),
+          ('الإنجازات', 'achievements'),
+          ('تقرير الشهر', 'report'),
         ]) {
           await _openModule(tester, module);
           await _shot(tester, 'm_${tag}_$name');

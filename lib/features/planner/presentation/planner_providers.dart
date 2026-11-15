@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/providers.dart';
 import '../../../core/time/day.dart';
 import '../../../l10n/l10n.dart';
+import '../../growth/presentation/growth_providers.dart';
 import '../../prayer/domain/prayer.dart';
 import '../../prayer/presentation/prayer_labels.dart';
 import '../../prayer/presentation/prayer_providers.dart';
@@ -87,6 +88,14 @@ final dayPlanProvider = Provider<DayPlan>((ref) {
         kind: PlanKind.study,
         title: l10n.planStudy,
         minutes: studyLeft,
+      ),
+    // Spaced revision: 15 minutes per topic due today.
+    for (final topic in ref.watch(dueRevisionsProvider))
+      FlexibleItem(
+        kind: PlanKind.study,
+        title: l10n.planRevision(topic.title),
+        minutes: 15,
+        refId: topic.id,
       ),
     if (quranLeft > 0)
       FlexibleItem(

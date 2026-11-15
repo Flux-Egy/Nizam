@@ -8,6 +8,7 @@ import '../../../l10n/l10n.dart';
 import '../../settings/presentation/settings_controller.dart';
 import '../domain/quran_index.dart';
 import '../domain/quran_reading.dart';
+import '../../growth/presentation/growth_providers.dart';
 import 'quran_log_sheet.dart';
 import 'quran_providers.dart';
 
@@ -121,7 +122,7 @@ class QuranScreen extends ConsumerWidget {
                       child: _Stat(
                         icon: Icons.local_fire_department_rounded,
                         color: context.colors.streak,
-                        value: '${progress.streak}',
+                        value: '${ref.watch(streaksProvider)[StreakKind.quran]!.current}',
                         label: l10n.quranStreak,
                       ),
                     ),

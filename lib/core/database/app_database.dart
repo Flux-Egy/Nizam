@@ -32,6 +32,7 @@ part 'app_database.g.dart';
     WorkoutSets,
     Meals,
     DayLogs,
+    RevisionTopics,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -43,7 +44,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump this and add a step to [migration] whenever the tables change.
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -71,6 +72,11 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(meals);
         await m.createIndex(mealsDay);
         await m.createTable(dayLogs);
+      }
+      // Version 4: spaced-revision topics.
+      if (from < 4) {
+        await m.createTable(revisionTopics);
+        await m.createIndex(revisionTopicsNext);
       }
     },
     beforeOpen: (details) async {

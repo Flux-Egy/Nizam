@@ -114,6 +114,26 @@ class _WorkoutEditorScreenState extends ConsumerState<WorkoutEditorScreen> {
     }
     _load(workouts.value ?? const []);
     final language = context.languageCode;
+    // The best set of each exercise in the most recent other workout that
+    // had it: the number to beat this time (progressive overload).
+    final lastTime = <String, WorkoutSet>{};
+    for (final w in workouts.value ?? const <Workout>[]) {
+      if (w.id == widget.workoutId) continue;
+      final bestHere = <String, WorkoutSet>{};
+      for (final set in w.sets) {
+        final key = set.exercise.toLowerCase();
+        final best = bestHere[key];
+        if (best == null ||
+            set.estimatedMax > best.estimatedMax ||
+            (set.estimatedMax == best.estimatedMax && set.reps > best.reps)) {
+          bestHere[key] = set;
+        }
+      }
+      // Workouts come newest first, so the first one seen wins.
+      for (final MapEntry(:key, :value) in bestHere.entries) {
+        lastTime.putIfAbsent(key, () => value);
+      }
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -186,6 +206,7 @@ class _WorkoutEditorScreenState extends ConsumerState<WorkoutEditorScreen> {
                         Expanded(
                           child: TextField(
                             controller: set.exercise,
+                            onChanged: (_) => setState(() {}),
                             decoration: InputDecoration(
                               hintText: l10n.exerciseHint,
                               isDense: true,
@@ -201,6 +222,22 @@ class _WorkoutEditorScreenState extends ConsumerState<WorkoutEditorScreen> {
                         ),
                       ],
                     ),
+                    if (lastTime[set.exercise.text.trim().toLowerCase()]
+                        case final last?)
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(
+                          l10n.beatLastTime(
+                            last.weightKg % 1 == 0
+                                ? '${last.weightKg.toInt()}'
+                                : '${last.weightKg}',
+                            last.reps,
+                          ),
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: theme.colorScheme.primary,
+                          ),
+                        ),
+                      ),
                     NumberStepper(
                       label: l10n.reps,
                       value: set.reps,

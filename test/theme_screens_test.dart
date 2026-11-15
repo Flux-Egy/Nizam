@@ -111,6 +111,8 @@ void main() {
           'الأكل والمية',
           'النوم والمزاج',
           'الإحصائيات',
+          'الإنجازات',
+          'تقرير الشهر',
         ]) {
           await scrollPageTo(tester, HomeScreen, find.text(module));
           await tester.tap(find.text(module));

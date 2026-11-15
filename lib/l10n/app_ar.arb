@@ -1009,5 +1009,190 @@
         "type": "int"
       }
     }
-  }
+  },
+  "achievementsTitle": "الإنجازات",
+  "streaksTitle": "سلاسلك",
+  "bestStreakValue": "أحسن: {value}",
+  "@bestStreakValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "badgesUnlocked": "فتحت {count} من {total} وسام",
+  "@badgesUnlocked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "progressOf": "{value} / {target}",
+  "@progressOf": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursCount": "{count, plural, =1{ساعة} =2{ساعتين} few{{count} ساعات} other{{count} ساعة}}",
+  "@hoursCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "badgePrayerStreak": "الصلوات الخمس ورا بعض",
+  "badgePrayersOnTime": "صلوات في وقتها",
+  "badgeCongregation": "صلاة الجماعة",
+  "badgeKhatmas": "ختمات القرآن",
+  "badgeStudyHours": "ساعات مذاكرة",
+  "badgeStudyStreak": "مذاكرة كل يوم",
+  "badgeWorkouts": "تمارين",
+  "badgeGymWeeks": "أسابيع جيم ورا بعض",
+  "badgeAdhkarStreak": "أذكار الصباح والمساء",
+  "badgeHabitStreak": "أطول سلسلة عادة",
+  "badgeTasksDone": "مهام خلصت",
+  "badgeChallenges": "تحديات كسبتها",
+  "tierLocked": "مقفول",
+  "tierBronze": "برونزي",
+  "tierSilver": "فضي",
+  "tierGold": "ذهبي",
+  "tierPlatinum": "بلاتيني",
+  "tierDiamond": "ألماظ",
+  "tierLegend": "أسطورة {level}",
+  "@tierLegend": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "streakPrayers": "الصلوات الخمس",
+  "streakStudy": "المذاكرة",
+  "streakQuran": "القرآن",
+  "streakAdhkar": "الأذكار",
+  "streakGym": "الجيم (أسابيع)",
+  "streakHabits": "أطول عادة",
+  "streakGoodDays": "أيام فوق 70%",
+  "weeklyChallenge": "تحدي الأسبوع",
+  "acceptChallenge": "قبلت التحدي",
+  "anotherChallenge": "تحدي تاني",
+  "challengeDone": "كسبت التحدي! 🏆",
+  "challengeFiveOnTime": "صلي الخمس صلوات في وقتها 5 أيام",
+  "challengeFajr": "الفجر في وقته كل يوم",
+  "challengeQuran": "اقرا 50 صفحة قرآن",
+  "challengeStudy": "ذاكر 10 ساعات",
+  "challengeWorkouts": "اتمرن 3 مرات",
+  "challengeAdhkar": "أذكار الصباح والمساء 5 أيام",
+  "challengeWater": "اشرب هدفك من المية 5 أيام",
+  "challengeSleep": "نام 7 ساعات أو أكتر 5 ليالي",
+  "challengeCongregation": "صلي 10 صلوات جماعة",
+  "revisionTitle": "المراجعة المتباعدة",
+  "revisionEmpty": "ضيف أي درس خلصته، وهنفكرك تراجعه بعد يوم و3 و7 و21 و60 يوم عشان يثبت في دماغك.",
+  "revisionSummary": "{due} للمراجعة النهارده · {learnt} اتثبتوا",
+  "@revisionSummary": {
+    "placeholders": {
+      "due": {
+        "type": "int"
+      },
+      "learnt": {
+        "type": "int"
+      }
+    }
+  },
+  "revisionStage": "مراجعة {stage} من {total}",
+  "@revisionStage": {
+    "placeholders": {
+      "stage": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "revisionAdd": "درس للمراجعة",
+  "revisionTopicHint": "اسم الدرس أو الجزء",
+  "reviewedAction": "راجعته",
+  "planRevision": "مراجعة: {topic}",
+  "@planRevision": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "reportTitle": "تقرير الشهر",
+  "previousMonth": "الشهر اللي فات",
+  "nextMonth": "الشهر اللي بعده",
+  "reportHeadline": "اتحسنت في {better} من {total} حاجات عن الشهر اللي فات",
+  "@reportHeadline": {
+    "placeholders": {
+      "better": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reportScore": "متوسط سكورك {score}% (الشهر اللي فات {previous}%)",
+  "@reportScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "previous": {
+        "type": "int"
+      }
+    }
+  },
+  "reportBestDay": "أحسن يوم: {day} بسكور {score}%",
+  "@reportBestDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "reportPrayersOnTime": "الصلاة في وقتها",
+  "reportQuranPages": "صفحات القرآن",
+  "reportStudy": "المذاكرة",
+  "reportWorkouts": "التمارين",
+  "reportHabits": "العادات اللي اتعملت",
+  "reportTasks": "المهام اللي خلصت",
+  "reportSleep": "متوسط النوم (ساعات)",
+  "reportHint": "قارن نفسك بنفسك بس. كل شهر أحسن من اللي قبله.",
+  "beatLastTime": "آخر مرة: {kg} كجم × {reps}، اكسرها!",
+  "@beatLastTime": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "insightNeverMissTwice": "فوّت {count} عادة امبارح. فوّت مرة عادي، بس ماتفوّتش مرتين ورا بعض!",
+  "@insightNeverMissTwice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightReflection": "آخر الأسبوع: اكتب جملة واحدة في ملاحظة النهارده، هتعمل إيه أحسن الأسبوع الجاي؟"
 }

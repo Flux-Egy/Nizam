@@ -42,6 +42,8 @@ String insightText(AppLocalizations l10n, Insight insight) {
     InsightKind.lowWater => l10n.insightLowWater(a[0], a[1]),
     InsightKind.habitsAtRisk => l10n.insightHabitsAtRisk(a[0]),
     InsightKind.steadyWeek => l10n.insightSteadyWeek(a[0], a[1]),
+    InsightKind.neverMissTwice => l10n.insightNeverMissTwice(a[0]),
+    InsightKind.weeklyReflection => l10n.insightReflection,
   };
 }
 

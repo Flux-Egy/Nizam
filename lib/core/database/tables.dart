@@ -243,3 +243,25 @@ class DayLogs extends Table with SyncColumns {
   @override
   Set<Column> get primaryKey => {id};
 }
+
+// ── Version 4: spaced revision ─────────────────────────────────────────────
+
+/// A topic to revise at growing intervals (1, 3, 7, 21, 60 days).
+@DataClassName('RevisionTopicRow')
+@TableIndex(name: 'revision_topics_next', columns: {#nextReview})
+class RevisionTopics extends Table with SyncColumns {
+  TextColumn get subjectId => text().nullable()();
+  TextColumn get title => text()();
+
+  /// `yyyy-MM-dd` the topic was first studied.
+  TextColumn get studiedOn => text()();
+
+  /// How many reviews are done (index into the interval list).
+  IntColumn get stage => integer().withDefault(const Constant(0))();
+
+  /// `yyyy-MM-dd` of the next review; null once fully learnt.
+  TextColumn get nextReview => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}

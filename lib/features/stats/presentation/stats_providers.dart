@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/providers.dart';
 import '../../../core/time/day.dart';
 import '../../gym/presentation/gym_providers.dart';
+import '../../habits/domain/habit.dart';
 import '../../habits/presentation/habit_providers.dart';
 import '../../health/presentation/health_providers.dart';
 import '../../prayer/domain/prayer.dart';
@@ -83,6 +84,14 @@ final insightsProvider = Provider<List<Insight>>((ref) {
       habitsOpenToday: habits
           .where((h) => h.dueToday && h.habit.isGood && !h.loggedToday)
           .length,
+      habitsMissedYesterday: habits.where((h) {
+        if (!h.habit.isGood || h.loggedToday) return false;
+        final yesterday = addDays(today, -1);
+        return h.habit.frequency != HabitFrequency.timesPerWeek &&
+            h.habit.isScheduledOn(yesterday) &&
+            !h.habit.startDay.isAfter(yesterday) &&
+            !h.logs.contains(dayKey(yesterday));
+      }).length,
     ),
   );
 });

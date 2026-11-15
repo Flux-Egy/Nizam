@@ -21,6 +21,8 @@ class ModulesCard extends StatelessWidget {
       (Icons.restaurant_rounded, l10n.nutritionTitle, AppRoutes.nutrition, colors.green),
       (Icons.bedtime_rounded, l10n.sleepMoodTitle, AppRoutes.sleep, colors.purple),
       (Icons.insights_rounded, l10n.statsTitle, AppRoutes.stats, colors.amber),
+      (Icons.emoji_events_rounded, l10n.achievementsTitle, AppRoutes.achievements, colors.gold),
+      (Icons.calendar_month_rounded, l10n.reportTitle, AppRoutes.report, colors.slate),
     ];
     return AppCard(
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),

@@ -7,6 +7,8 @@ import '../../features/adhkar/presentation/adhkar_screen.dart';
 import '../../features/deen/presentation/deen_screen.dart';
 import '../../features/habits/presentation/habit_detail_screen.dart';
 import '../../features/habits/presentation/habits_screen.dart';
+import '../../features/growth/presentation/achievements_screen.dart';
+import '../../features/growth/presentation/monthly_report_screen.dart';
 import '../../features/gym/presentation/gym_screen.dart';
 import '../../features/gym/presentation/workout_editor_screen.dart';
 import '../../features/health/presentation/nutrition_screen.dart';
@@ -38,6 +40,8 @@ abstract final class AppRoutes {
   static const String nutrition = '/home/nutrition';
   static const String sleep = '/home/sleep';
   static const String stats = '/home/stats';
+  static const String achievements = '/home/achievements';
+  static const String report = '/home/report';
   static const String goals = '/settings/goals';
   static const String tasks = '/tasks';
   static const String habits = '/habits';
@@ -98,6 +102,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   _page(rootKey, 'nutrition', (_) => const NutritionScreen()),
                   _page(rootKey, 'sleep', (_) => const SleepMoodScreen()),
                   _page(rootKey, 'stats', (_) => const StatsScreen()),
+                  _page(
+                    rootKey,
+                    'achievements',
+                    (_) => const AchievementsScreen(),
+                  ),
+                  _page(rootKey, 'report', (_) => const MonthlyReportScreen()),
                 ],
               ),
             ],
