@@ -155,6 +155,9 @@ void main() {
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, 'كاليسثنكس');
+    // Scroll down past the templates, as on a small phone.
+    await tester.drag(find.byType(ListView).first, const Offset(0, -400));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('تمرين من المكتبة'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('عقلة'));

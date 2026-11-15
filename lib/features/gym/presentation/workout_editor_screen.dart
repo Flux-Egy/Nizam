@@ -268,7 +268,8 @@ class _WorkoutEditorScreenState extends ConsumerState<WorkoutEditorScreen> {
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        // Room at the end so the last set can scroll clear of the save bar.
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
         children: [
           TextField(
             controller: _name,
