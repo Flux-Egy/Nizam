@@ -17,7 +17,7 @@ import 'appearance_screen.dart';
 import 'settings_controller.dart';
 
 /// Shown in the About row. Keep in step with `version:` in pubspec.yaml.
-const String appVersion = '1.0.0';
+const String appVersion = '2.0.0';
 
 /// Whether the system currently lets the app post notifications.
 final notificationPermissionProvider = FutureProvider<bool>(

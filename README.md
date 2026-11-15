@@ -388,12 +388,15 @@ lib/
 │   ├── backup/                   JSON export / restore
 │   ├── notifications/            Local notifications behind an interface
 │   ├── router/                   Navigation (go_router) + bottom bar
-│   ├── theme/                    Themes, contrast checks, backgrounds
+│   ├── theme/                    14 themes, contrast checks, backgrounds,
+│   │                             page transitions
 │   ├── platform/                 Small bridges to Android (wallpaper colour,
 │   │                             location, compass)
-│   ├── time/                     Date helpers (weeks start on Saturday)
+│   ├── time/                     Date helpers (weeks start on Saturday),
+│   │                             unlimited day / week streaks
 │   ├── utils/                    Id generation
-│   ├── widgets/                  Reusable widgets (cards, progress ring…)
+│   ├── widgets/                  Reusable widgets (glass cards, progress
+│   │                             ring, charts, steppers, rating faces…)
 │   └── providers.dart            App-wide Riverpod providers
 └── features/
     ├── home/
@@ -410,7 +413,18 @@ lib/
     │   ├── data/                 Bundled cities, Drift repository, alerts
     │   └── presentation/         Prayer cards, settings, Qibla compass
     ├── adhkar/                   Bundled adhkar, counter, daily log
-    ├── quran/                    Mushaf page index, reading log, wird goal
+    ├── quran/
+    │   ├── domain/               Mushaf page index, reading log, progress
+    │   ├── data/                 Full-text mushaf loader, page / juz map
+    │   └── presentation/         Wird card and screen, mushaf/ (index, reader)
+    ├── study/                    Subjects, sessions, exams, focus timer
+    ├── planner/                  Smart day planner around the prayers
+    ├── gym/                      Workouts, sets, templates, personal records
+    ├── health/                   Food & water, sleep & mood check-ins
+    ├── stats/                    Statistics, offline insights coach, score
+    │                             history, daily review, widget text
+    ├── growth/                   All-time streaks, badges, weekly challenge,
+    │                             monthly report, spaced revision
     ├── habits/
     │   ├── domain/               Habit, streak statistics, suggestions
     │   ├── data/                 Drift repository, reminder scheduler
@@ -418,17 +432,28 @@ lib/
     └── settings/
         ├── domain/               AppSettings
         ├── data/                 SharedPreferences storage
-        └── presentation/         Settings screen and controller
+        └── presentation/         Settings, appearance (themes, customize,
+                                  Home layout), goals
 
+assets/quran/                     Quran text + English translation (Tanzil)
+assets/fonts/                     Cairo, Tajawal, IBM Plex Sans Arabic,
+                                  Amiri Quran (with their licences)
 test/                             Unit, database and UI tests
-tool/screenshots_test.dart        Regenerates docs/screenshots
-android/                          Android project (manifest, icons, Gradle)
-.github/workflows/build.yml       Automatic analyze + test + APK build
+tool/screenshots_test.dart        Renders every screen in every theme
+android/                          Android project (manifest, icons, Gradle);
+                                  MainActivity.kt answers location, compass
+                                  and wallpaper questions, NizamWidget.kt is
+                                  the home-screen widget
+.github/workflows/build.yml       Analyze + test + APK build, and a parallel
+                                  job that renders all screenshots
 ```
 
-### Ready for sync
+### Fully local, sync-ready
 
-Phase 6 adds cloud sync. The database is already shaped for it: every row
+Nizam has no account and no server: everything stays on the phone (back it
+up from Settings → Backup). Cloud sync was dropped on purpose, but the
+database is still shaped so it could be added later without a migration:
+every row
 has a client-generated id, an `updatedAt` timestamp (for last-write-wins), a
 `deletedAt` tombstone instead of being physically deleted, and an `isDirty`
 flag for changes that have not been uploaded yet.
@@ -452,6 +477,16 @@ If you don't have Flutter installed, push anyway: when the generated code
 fresh files as a **generated-code** artifact. Copy them into `lib/` and
 commit them.
 The translations are also regenerated automatically by `flutter run`.
+
+**Seeing the UI without a phone:** every GitHub build also runs a
+`screenshots` job that renders every screen (in a light and a dark theme)
+and every theme's Home, Tasks and Habits screens with demo data. Download
+the **screenshots** artifact from the run to review them.
+
+**Database versions:** 1 (Phase 1), 2 (prayer, adhkar and Quran logs),
+3 (study, gym, food, sleep and mood), 4 (spaced revision). Each upgrade is a
+step in `AppDatabase.migration`, and backups from older versions restore
+into newer ones.
 
 To add or change UI text, edit `lib/l10n/app_ar.arb` and
 `lib/l10n/app_en.arb` (the same key in both files).
