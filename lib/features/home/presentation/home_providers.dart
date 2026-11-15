@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/providers.dart';
 import '../../habits/presentation/habit_providers.dart';
 import '../../prayer/presentation/prayer_providers.dart';
+import '../../quran/presentation/quran_providers.dart';
+import '../../settings/presentation/settings_controller.dart';
 import '../../tasks/presentation/task_providers.dart';
 import '../data/quotes.dart';
 import '../domain/daily_quote.dart';
@@ -17,6 +19,13 @@ final lifeScoreProvider = Provider<LifeScore>((ref) {
   final prayers = (ref.watch(todayPrayersProvider) ?? const <PrayerSlot>[])
       .where((p) => p.hasStarted)
       .toList();
+  // The Quran counts once a daily goal is set: pages read against it.
+  final quranGoal = ref.watch(
+    settingsProvider.select((s) => s.quranDailyPages),
+  );
+  final quranToday = quranGoal == 0
+      ? 0
+      : ref.watch(quranProgressProvider.select((p) => p.pagesToday));
   final openToday = ref.watch(todayTasksProvider).value ?? const [];
   final doneToday = ref.watch(completedTodayProvider).value ?? const [];
 
@@ -28,6 +37,8 @@ final lifeScoreProvider = Provider<LifeScore>((ref) {
     tasksTotal: doneToday.length + openToday.length,
     prayersDone: prayers.where((p) => p.isPrayed).length,
     prayersTotal: prayers.length,
+    quranDone: quranToday.clamp(0, quranGoal),
+    quranTotal: quranGoal,
   );
 });
 

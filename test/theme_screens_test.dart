@@ -2,6 +2,7 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:nizam/features/deen/presentation/deen_screen.dart';
 import 'package:nizam/core/theme/app_theme.dart';
 import 'package:nizam/core/theme/nizam_theme.dart';
 import 'package:nizam/core/theme/theme_options.dart';
@@ -91,7 +92,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('طريقة الحساب'), findsOneWidget);
         await goBack(tester);
-        await tester.scrollUntilVisible(find.text('آخر 7 أيام'), 200);
+        await scrollPageTo(tester, DeenScreen, find.text('آخر 7 أيام'));
 
         await _openAppearance(tester);
         // Every theme is on offer, each with its own preview.

@@ -39,6 +39,7 @@ Future<TestApp> pumpNizamApp(
   AppDatabase? database,
   int? wallpaperAccent,
   Size screen = lowEndPhone,
+  List<Override> overrides = const [],
 }) async {
   // Lay the app out on a phone-sized screen, drawn at 2 pixels per dp.
   tester.view.physicalSize = screen * 2;
@@ -62,6 +63,7 @@ Future<TestApp> pumpNizamApp(
         notificationGatewayProvider.overrideWithValue(notifications),
         clockProvider.overrideWithValue(() => now),
         wallpaperAccentProvider.overrideWith((ref) => wallpaperAccent),
+        ...overrides,
       ],
       child: const NizamApp(),
     ),
@@ -101,4 +103,22 @@ Future<void> loadAppFonts() async {
     }
     await loader.load();
   }
+}
+
+/// Scrolls the main list of the [page] widget type until [target] shows.
+/// Needed on pages that hold more than one scrollable (a grid inside a
+/// list, for example).
+Future<void> scrollPageTo(
+  WidgetTester tester,
+  Type page,
+  Finder target,
+) async {
+  await tester.scrollUntilVisible(
+    target,
+    200,
+    scrollable: find
+        .descendant(of: find.byType(page), matching: find.byType(Scrollable))
+        .first,
+  );
+  await tester.pumpAndSettle();
 }

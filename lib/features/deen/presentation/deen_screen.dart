@@ -9,7 +9,9 @@ import '../../../l10n/l10n.dart';
 import '../../adhkar/presentation/widgets/adhkar_card.dart';
 import '../../prayer/presentation/widgets/next_prayer_card.dart';
 import '../../prayer/presentation/widgets/prayer_week_card.dart';
+import '../../prayer/presentation/widgets/qibla_tile.dart';
 import '../../prayer/presentation/widgets/today_prayers_card.dart';
+import '../../quran/presentation/widgets/quran_card.dart';
 import '../../settings/presentation/settings_controller.dart';
 
 /// The worship tab: prayers, adhkar, the Quran wird and the Qibla.
@@ -29,8 +31,10 @@ class DeenScreen extends ConsumerWidget {
         TodayPrayersCard(),
       ] else
         const _SetupCard(),
+      const QuranCard(),
       const AdhkarCard(),
       if (hasLocation) const PrayerWeekCard(),
+      const QiblaTile(),
     ];
 
     return Scaffold(

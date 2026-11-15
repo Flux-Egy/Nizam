@@ -9,6 +9,8 @@ import '../../features/habits/presentation/habit_detail_screen.dart';
 import '../../features/habits/presentation/habits_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/prayer/presentation/prayer_settings_screen.dart';
+import '../../features/prayer/presentation/qibla_screen.dart';
+import '../../features/quran/presentation/quran_screen.dart';
 import '../../features/settings/presentation/appearance_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/tasks/presentation/tasks_screen.dart';
@@ -23,6 +25,8 @@ abstract final class AppRoutes {
   static const String habits = '/habits';
   static const String deen = '/deen';
   static const String prayerSettings = '/deen/prayer-settings';
+  static const String quran = '/deen/quran';
+  static const String qibla = '/deen/qibla';
   static String adhkar(AdhkarCategory category) =>
       '/deen/adhkar/${category.name}';
   static const String settings = '/settings';
@@ -89,6 +93,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     parentNavigatorKey: rootKey,
                     builder: (context, state) =>
                         const PageBackground(child: PrayerSettingsScreen()),
+                  ),
+                  GoRoute(
+                    path: 'qibla',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) =>
+                        const PageBackground(child: QiblaScreen()),
+                  ),
+                  GoRoute(
+                    path: 'quran',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) =>
+                        const PageBackground(child: QuranScreen()),
                   ),
                   GoRoute(
                     path: 'adhkar/:category',

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:nizam/features/deen/presentation/deen_screen.dart';
 import 'package:nizam/core/notifications/notification_gateway.dart';
 import 'package:nizam/features/prayer/domain/prayer.dart';
 import 'package:nizam/features/prayer/domain/prayer_times.dart';
@@ -58,7 +59,7 @@ void main() {
     await goBack(tester);
     expect(find.text('الصلاة الجاية'), findsWidgets);
     expect(find.text('صلوات النهارده'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('آخر 7 أيام'), 200);
+    await scrollPageTo(tester, DeenScreen, find.text('آخر 7 أيام'));
 
     await disposeNizamApp(tester, app);
   });
