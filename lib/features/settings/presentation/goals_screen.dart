@@ -100,6 +100,31 @@ class GoalsScreen extends ConsumerWidget {
               format: (v) => none(v, (g) => '$g g'),
               onChanged: (v) => set((s) => s.copyWith(proteinTarget: v)),
             ),
+            NumberStepper(
+              label: l10n.carbs,
+              value: s.carbTarget,
+              step: 10,
+              max: 800,
+              format: (v) => none(v, (g) => '$g g'),
+              onChanged: (v) => set((s) => s.copyWith(carbTarget: v)),
+            ),
+            NumberStepper(
+              label: l10n.fat,
+              value: s.fatTarget,
+              step: 5,
+              max: 300,
+              format: (v) => none(v, (g) => '$g g'),
+              onChanged: (v) => set((s) => s.copyWith(fatTarget: v)),
+            ),
+            NumberStepper(
+              label: l10n.activityTarget,
+              value: s.activityTargetMinutes,
+              step: 10,
+              max: 300,
+              format: (v) => none(v, l10n.minutesShort),
+              onChanged: (v) =>
+                  set((s) => s.copyWith(activityTargetMinutes: v)),
+            ),
           ]),
           group(l10n.focusTitle, [
             NumberStepper(

@@ -25,10 +25,15 @@ dependencies:
   share_plus: ^13.3.1
   file_picker: ^13.3.3
   collection: ^1.19.1
+  # Hashes the diary PIN (already used by other packages).
+  crypto: ^3.0.8
   path_provider: ^2.1.6
   path: ^1.9.1
   flutter_localizations:
     sdk: flutter
+  # Location and compass on iOS (Android does the same in MainActivity.kt).
+  nizam_ios:
+    path: packages/nizam_ios
 
 dev_dependencies:
   flutter_test:
@@ -50,6 +55,8 @@ flutter:
   # by the mushaf. Shipped verbatim, as their licence requires.
   assets:
     - assets/quran/
+    # Exercise photos (free-exercise-db, public domain).
+    - assets/exercises/
 
   fonts:
     # Quran typeface with proper ayah markers (SIL Open Font License).

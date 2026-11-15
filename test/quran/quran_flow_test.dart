@@ -83,4 +83,31 @@ void main() {
 
     await disposeNizamApp(tester, app);
   });
+
+  testWidgets('jump to any juz from the reader index', (tester) async {
+    final mushaf = (await tester.runAsync(() => Mushaf.load(rootBundle)))!;
+    final app = await pumpNizamApp(
+      tester,
+      now: now,
+      settings: const AppSettings(quranReaderMode: 0),
+      mushaf: mushaf,
+    );
+    await tester.tap(find.text('العبادات'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('افتح المصحف'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('افتح المصحف'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('روح لصفحة'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, '30'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, '30'));
+    await tester.pumpAndSettle();
+    // Juz 30 starts on page 582 (An-Naba).
+    expect(find.textContaining('ص 582'), findsOneWidget);
+    expect(find.text('سُورَةُ النبإ'), findsOneWidget);
+    await disposeNizamApp(tester, app);
+  });
 }

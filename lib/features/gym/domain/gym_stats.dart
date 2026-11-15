@@ -23,6 +23,7 @@ class GymStats {
     required this.volumeThisWeek,
     required this.records,
     required this.trainedToday,
+    this.caloriesThisWeek = 0,
   });
 
   final int workoutsThisWeek;
@@ -31,41 +32,55 @@ class GymStats {
   /// Best set (by estimated one-rep max) per exercise, strongest first.
   final List<PersonalRecord> records;
   final bool trainedToday;
+  final int caloriesThisWeek;
 
   static GymStats from(List<Workout> workouts, DateTime today) {
     final weekStart = startOfWeek(today);
     var count = 0;
     var volume = 0.0;
     var trainedToday = false;
+    var calories = 0;
     final best = <String, (WorkoutSet, DateTime)>{};
+    // Weighted sets compete on estimated one-rep max; bodyweight sets
+    // (push-ups, pull-ups) on reps, kept apart so they don't mix.
+    double score(WorkoutSet s) =>
+        s.weightKg > 0 ? s.estimatedMax : s.reps.toDouble();
+    String key(WorkoutSet s) =>
+        s.weightKg > 0 ? s.exercise : '${s.exercise}\u0000bw';
     for (final w in workouts) {
       if (!w.day.isBefore(weekStart) && !w.day.isAfter(today)) {
         count++;
         volume += w.volume;
+        calories += w.calories;
       }
       if (isSameDay(w.day, today)) trainedToday = true;
       for (final set in w.sets) {
-        final current = best[set.exercise];
-        if (set.estimatedMax > 0 &&
-            (current == null || set.estimatedMax > current.$1.estimatedMax)) {
-          best[set.exercise] = (set, w.day);
+        if (set.reps <= 0) continue;
+        final k = key(set);
+        final current = best[k];
+        if (current == null || score(set) > score(current.$1)) {
+          best[k] = (set, w.day);
         }
       }
     }
     final records = [
-      for (final MapEntry(key: exercise, value: (set, day)) in best.entries)
+      for (final (set, day) in best.values)
         PersonalRecord(
-          exercise: exercise,
+          exercise: set.exercise,
           weightKg: set.weightKg,
           reps: set.reps,
           day: day,
         ),
-    ]..sort((a, b) => b.weightKg.compareTo(a.weightKg));
+    ]..sort((a, b) {
+        final byWeight = b.weightKg.compareTo(a.weightKg);
+        return byWeight != 0 ? byWeight : b.reps.compareTo(a.reps);
+      });
     return GymStats(
       workoutsThisWeek: count,
       volumeThisWeek: volume,
       records: records,
       trainedToday: trainedToday,
+      caloriesThisWeek: calories,
     );
   }
 }

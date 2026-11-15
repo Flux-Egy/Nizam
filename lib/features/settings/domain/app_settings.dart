@@ -39,6 +39,13 @@ class AppSettings {
     this.cornerRadius = 22,
     this.textScalePercent = 100,
     this.reduceMotion = false,
+    this.heightCm = 0,
+    this.birthYear = 0,
+    this.sexIndex = 0,
+    this.weightGoalIndex = 0,
+    this.carbTarget = 0,
+    this.fatTarget = 0,
+    this.activityTargetMinutes = 0,
     this.hiddenHomeCards = const {},
   });
 
@@ -127,6 +134,27 @@ class AppSettings {
   /// Shorter, simpler animations.
   final bool reduceMotion;
 
+  /// Height in centimetres; 0 = not set.
+  final int heightCm;
+
+  /// Year of birth, for the metabolic rate; 0 = not set.
+  final int birthYear;
+
+  /// 0 not set, 1 male, 2 female (see `Sex`).
+  final int sexIndex;
+
+  /// 0 maintain, 1 lose, 2 gain (see `WeightGoal`).
+  final int weightGoalIndex;
+
+  /// Daily carbohydrate target in grams; 0 = none.
+  final int carbTarget;
+
+  /// Daily fat target in grams; 0 = none.
+  final int fatTarget;
+
+  /// Daily minutes of activity (workouts and activities); 0 = none.
+  final int activityTargetMinutes;
+
   /// Home cards the user switched off (see `HomeCard`).
   final Set<String> hiddenHomeCards;
 
@@ -163,6 +191,13 @@ class AppSettings {
     int? cornerRadius,
     int? textScalePercent,
     bool? reduceMotion,
+    int? heightCm,
+    int? birthYear,
+    int? sexIndex,
+    int? weightGoalIndex,
+    int? carbTarget,
+    int? fatTarget,
+    int? activityTargetMinutes,
     Set<String>? hiddenHomeCards,
   }) => AppSettings(
     themeStyle: themeStyle ?? this.themeStyle,
@@ -197,6 +232,13 @@ class AppSettings {
     cornerRadius: cornerRadius ?? this.cornerRadius,
     textScalePercent: textScalePercent ?? this.textScalePercent,
     reduceMotion: reduceMotion ?? this.reduceMotion,
+    heightCm: heightCm ?? this.heightCm,
+    birthYear: birthYear ?? this.birthYear,
+    sexIndex: sexIndex ?? this.sexIndex,
+    weightGoalIndex: weightGoalIndex ?? this.weightGoalIndex,
+    carbTarget: carbTarget ?? this.carbTarget,
+    fatTarget: fatTarget ?? this.fatTarget,
+    activityTargetMinutes: activityTargetMinutes ?? this.activityTargetMinutes,
     hiddenHomeCards: hiddenHomeCards ?? this.hiddenHomeCards,
   );
 
@@ -231,6 +273,13 @@ class AppSettings {
     'cornerRadius': cornerRadius,
     'textScalePercent': textScalePercent,
     'reduceMotion': reduceMotion,
+    'heightCm': heightCm,
+    'birthYear': birthYear,
+    'sexIndex': sexIndex,
+    'weightGoalIndex': weightGoalIndex,
+    'carbTarget': carbTarget,
+    'fatTarget': fatTarget,
+    'activityTargetMinutes': activityTargetMinutes,
     'hiddenHomeCards': hiddenHomeCards.toList(),
   };
 
@@ -303,6 +352,13 @@ class AppSettings {
       cornerRadius: number('cornerRadius', defaults.cornerRadius),
       textScalePercent: number('textScalePercent', defaults.textScalePercent),
       reduceMotion: flag('reduceMotion', defaults.reduceMotion),
+      heightCm: number('heightCm', defaults.heightCm),
+      birthYear: number('birthYear', defaults.birthYear),
+      sexIndex: number('sexIndex', defaults.sexIndex),
+      weightGoalIndex: number('weightGoalIndex', defaults.weightGoalIndex),
+      carbTarget: number('carbTarget', defaults.carbTarget),
+      fatTarget: number('fatTarget', defaults.fatTarget),
+      activityTargetMinutes: number('activityTargetMinutes', defaults.activityTargetMinutes),
       hiddenHomeCards: switch (json['hiddenHomeCards']) {
         final List<Object?> list => {...list.whereType<String>()},
         _ => defaults.hiddenHomeCards,

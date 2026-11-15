@@ -3,6 +3,7 @@ import 'package:drift_flutter/drift_flutter.dart';
 
 import '../../features/adhkar/domain/dhikr.dart';
 import '../../features/habits/domain/habit.dart';
+import '../../features/health/domain/activity.dart';
 import '../../features/health/domain/health.dart';
 import '../../features/prayer/domain/prayer.dart';
 import '../../features/tasks/domain/task.dart';
@@ -33,6 +34,9 @@ part 'app_database.g.dart';
     Meals,
     DayLogs,
     RevisionTopics,
+    Activities,
+    WeightLogs,
+    DiaryEntries,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -44,7 +48,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump this and add a step to [migration] whenever the tables change.
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -77,6 +81,26 @@ class AppDatabase extends _$AppDatabase {
       if (from < 4) {
         await m.createTable(revisionTopics);
         await m.createIndex(revisionTopicsNext);
+      }
+      // Version 5: detailed sets, effort and calories, carbs and fat,
+      // activities and weigh-ins.
+      if (from < 5) {
+        // Tables created by the version 3 step above already have the new
+        // columns; only older version 3 / 4 tables need them added.
+        if (from >= 3) {
+          await m.addColumn(workoutSets, workoutSets.durationSeconds);
+          await m.addColumn(workoutSets, workoutSets.distanceKm);
+          await m.addColumn(workoutSets, workoutSets.exerciseId);
+          await m.addColumn(workouts, workouts.effort);
+          await m.addColumn(workouts, workouts.calories);
+          await m.addColumn(meals, meals.carbsGrams);
+          await m.addColumn(meals, meals.fatGrams);
+        }
+        await m.createTable(activities);
+        await m.createIndex(activitiesDay);
+        await m.createTable(weightLogs);
+        await m.createTable(diaryEntries);
+        await m.createIndex(diaryEntriesDay);
       }
     },
     beforeOpen: (details) async {

@@ -13,6 +13,8 @@ class Meal {
     required this.createdAt,
     this.calories = 0,
     this.proteinGrams = 0,
+    this.carbsGrams = 0,
+    this.fatGrams = 0,
   });
 
   final String id;
@@ -21,6 +23,8 @@ class Meal {
   final MealType type;
   final int calories;
   final int proteinGrams;
+  final int carbsGrams;
+  final int fatGrams;
   final DateTime createdAt;
 }
 

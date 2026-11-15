@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/time/day.dart';
+import '../domain/activity.dart';
 import '../domain/health.dart';
 
 /// The daily check-in (water, sleep, mood) and meals.
@@ -78,6 +79,8 @@ class HealthRepository {
             type: r.mealType,
             calories: r.calories,
             proteinGrams: r.proteinGrams,
+            carbsGrams: r.carbsGrams,
+            fatGrams: r.fatGrams,
             createdAt: r.createdAt.toLocal(),
           ),
       ],
@@ -98,6 +101,8 @@ class HealthRepository {
             mealType: meal.type,
             calories: Value(meal.calories),
             proteinGrams: Value(meal.proteinGrams),
+            carbsGrams: Value(meal.carbsGrams),
+            fatGrams: Value(meal.fatGrams),
           ),
         );
   }
@@ -111,5 +116,94 @@ class HealthRepository {
         isDirty: const Value(true),
       ),
     );
+  }
+
+  // ── Activities ─────────────────────────────────────────────────────────
+
+  Stream<List<Activity>> watchActivities({required DateTime since}) {
+    final from = dayKey(since);
+    final query = _db.select(_db.activities)
+      ..where((a) => a.deletedAt.isNull() & a.day.isBiggerOrEqualValue(from))
+      ..orderBy([(a) => OrderingTerm.desc(a.createdAt)]);
+    return query.watch().map(
+      (rows) => [
+        for (final r in rows)
+          Activity(
+            id: r.id,
+            day: parseDayKey(r.day),
+            type: r.type,
+            minutes: r.minutes,
+            distanceKm: r.distanceKm,
+            calories: r.calories,
+            createdAt: r.createdAt.toLocal(),
+          ),
+      ],
+    );
+  }
+
+  Future<void> addActivity(Activity activity) async {
+    await _db
+        .into(_db.activities)
+        .insert(
+          ActivitiesCompanion.insert(
+            id: activity.id,
+            createdAt: activity.createdAt.toUtc(),
+            updatedAt: _now(),
+            day: dayKey(activity.day),
+            type: activity.type,
+            minutes: activity.minutes,
+            distanceKm: Value(activity.distanceKm),
+            calories: Value(activity.calories),
+          ),
+        );
+  }
+
+  Future<void> deleteActivity(String id) {
+    final now = _now();
+    return (_db.update(_db.activities)..where((a) => a.id.equals(id))).write(
+      ActivitiesCompanion(
+        deletedAt: Value(now),
+        updatedAt: Value(now),
+        isDirty: const Value(true),
+      ),
+    );
+  }
+
+  // ── Weight ─────────────────────────────────────────────────────────────
+
+  /// Every weigh-in, oldest first.
+  Stream<List<WeightEntry>> watchWeights() {
+    final query = _db.select(_db.weightLogs)
+      ..where((w) => w.deletedAt.isNull())
+      ..orderBy([(w) => OrderingTerm.asc(w.day)]);
+    return query.watch().map(
+      (rows) => [
+        for (final r in rows)
+          WeightEntry(day: parseDayKey(r.day), weightKg: r.weightKg),
+      ],
+    );
+  }
+
+  /// Records [kg] for [day], replacing an earlier weigh-in that day.
+  Future<void> logWeight(DateTime day, double kg) async {
+    final now = _now();
+    final key = dayKey(day);
+    final row = WeightLogsCompanion(
+      id: Value(key),
+      day: Value(key),
+      weightKg: Value(kg),
+      createdAt: Value(now),
+      updatedAt: Value(now),
+      deletedAt: const Value(null),
+      isDirty: const Value(true),
+    );
+    await _db
+        .into(_db.weightLogs)
+        .insert(
+          row,
+          onConflict: DoUpdate(
+            (_) => row.copyWith(createdAt: const Value.absent()),
+          ),
+        );
   }
 }

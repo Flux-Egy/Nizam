@@ -1,0 +1,18 @@
+name: nizam_ios
+description: "Nizam's iOS bridges: one-off location and the compass heading, on the same channels the Android side answers in MainActivity.kt."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.29.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      ios:
+        pluginClass: NizamIosPlugin

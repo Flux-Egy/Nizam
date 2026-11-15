@@ -41,6 +41,13 @@ final lifeScoreProvider = Provider<LifeScore>((ref) {
   final waterToday = waterGoal == 0
       ? 0
       : ref.watch(todayLogProvider.select((l) => l.waterGlasses));
+  // Active minutes (workouts and activities) once a target is set.
+  final moveGoal = ref.watch(
+    settingsProvider.select((s) => s.activityTargetMinutes),
+  );
+  final moveToday = moveGoal == 0
+      ? 0
+      : ref.watch(energyTodayProvider.select((e) => e.activeMinutes));
   final openToday = ref.watch(todayTasksProvider).value ?? const [];
   final doneToday = ref.watch(completedTodayProvider).value ?? const [];
 
@@ -58,6 +65,8 @@ final lifeScoreProvider = Provider<LifeScore>((ref) {
     studyTotal: studyGoal,
     waterDone: waterToday.clamp(0, waterGoal),
     waterTotal: waterGoal,
+    moveDone: moveToday.clamp(0, moveGoal),
+    moveTotal: moveGoal,
   );
 });
 

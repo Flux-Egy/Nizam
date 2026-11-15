@@ -119,4 +119,84 @@ void main() {
     expect(review.minutesOfDay, 21 * 60 + 30);
     await disposeNizamApp(tester, app);
   });
+
+  testWidgets('browse the exercise library and jump with its index', (
+    tester,
+  ) async {
+    final app = await pumpNizamApp(tester, now: now);
+    await openModule(tester, 'الجيم');
+    await tester.tap(find.byTooltip('مكتبة التمارين'));
+    await tester.pumpAndSettle();
+
+    // Filter to the back, open pull-ups.
+    await tester.tap(find.widgetWithText(ChoiceChip, 'ضهر'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('عقلة'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('اسحب لحد ما دقنك'), findsOneWidget);
+    expect(find.text('1 من 10'), findsOneWidget);
+
+    // The thumbnail strip jumps straight to another exercise.
+    final strip = find.byKey(const ValueKey('exercise-index'));
+    await tester.tap(
+      find.descendant(of: strip, matching: find.byType(GestureDetector)).at(2),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('3 من 10'), findsOneWidget);
+
+    await disposeNizamApp(tester, app);
+  });
+
+  testWidgets('a calisthenics workout from the library burns calories', (
+    tester,
+  ) async {
+    final app = await pumpNizamApp(tester, now: now);
+    await openModule(tester, 'الجيم');
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'كاليسثنكس');
+    // Press "from the library" (its layout is checked by the screenshots).
+    tester
+        .widget<ButtonStyleButton>(
+          find.ancestor(
+            of: find.text('تمرين من المكتبة'),
+            matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
+          ),
+        )
+        .onPressed!();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('عقلة'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ضيفه للتمرين'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('اتحرقت'), findsOneWidget);
+    await tester.tap(find.text('حفظ'));
+    await tester.pumpAndSettle();
+
+    final sets = await app.db.select(app.db.workoutSets).get();
+    expect(sets, hasLength(3));
+    expect(sets.every((s) => s.exerciseId == 'Pullups'), isTrue);
+    final workout = (await app.db.select(app.db.workouts).get()).single;
+    expect(workout.calories, greaterThan(0));
+    await disposeNizamApp(tester, app);
+  });
+
+  testWidgets('log a run on the activity screen', (tester) async {
+    final app = await pumpNizamApp(tester, now: now);
+    await openModule(tester, 'النشاط والجسم');
+    await tester.tap(find.text('سجّل نشاط'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'جري'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('حفظ'));
+    await tester.tap(find.text('حفظ'));
+    await tester.pumpAndSettle();
+
+    final activity = (await app.db.select(app.db.activities).get()).single;
+    // 30 minutes of running at the default 70 kg.
+    expect(activity.calories, 343);
+    expect(find.text('343 سعرة اتحرقت'), findsWidgets);
+    await disposeNizamApp(tester, app);
+  });
 }

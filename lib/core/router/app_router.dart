@@ -9,8 +9,11 @@ import '../../features/habits/presentation/habit_detail_screen.dart';
 import '../../features/habits/presentation/habits_screen.dart';
 import '../../features/growth/presentation/achievements_screen.dart';
 import '../../features/growth/presentation/monthly_report_screen.dart';
+import '../../features/gym/presentation/exercise_library_screen.dart';
 import '../../features/gym/presentation/gym_screen.dart';
 import '../../features/gym/presentation/workout_editor_screen.dart';
+import '../../features/diary/presentation/diary_screen.dart';
+import '../../features/health/presentation/body_screen.dart';
 import '../../features/health/presentation/nutrition_screen.dart';
 import '../../features/health/presentation/sleep_mood_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
@@ -39,6 +42,9 @@ abstract final class AppRoutes {
   static const String focus = '/home/study/focus';
   static const String gym = '/home/gym';
   static String workout(String id) => '/home/gym/$id';
+  static const String exerciseLibrary = '/home/gym/library';
+  static const String body = '/home/body';
+  static const String diary = '/home/diary';
   static const String nutrition = '/home/nutrition';
   static const String sleep = '/home/sleep';
   static const String stats = '/home/stats';
@@ -94,6 +100,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     builder: (context, state) =>
                         const PageBackground(child: GymScreen()),
                     routes: [
+                      // Before ':id', so "library" is not read as an id.
+                      _page(
+                        rootKey,
+                        'library',
+                        (_) => const ExerciseLibraryScreen(),
+                      ),
                       _page(
                         rootKey,
                         ':id',
@@ -105,6 +117,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   ),
                   _page(rootKey, 'nutrition', (_) => const NutritionScreen()),
                   _page(rootKey, 'sleep', (_) => const SleepMoodScreen()),
+                  _page(rootKey, 'body', (_) => const BodyScreen()),
+                  _page(rootKey, 'diary', (_) => const DiaryScreen()),
                   _page(rootKey, 'stats', (_) => const StatsScreen()),
                   _page(
                     rootKey,

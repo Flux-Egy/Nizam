@@ -3354,6 +3354,678 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'آية / حديث اليوم'**
   String get homeCardQuote;
+
+  /// No description provided for @exerciseLibrary.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتبة التمارين'**
+  String get exerciseLibrary;
+
+  /// No description provided for @exerciseLibraryHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'صور كل تمرين، العضلات اللي بيشغّلها، وإزاي تعمله صح'**
+  String get exerciseLibraryHint;
+
+  /// No description provided for @pickExercise.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار تمرين'**
+  String get pickExercise;
+
+  /// No description provided for @searchExercise.
+  ///
+  /// In ar, this message translates to:
+  /// **'دوّر على تمرين…'**
+  String get searchExercise;
+
+  /// No description provided for @allExercises.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get allExercises;
+
+  /// No description provided for @groupChest.
+  ///
+  /// In ar, this message translates to:
+  /// **'صدر'**
+  String get groupChest;
+
+  /// No description provided for @groupBack.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضهر'**
+  String get groupBack;
+
+  /// No description provided for @groupShoulders.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكتاف'**
+  String get groupShoulders;
+
+  /// No description provided for @groupArms.
+  ///
+  /// In ar, this message translates to:
+  /// **'دراع'**
+  String get groupArms;
+
+  /// No description provided for @groupLegs.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجل'**
+  String get groupLegs;
+
+  /// No description provided for @groupCore.
+  ///
+  /// In ar, this message translates to:
+  /// **'بطن'**
+  String get groupCore;
+
+  /// No description provided for @groupCardio.
+  ///
+  /// In ar, this message translates to:
+  /// **'كارديو'**
+  String get groupCardio;
+
+  /// No description provided for @kindWeights.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوزان'**
+  String get kindWeights;
+
+  /// No description provided for @kindBodyweight.
+  ///
+  /// In ar, this message translates to:
+  /// **'وزن الجسم'**
+  String get kindBodyweight;
+
+  /// No description provided for @kindTimed.
+  ///
+  /// In ar, this message translates to:
+  /// **'بالوقت'**
+  String get kindTimed;
+
+  /// No description provided for @kindCardio.
+  ///
+  /// In ar, this message translates to:
+  /// **'كارديو'**
+  String get kindCardio;
+
+  /// No description provided for @metLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'MET {value}'**
+  String metLabel(String value);
+
+  /// No description provided for @yourHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجلك في التمرين ده'**
+  String get yourHistory;
+
+  /// No description provided for @noExerciseHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه ماعملتش التمرين ده. ضيفه لتمرينك الجاي!'**
+  String get noExerciseHistory;
+
+  /// No description provided for @howToDoIt.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطوات بالتفصيل (بالإنجليزي)'**
+  String get howToDoIt;
+
+  /// No description provided for @addToWorkout.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيفه للتمرين'**
+  String get addToWorkout;
+
+  /// No description provided for @addExercise.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمرين من المكتبة'**
+  String get addExercise;
+
+  /// No description provided for @repsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} عدة'**
+  String repsCount(int count);
+
+  /// No description provided for @cardioSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'{km} كم · {minutes} د'**
+  String cardioSummary(String km, int minutes);
+
+  /// No description provided for @lastTimeBeat.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر مرة: {value}، اكسرها!'**
+  String lastTimeBeat(String value);
+
+  /// No description provided for @extraWeightKg.
+  ///
+  /// In ar, this message translates to:
+  /// **'وزن زيادة (كجم)'**
+  String get extraWeightKg;
+
+  /// No description provided for @holdSeconds.
+  ///
+  /// In ar, this message translates to:
+  /// **'الثبات (ثانية)'**
+  String get holdSeconds;
+
+  /// No description provided for @distanceKm.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسافة (كم)'**
+  String get distanceKm;
+
+  /// No description provided for @effortHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'التمرين كان صعب قد إيه؟'**
+  String get effortHint;
+
+  /// No description provided for @effortValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'المجهود: {value} من 10'**
+  String effortValue(int value);
+
+  /// No description provided for @kcalBurned.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} سعرة اتحرقت'**
+  String kcalBurned(int count);
+
+  /// No description provided for @kcalBurnedEstimate.
+  ///
+  /// In ar, this message translates to:
+  /// **'هتحرق حوالي {count} سعرة'**
+  String kcalBurnedEstimate(int count);
+
+  /// No description provided for @kcalEaten.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعرة أكلتها'**
+  String get kcalEaten;
+
+  /// No description provided for @kcalEatenValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكلت {count} سعرة'**
+  String kcalEatenValue(int count);
+
+  /// No description provided for @kcalLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعرة فاضلة'**
+  String get kcalLeft;
+
+  /// No description provided for @kcalOver.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعرة زيادة'**
+  String get kcalOver;
+
+  /// No description provided for @kcalTarget.
+  ///
+  /// In ar, this message translates to:
+  /// **'هدف النهارده {count} سعرة'**
+  String kcalTarget(int count);
+
+  /// No description provided for @kcalRemainingToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاضلك {count} سعرة النهارده'**
+  String kcalRemainingToday(int count);
+
+  /// No description provided for @kcalOverToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدّيت هدفك بـ {count} سعرة'**
+  String kcalOverToday(int count);
+
+  /// No description provided for @activeMinutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} دقيقة حركة'**
+  String activeMinutes(int count);
+
+  /// No description provided for @bodyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'النشاط والجسم'**
+  String get bodyTitle;
+
+  /// No description provided for @energyToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'طاقة النهارده'**
+  String get energyToday;
+
+  /// No description provided for @energyNeedsProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'املأ بياناتك تحت (الطول والسن) أو حدد هدف سعرات، وهنحسبلك هدف يومي.'**
+  String get energyNeedsProfile;
+
+  /// No description provided for @todayActivities.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشاط النهارده'**
+  String get todayActivities;
+
+  /// No description provided for @activitiesEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل مشي أو جري أو كورة… كل حركة بتفرق.'**
+  String get activitiesEmpty;
+
+  /// No description provided for @logActivity.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل نشاط'**
+  String get logActivity;
+
+  /// No description provided for @kmValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{km} كم'**
+  String kmValue(String km);
+
+  /// No description provided for @actWalking.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشي'**
+  String get actWalking;
+
+  /// No description provided for @actBriskWalking.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشي سريع'**
+  String get actBriskWalking;
+
+  /// No description provided for @actRunning.
+  ///
+  /// In ar, this message translates to:
+  /// **'جري'**
+  String get actRunning;
+
+  /// No description provided for @actCycling.
+  ///
+  /// In ar, this message translates to:
+  /// **'عجلة'**
+  String get actCycling;
+
+  /// No description provided for @actSwimming.
+  ///
+  /// In ar, this message translates to:
+  /// **'سباحة'**
+  String get actSwimming;
+
+  /// No description provided for @actFootball.
+  ///
+  /// In ar, this message translates to:
+  /// **'كورة قدم'**
+  String get actFootball;
+
+  /// No description provided for @actBasketball.
+  ///
+  /// In ar, this message translates to:
+  /// **'باسكت'**
+  String get actBasketball;
+
+  /// No description provided for @actJumpRope.
+  ///
+  /// In ar, this message translates to:
+  /// **'نط حبل'**
+  String get actJumpRope;
+
+  /// No description provided for @actHiking.
+  ///
+  /// In ar, this message translates to:
+  /// **'هايكنج'**
+  String get actHiking;
+
+  /// No description provided for @actYoga.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوجا / إطالة'**
+  String get actYoga;
+
+  /// No description provided for @actStairs.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلالم'**
+  String get actStairs;
+
+  /// No description provided for @actHousework.
+  ///
+  /// In ar, this message translates to:
+  /// **'شغل بيت'**
+  String get actHousework;
+
+  /// No description provided for @actOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشاط تاني'**
+  String get actOther;
+
+  /// No description provided for @weightTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوزن'**
+  String get weightTitle;
+
+  /// No description provided for @logWeight.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل وزنك'**
+  String get logWeight;
+
+  /// No description provided for @weightEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل وزنك عشان حساب السعرات يبقى دقيق.'**
+  String get weightEmpty;
+
+  /// No description provided for @weightNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'وزنك {kg} كجم (اتغير {change} من أول تسجيل)'**
+  String weightNow(String kg, String change);
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بياناتك'**
+  String get profileTitle;
+
+  /// No description provided for @profileHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنستخدمها بس عشان نحسب حرق جسمك ونقترح هدف سعرات. كلها على موبايلك.'**
+  String get profileHint;
+
+  /// No description provided for @bmrValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'جسمك بيحرق حوالي {count} سعرة في اليوم وهو مرتاح'**
+  String bmrValue(int count);
+
+  /// No description provided for @heightCm.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطول (سم)'**
+  String get heightCm;
+
+  /// No description provided for @birthYear.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنة الميلاد'**
+  String get birthYear;
+
+  /// No description provided for @male.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذكر'**
+  String get male;
+
+  /// No description provided for @female.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنثى'**
+  String get female;
+
+  /// No description provided for @goalLose.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخس'**
+  String get goalLose;
+
+  /// No description provided for @goalMaintain.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحافظ'**
+  String get goalMaintain;
+
+  /// No description provided for @goalGain.
+  ///
+  /// In ar, this message translates to:
+  /// **'أزوّد'**
+  String get goalGain;
+
+  /// No description provided for @estimatesNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعرات تقديرية، كويسة عشان تتابع اتجاهك مش أرقام مظبوطة.'**
+  String get estimatesNote;
+
+  /// No description provided for @scoreMove.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحركة'**
+  String get scoreMove;
+
+  /// No description provided for @activityTarget.
+  ///
+  /// In ar, this message translates to:
+  /// **'حركة يومية'**
+  String get activityTarget;
+
+  /// No description provided for @carbs.
+  ///
+  /// In ar, this message translates to:
+  /// **'كارب'**
+  String get carbs;
+
+  /// No description provided for @fat.
+  ///
+  /// In ar, this message translates to:
+  /// **'دهون'**
+  String get fat;
+
+  /// No description provided for @protein.
+  ///
+  /// In ar, this message translates to:
+  /// **'بروتين'**
+  String get protein;
+
+  /// No description provided for @carbsGrams.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكارب (جم)'**
+  String get carbsGrams;
+
+  /// No description provided for @fatGrams.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدهون (جم)'**
+  String get fatGrams;
+
+  /// No description provided for @macrosShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'ب {protein} · ك {carbs} · د {fat} جم'**
+  String macrosShort(int protein, int carbs, int fat);
+
+  /// No description provided for @quickAddFood.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكلات جاهزة'**
+  String get quickAddFood;
+
+  /// No description provided for @searchFood.
+  ///
+  /// In ar, this message translates to:
+  /// **'دوّر على أكلة…'**
+  String get searchFood;
+
+  /// No description provided for @servings.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية (حصص)'**
+  String get servings;
+
+  /// No description provided for @foodAdded.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتضاف: {name}'**
+  String foodAdded(String name);
+
+  /// No description provided for @foodEstimatesNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيم تقريبية لحصة عادية. عدّل الكمية حسب طبقك.'**
+  String get foodEstimatesNote;
+
+  /// No description provided for @goToPage.
+  ///
+  /// In ar, this message translates to:
+  /// **'روح لصفحة'**
+  String get goToPage;
+
+  /// No description provided for @goToPageN.
+  ///
+  /// In ar, this message translates to:
+  /// **'روح لصفحة {page}'**
+  String goToPageN(int page);
+
+  /// No description provided for @diaryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوميات'**
+  String get diaryTitle;
+
+  /// No description provided for @diaryWrite.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب'**
+  String get diaryWrite;
+
+  /// No description provided for @diaryEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مساحتك الخاصة'**
+  String get diaryEmptyTitle;
+
+  /// No description provided for @diaryEmptyMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب يومك، أفكارك، حاجة اتعلمتها أو حاجة شاكر عليها. كله بيفضل على موبايلك.'**
+  String get diaryEmptyMessage;
+
+  /// No description provided for @diarySearch.
+  ///
+  /// In ar, this message translates to:
+  /// **'دوّر في يومياتك…'**
+  String get diarySearch;
+
+  /// No description provided for @diaryTitleHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان (اختياري)'**
+  String get diaryTitleHint;
+
+  /// No description provided for @diaryBodyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'النهارده كان…'**
+  String get diaryBodyHint;
+
+  /// No description provided for @diaryLocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوميات مقفولة'**
+  String get diaryLocked;
+
+  /// No description provided for @diaryNewPin.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار رقم سري (4 أرقام)'**
+  String get diaryNewPin;
+
+  /// No description provided for @diaryConfirmPin.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتبه تاني للتأكيد'**
+  String get diaryConfirmPin;
+
+  /// No description provided for @diaryPinHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش هنقدر نرجّعه لو نسيته، فاختار حاجة تفتكرها.'**
+  String get diaryPinHint;
+
+  /// No description provided for @diaryPinSet.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوميات اتقفلت بالرقم السري'**
+  String get diaryPinSet;
+
+  /// No description provided for @diarySetPin.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقفل برقم سري'**
+  String get diarySetPin;
+
+  /// No description provided for @diaryChangePin.
+  ///
+  /// In ar, this message translates to:
+  /// **'غيّر الرقم السري'**
+  String get diaryChangePin;
+
+  /// No description provided for @diaryRemovePin.
+  ///
+  /// In ar, this message translates to:
+  /// **'شيل القفل'**
+  String get diaryRemovePin;
+
+  /// No description provided for @diaryLockNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقفل دلوقتي'**
+  String get diaryLockNow;
+
+  /// No description provided for @diaryLockSuggestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقفل يومياتك برقم سري عشان محدش يقراها غيرك.'**
+  String get diaryLockSuggestion;
+
+  /// No description provided for @diaryShareAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'شارك كل اليوميات'**
+  String get diaryShareAll;
+
+  /// No description provided for @diaryShare.
+  ///
+  /// In ar, this message translates to:
+  /// **'شارك'**
+  String get diaryShare;
+
+  /// No description provided for @diaryPin.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثبّت فوق'**
+  String get diaryPin;
+
+  /// No description provided for @wordCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} كلمة'**
+  String wordCount(int count);
+
+  /// No description provided for @indexOfTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'{index} من {total}'**
+  String indexOfTotal(int index, int total);
 }
 
 class _AppLocalizationsDelegate

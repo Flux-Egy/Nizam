@@ -51,6 +51,28 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
     super.dispose();
   }
 
+  /// The in-reader index: jump to any page, juz or surah.
+  Future<void> _openIndex() async {
+    final page = await showModalBottomSheet<int>(
+      context: context,
+      useSafeArea: true,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      builder: (_) => _GoToPageSheet(current: _page),
+    );
+    if (page == null || !mounted) return;
+    final distance = (page - _page).abs();
+    if (distance <= 2 && !MediaQuery.disableAnimationsOf(context)) {
+      await _controller.animateToPage(
+        page - 1,
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeOutCubic,
+      );
+    } else {
+      _controller.jumpToPage(page - 1);
+    }
+  }
+
   Future<void> _logReading() async {
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
@@ -88,6 +110,11 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
         ),
         actions: [
           IconButton(
+            tooltip: l10n.goToPage,
+            icon: const Icon(Icons.manage_search_rounded),
+            onPressed: _openIndex,
+          ),
+          IconButton(
             tooltip: l10n.mushafMode,
             icon: Icon(switch (mode) {
               MushafMode.arabic => Icons.translate_rounded,
@@ -118,9 +145,13 @@ class _MushafReaderScreenState extends ConsumerState<MushafReaderScreen> {
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
           child: Row(
             children: [
-              Text(
-                arabicDigits(_page),
-                style: const TextStyle(fontFamily: quranFont, fontSize: 20),
+              // Tapping the page number opens the index too.
+              TextButton(
+                onPressed: _openIndex,
+                child: Text(
+                  arabicDigits(_page),
+                  style: const TextStyle(fontFamily: quranFont, fontSize: 20),
+                ),
               ),
               const Spacer(),
               FilledButton.tonalIcon(
@@ -458,6 +489,126 @@ class _FontSizeSheet extends ConsumerWidget {
             textDirection: TextDirection.rtl,
             style: TextStyle(fontFamily: quranFont, fontSize: size.toDouble()),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Go to a page: a slider over all 604 pages (showing where you will land),
+/// the 30 ajza', and every surah.
+class _GoToPageSheet extends StatefulWidget {
+  const _GoToPageSheet({required this.current});
+
+  final int current;
+
+  @override
+  State<_GoToPageSheet> createState() => _GoToPageSheetState();
+}
+
+class _GoToPageSheetState extends State<_GoToPageSheet> {
+  late int _page = widget.current;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final language = context.languageCode;
+    final first = Mushaf.ayahsOnPage(_page).first;
+
+    return DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: 0.8,
+      maxChildSize: 0.95,
+      builder: (context, controller) => ListView(
+        controller: controller,
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        children: [
+          Text(
+            l10n.goToPage,
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Center(
+            child: Text(
+              l10n.mushafPageOf(surahName(first.surah, language), _page),
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          Center(child: Text(l10n.juzNumber(juzOfPage(_page)))),
+          Row(
+            children: [
+              IconButton(
+                tooltip: l10n.decrease,
+                onPressed: _page > 1 ? () => setState(() => _page--) : null,
+                icon: const Icon(Icons.remove_rounded),
+              ),
+              Expanded(
+                child: Slider(
+                  value: _page.toDouble(),
+                  min: 1,
+                  max: Mushaf.pageCount.toDouble(),
+                  divisions: Mushaf.pageCount - 1,
+                  label: '$_page',
+                  onChanged: (v) => setState(() => _page = v.round()),
+                ),
+              ),
+              IconButton(
+                tooltip: l10n.increase,
+                onPressed: _page < Mushaf.pageCount
+                    ? () => setState(() => _page++)
+                    : null,
+                icon: const Icon(Icons.add_rounded),
+              ),
+            ],
+          ),
+          FilledButton.icon(
+            onPressed: () => Navigator.of(context).pop(_page),
+            icon: const Icon(Icons.arrow_forward_rounded),
+            label: Text(l10n.goToPageN(_page)),
+          ),
+          const SizedBox(height: 20),
+          Text(l10n.juzTab, style: theme.textTheme.titleSmall),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (var j = 1; j <= 30; j++)
+                ChoiceChip(
+                  label: Text('$j'),
+                  selected: juzOfPage(_page) == j,
+                  onSelected: (_) =>
+                      Navigator.of(context).pop(Mushaf.juzStartPage(j)),
+                ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          Text(l10n.surahsTab, style: theme.textTheme.titleSmall),
+          for (var s = 1; s <= surahInfo.length; s++)
+            ListTile(
+              dense: true,
+              contentPadding: EdgeInsets.zero,
+              leading: CircleAvatar(
+                radius: 16,
+                backgroundColor: scheme.primaryContainer,
+                child: Text(
+                  '$s',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: scheme.onPrimaryContainer,
+                  ),
+                ),
+              ),
+              title: Text(surahName(s, language)),
+              trailing: Text(l10n.pageShort(Mushaf.surahStartPage(s))),
+              onTap: () => Navigator.of(context).pop(Mushaf.surahStartPage(s)),
+            ),
         ],
       ),
     );

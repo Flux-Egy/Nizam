@@ -23,6 +23,10 @@ import '../test/support/test_app.dart';
 
 Future<void> _shot(WidgetTester tester, String name) async {
   await tester.pumpAndSettle();
+  // Let photos (exercise images) finish decoding, which happens outside
+  // the test's fake clock.
+  await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
+  await tester.pumpAndSettle();
   await expectLater(
     find.byType(NizamApp),
     matchesGoldenFile('../docs/screenshots/$name.png'),
@@ -205,6 +209,8 @@ void main() {
           ('الإحصائيات', 'stats'),
           ('الإنجازات', 'achievements'),
           ('تقرير الشهر', 'report'),
+          ('النشاط والجسم', 'body'),
+          ('اليوميات', 'diary'),
         ]) {
           await _openModule(tester, module);
           await _shot(tester, 'm_${tag}_$name');
@@ -223,6 +229,21 @@ void main() {
         await _shot(tester, 'm_${tag}_mushaf_english');
         await tester.tap(find.byTooltip('عربي / ترجمة'));
         await _shot(tester, 'm_${tag}_mushaf_arabic');
+        await goBack(tester);
+
+        // The workout editor with a template, and the exercise library.
+        await _openModule(tester, 'الجيم');
+        await tester.tap(find.byType(FloatingActionButton));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('كاليسثنكس (عقلة وضغط ومتوازي)'));
+        await _shot(tester, 'm_${tag}_workout_editor');
+        await goBack(tester);
+        await tester.tap(find.byTooltip('مكتبة التمارين'));
+        await _shot(tester, 'm_${tag}_exercise_library');
+        await tester.tap(find.text('عقلة'));
+        await _shot(tester, 'm_${tag}_exercise_page');
+        await goBack(tester);
+        await goBack(tester);
         await goBack(tester);
 
         await _openModule(tester, 'المذاكرة');
