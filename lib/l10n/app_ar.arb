@@ -1194,5 +1194,92 @@
       }
     }
   },
-  "insightReflection": "آخر الأسبوع: اكتب جملة واحدة في ملاحظة النهارده، هتعمل إيه أحسن الأسبوع الجاي؟"
+  "insightReflection": "آخر الأسبوع: اكتب جملة واحدة في ملاحظة النهارده، هتعمل إيه أحسن الأسبوع الجاي؟",
+  "mushafTitle": "المصحف",
+  "openMushaf": "افتح المصحف",
+  "surahsTab": "السور",
+  "juzTab": "الأجزاء",
+  "continueReading": "كمّل القراءة",
+  "mushafPageOf": "{surah} · صفحة {page}",
+  "@mushafPageOf": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "searchSurah": "دوّر على سورة…",
+  "juzNumber": "الجزء {number}",
+  "@juzNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "meccan": "مكية",
+  "medinan": "مدنية",
+  "ayahCount": "{count} آية",
+  "@ayahCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pageShort": "ص {page}",
+  "@pageShort": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "mushafMode": "عربي / ترجمة",
+  "textSize": "حجم الخط",
+  "readUpToHere": "قريت لحد هنا",
+  "mushafLogged": "اتسجّل {count} صفحة في وِردك",
+  "@mushafLogged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ayahNumber": "آية {number}",
+  "@ayahNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "copyAyah": "انسخ الآية",
+  "themeGlassLight": "زجاجي فاتح",
+  "themeRose": "وردي",
+  "themeLavender": "لافندر",
+  "themeForest": "غابة",
+  "themeMocha": "موكا",
+  "themeNord": "نورد",
+  "themeSunset": "غروب",
+  "customize": "تخصيص",
+  "cornerStyle": "شكل الأركان",
+  "cornerSharp": "حادة",
+  "cornerRounded": "مدوّرة",
+  "cornerRound": "مدوّرة جدًا",
+  "textSizeValue": "حجم الخط: {percent}%",
+  "@textSizeValue": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reduceMotion": "تقليل الحركة",
+  "reduceMotionHint": "حركات أقل وأسرع في التطبيق",
+  "homeLayout": "شكل الرئيسية",
+  "homeCardQuote": "آية / حديث اليوم"
 }

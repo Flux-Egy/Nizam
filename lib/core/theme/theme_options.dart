@@ -16,6 +16,46 @@ enum AppThemeStyle {
 
   /// Deep blue and teal.
   ocean,
+
+  // Added later. New styles always go at the end, because the saved
+  // setting is the style's name.
+
+  /// Liquid Glass, light: frosted white glass over soft pastel colour.
+  glassLight,
+
+  /// Blush pink and warm white.
+  rose,
+
+  /// Soft lilac.
+  lavender,
+
+  /// Deep evergreen.
+  forest,
+
+  /// Warm coffee browns.
+  mocha,
+
+  /// Cool arctic slate.
+  nord,
+
+  /// Dusk: plum fading into ember.
+  sunset,
+}
+
+/// How round cards and sheets are.
+enum CornerStyle {
+  sharp(12),
+  rounded(22),
+  round(30);
+
+  const CornerStyle(this.radius);
+
+  final double radius;
+
+  static CornerStyle fromRadius(int radius) => values.firstWhere(
+    (c) => c.radius == radius,
+    orElse: () => CornerStyle.rounded,
+  );
 }
 
 /// Bundled typefaces. All three cover Arabic and Latin and ship inside the
@@ -52,6 +92,7 @@ class ThemeConfig {
     this.accent,
     this.font = AppFont.cairo,
     this.reduceBlur = false,
+    this.cornerRadius = 22,
   });
 
   final AppThemeStyle style;
@@ -62,8 +103,11 @@ class ThemeConfig {
 
   final AppFont font;
 
-  /// Turns off the live blur of the Glass theme for slower phones.
+  /// Turns off the live blur of the Glass themes for slower phones.
   final bool reduceBlur;
+
+  /// Corner radius of cards (see [CornerStyle]).
+  final double cornerRadius;
 
   @override
   bool operator ==(Object other) =>
@@ -71,8 +115,10 @@ class ThemeConfig {
       other.style == style &&
       other.accent == accent &&
       other.font == font &&
-      other.reduceBlur == reduceBlur;
+      other.reduceBlur == reduceBlur &&
+      other.cornerRadius == cornerRadius;
 
   @override
-  int get hashCode => Object.hash(style, accent, font, reduceBlur);
+  int get hashCode =>
+      Object.hash(style, accent, font, reduceBlur, cornerRadius);
 }

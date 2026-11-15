@@ -72,13 +72,21 @@ class QuranCard extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 12),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: FilledButton.tonalIcon(
-              onPressed: () => showQuranLogSheet(context),
-              icon: const Icon(Icons.add_rounded),
-              label: Text(l10n.quranLogAction),
-            ),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              FilledButton.icon(
+                onPressed: () => context.push(AppRoutes.mushafPage(page)),
+                icon: const Icon(Icons.auto_stories_rounded),
+                label: Text(l10n.openMushaf),
+              ),
+              FilledButton.tonalIcon(
+                onPressed: () => showQuranLogSheet(context),
+                icon: const Icon(Icons.add_rounded),
+                label: Text(l10n.quranLogAction),
+              ),
+            ],
           ),
         ],
       ),

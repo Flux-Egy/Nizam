@@ -8,6 +8,7 @@ import '../../../core/theme/page_background.dart';
 import '../../../core/theme/theme_options.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../l10n/l10n.dart';
+import '../../home/presentation/home_cards.dart';
 import 'settings_controller.dart';
 
 /// Display name of each theme.
@@ -20,6 +21,13 @@ String themeStyleLabel(AppLocalizations l10n, AppThemeStyle style) =>
       AppThemeStyle.midnight => l10n.themeMidnight,
       AppThemeStyle.sand => l10n.themeSand,
       AppThemeStyle.ocean => l10n.themeOcean,
+      AppThemeStyle.glassLight => l10n.themeGlassLight,
+      AppThemeStyle.rose => l10n.themeRose,
+      AppThemeStyle.lavender => l10n.themeLavender,
+      AppThemeStyle.forest => l10n.themeForest,
+      AppThemeStyle.mocha => l10n.themeMocha,
+      AppThemeStyle.nord => l10n.themeNord,
+      AppThemeStyle.sunset => l10n.themeSunset,
     };
 
 /// Theme, accent colour and font. Every choice is applied to the whole app
@@ -63,6 +71,7 @@ class AppearanceScreen extends ConsumerWidget {
                       accent: config.accent,
                       font: config.font,
                       reduceBlur: config.reduceBlur,
+                      cornerRadius: config.cornerRadius,
                     ),
                     platformBrightness: platformBrightness,
                   ),
@@ -136,6 +145,87 @@ class AppearanceScreen extends ConsumerWidget {
                     sample: l10n.fontSample,
                     selected: settings.font == font,
                     onTap: () => controller.setFont(font),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+
+          // ── Customize ───────────────────────────────────────────────────
+          _Heading(l10n.customize),
+          AppCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(l10n.cornerStyle),
+                const SizedBox(height: 8),
+                SegmentedButton<CornerStyle>(
+                  showSelectedIcon: false,
+                  segments: [
+                    ButtonSegment(
+                      value: CornerStyle.sharp,
+                      icon: const Icon(Icons.crop_square_rounded),
+                      label: Text(l10n.cornerSharp),
+                    ),
+                    ButtonSegment(
+                      value: CornerStyle.rounded,
+                      icon: const Icon(Icons.rounded_corner_rounded),
+                      label: Text(l10n.cornerRounded),
+                    ),
+                    ButtonSegment(
+                      value: CornerStyle.round,
+                      icon: const Icon(Icons.circle_outlined),
+                      label: Text(l10n.cornerRound),
+                    ),
+                  ],
+                  selected: {CornerStyle.fromRadius(settings.cornerRadius)},
+                  onSelectionChanged: (v) => controller.change(
+                    (s) => s.copyWith(cornerRadius: v.first.radius.toInt()),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(l10n.textSizeValue(settings.textScalePercent)),
+                Slider(
+                  value: settings.textScalePercent.toDouble(),
+                  min: 85,
+                  max: 130,
+                  divisions: 9,
+                  label: '${settings.textScalePercent}%',
+                  onChanged: (v) => controller.change(
+                    (s) => s.copyWith(textScalePercent: v.round()),
+                  ),
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  secondary: const Icon(Icons.motion_photos_off_outlined),
+                  title: Text(l10n.reduceMotion),
+                  subtitle: Text(l10n.reduceMotionHint),
+                  value: settings.reduceMotion,
+                  onChanged: (v) =>
+                      controller.change((s) => s.copyWith(reduceMotion: v)),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+
+          // ── Home layout ─────────────────────────────────────────────────
+          _Heading(l10n.homeLayout),
+          AppCard(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Column(
+              children: [
+                for (final card in HomeCard.values)
+                  SwitchListTile(
+                    title: Text(homeCardLabel(l10n, card)),
+                    value: !settings.hiddenHomeCards.contains(card.name),
+                    onChanged: (show) => controller.change(
+                      (s) => s.copyWith(
+                        hiddenHomeCards: show
+                            ? ({...s.hiddenHomeCards}..remove(card.name))
+                            : {...s.hiddenHomeCards, card.name},
+                      ),
+                    ),
                   ),
               ],
             ),

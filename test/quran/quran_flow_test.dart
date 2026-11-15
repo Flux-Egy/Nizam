@@ -56,4 +56,28 @@ void main() {
 
     await disposeNizamApp(tester, app);
   });
+
+  testWidgets('open the mushaf, read page 1 and log it', (tester) async {
+    final app = await pumpNizamApp(
+      tester,
+      now: now,
+      settings: const AppSettings(quranDailyPages: 2, quranReaderMode: 0),
+    );
+    await tester.tap(find.text('العبادات'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('افتح المصحف'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('افتح المصحف'));
+    // The text is read from the bundled asset files.
+    await tester.runAsync(() => Future<void>.delayed(const Duration(seconds: 1)));
+    await tester.pumpAndSettle();
+
+    expect(find.text('سُورَةُ الفاتحة'), findsOneWidget);
+    await tester.tap(find.text('قريت لحد هنا'));
+    await tester.pumpAndSettle();
+    final rows = await app.db.select(app.db.quranReadings).get();
+    expect((rows.single.fromPage, rows.single.toPage), (1, 1));
+
+    await disposeNizamApp(tester, app);
+  });
 }

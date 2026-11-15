@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/time/date_formatting.dart';
+
 import '../../../core/providers.dart';
 import '../../../core/theme/nizam_theme.dart';
 import '../../../core/time/day.dart';
@@ -59,7 +61,7 @@ class StatsScreen extends ConsumerWidget {
     final today = ref.watch(todayProvider);
     final week = [for (var i = 6; i >= 0; i--) addDays(today, -i)];
     final dayLabels = [
-      for (final d in week) DateFormat.E(l10n.localeName).format(d),
+      for (final d in week) shortWeekday(d, l10n.localeName),
     ];
     final insights = ref.watch(insightsProvider);
     final scores = ref.watch(scoreHistoryProvider);

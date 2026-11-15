@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/time/date_formatting.dart';
+
 import '../../../core/providers.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/nizam_theme.dart';
@@ -77,7 +79,7 @@ class StudyScreen extends ConsumerWidget {
                   color: scheme.primary,
                   labels: [
                     for (var i = 6; i >= 0; i--)
-                      DateFormat.E(l10n.localeName).format(addDays(today, -i)),
+                      shortWeekday(addDays(today, -i), l10n.localeName),
                   ],
                 ),
                 const SizedBox(height: 8),

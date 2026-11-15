@@ -34,6 +34,12 @@ class AppSettings {
     this.dayEndMinutes = 23 * 60,
     this.dailyReview = false,
     this.dailyReviewMinutes = 21 * 60 + 30,
+    this.quranReaderMode = 1,
+    this.quranFontSize = 26,
+    this.cornerRadius = 22,
+    this.textScalePercent = 100,
+    this.reduceMotion = false,
+    this.hiddenHomeCards = const {},
   });
 
   /// Which look the app uses.
@@ -106,6 +112,24 @@ class AppSettings {
   /// When the daily review notification fires.
   final int dailyReviewMinutes;
 
+  /// Mushaf reading mode: 0 Arabic only, 1 Arabic with English, 2 English.
+  final int quranReaderMode;
+
+  /// Mushaf Arabic font size in logical pixels.
+  final int quranFontSize;
+
+  /// Card corner radius: 12 (sharp), 22 (rounded) or 30 (extra round).
+  final int cornerRadius;
+
+  /// Text size, as a percentage of the phone's own setting.
+  final int textScalePercent;
+
+  /// Shorter, simpler animations.
+  final bool reduceMotion;
+
+  /// Home cards the user switched off (see `HomeCard`).
+  final Set<String> hiddenHomeCards;
+
   static const List<String> supportedLanguages = ['ar', 'en'];
 
   AppSettings copyWith({
@@ -134,6 +158,12 @@ class AppSettings {
     int? dayEndMinutes,
     bool? dailyReview,
     int? dailyReviewMinutes,
+    int? quranReaderMode,
+    int? quranFontSize,
+    int? cornerRadius,
+    int? textScalePercent,
+    bool? reduceMotion,
+    Set<String>? hiddenHomeCards,
   }) => AppSettings(
     themeStyle: themeStyle ?? this.themeStyle,
     accent: identical(accent, _unset) ? this.accent : accent as int?,
@@ -162,6 +192,12 @@ class AppSettings {
     dayEndMinutes: dayEndMinutes ?? this.dayEndMinutes,
     dailyReview: dailyReview ?? this.dailyReview,
     dailyReviewMinutes: dailyReviewMinutes ?? this.dailyReviewMinutes,
+    quranReaderMode: quranReaderMode ?? this.quranReaderMode,
+    quranFontSize: quranFontSize ?? this.quranFontSize,
+    cornerRadius: cornerRadius ?? this.cornerRadius,
+    textScalePercent: textScalePercent ?? this.textScalePercent,
+    reduceMotion: reduceMotion ?? this.reduceMotion,
+    hiddenHomeCards: hiddenHomeCards ?? this.hiddenHomeCards,
   );
 
   Map<String, Object?> toJson() => {
@@ -190,6 +226,12 @@ class AppSettings {
     'dayEndMinutes': dayEndMinutes,
     'dailyReview': dailyReview,
     'dailyReviewMinutes': dailyReviewMinutes,
+    'quranReaderMode': quranReaderMode,
+    'quranFontSize': quranFontSize,
+    'cornerRadius': cornerRadius,
+    'textScalePercent': textScalePercent,
+    'reduceMotion': reduceMotion,
+    'hiddenHomeCards': hiddenHomeCards.toList(),
   };
 
   /// Tolerant parser: unknown or missing values fall back to the defaults, so
@@ -256,6 +298,15 @@ class AppSettings {
       dayEndMinutes: number('dayEndMinutes', defaults.dayEndMinutes),
       dailyReviewMinutes: number('dailyReviewMinutes', defaults.dailyReviewMinutes),
       dailyReview: flag('dailyReview', defaults.dailyReview),
+      quranReaderMode: number('quranReaderMode', defaults.quranReaderMode),
+      quranFontSize: number('quranFontSize', defaults.quranFontSize),
+      cornerRadius: number('cornerRadius', defaults.cornerRadius),
+      textScalePercent: number('textScalePercent', defaults.textScalePercent),
+      reduceMotion: flag('reduceMotion', defaults.reduceMotion),
+      hiddenHomeCards: switch (json['hiddenHomeCards']) {
+        final List<Object?> list => {...list.whereType<String>()},
+        _ => defaults.hiddenHomeCards,
+      },
     );
   }
 

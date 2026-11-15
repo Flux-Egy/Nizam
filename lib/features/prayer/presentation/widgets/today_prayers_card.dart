@@ -19,9 +19,16 @@ import '../prayer_record_sheet.dart';
 /// Shown on the worship tab and, once a location is set, on Home
 /// ([showSeeAll]).
 class TodayPrayersCard extends ConsumerWidget {
-  const TodayPrayersCard({super.key, this.showSeeAll = false});
+  const TodayPrayersCard({
+    super.key,
+    this.showSeeAll = false,
+    this.compact = false,
+  });
 
   final bool showSeeAll;
+
+  /// One row of five columns (Home) instead of five rows.
+  final bool compact;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -53,8 +60,21 @@ class TodayPrayersCard extends ConsumerWidget {
                 ),
               ),
             ),
-          for (final slot in slots)
-            _PrayerRow(key: ValueKey(slot.prayer), slot: slot),
+          if (compact)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 8, top: 4),
+              child: Row(
+                children: [
+                  for (final slot in slots)
+                    Expanded(
+                      child: _PrayerColumn(key: ValueKey(slot.prayer), slot: slot),
+                    ),
+                ],
+              ),
+            )
+          else
+            for (final slot in slots)
+              _PrayerRow(key: ValueKey(slot.prayer), slot: slot),
         ],
       ),
     );
@@ -144,6 +164,78 @@ class _PrayerRow extends ConsumerWidget {
                     today,
                     slot.prayer,
                     // Ticking logs "on time"; unticking clears the log.
+                    slot.isPrayed
+                        ? null
+                        : const PrayerRecord(status: PrayerStatus.onTime),
+                  ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A prayer as a narrow column: name, time and tick (the Home card).
+class _PrayerColumn extends ConsumerWidget {
+  const _PrayerColumn({super.key, required this.slot});
+
+  final PrayerSlot slot;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final today = ref.watch(todayProvider);
+    final highlight = slot.isNext ? scheme.primary : null;
+    return InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: slot.hasStarted
+          ? () => showPrayerRecordSheet(
+              context,
+              day: today,
+              prayer: slot.prayer,
+              record: slot.record,
+            )
+          : null,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 250),
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(14),
+          color: slot.isNext
+              ? scheme.primaryContainer.withValues(alpha: 0.5)
+              : null,
+        ),
+        child: Column(
+          children: [
+            Text(
+              prayerName(l10n, slot.prayer, today),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.labelLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: highlight,
+              ),
+            ),
+            Text(
+              DateFormat.jm(l10n.localeName).format(slot.time),
+              maxLines: 1,
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: highlight ?? scheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 6),
+            PrayerCheckButton(
+              done: slot.isPrayed,
+              enabled: slot.hasStarted,
+              size: 30,
+              onTap: () => ref
+                  .read(prayerControllerProvider)
+                  .setRecord(
+                    today,
+                    slot.prayer,
                     slot.isPrayed
                         ? null
                         : const PrayerRecord(status: PrayerStatus.onTime),

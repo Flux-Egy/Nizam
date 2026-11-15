@@ -89,15 +89,17 @@ class ChallengeCard extends ConsumerWidget {
                       ),
                     ],
                   )
-                : Row(
+                : Wrap(
                     key: const ValueKey('offer'),
+                    spacing: 8,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       FilledButton(
                         onPressed: () =>
                             ref.read(challengeProvider.notifier).accept(),
                         child: Text(l10n.acceptChallenge),
                       ),
-                      const SizedBox(width: 8),
                       TextButton(
                         onPressed: () =>
                             ref.read(challengeProvider.notifier).another(),

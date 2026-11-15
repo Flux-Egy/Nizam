@@ -40,6 +40,8 @@ class _FadeSlideInState extends State<FadeSlideIn>
 
   @override
   Widget build(BuildContext context) {
+    // "Reduce motion": show the content straight away.
+    if (MediaQuery.disableAnimationsOf(context)) return widget.child;
     return FadeTransition(
       opacity: _curve,
       child: SlideTransition(

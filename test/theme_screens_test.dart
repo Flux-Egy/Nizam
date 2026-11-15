@@ -325,7 +325,12 @@ void main() {
     });
 
     testWidgets('other themes never blur', (tester) async {
-      for (final style in [AppThemeStyle.classicDark, AppThemeStyle.sand]) {
+      for (final style in [
+        AppThemeStyle.classicDark,
+        AppThemeStyle.sand,
+        AppThemeStyle.rose,
+        AppThemeStyle.sunset,
+      ]) {
         final app = await pumpNizamApp(
           tester,
           now: demoNow,

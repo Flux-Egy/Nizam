@@ -37,68 +37,79 @@ class LifeScoreCard extends ConsumerWidget {
           ),
         ],
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ProgressRing(
-            progress: score.isEmpty ? 0 : percent / 100,
-            color: scheme.onPrimary,
-            trackColor: scheme.onPrimary.withValues(alpha: 0.22),
-            size: compact ? 88 : 104,
-            strokeWidth: compact ? 8 : 10,
-            child: score.isEmpty
-                ? Icon(
-                    Icons.rocket_launch_rounded,
-                    color: scheme.onPrimary,
-                    size: 34,
-                  )
-                : TweenAnimationBuilder<double>(
-                    tween: Tween(end: percent.toDouble()),
-                    duration: const Duration(milliseconds: 700),
-                    curve: Curves.easeOutCubic,
-                    builder: (context, value, _) => Text(
-                      '${value.round()}%',
-                      style: theme.textTheme.headlineSmall?.copyWith(
+          Row(
+            children: [
+              ProgressRing(
+                progress: score.isEmpty ? 0 : percent / 100,
+                color: scheme.onPrimary,
+                trackColor: scheme.onPrimary.withValues(alpha: 0.22),
+                size: compact ? 88 : 104,
+                strokeWidth: compact ? 8 : 10,
+                child: score.isEmpty
+                    ? Icon(
+                        Icons.rocket_launch_rounded,
                         color: scheme.onPrimary,
-                        fontWeight: FontWeight.w900,
+                        size: 34,
+                      )
+                    : TweenAnimationBuilder<double>(
+                        tween: Tween(end: percent.toDouble()),
+                        duration: const Duration(milliseconds: 900),
+                        curve: Curves.easeOutCubic,
+                        builder: (context, value, _) => Text(
+                          '${value.round()}%',
+                          style: theme.textTheme.headlineSmall?.copyWith(
+                            color: scheme.onPrimary,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ),
+              ),
+              SizedBox(width: compact ? 14 : 18),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.lifeScoreTitle,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: scheme.onPrimary,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                  ),
+                    const SizedBox(height: 2),
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 350),
+                      child: Text(
+                        _message(l10n, score),
+                        key: ValueKey(_message(l10n, score)),
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          color: scheme.onPrimary,
+                          fontWeight: FontWeight.w800,
+                          height: 1.3,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-          SizedBox(width: compact ? 14 : 18),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          if (!score.isEmpty) ...[
+            const SizedBox(height: 14),
+            // Below the ring, across the full width, so six areas still
+            // fit in two or three short rows.
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
               children: [
-                Text(
-                  l10n.lifeScoreTitle,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: scheme.onPrimary,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  _message(l10n, score),
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    color: scheme.onPrimary,
-                    fontWeight: FontWeight.w800,
-                    height: 1.3,
-                  ),
-                ),
-                if (!score.isEmpty) ...[
-                  const SizedBox(height: 10),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 6,
-                    children: [
-                      for (final component in score.active)
-                        _ComponentChip(component: component),
-                    ],
-                  ),
-                ],
+                for (final component in score.active)
+                  _ComponentChip(component: component),
               ],
             ),
-          ),
+          ],
         ],
       ),
     );

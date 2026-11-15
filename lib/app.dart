@@ -114,6 +114,19 @@ class _NizamAppState extends ConsumerState<NizamApp> {
       supportedLocales: [
         for (final code in AppSettings.supportedLanguages) Locale(code),
       ],
+      // Text size and "reduce motion" from the appearance settings, on top
+      // of the phone's own accessibility settings.
+      builder: (context, child) {
+        final media = MediaQuery.of(context);
+        final scale = media.textScaler.scale(1) * settings.textScalePercent / 100;
+        return MediaQuery(
+          data: media.copyWith(
+            textScaler: TextScaler.linear(scale.clamp(0.8, 2.0)),
+            disableAnimations: media.disableAnimations || settings.reduceMotion,
+          ),
+          child: child!,
+        );
+      },
       localizationsDelegates: const [
         AppLocalizations.delegate,
         ...GlobalMaterialLocalizations.delegates,

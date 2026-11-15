@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/router/app_router.dart';
 import '../../../core/theme/nizam_theme.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../l10n/l10n.dart';
@@ -34,7 +36,16 @@ class QuranScreen extends ConsumerWidget {
         .toList();
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.quranTitle)),
+      appBar: AppBar(
+        title: Text(l10n.quranTitle),
+        actions: [
+          IconButton(
+            tooltip: l10n.mushafTitle,
+            icon: const Icon(Icons.auto_stories_rounded),
+            onPressed: () => context.push(AppRoutes.mushaf),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => showQuranLogSheet(context),
         icon: const Icon(Icons.add_rounded),
