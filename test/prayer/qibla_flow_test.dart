@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nizam/core/platform/system_compass.dart';
+import 'package:nizam/features/deen/presentation/deen_screen.dart';
 import 'package:nizam/features/prayer/domain/prayer_times.dart';
 import 'package:nizam/features/settings/domain/app_settings.dart';
 
@@ -29,8 +30,7 @@ void main() {
     );
     await tester.tap(find.text('العبادات'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('اتجاه القبلة'));
-    await tester.pumpAndSettle();
+    await scrollPageTo(tester, DeenScreen, find.text('اتجاه القبلة'));
     // Cairo → 136°.
     expect(find.text('136° من الشمال'), findsOneWidget);
     await tester.tap(find.text('اتجاه القبلة'));
