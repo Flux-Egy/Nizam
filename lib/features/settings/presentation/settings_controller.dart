@@ -78,6 +78,10 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setQuranDailyPages(int pages) =>
       _update(state.copyWith(quranDailyPages: pages.clamp(0, 604)));
 
+  /// Applies any change made with [AppSettings.copyWith].
+  Future<void> change(AppSettings Function(AppSettings) update) =>
+      _update(update(state));
+
   /// Replaces everything, e.g. with the settings from a restored backup.
   Future<void> replace(AppSettings settings) => _update(settings);
 }

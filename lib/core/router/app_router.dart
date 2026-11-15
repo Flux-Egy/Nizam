@@ -7,7 +7,16 @@ import '../../features/adhkar/presentation/adhkar_screen.dart';
 import '../../features/deen/presentation/deen_screen.dart';
 import '../../features/habits/presentation/habit_detail_screen.dart';
 import '../../features/habits/presentation/habits_screen.dart';
+import '../../features/gym/presentation/gym_screen.dart';
+import '../../features/gym/presentation/workout_editor_screen.dart';
+import '../../features/health/presentation/nutrition_screen.dart';
+import '../../features/health/presentation/sleep_mood_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/planner/presentation/planner_screen.dart';
+import '../../features/settings/presentation/goals_screen.dart';
+import '../../features/stats/presentation/stats_screen.dart';
+import '../../features/study/presentation/focus_screen.dart';
+import '../../features/study/presentation/study_screen.dart';
 import '../../features/prayer/presentation/prayer_settings_screen.dart';
 import '../../features/prayer/presentation/qibla_screen.dart';
 import '../../features/quran/presentation/quran_screen.dart';
@@ -21,6 +30,15 @@ import 'app_shell.dart';
 /// Paths of the main tabs. Notification payloads use these too.
 abstract final class AppRoutes {
   static const String home = '/home';
+  static const String planner = '/home/planner';
+  static const String study = '/home/study';
+  static const String focus = '/home/study/focus';
+  static const String gym = '/home/gym';
+  static String workout(String id) => '/home/gym/$id';
+  static const String nutrition = '/home/nutrition';
+  static const String sleep = '/home/sleep';
+  static const String stats = '/home/stats';
+  static const String goals = '/settings/goals';
   static const String tasks = '/tasks';
   static const String habits = '/habits';
   static const String deen = '/deen';
@@ -51,6 +69,36 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.home,
                 builder: (context, state) => const HomeScreen(),
+                routes: [
+                  _page(rootKey, 'planner', (_) => const PlannerScreen()),
+                  GoRoute(
+                    path: 'study',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) =>
+                        const PageBackground(child: StudyScreen()),
+                    routes: [
+                      _page(rootKey, 'focus', (_) => const FocusScreen()),
+                    ],
+                  ),
+                  GoRoute(
+                    path: 'gym',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) =>
+                        const PageBackground(child: GymScreen()),
+                    routes: [
+                      _page(
+                        rootKey,
+                        ':id',
+                        (state) => WorkoutEditorScreen(
+                          workoutId: state.pathParameters['id']!,
+                        ),
+                      ),
+                    ],
+                  ),
+                  _page(rootKey, 'nutrition', (_) => const NutritionScreen()),
+                  _page(rootKey, 'sleep', (_) => const SleepMoodScreen()),
+                  _page(rootKey, 'stats', (_) => const StatsScreen()),
+                ],
               ),
             ],
           ),
@@ -130,6 +178,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 path: AppRoutes.settings,
                 builder: (context, state) => const SettingsScreen(),
                 routes: [
+                  _page(rootKey, 'goals', (_) => const GoalsScreen()),
                   GoRoute(
                     path: 'appearance',
                     parentNavigatorKey: rootKey,
@@ -147,3 +196,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+/// A full-screen page that covers the bottom bar.
+GoRoute _page(
+  GlobalKey<NavigatorState> rootKey,
+  String path,
+  Widget Function(GoRouterState state) build,
+) => GoRoute(
+  path: path,
+  parentNavigatorKey: rootKey,
+  builder: (context, state) => PageBackground(child: build(state)),
+);

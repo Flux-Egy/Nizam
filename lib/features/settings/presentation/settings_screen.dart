@@ -10,6 +10,7 @@ import '../../../core/widgets/app_card.dart';
 import '../../../l10n/l10n.dart';
 import '../../habits/presentation/habit_providers.dart';
 import '../../prayer/presentation/prayer_providers.dart';
+import '../../stats/presentation/review_reminder.dart';
 import '../../tasks/presentation/task_providers.dart';
 import '../domain/app_settings.dart';
 import 'appearance_screen.dart';
@@ -53,6 +54,20 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 trailing: const Icon(Icons.edit_outlined, size: 20),
                 onTap: () => _editName(context, ref, settings.displayName),
+              ),
+            ],
+          ),
+
+          // ── Goals ───────────────────────────────────────────────────────
+          _Group(
+            title: l10n.goalsTitle,
+            children: [
+              ListTile(
+                leading: const Icon(Icons.flag_rounded),
+                title: Text(l10n.goalsTitle),
+                subtitle: Text(l10n.goalsSubtitle),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => context.push(AppRoutes.goals),
               ),
             ],
           ),
@@ -222,6 +237,7 @@ class SettingsScreen extends ConsumerWidget {
     await ref.read(taskControllerProvider).resyncReminders();
     await ref.read(habitControllerProvider).resyncReminders();
     await ref.read(prayerControllerProvider).resyncReminders();
+    await ref.read(reviewReminderProvider).sync();
   }
 
   Future<void> _editName(

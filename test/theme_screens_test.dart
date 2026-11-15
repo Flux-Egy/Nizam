@@ -3,6 +3,7 @@ import 'dart:ui' show ImageFilter;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nizam/features/deen/presentation/deen_screen.dart';
+import 'package:nizam/features/home/presentation/home_screen.dart';
 import 'package:nizam/core/theme/app_theme.dart';
 import 'package:nizam/core/theme/nizam_theme.dart';
 import 'package:nizam/core/theme/theme_options.dart';
@@ -93,6 +94,30 @@ void main() {
         expect(find.text('طريقة الحساب'), findsOneWidget);
         await goBack(tester);
         await scrollPageTo(tester, DeenScreen, find.text('آخر 7 أيام'));
+
+        // Every module reachable from Home.
+        await tester.tap(find.text('الرئيسية'));
+        await tester.pumpAndSettle();
+        for (final module in [
+          'خطة اليوم',
+          'المذاكرة',
+          'الجيم',
+          'الأكل والمية',
+          'النوم والمزاج',
+          'الإحصائيات',
+        ]) {
+          await scrollPageTo(tester, HomeScreen, find.text(module));
+          await tester.tap(find.text(module));
+          await tester.pumpAndSettle();
+          expect(find.widgetWithText(AppBar, module), findsOneWidget);
+          await goBack(tester);
+        }
+        await tester.tap(find.text('الإعدادات'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('أهدافي').last);
+        await tester.pumpAndSettle();
+        expect(find.text('أهداف كل يوم'), findsOneWidget);
+        await goBack(tester);
 
         await _openAppearance(tester);
         // Every theme is on offer, each with its own preview.

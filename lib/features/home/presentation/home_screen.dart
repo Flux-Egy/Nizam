@@ -8,6 +8,7 @@ import '../../../l10n/l10n.dart';
 import '../../prayer/presentation/widgets/today_prayers_card.dart';
 import '../../settings/presentation/settings_controller.dart';
 import 'widgets/life_score_card.dart';
+import 'widgets/modules_card.dart';
 import 'widgets/quote_card.dart';
 import 'widgets/today_habits_card.dart';
 import 'widgets/today_tasks_card.dart';
@@ -33,6 +34,7 @@ class HomeScreen extends ConsumerWidget {
       const QuoteCard(),
       const TodayTasksCard(),
       const TodayHabitsCard(),
+      const ModulesCard(),
     ];
 
     return Scaffold(

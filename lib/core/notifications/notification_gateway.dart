@@ -4,7 +4,9 @@ enum NotificationChannel {
   tasks('nizam_tasks', 'المهام · Tasks', 'تذكير بمواعيد المهام'),
   habits('nizam_habits', 'العادات · Habits', 'تذكير يومي بالعادات'),
   prayers('nizam_prayers', 'الصلاة · Prayers', 'تنبيه بدخول وقت كل صلاة'),
-  adhkar('nizam_adhkar', 'الأذكار · Adhkar', 'تذكير بأذكار الصباح والمساء');
+  adhkar('nizam_adhkar', 'الأذكار · Adhkar', 'تذكير بأذكار الصباح والمساء'),
+  focus('nizam_focus', 'المذاكرة · Focus', 'نهاية جلسة التركيز أو الراحة'),
+  review('nizam_review', 'مراجعة اليوم · Daily review', 'تذكير مسائي تراجع فيه يومك');
 
   const NotificationChannel(this.id, this.label, this.description);
 

@@ -3,6 +3,7 @@ import 'package:drift_flutter/drift_flutter.dart';
 
 import '../../features/adhkar/domain/dhikr.dart';
 import '../../features/habits/domain/habit.dart';
+import '../../features/health/domain/health.dart';
 import '../../features/prayer/domain/prayer.dart';
 import '../../features/tasks/domain/task.dart';
 import 'tables.dart';
@@ -24,6 +25,13 @@ part 'app_database.g.dart';
     PrayerLogs,
     AdhkarLogs,
     QuranReadings,
+    Subjects,
+    StudySessions,
+    Exams,
+    Workouts,
+    WorkoutSets,
+    Meals,
+    DayLogs,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -35,7 +43,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump this and add a step to [migration] whenever the tables change.
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -49,6 +57,20 @@ class AppDatabase extends _$AppDatabase {
         await m.createIndex(adhkarLogsDay);
         await m.createTable(quranReadings);
         await m.createIndex(quranReadingsDay);
+      }
+      // Version 3 (phases 3 and 4): study, gym, nutrition, sleep and mood.
+      if (from < 3) {
+        await m.createTable(subjects);
+        await m.createTable(studySessions);
+        await m.createIndex(studySessionsDay);
+        await m.createTable(exams);
+        await m.createTable(workouts);
+        await m.createIndex(workoutsDay);
+        await m.createTable(workoutSets);
+        await m.createIndex(workoutSetsWorkout);
+        await m.createTable(meals);
+        await m.createIndex(mealsDay);
+        await m.createTable(dayLogs);
       }
     },
     beforeOpen: (details) async {
