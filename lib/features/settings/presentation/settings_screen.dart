@@ -9,6 +9,7 @@ import '../../../core/router/app_router.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../l10n/l10n.dart';
 import '../../habits/presentation/habit_providers.dart';
+import '../../prayer/presentation/prayer_providers.dart';
 import '../../tasks/presentation/task_providers.dart';
 import '../domain/app_settings.dart';
 import 'appearance_screen.dart';
@@ -124,6 +125,44 @@ class SettingsScreen extends ConsumerWidget {
                   await ref.read(habitControllerProvider).resyncReminders();
                 },
               ),
+              SwitchListTile(
+                secondary: const Icon(Icons.mosque_outlined),
+                title: Text(l10n.prayerReminders),
+                subtitle: Text(l10n.prayerRemindersHint),
+                value: settings.prayerReminders,
+                onChanged: (enabled) async {
+                  await controller.setPrayerReminders(enabled);
+                  if (enabled) await _requestPermission(ref);
+                  await ref.read(prayerControllerProvider).resyncReminders();
+                },
+              ),
+              SwitchListTile(
+                secondary: const Icon(Icons.wb_twilight_rounded),
+                title: Text(l10n.adhkarReminders),
+                subtitle: Text(l10n.adhkarRemindersHint),
+                value: settings.adhkarReminders,
+                onChanged: (enabled) async {
+                  await controller.setAdhkarReminders(enabled);
+                  if (enabled) await _requestPermission(ref);
+                  await ref.read(prayerControllerProvider).resyncReminders();
+                },
+              ),
+            ],
+          ),
+
+          // ── Worship ─────────────────────────────────────────────────────
+          _Group(
+            title: l10n.settingsWorship,
+            children: [
+              ListTile(
+                leading: const Icon(Icons.access_time_rounded),
+                title: Text(l10n.prayerSettingsTitle),
+                subtitle: Text(
+                  settings.prayerLocation?.name ?? l10n.noLocationYet,
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => context.push(AppRoutes.prayerSettings),
+              ),
             ],
           ),
 
@@ -182,6 +221,7 @@ class SettingsScreen extends ConsumerWidget {
   Future<void> _resyncReminders(WidgetRef ref) async {
     await ref.read(taskControllerProvider).resyncReminders();
     await ref.read(habitControllerProvider).resyncReminders();
+    await ref.read(prayerControllerProvider).resyncReminders();
   }
 
   Future<void> _editName(

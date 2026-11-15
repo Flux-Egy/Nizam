@@ -2,7 +2,7 @@
 ///
 /// Each app module contributes one component. Modules that are not part of
 /// the day yet (nothing planned in them) simply do not count.
-enum ScoreArea { habits, tasks }
+enum ScoreArea { prayers, habits, tasks, quran }
 
 /// One area's progress for the day, e.g. "3 of 5 habits done".
 class ScoreComponent {
@@ -31,11 +31,13 @@ class ScoreComponent {
 class LifeScore {
   const LifeScore(this.components);
 
-  /// Default weights. Habits weigh more than one-off tasks because showing
-  /// up every day is what actually changes a life.
+  /// Default weights. Prayer comes first. Habits weigh more than one-off
+  /// tasks because showing up every day is what actually changes a life.
   static const Map<ScoreArea, double> weights = {
+    ScoreArea.prayers: 4,
     ScoreArea.habits: 3,
     ScoreArea.tasks: 2,
+    ScoreArea.quran: 2,
   };
 
   final List<ScoreComponent> components;
@@ -57,12 +59,25 @@ class LifeScore {
   }
 
   /// Convenience constructor applying the default [weights].
+  ///
+  /// Prayers count only those whose time has already begun; Quran counts
+  /// pages read against the daily goal.
   factory LifeScore.from({
     required int habitsDone,
     required int habitsTotal,
     required int tasksDone,
     required int tasksTotal,
+    int prayersDone = 0,
+    int prayersTotal = 0,
+    int quranDone = 0,
+    int quranTotal = 0,
   }) => LifeScore([
+    ScoreComponent(
+      area: ScoreArea.prayers,
+      done: prayersDone,
+      total: prayersTotal,
+      weight: weights[ScoreArea.prayers]!,
+    ),
     ScoreComponent(
       area: ScoreArea.habits,
       done: habitsDone,
@@ -74,6 +89,12 @@ class LifeScore {
       done: tasksDone,
       total: tasksTotal,
       weight: weights[ScoreArea.tasks]!,
+    ),
+    ScoreComponent(
+      area: ScoreArea.quran,
+      done: quranDone,
+      total: quranTotal,
+      weight: weights[ScoreArea.quran]!,
     ),
   ]);
 }

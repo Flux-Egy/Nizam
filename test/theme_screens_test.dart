@@ -53,9 +53,14 @@ void main() {
           tester,
           now: demoNow,
           database: await createDemoDatabase(),
-          settings: AppSettings(themeStyle: style, displayName: 'عمر'),
+          settings: AppSettings(
+            themeStyle: style,
+            displayName: 'عمر',
+            prayerLocation: demoLocation,
+          ),
         );
         expect(find.text('صباح الفل يا عمر'), findsOneWidget);
+        expect(find.text('صلوات النهارده'), findsOneWidget);
 
         await tester.tap(find.text('المهام'));
         await tester.pumpAndSettle();
@@ -78,6 +83,15 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('اقتراحات'), findsOneWidget);
         await goBack(tester);
+
+        await tester.tap(find.text('العبادات'));
+        await tester.pumpAndSettle();
+        expect(find.text('الصلاة الجاية'), findsWidgets);
+        await tester.tap(find.byTooltip('مواعيد الصلاة'));
+        await tester.pumpAndSettle();
+        expect(find.text('طريقة الحساب'), findsOneWidget);
+        await goBack(tester);
+        await tester.scrollUntilVisible(find.text('آخر 7 أيام'), 200);
 
         await _openAppearance(tester);
         // Every theme is on offer, each with its own preview.

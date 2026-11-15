@@ -35,10 +35,29 @@ jobs:
       - name: Install packages
         run: flutter pub get
 
-      - name: Check generated code is up to date
+      # Regenerates the Drift database code and the translations. If the
+      # committed copies are stale, the fresh ones are uploaded as the
+      # "generated-code" artifact (so they can be committed without
+      # installing Flutter) and the run fails at the end, after analyze and
+      # the tests have still run against the fresh code.
+      - name: Generate code
+        id: codegen
         run: |
-          dart run build_runner build
-          git diff --exit-code -- lib/core/database
+          dart run build_runner build --delete-conflicting-outputs
+          flutter gen-l10n
+          if git diff --quiet -- lib/core/database lib/l10n; then
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: steps.codegen.outputs.stale == 'true'
+        with:
+          name: generated-code
+          path: |
+            lib/core/database/app_database.g.dart
+            lib/l10n/app_localizations*.dart
 
       - name: Analyze
         run: flutter analyze
@@ -54,3 +73,9 @@ jobs:
           name: nizam-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
+
+      - name: Fail if the committed generated code was stale
+        if: steps.codegen.outputs.stale == 'true'
+        run: |
+          echo "::error::Generated code is out of date. Download the generated-code artifact (or run build_runner and flutter gen-l10n) and commit it."
+          exit 1

@@ -7,6 +7,10 @@
     <!-- Fire reminders at the exact minute. The user can decline; the app then
          falls back to "roughly on time" delivery. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- Prayer times and the Qibla need to know roughly where the phone is.
+         Asked for only when the user taps "Use my location"; picking a city
+         from the list needs no permission at all. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
         android:label="@string/app_name"

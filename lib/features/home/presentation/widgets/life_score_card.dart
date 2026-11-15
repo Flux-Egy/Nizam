@@ -125,8 +125,10 @@ class _ComponentChip extends StatelessWidget {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     final (icon, label) = switch (component.area) {
+      ScoreArea.prayers => (Icons.mosque_rounded, l10n.scorePrayers),
       ScoreArea.habits => (Icons.track_changes_rounded, l10n.navHabits),
       ScoreArea.tasks => (Icons.checklist_rounded, l10n.navTasks),
+      ScoreArea.quran => (Icons.menu_book_rounded, l10n.scoreQuran),
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
