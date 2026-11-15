@@ -5,9 +5,14 @@
 //
 // The images are written to docs/screenshots/ at 360 × 800 dp, the size of a
 // small budget Android phone.
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nizam/app.dart';
+import 'package:nizam/core/platform/system_compass.dart';
+import 'package:nizam/features/deen/presentation/deen_screen.dart';
+import 'package:nizam/features/home/presentation/home_screen.dart';
 import 'package:nizam/core/theme/theme_options.dart';
 import 'package:nizam/features/settings/domain/app_settings.dart';
 
@@ -39,7 +44,34 @@ Future<TestApp> _start(WidgetTester tester, AppSettings settings) async =>
       now: demoNow,
       database: await createDemoDatabase(),
       settings: settings,
+      // A phone held 20° off the Qibla.
+      compass: (_, _) => Stream.value(
+        const CompassReading(heading: 116, accuracy: 3),
+      ),
     );
+
+/// Demo settings with every module switched on.
+AppSettings _full(AppThemeStyle style, {String language = 'ar'}) =>
+    AppSettings(
+      displayName: language == 'ar' ? 'عمر' : 'Omar',
+      languageCode: language,
+      themeStyle: style,
+      prayerLocation: demoLocation,
+      quranDailyPages: 4,
+      studyDailyMinutes: 120,
+      waterTargetGlasses: 8,
+      calorieTarget: 2400,
+      proteinTarget: 120,
+    );
+
+/// Opens a module from the grid at the bottom of Home.
+Future<void> _openModule(WidgetTester tester, String name) async {
+  await tester.tap(find.text('الرئيسية'));
+  await tester.pumpAndSettle();
+  await scrollPageTo(tester, HomeScreen, find.text(name));
+  await tester.tap(find.text(name));
+  await tester.pumpAndSettle();
+}
 
 void main() {
   setUpAll(loadAppFonts);
@@ -112,6 +144,61 @@ void main() {
 
         await tester.tap(find.text('العادات'));
         await _shot(tester, 'theme_${style.name}_habits');
+
+        await disposeNizamApp(tester, app);
+      });
+    });
+  }
+
+  // Phases 2 to 5, every screen, in a light and a dark theme.
+  for (final style in [AppThemeStyle.classicLight, AppThemeStyle.midnight]) {
+    testWidgets('modules: ${style.name}', (tester) {
+      return _withRealShadows(() async {
+        final app = await _start(tester, _full(style));
+        final tag = style.name;
+        await _shot(tester, 'm_${tag}_home');
+        await scrollPageTo(tester, HomeScreen, find.text('أقسامك'));
+        await _shot(tester, 'm_${tag}_home_bottom');
+
+        await tester.tap(find.text('العبادات'));
+        await _shot(tester, 'm_${tag}_deen');
+        await scrollPageTo(tester, DeenScreen, find.text('اتجاه القبلة'));
+        await _shot(tester, 'm_${tag}_deen_bottom');
+        await tester.tap(find.text('اتجاه القبلة'));
+        await _shot(tester, 'm_${tag}_qibla');
+        await goBack(tester);
+        await scrollPageTo(tester, DeenScreen, find.text('أذكار الصباح'));
+        await tester.tap(find.text('أذكار الصباح'));
+        await _shot(tester, 'm_${tag}_adhkar');
+        await goBack(tester);
+        await scrollPageTo(tester, DeenScreen, find.text('سجّل قراءة'));
+        await tester.tap(find.text('وِردي من القرآن'));
+        await _shot(tester, 'm_${tag}_quran');
+        await goBack(tester);
+
+        for (final (module, name) in [
+          ('خطة اليوم', 'planner'),
+          ('المذاكرة', 'study'),
+          ('الجيم', 'gym'),
+          ('الأكل والمية', 'nutrition'),
+          ('النوم والمزاج', 'sleep'),
+          ('الإحصائيات', 'stats'),
+        ]) {
+          await _openModule(tester, module);
+          await _shot(tester, 'm_${tag}_$name');
+          await goBack(tester);
+        }
+
+        await _openModule(tester, 'المذاكرة');
+        await tester.tap(find.byType(FloatingActionButton));
+        await _shot(tester, 'm_${tag}_focus');
+        await goBack(tester);
+        await goBack(tester);
+
+        await tester.tap(find.text('الإعدادات'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('أهدافي').last);
+        await _shot(tester, 'm_${tag}_goals');
 
         await disposeNizamApp(tester, app);
       });

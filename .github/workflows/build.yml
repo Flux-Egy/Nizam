@@ -79,3 +79,29 @@ jobs:
         run: |
           echo "::error::Generated code is out of date. Download the generated-code artifact (or run build_runner and flutter gen-l10n) and commit it."
           exit 1
+
+  # Renders every screen with demo data and uploads the images, so the UI
+  # can be reviewed (and the README screenshots refreshed) without a phone.
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.50.0"
+          cache: true
+
+      - name: Install packages
+        run: flutter pub get
+
+      - name: Render screenshots
+        run: flutter test tool/screenshots_test.dart --update-goldens
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: docs/screenshots/
