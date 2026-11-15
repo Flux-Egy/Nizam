@@ -1,4 +1,6 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nizam/features/quran/data/mushaf.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nizam/features/settings/domain/app_settings.dart';
 
@@ -58,18 +60,19 @@ void main() {
   });
 
   testWidgets('open the mushaf, read page 1 and log it', (tester) async {
+    // Read the bundled files for real, outside the test's fake clock.
+    final mushaf = (await tester.runAsync(() => Mushaf.load(rootBundle)))!;
     final app = await pumpNizamApp(
       tester,
       now: now,
       settings: const AppSettings(quranDailyPages: 2, quranReaderMode: 0),
+      mushaf: mushaf,
     );
     await tester.tap(find.text('العبادات'));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('افتح المصحف'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('افتح المصحف'));
-    // The text is read from the bundled asset files.
-    await tester.runAsync(() => Future<void>.delayed(const Duration(seconds: 1)));
     await tester.pumpAndSettle();
 
     expect(find.text('سُورَةُ الفاتحة'), findsOneWidget);

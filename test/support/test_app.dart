@@ -10,6 +10,8 @@ import 'package:nizam/core/platform/system_colors.dart';
 import 'package:nizam/core/platform/system_compass.dart';
 import 'package:nizam/core/providers.dart';
 import 'package:nizam/core/time/date_formatting.dart';
+import 'package:nizam/features/quran/data/mushaf.dart';
+import 'package:nizam/features/quran/presentation/mushaf/mushaf_providers.dart';
 import 'package:nizam/features/settings/domain/app_settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -41,6 +43,7 @@ Future<TestApp> pumpNizamApp(
   int? wallpaperAccent,
   Size screen = lowEndPhone,
   Stream<CompassReading> Function(double, double)? compass,
+  Mushaf? mushaf,
 }) async {
   // Lay the app out on a phone-sized screen, drawn at 2 pixels per dp.
   tester.view.physicalSize = screen * 2;
@@ -65,6 +68,7 @@ Future<TestApp> pumpNizamApp(
         clockProvider.overrideWithValue(() => now),
         wallpaperAccentProvider.overrideWith((ref) => wallpaperAccent),
         if (compass != null) compassSourceProvider.overrideWithValue(compass),
+        if (mushaf != null) mushafProvider.overrideWith((ref) async => mushaf),
       ],
       child: const NizamApp(),
     ),
