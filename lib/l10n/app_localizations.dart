@@ -1705,6 +1705,251 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'دقايق بسيطة تحفظك طول اليوم'**
   String get adhkarReminderBody;
+
+  /// No description provided for @adhkarTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأذكار'**
+  String get adhkarTitle;
+
+  /// No description provided for @adhkarAfterPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار بعد الصلاة'**
+  String get adhkarAfterPrayer;
+
+  /// No description provided for @adhkarSleep.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار النوم'**
+  String get adhkarSleep;
+
+  /// No description provided for @adhkarRestart.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ من الأول'**
+  String get adhkarRestart;
+
+  /// No description provided for @adhkarCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقبّل الله منك 🤍'**
+  String get adhkarCompleted;
+
+  /// No description provided for @adhkarDoneToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلصتها النهارده، تقبّل الله'**
+  String get adhkarDoneToday;
+
+  /// No description provided for @adhkarProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلصت {done} من {total}، دوس على الذكر عشان تعدّ'**
+  String adhkarProgress(int done, int total);
+
+  /// No description provided for @adhkarCountLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} من {total}'**
+  String adhkarCountLabel(int count, int total);
+
+  /// No description provided for @adhkarDoneCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلصت {count} من 4 النهارده'**
+  String adhkarDoneCount(int count);
+
+  /// No description provided for @quranTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وِردي من القرآن'**
+  String get quranTitle;
+
+  /// No description provided for @quranNoGoal.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدد وِرد يومي عشان تتابعه'**
+  String get quranNoGoal;
+
+  /// No description provided for @quranTodayProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'قريت {done} من {goal} صفحة النهارده'**
+  String quranTodayProgress(int done, int goal);
+
+  /// No description provided for @quranContinueFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'تكمّل من: {surah} · جزء {juz} · صفحة {page}'**
+  String quranContinueFrom(String surah, int juz, int page);
+
+  /// No description provided for @quranLogAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل قراءة'**
+  String get quranLogAction;
+
+  /// No description provided for @quranLogTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قريت كام صفحة؟'**
+  String get quranLogTitle;
+
+  /// No description provided for @quranFromPage.
+  ///
+  /// In ar, this message translates to:
+  /// **'من صفحة'**
+  String get quranFromPage;
+
+  /// No description provided for @quranPagesRead.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الصفحات'**
+  String get quranPagesRead;
+
+  /// No description provided for @quranRangeSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'{fromSurah} ص {fromPage} ← {toSurah} ص {toPage}'**
+  String quranRangeSummary(
+    String fromSurah,
+    int fromPage,
+    String toSurah,
+    int toPage,
+  );
+
+  /// No description provided for @quranPagesCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{صفحة واحدة} =2{صفحتين} few{{count} صفحات} other{{count} صفحة}}'**
+  String quranPagesCount(int count);
+
+  /// No description provided for @quranDailyGoal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوِرد اليومي (صفحات)'**
+  String get quranDailyGoal;
+
+  /// No description provided for @quranGoalNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'من غير'**
+  String get quranGoalNone;
+
+  /// No description provided for @quranGoalNoneHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش هدف يومي، والقرآن مش بيدخل في سكور يومك.'**
+  String get quranGoalNoneHint;
+
+  /// No description provided for @quranGoalHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{pages} صفحة في اليوم = ختمة كل {days} يوم تقريبًا'**
+  String quranGoalHint(int pages, int days);
+
+  /// No description provided for @quranKhatmaProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'الختمة الحالية'**
+  String get quranKhatmaProgress;
+
+  /// No description provided for @quranKhatmas.
+  ///
+  /// In ar, this message translates to:
+  /// **'ختمات'**
+  String get quranKhatmas;
+
+  /// No description provided for @quranStreak.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام ورا بعض'**
+  String get quranStreak;
+
+  /// No description provided for @quranNoReadings.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مفيش قراءات متسجلة.'**
+  String get quranNoReadings;
+
+  /// No description provided for @increase.
+  ///
+  /// In ar, this message translates to:
+  /// **'زوّد'**
+  String get increase;
+
+  /// No description provided for @decrease.
+  ///
+  /// In ar, this message translates to:
+  /// **'قلّل'**
+  String get decrease;
+
+  /// No description provided for @qiblaTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتجاه القبلة'**
+  String get qiblaTitle;
+
+  /// No description provided for @qiblaNeedsLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار مدينتك الأول عشان نحسب اتجاه القبلة.'**
+  String get qiblaNeedsLocation;
+
+  /// No description provided for @qiblaBearing.
+  ///
+  /// In ar, this message translates to:
+  /// **'{degrees}° من الشمال'**
+  String qiblaBearing(int degrees);
+
+  /// No description provided for @qiblaDistance.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكة على بعد {km} كم من {place}'**
+  String qiblaDistance(int km, String place);
+
+  /// No description provided for @qiblaWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'حط الموبايل مفرود قدامك…'**
+  String get qiblaWaiting;
+
+  /// No description provided for @qiblaFacing.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنت متجه للقبلة ✓'**
+  String get qiblaFacing;
+
+  /// No description provided for @qiblaTurnRight.
+  ///
+  /// In ar, this message translates to:
+  /// **'لف يمين {degrees}°'**
+  String qiblaTurnRight(int degrees);
+
+  /// No description provided for @qiblaTurnLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'لف شمال {degrees}°'**
+  String qiblaTurnLeft(int degrees);
+
+  /// No description provided for @qiblaNoCompass.
+  ///
+  /// In ar, this message translates to:
+  /// **'موبايلك مفيهوش بوصلة. استخدم الزاوية اللي تحت مع بوصلة أو خريطة.'**
+  String get qiblaNoCompass;
+
+  /// No description provided for @qiblaCalibrate.
+  ///
+  /// In ar, this message translates to:
+  /// **'البوصلة محتاجة معايرة: حرّك الموبايل على شكل رقم 8 كام مرة.'**
+  String get qiblaCalibrate;
+
+  /// No description provided for @qiblaHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابعد عن الحديد والأجهزة الكهربا عشان البوصلة تبقى دقيقة.'**
+  String get qiblaHint;
 }
 
 class _AppLocalizationsDelegate

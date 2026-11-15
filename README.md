@@ -26,13 +26,13 @@ Android phone. There are more in `docs/screenshots/`.
 
 ## What is built so far
 
-The app is being built in six phases. **Phase 1 is done.**
+The app is being built in six phases. **Phases 1 and 2 are done.**
 
 | Phase | Contents | Status |
 | --- | --- | --- |
 | 1 | Project setup, database, Home, To-Do, Habits, backup | Done |
 | – | Theme system: six themes, accent colours, fonts | Done |
-| 2 | Prayer tracker, adhkar, Quran wird, Qibla | Not started |
+| 2 | Prayer tracker, adhkar, Quran wird, Qibla | Done |
 | 3 | Study, Smart Planner | Not started |
 | 4 | Gym, Nutrition, Sleep and mood | Not started |
 | 5 | Stats, home-screen widgets, notification polish | Not started |
@@ -69,6 +69,44 @@ The app is being built in six phases. **Phase 1 is done.**
 - Language (Arabic / English), your name.
 - Notification switch per module.
 - JSON backup: share it, save it to the phone, and restore from a file.
+
+### Phase 2 features: the Worship tab
+
+**Prayer times and tracker**
+- Prayer times are calculated on the phone, with no internet, for the
+  Egyptian General Authority, Muslim World League, Umm al-Qura, Karachi or
+  ISNA method, and standard or Hanafi Asr.
+- Location: pick one of 51 bundled cities (every Egyptian governorate
+  capital plus the region's major cities, each with its usual method), or
+  tap *Use my location* for a single coarse reading. Nothing is tracked in
+  the background.
+- Next-prayer card with a countdown; today's five prayers (Dhuhr becomes
+  Jumu'ah on Fridays). Tick a prayer, or tap it to log *on time*, *made up
+  late* or *missed*, and whether it was prayed in congregation.
+- A 7-day overview; tap any dot to fix a past day.
+- A notification as each prayer time begins, plus morning and evening adhkar
+  reminders (30 minutes after Fajr and Asr). Both can be turned off in
+  Settings.
+- Prayers whose time has begun count towards the life score, and Home shows
+  today's prayers once a location is set.
+
+**Adhkar**
+- Morning, evening, after-prayer and before-sleep adhkar from Hisn
+  al-Muslim, each with its source and repeat count.
+- Tap a dhikr to count it. Finishing a collection ticks it off for the day.
+
+**Quran wird**
+- A daily goal in pages of the 604-page Madani mushaf, with how long a
+  khatma takes at that pace.
+- Log what you read; the app remembers where you stopped and shows the
+  surah, juz and page to continue from, khatmas completed and your reading
+  streak.
+- Once a goal is set, it counts towards the life score.
+
+**Qibla**
+- The bearing and distance to the Kaaba from your location, and a compass
+  dial that tells you which way to turn. Phones without a compass still get
+  the angle from north.
 
 ### Themes
 
@@ -225,6 +263,12 @@ key as the installed app.
 Keep the `.jks` file and the password somewhere safe. Both files are ignored
 by git on purpose, so they are never uploaded.
 
+### Prayer alerts
+
+Prayer times change a little every day, so alerts are scheduled one week
+ahead and topped up every time you open the app. If you don't open Nizam
+for more than a week, the alerts stop until you open it again.
+
 ### If reminders arrive late or not at all
 
 Some phones (Xiaomi, Oppo, Realme, Huawei, Samsung) stop apps in the
@@ -262,7 +306,8 @@ lib/
 │   ├── notifications/            Local notifications behind an interface
 │   ├── router/                   Navigation (go_router) + bottom bar
 │   ├── theme/                    Themes, contrast checks, backgrounds
-│   ├── platform/                 Small bridges to Android (wallpaper colour)
+│   ├── platform/                 Small bridges to Android (wallpaper colour,
+│   │                             location, compass)
 │   ├── time/                     Date helpers (weeks start on Saturday)
 │   ├── utils/                    Id generation
 │   ├── widgets/                  Reusable widgets (cards, progress ring…)
@@ -276,6 +321,13 @@ lib/
     │   ├── domain/               Task, recurrence rules, list filters
     │   ├── data/                 Drift repository, reminder scheduler
     │   └── presentation/         Screens, editor sheet, matrix, controller
+    ├── deen/                     The Worship tab that hosts the next four
+    ├── prayer/
+    │   ├── domain/               Prayer-time maths, Qibla bearing, prayer log
+    │   ├── data/                 Bundled cities, Drift repository, alerts
+    │   └── presentation/         Prayer cards, settings, Qibla compass
+    ├── adhkar/                   Bundled adhkar, counter, daily log
+    ├── quran/                    Mushaf page index, reading log, wird goal
     ├── habits/
     │   ├── domain/               Habit, streak statistics, suggestions
     │   ├── data/                 Drift repository, reminder scheduler
@@ -312,6 +364,10 @@ flutter test tool/screenshots_test.dart --update-goldens
 ```
 
 Run `build_runner` after changing anything in `lib/core/database/tables.dart`.
+If you don't have Flutter installed, push anyway: when the generated code
+(database or translations) is out of date, the GitHub build uploads the
+fresh files as a **generated-code** artifact. Copy them into `lib/` and
+commit them.
 The translations are also regenerated automatically by `flutter run`.
 
 To add or change UI text, edit `lib/l10n/app_ar.arb` and

@@ -25,9 +25,7 @@ void main() {
       tester,
       now: now,
       settings: const AppSettings(prayerLocation: cairo),
-      overrides: [
-        compassSourceProvider.overrideWithValue((_, _) => compass.stream),
-      ],
+      compass: (_, _) => compass.stream,
     );
     await tester.tap(find.text('العبادات'));
     await tester.pumpAndSettle();

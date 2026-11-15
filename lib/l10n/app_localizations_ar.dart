@@ -916,4 +916,165 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adhkarReminderBody => 'دقايق بسيطة تحفظك طول اليوم';
+
+  @override
+  String get adhkarTitle => 'الأذكار';
+
+  @override
+  String get adhkarAfterPrayer => 'أذكار بعد الصلاة';
+
+  @override
+  String get adhkarSleep => 'أذكار النوم';
+
+  @override
+  String get adhkarRestart => 'ابدأ من الأول';
+
+  @override
+  String get adhkarCompleted => 'تقبّل الله منك 🤍';
+
+  @override
+  String get adhkarDoneToday => 'خلصتها النهارده، تقبّل الله';
+
+  @override
+  String adhkarProgress(int done, int total) {
+    return 'خلصت $done من $total، دوس على الذكر عشان تعدّ';
+  }
+
+  @override
+  String adhkarCountLabel(int count, int total) {
+    return '$count من $total';
+  }
+
+  @override
+  String adhkarDoneCount(int count) {
+    return 'خلصت $count من 4 النهارده';
+  }
+
+  @override
+  String get quranTitle => 'وِردي من القرآن';
+
+  @override
+  String get quranNoGoal => 'حدد وِرد يومي عشان تتابعه';
+
+  @override
+  String quranTodayProgress(int done, int goal) {
+    return 'قريت $done من $goal صفحة النهارده';
+  }
+
+  @override
+  String quranContinueFrom(String surah, int juz, int page) {
+    return 'تكمّل من: $surah · جزء $juz · صفحة $page';
+  }
+
+  @override
+  String get quranLogAction => 'سجّل قراءة';
+
+  @override
+  String get quranLogTitle => 'قريت كام صفحة؟';
+
+  @override
+  String get quranFromPage => 'من صفحة';
+
+  @override
+  String get quranPagesRead => 'عدد الصفحات';
+
+  @override
+  String quranRangeSummary(
+    String fromSurah,
+    int fromPage,
+    String toSurah,
+    int toPage,
+  ) {
+    return '$fromSurah ص $fromPage ← $toSurah ص $toPage';
+  }
+
+  @override
+  String quranPagesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صفحة',
+      few: '$count صفحات',
+      two: 'صفحتين',
+      one: 'صفحة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quranDailyGoal => 'الوِرد اليومي (صفحات)';
+
+  @override
+  String get quranGoalNone => 'من غير';
+
+  @override
+  String get quranGoalNoneHint =>
+      'مفيش هدف يومي، والقرآن مش بيدخل في سكور يومك.';
+
+  @override
+  String quranGoalHint(int pages, int days) {
+    return '$pages صفحة في اليوم = ختمة كل $days يوم تقريبًا';
+  }
+
+  @override
+  String get quranKhatmaProgress => 'الختمة الحالية';
+
+  @override
+  String get quranKhatmas => 'ختمات';
+
+  @override
+  String get quranStreak => 'أيام ورا بعض';
+
+  @override
+  String get quranNoReadings => 'لسه مفيش قراءات متسجلة.';
+
+  @override
+  String get increase => 'زوّد';
+
+  @override
+  String get decrease => 'قلّل';
+
+  @override
+  String get qiblaTitle => 'اتجاه القبلة';
+
+  @override
+  String get qiblaNeedsLocation => 'اختار مدينتك الأول عشان نحسب اتجاه القبلة.';
+
+  @override
+  String qiblaBearing(int degrees) {
+    return '$degrees° من الشمال';
+  }
+
+  @override
+  String qiblaDistance(int km, String place) {
+    return 'مكة على بعد $km كم من $place';
+  }
+
+  @override
+  String get qiblaWaiting => 'حط الموبايل مفرود قدامك…';
+
+  @override
+  String get qiblaFacing => 'إنت متجه للقبلة ✓';
+
+  @override
+  String qiblaTurnRight(int degrees) {
+    return 'لف يمين $degrees°';
+  }
+
+  @override
+  String qiblaTurnLeft(int degrees) {
+    return 'لف شمال $degrees°';
+  }
+
+  @override
+  String get qiblaNoCompass =>
+      'موبايلك مفيهوش بوصلة. استخدم الزاوية اللي تحت مع بوصلة أو خريطة.';
+
+  @override
+  String get qiblaCalibrate =>
+      'البوصلة محتاجة معايرة: حرّك الموبايل على شكل رقم 8 كام مرة.';
+
+  @override
+  String get qiblaHint =>
+      'ابعد عن الحديد والأجهزة الكهربا عشان البوصلة تبقى دقيقة.';
 }

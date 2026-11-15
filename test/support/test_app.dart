@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nizam/app.dart';
 import 'package:nizam/core/database/app_database.dart';
 import 'package:nizam/core/platform/system_colors.dart';
+import 'package:nizam/core/platform/system_compass.dart';
 import 'package:nizam/core/providers.dart';
 import 'package:nizam/core/time/date_formatting.dart';
 import 'package:nizam/features/settings/domain/app_settings.dart';
@@ -39,7 +40,7 @@ Future<TestApp> pumpNizamApp(
   AppDatabase? database,
   int? wallpaperAccent,
   Size screen = lowEndPhone,
-  List<Override> overrides = const [],
+  Stream<CompassReading> Function(double, double)? compass,
 }) async {
   // Lay the app out on a phone-sized screen, drawn at 2 pixels per dp.
   tester.view.physicalSize = screen * 2;
@@ -63,7 +64,7 @@ Future<TestApp> pumpNizamApp(
         notificationGatewayProvider.overrideWithValue(notifications),
         clockProvider.overrideWithValue(() => now),
         wallpaperAccentProvider.overrideWith((ref) => wallpaperAccent),
-        ...overrides,
+        if (compass != null) compassSourceProvider.overrideWithValue(compass),
       ],
       child: const NizamApp(),
     ),

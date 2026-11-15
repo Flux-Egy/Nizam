@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nizam/core/database/app_database.dart';
 import 'package:nizam/core/providers.dart';
 import 'package:nizam/features/quran/domain/quran_index.dart';
 import 'package:nizam/features/quran/domain/quran_reading.dart';

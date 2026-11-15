@@ -903,4 +903,164 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adhkarReminderBody => 'A few minutes that guard your whole day';
+
+  @override
+  String get adhkarTitle => 'Adhkar';
+
+  @override
+  String get adhkarAfterPrayer => 'After prayer';
+
+  @override
+  String get adhkarSleep => 'Before sleep';
+
+  @override
+  String get adhkarRestart => 'Start over';
+
+  @override
+  String get adhkarCompleted => 'May Allah accept it from you 🤍';
+
+  @override
+  String get adhkarDoneToday => 'Done today. May Allah accept it';
+
+  @override
+  String adhkarProgress(int done, int total) {
+    return '$done of $total done. Tap a dhikr to count it';
+  }
+
+  @override
+  String adhkarCountLabel(int count, int total) {
+    return '$count of $total';
+  }
+
+  @override
+  String adhkarDoneCount(int count) {
+    return '$count of 4 done today';
+  }
+
+  @override
+  String get quranTitle => 'My Quran wird';
+
+  @override
+  String get quranNoGoal => 'Set a daily goal to follow it';
+
+  @override
+  String quranTodayProgress(int done, int goal) {
+    return '$done of $goal pages read today';
+  }
+
+  @override
+  String quranContinueFrom(String surah, int juz, int page) {
+    return 'Continue at: $surah · juz $juz · page $page';
+  }
+
+  @override
+  String get quranLogAction => 'Log reading';
+
+  @override
+  String get quranLogTitle => 'How much did you read?';
+
+  @override
+  String get quranFromPage => 'From page';
+
+  @override
+  String get quranPagesRead => 'Pages';
+
+  @override
+  String quranRangeSummary(
+    String fromSurah,
+    int fromPage,
+    String toSurah,
+    int toPage,
+  ) {
+    return '$fromSurah p. $fromPage → $toSurah p. $toPage';
+  }
+
+  @override
+  String quranPagesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quranDailyGoal => 'Daily goal (pages)';
+
+  @override
+  String get quranGoalNone => 'None';
+
+  @override
+  String get quranGoalNoneHint =>
+      'No daily goal; the Quran doesn\'t count towards your day\'s score.';
+
+  @override
+  String quranGoalHint(int pages, int days) {
+    return '$pages pages a day = a khatma about every $days days';
+  }
+
+  @override
+  String get quranKhatmaProgress => 'Current khatma';
+
+  @override
+  String get quranKhatmas => 'Khatmas';
+
+  @override
+  String get quranStreak => 'Days in a row';
+
+  @override
+  String get quranNoReadings => 'No readings logged yet.';
+
+  @override
+  String get increase => 'Increase';
+
+  @override
+  String get decrease => 'Decrease';
+
+  @override
+  String get qiblaTitle => 'Qibla direction';
+
+  @override
+  String get qiblaNeedsLocation =>
+      'Choose your city first so the Qibla can be worked out.';
+
+  @override
+  String qiblaBearing(int degrees) {
+    return '$degrees° from north';
+  }
+
+  @override
+  String qiblaDistance(int km, String place) {
+    return 'Makkah is $km km from $place';
+  }
+
+  @override
+  String get qiblaWaiting => 'Hold your phone flat in front of you…';
+
+  @override
+  String get qiblaFacing => 'You\'re facing the Qibla ✓';
+
+  @override
+  String qiblaTurnRight(int degrees) {
+    return 'Turn right $degrees°';
+  }
+
+  @override
+  String qiblaTurnLeft(int degrees) {
+    return 'Turn left $degrees°';
+  }
+
+  @override
+  String get qiblaNoCompass =>
+      'Your phone has no compass. Use the angle below with a compass or a map.';
+
+  @override
+  String get qiblaCalibrate =>
+      'The compass needs calibrating: move your phone in a figure of eight a few times.';
+
+  @override
+  String get qiblaHint =>
+      'Keep away from metal and electronics for an accurate reading.';
 }
