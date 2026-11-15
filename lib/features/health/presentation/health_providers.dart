@@ -196,8 +196,8 @@ final energyTodayProvider = Provider<EnergyDay>((ref) {
     for (final w in ref.watch(workoutsProvider).value ?? const [])
       if (isSameDay(w.day, today)) w,
   ];
-  final burnedActivities = activities.fold(0, (s, a) => s + a.calories);
-  final burnedWorkouts = workouts.fold(0, (s, w) => s + w.calories);
+  final burnedActivities = activities.fold<int>(0, (s, a) => s + a.calories);
+  final burnedWorkouts = workouts.fold<int>(0, (s, w) => s + w.calories);
   final base = settings.calorieTarget > 0
       ? settings.calorieTarget
       : Energy.suggestedTarget(
@@ -205,15 +205,15 @@ final energyTodayProvider = Provider<EnergyDay>((ref) {
           goal: WeightGoal.values[settings.weightGoalIndex.clamp(0, 2)],
         );
   return EnergyDay(
-    eaten: meals.fold(0, (s, m) => s + m.calories),
-    protein: meals.fold(0, (s, m) => s + m.proteinGrams),
-    carbs: meals.fold(0, (s, m) => s + m.carbsGrams),
-    fat: meals.fold(0, (s, m) => s + m.fatGrams),
+    eaten: meals.fold<int>(0, (s, m) => s + m.calories),
+    protein: meals.fold<int>(0, (s, m) => s + m.proteinGrams),
+    carbs: meals.fold<int>(0, (s, m) => s + m.carbsGrams),
+    fat: meals.fold<int>(0, (s, m) => s + m.fatGrams),
     burnedActivities: burnedActivities,
     burnedWorkouts: burnedWorkouts,
     activeMinutes:
-        activities.fold(0, (s, a) => s + a.minutes) +
-        workouts.fold(0, (s, w) => s + w.durationMinutes),
+        activities.fold<int>(0, (s, a) => s + a.minutes) +
+        workouts.fold<int>(0, (s, w) => s + w.durationMinutes),
     target: base == null ? null : base + burnedActivities + burnedWorkouts,
   );
 });
