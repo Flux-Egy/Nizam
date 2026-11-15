@@ -107,7 +107,7 @@ void main() {
     await tester.pumpAndSettle();
     // Juz 30 starts on page 582 (An-Naba).
     expect(find.textContaining('ص 582'), findsOneWidget);
-    expect(find.text('سُورَةُ النبأ'), findsOneWidget);
+    expect(find.text('سُورَةُ النبإ'), findsOneWidget);
     await disposeNizamApp(tester, app);
   });
 }

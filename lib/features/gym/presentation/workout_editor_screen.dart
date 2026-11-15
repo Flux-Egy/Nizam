@@ -316,21 +316,6 @@ class _WorkoutEditorScreenState extends ConsumerState<WorkoutEditorScreen> {
             onChanged: (v) => setState(() => _effort = v.round()),
           ),
           const SizedBox(height: 4),
-          for (final (index, set) in _sets.indexed)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: _SetCard(
-                key: ObjectKey(set),
-                set: set,
-                number: index + 1,
-                lastTime: lastTime[set.libraryExercise?.id ??
-                    set.exercise.text.trim().toLowerCase()],
-                onChanged: () => setState(() {}),
-                onRemove: () => setState(() {
-                  _sets.removeAt(index).exercise.dispose();
-                }),
-              ),
-            ),
           Row(
             children: [
               Expanded(
@@ -362,6 +347,22 @@ class _WorkoutEditorScreenState extends ConsumerState<WorkoutEditorScreen> {
               ),
             ],
           ),
+          const SizedBox(height: 12),
+          for (final (index, set) in _sets.indexed)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: _SetCard(
+                key: ObjectKey(set),
+                set: set,
+                number: index + 1,
+                lastTime: lastTime[set.libraryExercise?.id ??
+                    set.exercise.text.trim().toLowerCase()],
+                onChanged: () => setState(() {}),
+                onRemove: () => setState(() {
+                  _sets.removeAt(index).exercise.dispose();
+                }),
+              ),
+            ),
         ],
       ),
     );
