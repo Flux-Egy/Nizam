@@ -23,7 +23,16 @@ class GymScreen extends ConsumerWidget {
     final kg = NumberFormat.decimalPattern('en');
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.gymTitle)),
+      appBar: AppBar(
+        title: Text(l10n.gymTitle),
+        actions: [
+          IconButton(
+            tooltip: l10n.exerciseLibrary,
+            icon: const Icon(Icons.menu_book_rounded),
+            onPressed: () => context.push(AppRoutes.exerciseLibrary),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.push(AppRoutes.workout('new')),
         icon: const Icon(Icons.fitness_center_rounded),
@@ -56,9 +65,8 @@ class GymScreen extends ConsumerWidget {
                         ),
                       ),
                       Text(
-                        l10n.volumeThisWeek(
-                          kg.format(stats.volumeThisWeek.round()),
-                        ),
+                        '${l10n.volumeThisWeek(kg.format(stats.volumeThisWeek.round()))}'
+                        ' · ${l10n.kcalBurned(stats.caloriesThisWeek)}',
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: scheme.onSurfaceVariant,
                         ),
@@ -66,6 +74,45 @@ class GymScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          AppCard(
+            onTap: () => context.push(AppRoutes.exerciseLibrary),
+            child: Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.asset(
+                    'assets/exercises/Pullups_1.jpg',
+                    width: 64,
+                    height: 64,
+                    fit: BoxFit.cover,
+                    cacheWidth: 128,
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.exerciseLibrary,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      Text(
+                        l10n.exerciseLibraryHint,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right_rounded),
               ],
             ),
           ),
@@ -87,7 +134,9 @@ class GymScreen extends ConsumerWidget {
                         children: [
                           Expanded(child: Text(r.exercise)),
                           Text(
-                            l10n.setLabel(kg.format(r.weightKg), r.reps),
+                            r.weightKg > 0
+                                ? l10n.setLabel(kg.format(r.weightKg), r.reps)
+                                : l10n.repsCount(r.reps),
                             style: theme.textTheme.labelLarge?.copyWith(
                               fontWeight: FontWeight.w800,
                               color: context.colors.gold,
@@ -127,6 +176,7 @@ class GymScreen extends ConsumerWidget {
                     subtitle: Text(
                       '${DateFormat.MMMEd(l10n.localeName).format(w.day)}'
                       ' · ${l10n.setsCount(w.sets.length)}'
+                      '${w.calories > 0 ? ' · ${l10n.kcalBurned(w.calories)}' : ''}'
                       '${w.durationMinutes > 0 ? ' · ${l10n.minutesShort(w.durationMinutes)}' : ''}',
                     ),
                     trailing: const Icon(Icons.chevron_right_rounded),

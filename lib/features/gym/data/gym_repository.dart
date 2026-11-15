@@ -38,7 +38,14 @@ class GymRepository {
         byWorkout
             .putIfAbsent(s.workoutId, () => [])
             .add(
-              WorkoutSet(exercise: s.exercise, reps: s.reps, weightKg: s.weightKg),
+              WorkoutSet(
+                exercise: s.exercise,
+                reps: s.reps,
+                weightKg: s.weightKg,
+                durationSeconds: s.durationSeconds,
+                distanceKm: s.distanceKm,
+                exerciseId: s.exerciseId,
+              ),
             );
       }
       return [
@@ -51,6 +58,8 @@ class GymRepository {
             notes: r.notes,
             sets: byWorkout[r.id] ?? const [],
             createdAt: r.createdAt.toLocal(),
+            effort: r.effort,
+            calories: r.calories,
           ),
       ];
     });
@@ -76,6 +85,9 @@ class GymRepository {
           reps: Value(set.reps),
           weightKg: Value(set.weightKg),
           sortOrder: Value(index),
+          durationSeconds: Value(set.durationSeconds),
+          distanceKm: Value(set.distanceKm),
+          exerciseId: Value(set.exerciseId),
         );
         await _db
             .into(_db.workoutSets)
@@ -110,6 +122,8 @@ class GymRepository {
         name: Value(workout.name),
         durationMinutes: Value(workout.durationMinutes),
         notes: Value(workout.notes),
+        effort: Value(workout.effort),
+        calories: Value(workout.calories),
       );
       await _db
           .into(_db.workouts)

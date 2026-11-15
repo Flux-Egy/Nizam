@@ -38,6 +38,13 @@ class LocalNotificationService implements NotificationGateway {
     await _plugin.initialize(
       settings: const InitializationSettings(
         android: AndroidInitializationSettings('ic_stat_nizam'),
+        // iOS: ask for permission only when the user turns reminders on
+        // (see requestPermission), not at first launch.
+        iOS: DarwinInitializationSettings(
+          requestAlertPermission: false,
+          requestBadgePermission: false,
+          requestSoundPermission: false,
+        ),
       ),
       onDidReceiveNotificationResponse: (response) {
         final route = response.payload;
@@ -57,12 +64,31 @@ class LocalNotificationService implements NotificationGateway {
         AndroidFlutterLocalNotificationsPlugin
       >();
 
+  IOSFlutterLocalNotificationsPlugin? get _ios => _plugin
+      .resolvePlatformSpecificImplementation<
+        IOSFlutterLocalNotificationsPlugin
+      >();
+
   @override
-  Future<bool> hasPermission() async =>
-      await _android?.areNotificationsEnabled() ?? false;
+  Future<bool> hasPermission() async {
+    final ios = _ios;
+    if (ios != null) {
+      return (await ios.checkPermissions())?.isEnabled ?? false;
+    }
+    return await _android?.areNotificationsEnabled() ?? false;
+  }
 
   @override
   Future<bool> requestPermission() async {
+    final ios = _ios;
+    if (ios != null) {
+      return await ios.requestPermissions(
+            alert: true,
+            badge: true,
+            sound: true,
+          ) ??
+          false;
+    }
     final android = _android;
     if (android == null) return false;
     final granted = await android.requestNotificationsPermission() ?? false;
@@ -191,6 +217,7 @@ class LocalNotificationService implements NotificationGateway {
             priority: Priority.high,
             category: AndroidNotificationCategory.reminder,
           ),
+          iOS: const DarwinNotificationDetails(),
         ),
       );
     } catch (error) {

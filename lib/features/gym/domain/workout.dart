@@ -2,13 +2,28 @@
 class WorkoutSet {
   const WorkoutSet({
     required this.exercise,
-    required this.reps,
+    this.reps = 0,
     this.weightKg = 0,
+    this.durationSeconds = 0,
+    this.distanceKm = 0,
+    this.exerciseId,
   });
 
+  /// The exercise's name as the user sees it.
   final String exercise;
   final int reps;
+
+  /// Extra weight; 0 = bodyweight only.
   final double weightKg;
+
+  /// Time held (plank) or spent (cardio).
+  final int durationSeconds;
+
+  /// Distance covered, for cardio.
+  final double distanceKm;
+
+  /// The library exercise this set is of, if picked from the library.
+  final String? exerciseId;
 
   /// Estimated one-rep max (Epley), used for personal records.
   double get estimatedMax =>
@@ -28,6 +43,8 @@ class Workout {
     this.durationMinutes = 0,
     this.notes = '',
     this.sets = const [],
+    this.effort,
+    this.calories = 0,
   });
 
   final String id;
@@ -38,6 +55,15 @@ class Workout {
   final List<WorkoutSet> sets;
   final DateTime createdAt;
 
+  /// How hard it felt, 1 (easy) to 10 (all out); null if not rated.
+  final int? effort;
+
+  /// Estimated calories burned, worked out when the workout is saved.
+  final int calories;
+
+  /// Total reps across bodyweight and weighted sets.
+  int get totalReps => sets.fold(0, (sum, s) => sum + s.reps);
+
   double get volume => sets.fold(0, (sum, s) => sum + s.volume);
 
   /// Exercises in the order they were first done.
@@ -46,51 +72,59 @@ class Workout {
   ].fold<List<String>>([], (list, e) => list.contains(e) ? list : [...list, e]);
 }
 
-/// A ready-made session to start from.
+/// A ready-made session to start from: library exercise ids.
 class WorkoutTemplate {
-  const WorkoutTemplate(this.nameAr, this.nameEn, this.exercises);
+  const WorkoutTemplate(this.nameAr, this.nameEn, this.exerciseIds);
 
   final String nameAr;
   final String nameEn;
-  final List<String> exercises;
+  final List<String> exerciseIds;
 
   String name(String languageCode) => languageCode == 'ar' ? nameAr : nameEn;
 }
 
 const List<WorkoutTemplate> workoutTemplates = [
   WorkoutTemplate('Push (صدر وكتف وتراي)', 'Push', [
-    'Bench press',
-    'Overhead press',
-    'Incline dumbbell press',
-    'Lateral raise',
-    'Triceps pushdown',
+    'Barbell_Bench_Press_-_Medium_Grip',
+    'Standing_Military_Press',
+    'Incline_Dumbbell_Press',
+    'Side_Lateral_Raise',
+    'Triceps_Pushdown',
   ]),
   WorkoutTemplate('Pull (ضهر وباي)', 'Pull', [
-    'Deadlift',
-    'Pull-up',
-    'Barbell row',
-    'Face pull',
-    'Biceps curl',
+    'Barbell_Deadlift',
+    'Pullups',
+    'Bent_Over_Barbell_Row',
+    'Face_Pull',
+    'Barbell_Curl',
   ]),
   WorkoutTemplate('Legs (رجل)', 'Legs', [
-    'Squat',
-    'Romanian deadlift',
-    'Leg press',
-    'Leg curl',
-    'Calf raise',
+    'Barbell_Squat',
+    'Romanian_Deadlift',
+    'Leg_Press',
+    'Lying_Leg_Curls',
+    'Standing_Calf_Raises',
   ]),
   WorkoutTemplate('Full body (الجسم كله)', 'Full body', [
-    'Squat',
-    'Bench press',
-    'Barbell row',
-    'Overhead press',
+    'Barbell_Squat',
+    'Barbell_Bench_Press_-_Medium_Grip',
+    'Bent_Over_Barbell_Row',
+    'Standing_Military_Press',
     'Plank',
+  ]),
+  WorkoutTemplate('كاليسثنكس (عقلة وضغط ومتوازي)', 'Calisthenics', [
+    'Pullups',
+    'Pushups',
+    'Dips_-_Triceps_Version',
+    'Chin-Up',
+    'Hanging_Leg_Raise',
   ]),
   WorkoutTemplate('في البيت من غير أدوات', 'Home, no equipment', [
-    'Push-up',
-    'Bodyweight squat',
-    'Lunge',
+    'Pushups',
+    'Bodyweight_Squat',
+    'Bodyweight_Walking_Lunge',
     'Plank',
-    'Burpee',
+    'Mountain_Climbers',
   ]),
+  WorkoutTemplate('كارديو', 'Cardio', ['Running_Treadmill', 'Rope_Jumping']),
 ];

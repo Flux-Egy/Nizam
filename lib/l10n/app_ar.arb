@@ -1281,5 +1281,261 @@
   "reduceMotion": "تقليل الحركة",
   "reduceMotionHint": "حركات أقل وأسرع في التطبيق",
   "homeLayout": "شكل الرئيسية",
-  "homeCardQuote": "آية / حديث اليوم"
+  "homeCardQuote": "آية / حديث اليوم",
+  "exerciseLibrary": "مكتبة التمارين",
+  "exerciseLibraryHint": "صور كل تمرين، العضلات اللي بيشغّلها، وإزاي تعمله صح",
+  "pickExercise": "اختار تمرين",
+  "searchExercise": "دوّر على تمرين…",
+  "allExercises": "الكل",
+  "groupChest": "صدر",
+  "groupBack": "ضهر",
+  "groupShoulders": "أكتاف",
+  "groupArms": "دراع",
+  "groupLegs": "رجل",
+  "groupCore": "بطن",
+  "groupCardio": "كارديو",
+  "kindWeights": "أوزان",
+  "kindBodyweight": "وزن الجسم",
+  "kindTimed": "بالوقت",
+  "kindCardio": "كارديو",
+  "metLabel": "MET {value}",
+  "@metLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "yourHistory": "سجلك في التمرين ده",
+  "noExerciseHistory": "لسه ماعملتش التمرين ده. ضيفه لتمرينك الجاي!",
+  "howToDoIt": "الخطوات بالتفصيل (بالإنجليزي)",
+  "addToWorkout": "ضيفه للتمرين",
+  "addExercise": "تمرين من المكتبة",
+  "repsCount": "{count} عدة",
+  "@repsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cardioSummary": "{km} كم · {minutes} د",
+  "@cardioSummary": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "lastTimeBeat": "آخر مرة: {value}، اكسرها!",
+  "@lastTimeBeat": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "extraWeightKg": "وزن زيادة (كجم)",
+  "holdSeconds": "الثبات (ثانية)",
+  "distanceKm": "المسافة (كم)",
+  "effortHint": "التمرين كان صعب قد إيه؟",
+  "effortValue": "المجهود: {value} من 10",
+  "@effortValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "kcalBurned": "{count} سعرة اتحرقت",
+  "@kcalBurned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kcalBurnedEstimate": "هتحرق حوالي {count} سعرة",
+  "@kcalBurnedEstimate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kcalEaten": "سعرة أكلتها",
+  "kcalEatenValue": "أكلت {count} سعرة",
+  "@kcalEatenValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kcalLeft": "سعرة فاضلة",
+  "kcalOver": "سعرة زيادة",
+  "kcalTarget": "هدف النهارده {count} سعرة",
+  "@kcalTarget": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kcalRemainingToday": "فاضلك {count} سعرة النهارده",
+  "@kcalRemainingToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kcalOverToday": "عدّيت هدفك بـ {count} سعرة",
+  "@kcalOverToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activeMinutes": "{count} دقيقة حركة",
+  "@activeMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bodyTitle": "النشاط والجسم",
+  "energyToday": "طاقة النهارده",
+  "energyNeedsProfile": "املأ بياناتك تحت (الطول والسن) أو حدد هدف سعرات، وهنحسبلك هدف يومي.",
+  "todayActivities": "نشاط النهارده",
+  "activitiesEmpty": "سجّل مشي أو جري أو كورة… كل حركة بتفرق.",
+  "logActivity": "سجّل نشاط",
+  "kmValue": "{km} كم",
+  "@kmValue": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "actWalking": "مشي",
+  "actBriskWalking": "مشي سريع",
+  "actRunning": "جري",
+  "actCycling": "عجلة",
+  "actSwimming": "سباحة",
+  "actFootball": "كورة قدم",
+  "actBasketball": "باسكت",
+  "actJumpRope": "نط حبل",
+  "actHiking": "هايكنج",
+  "actYoga": "يوجا / إطالة",
+  "actStairs": "سلالم",
+  "actHousework": "شغل بيت",
+  "actOther": "نشاط تاني",
+  "weightTitle": "الوزن",
+  "logWeight": "سجّل وزنك",
+  "weightEmpty": "سجّل وزنك عشان حساب السعرات يبقى دقيق.",
+  "weightNow": "وزنك {kg} كجم (اتغير {change} من أول تسجيل)",
+  "@weightNow": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "profileTitle": "بياناتك",
+  "profileHint": "بنستخدمها بس عشان نحسب حرق جسمك ونقترح هدف سعرات. كلها على موبايلك.",
+  "bmrValue": "جسمك بيحرق حوالي {count} سعرة في اليوم وهو مرتاح",
+  "@bmrValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "heightCm": "الطول (سم)",
+  "birthYear": "سنة الميلاد",
+  "male": "ذكر",
+  "female": "أنثى",
+  "goalLose": "أخس",
+  "goalMaintain": "أحافظ",
+  "goalGain": "أزوّد",
+  "estimatesNote": "السعرات تقديرية، كويسة عشان تتابع اتجاهك مش أرقام مظبوطة.",
+  "scoreMove": "الحركة",
+  "activityTarget": "حركة يومية",
+  "carbs": "كارب",
+  "fat": "دهون",
+  "protein": "بروتين",
+  "carbsGrams": "الكارب (جم)",
+  "fatGrams": "الدهون (جم)",
+  "macrosShort": "ب {protein} · ك {carbs} · د {fat} جم",
+  "@macrosShort": {
+    "placeholders": {
+      "protein": {
+        "type": "int"
+      },
+      "carbs": {
+        "type": "int"
+      },
+      "fat": {
+        "type": "int"
+      }
+    }
+  },
+  "quickAddFood": "أكلات جاهزة",
+  "searchFood": "دوّر على أكلة…",
+  "servings": "الكمية (حصص)",
+  "foodAdded": "اتضاف: {name}",
+  "@foodAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "foodEstimatesNote": "قيم تقريبية لحصة عادية. عدّل الكمية حسب طبقك.",
+  "goToPage": "روح لصفحة",
+  "goToPageN": "روح لصفحة {page}",
+  "@goToPageN": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "diaryTitle": "اليوميات",
+  "diaryWrite": "اكتب",
+  "diaryEmptyTitle": "مساحتك الخاصة",
+  "diaryEmptyMessage": "اكتب يومك، أفكارك، حاجة اتعلمتها أو حاجة شاكر عليها. كله بيفضل على موبايلك.",
+  "diarySearch": "دوّر في يومياتك…",
+  "diaryTitleHint": "عنوان (اختياري)",
+  "diaryBodyHint": "النهارده كان…",
+  "diaryLocked": "اليوميات مقفولة",
+  "diaryNewPin": "اختار رقم سري (4 أرقام)",
+  "diaryConfirmPin": "اكتبه تاني للتأكيد",
+  "diaryPinHint": "مش هنقدر نرجّعه لو نسيته، فاختار حاجة تفتكرها.",
+  "diaryPinSet": "اليوميات اتقفلت بالرقم السري",
+  "diarySetPin": "اقفل برقم سري",
+  "diaryChangePin": "غيّر الرقم السري",
+  "diaryRemovePin": "شيل القفل",
+  "diaryLockNow": "اقفل دلوقتي",
+  "diaryLockSuggestion": "اقفل يومياتك برقم سري عشان محدش يقراها غيرك.",
+  "diaryShareAll": "شارك كل اليوميات",
+  "diaryShare": "شارك",
+  "diaryPin": "ثبّت فوق",
+  "wordCount": "{count} كلمة",
+  "@wordCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

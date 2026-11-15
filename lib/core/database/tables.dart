@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../../features/adhkar/domain/dhikr.dart';
 import '../../features/habits/domain/habit.dart';
+import '../../features/health/domain/activity.dart';
 import '../../features/health/domain/health.dart';
 import '../../features/prayer/domain/prayer.dart';
 import '../../features/tasks/domain/task.dart';
@@ -196,6 +197,10 @@ class Workouts extends Table with SyncColumns {
   IntColumn get durationMinutes => integer().withDefault(const Constant(0))();
   TextColumn get notes => text().withDefault(const Constant(''))();
 
+  // Version 5.
+  IntColumn get effort => integer().nullable()();
+  IntColumn get calories => integer().withDefault(const Constant(0))();
+
   @override
   Set<Column> get primaryKey => {id};
 }
@@ -208,6 +213,11 @@ class WorkoutSets extends Table with SyncColumns {
   IntColumn get reps => integer()();
   RealColumn get weightKg => real().withDefault(const Constant(0))();
   IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+
+  // Version 5.
+  IntColumn get durationSeconds => integer().withDefault(const Constant(0))();
+  RealColumn get distanceKm => real().withDefault(const Constant(0))();
+  TextColumn get exerciseId => text().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -222,6 +232,10 @@ class Meals extends Table with SyncColumns {
   TextColumn get mealType => textEnum<MealType>()();
   IntColumn get calories => integer().withDefault(const Constant(0))();
   IntColumn get proteinGrams => integer().withDefault(const Constant(0))();
+
+  // Version 5.
+  IntColumn get carbsGrams => integer().withDefault(const Constant(0))();
+  IntColumn get fatGrams => integer().withDefault(const Constant(0))();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -261,6 +275,51 @@ class RevisionTopics extends Table with SyncColumns {
 
   /// `yyyy-MM-dd` of the next review; null once fully learnt.
   TextColumn get nextReview => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+// ── Version 5: activities and body weight ────────────────────────────────────
+
+/// Walking, running, football… anything that is not a gym workout.
+@DataClassName('ActivityRow')
+@TableIndex(name: 'activities_day', columns: {#day})
+class Activities extends Table with SyncColumns {
+  /// `yyyy-MM-dd`.
+  TextColumn get day => text()();
+  TextColumn get type => textEnum<ActivityType>()();
+  IntColumn get minutes => integer()();
+  RealColumn get distanceKm => real().withDefault(const Constant(0))();
+  IntColumn get calories => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// One weigh-in per day (id = `yyyy-MM-dd`).
+@DataClassName('WeightLogRow')
+class WeightLogs extends Table with SyncColumns {
+  /// `yyyy-MM-dd`.
+  TextColumn get day => text()();
+  RealColumn get weightKg => real()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// A diary entry. The diary can be locked with a PIN (see `DiaryLock`).
+@DataClassName('DiaryEntryRow')
+@TableIndex(name: 'diary_entries_day', columns: {#day})
+class DiaryEntries extends Table with SyncColumns {
+  /// `yyyy-MM-dd`.
+  TextColumn get day => text()();
+  TextColumn get title => text().withDefault(const Constant(''))();
+  TextColumn get body => text()();
+
+  /// 1–5, or null.
+  IntColumn get mood => integer().nullable()();
+  BoolColumn get pinned => boolean().withDefault(const Constant(false))();
 
   @override
   Set<Column> get primaryKey => {id};

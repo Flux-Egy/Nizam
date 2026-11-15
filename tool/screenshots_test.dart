@@ -205,6 +205,8 @@ void main() {
           ('الإحصائيات', 'stats'),
           ('الإنجازات', 'achievements'),
           ('تقرير الشهر', 'report'),
+          ('النشاط والجسم', 'body'),
+          ('اليوميات', 'diary'),
         ]) {
           await _openModule(tester, module);
           await _shot(tester, 'm_${tag}_$name');
