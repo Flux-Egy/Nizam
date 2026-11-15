@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/adhkar/domain/dhikr.dart';
+import '../../features/adhkar/presentation/adhkar_screen.dart';
 import '../../features/deen/presentation/deen_screen.dart';
 import '../../features/habits/presentation/habit_detail_screen.dart';
 import '../../features/habits/presentation/habits_screen.dart';
@@ -21,6 +23,8 @@ abstract final class AppRoutes {
   static const String habits = '/habits';
   static const String deen = '/deen';
   static const String prayerSettings = '/deen/prayer-settings';
+  static String adhkar(AdhkarCategory category) =>
+      '/deen/adhkar/${category.name}';
   static const String settings = '/settings';
   static const String appearance = '/settings/appearance';
 }
@@ -85,6 +89,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     parentNavigatorKey: rootKey,
                     builder: (context, state) =>
                         const PageBackground(child: PrayerSettingsScreen()),
+                  ),
+                  GoRoute(
+                    path: 'adhkar/:category',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) {
+                      final name = state.pathParameters['category'];
+                      final category = AdhkarCategory.values.firstWhere(
+                        (c) => c.name == name,
+                        orElse: () => AdhkarCategory.morning,
+                      );
+                      return PageBackground(
+                        child: AdhkarScreen(category: category),
+                      );
+                    },
                   ),
                 ],
               ),

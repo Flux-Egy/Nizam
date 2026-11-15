@@ -456,5 +456,41 @@
   },
   "adhkarMorning": "أذكار الصباح",
   "adhkarEvening": "أذكار المساء",
-  "adhkarReminderBody": "دقايق بسيطة تحفظك طول اليوم"
+  "adhkarReminderBody": "دقايق بسيطة تحفظك طول اليوم",
+  "adhkarTitle": "الأذكار",
+  "adhkarAfterPrayer": "أذكار بعد الصلاة",
+  "adhkarSleep": "أذكار النوم",
+  "adhkarRestart": "ابدأ من الأول",
+  "adhkarCompleted": "تقبّل الله منك 🤍",
+  "adhkarDoneToday": "خلصتها النهارده، تقبّل الله",
+  "adhkarProgress": "خلصت {done} من {total}، دوس على الذكر عشان تعدّ",
+  "@adhkarProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "adhkarCountLabel": "{count} من {total}",
+  "@adhkarCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "adhkarDoneCount": "خلصت {count} من 4 النهارده",
+  "@adhkarDoneCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

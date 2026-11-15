@@ -58,7 +58,7 @@ void main() {
     await goBack(tester);
     expect(find.text('الصلاة الجاية'), findsWidgets);
     expect(find.text('صلوات النهارده'), findsOneWidget);
-    expect(find.text('آخر 7 أيام'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('آخر 7 أيام'), 200);
 
     await disposeNizamApp(tester, app);
   });
@@ -112,6 +112,24 @@ void main() {
     final row = (await app.db.select(app.db.prayerLogs).get()).single;
     expect(row.inCongregation, isTrue);
     expect(find.text('في وقتها، جماعة'), findsOneWidget);
+
+    await disposeNizamApp(tester, app);
+  });
+
+  testWidgets('count a dhikr in the morning adhkar', (tester) async {
+    final app = await pumpNizamApp(tester, now: now);
+
+    await tester.tap(find.text('العبادات'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('أذكار الصباح'));
+    await tester.pumpAndSettle();
+
+    final total = find.textContaining('خلصت 0 من');
+    expect(total, findsOneWidget);
+    // Ayat al-Kursi is said once: one tap completes it.
+    await tester.tap(find.textContaining('الحي القيوم'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('خلصت 1 من'), findsOneWidget);
 
     await disposeNizamApp(tester, app);
   });

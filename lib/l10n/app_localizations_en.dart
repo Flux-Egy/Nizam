@@ -697,4 +697,210 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get previewDetail => 'Today · 5:00 PM';
+
+  @override
+  String get navDeen => 'Worship';
+
+  @override
+  String get deenTitle => 'My worship';
+
+  @override
+  String get settingsWorship => 'Prayer & worship';
+
+  @override
+  String get scorePrayers => 'Prayer';
+
+  @override
+  String get scoreQuran => 'Quran';
+
+  @override
+  String get prayerFajr => 'Fajr';
+
+  @override
+  String get prayerSunrise => 'Sunrise';
+
+  @override
+  String get prayerDhuhr => 'Dhuhr';
+
+  @override
+  String get prayerJumuah => 'Jumu\'ah';
+
+  @override
+  String get prayerAsr => 'Asr';
+
+  @override
+  String get prayerMaghrib => 'Maghrib';
+
+  @override
+  String get prayerIsha => 'Isha';
+
+  @override
+  String get nextPrayer => 'Next prayer';
+
+  @override
+  String timeLeft(String time) {
+    return 'In $time';
+  }
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String hoursMinutesShort(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get todayPrayersTitle => 'Today\'s prayers';
+
+  @override
+  String prayersProgress(int done, int total) {
+    return '$done of $total prayed';
+  }
+
+  @override
+  String get prayerStatusOnTime => 'On time';
+
+  @override
+  String get prayerOnTimeInCongregation => 'On time, in congregation';
+
+  @override
+  String get prayerStatusLate => 'Made up late';
+
+  @override
+  String get prayerStatusMissed => 'Missed';
+
+  @override
+  String get prayerNotLogged => 'Not logged yet';
+
+  @override
+  String get prayerNotYet => 'Not time yet';
+
+  @override
+  String get prayerClear => 'Clear';
+
+  @override
+  String get prayerMarkPrayed => 'Mark as prayed';
+
+  @override
+  String prayerRecordTitle(String prayer) {
+    return '$prayer prayer';
+  }
+
+  @override
+  String get inCongregation => 'In congregation';
+
+  @override
+  String get inCongregationHint =>
+      'Prayed with the congregation or at the mosque';
+
+  @override
+  String get prayerWeekTitle => 'Last 7 days';
+
+  @override
+  String prayerWeekSummary(int prayed, int total, int onTime) {
+    return '$prayed of $total prayed, $onTime on time';
+  }
+
+  @override
+  String get prayerSetupTitle => 'Get your prayer times';
+
+  @override
+  String get prayerSetupMessage =>
+      'Pick your city or use your location. Times are calculated on your phone, with no internet.';
+
+  @override
+  String get chooseCity => 'Choose your city';
+
+  @override
+  String get noLocationYet => 'No location yet';
+
+  @override
+  String get prayerSettingsTitle => 'Prayer times';
+
+  @override
+  String get location => 'Location';
+
+  @override
+  String get useMyLocation => 'Use my location';
+
+  @override
+  String get useMyLocationHint => 'Once only; the location stays on your phone';
+
+  @override
+  String get myLocation => 'My location';
+
+  @override
+  String get findingLocation => 'Finding your location…';
+
+  @override
+  String get locationFailed =>
+      'Couldn\'t find your location. Check that location is on, or pick your city.';
+
+  @override
+  String get searchCity => 'Search for a city…';
+
+  @override
+  String get calculationMethod => 'Calculation method';
+
+  @override
+  String get methodEgyptian => 'Egyptian General Authority of Survey';
+
+  @override
+  String get methodMwl => 'Muslim World League';
+
+  @override
+  String get methodUmmAlQura => 'Umm al-Qura (Makkah)';
+
+  @override
+  String get methodKarachi => 'University of Islamic Sciences, Karachi';
+
+  @override
+  String get methodIsna => 'North America (ISNA)';
+
+  @override
+  String get asrMethod => 'Asr time';
+
+  @override
+  String get asrStandard => 'Standard';
+
+  @override
+  String get asrHanafi => 'Hanafi';
+
+  @override
+  String get todayTimes => 'Today\'s times';
+
+  @override
+  String get prayerReminders => 'Prayer alerts';
+
+  @override
+  String get prayerRemindersHint => 'A notification as each prayer time begins';
+
+  @override
+  String get adhkarReminders => 'Adhkar reminders';
+
+  @override
+  String get adhkarRemindersHint =>
+      'Morning adhkar after Fajr, evening adhkar after Asr';
+
+  @override
+  String prayerReminderTitle(String prayer) {
+    return 'It\'s time for $prayer';
+  }
+
+  @override
+  String prayerReminderBody(String place) {
+    return 'Prayer time in $place';
+  }
+
+  @override
+  String get adhkarMorning => 'Morning adhkar';
+
+  @override
+  String get adhkarEvening => 'Evening adhkar';
+
+  @override
+  String get adhkarReminderBody => 'A few minutes that guard your whole day';
 }

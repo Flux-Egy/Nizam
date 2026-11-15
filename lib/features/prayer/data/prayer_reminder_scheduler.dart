@@ -70,15 +70,15 @@ class PrayerReminderScheduler {
           'morning': (times.fajr.add(adhkarDelay), l10n.adhkarMorning),
           'evening': (times.asr.add(adhkarDelay), l10n.adhkarEvening),
         };
-        for (final MapEntry(key: slot, value: (when, title))
+        for (final MapEntry(key: slot, value: (at, title))
             in reminders.entries) {
-          if (!when.isAfter(now)) continue;
+          if (!at.isAfter(now)) continue;
           await _gateway.scheduleOnce(
             id: stableNotificationId('adhkar:$key:$slot'),
             channel: NotificationChannel.adhkar,
             title: title,
             body: l10n.adhkarReminderBody,
-            when: when,
+            when: at,
             payload: adhkarPayload,
           );
         }

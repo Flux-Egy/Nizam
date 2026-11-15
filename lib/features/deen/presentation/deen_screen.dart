@@ -6,6 +6,7 @@ import '../../../core/router/app_router.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/fade_slide_in.dart';
 import '../../../l10n/l10n.dart';
+import '../../adhkar/presentation/widgets/adhkar_card.dart';
 import '../../prayer/presentation/widgets/next_prayer_card.dart';
 import '../../prayer/presentation/widgets/prayer_week_card.dart';
 import '../../prayer/presentation/widgets/today_prayers_card.dart';
@@ -26,9 +27,10 @@ class DeenScreen extends ConsumerWidget {
       if (hasLocation) ...const [
         NextPrayerCard(),
         TodayPrayersCard(),
-        PrayerWeekCard(),
       ] else
         const _SetupCard(),
+      const AdhkarCard(),
+      if (hasLocation) const PrayerWeekCard(),
     ];
 
     return Scaffold(

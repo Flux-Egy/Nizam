@@ -267,5 +267,14 @@
   "prayerReminderBody": "Prayer time in {place}",
   "adhkarMorning": "Morning adhkar",
   "adhkarEvening": "Evening adhkar",
-  "adhkarReminderBody": "A few minutes that guard your whole day"
+  "adhkarReminderBody": "A few minutes that guard your whole day",
+  "adhkarTitle": "Adhkar",
+  "adhkarAfterPrayer": "After prayer",
+  "adhkarSleep": "Before sleep",
+  "adhkarRestart": "Start over",
+  "adhkarCompleted": "May Allah accept it from you 🤍",
+  "adhkarDoneToday": "Done today. May Allah accept it",
+  "adhkarProgress": "{done} of {total} done. Tap a dhikr to count it",
+  "adhkarCountLabel": "{count} of {total}",
+  "adhkarDoneCount": "{count} of 4 done today"
 }
