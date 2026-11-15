@@ -227,6 +227,21 @@ void main() {
         await _shot(tester, 'm_${tag}_mushaf_arabic');
         await goBack(tester);
 
+        // The workout editor with a template, and the exercise library.
+        await _openModule(tester, 'الجيم');
+        await tester.tap(find.byType(FloatingActionButton));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('كاليسثنكس (عقلة وضغط ومتوازي)'));
+        await _shot(tester, 'm_${tag}_workout_editor');
+        await goBack(tester);
+        await tester.tap(find.byTooltip('مكتبة التمارين'));
+        await _shot(tester, 'm_${tag}_exercise_library');
+        await tester.tap(find.text('عقلة'));
+        await _shot(tester, 'm_${tag}_exercise_page');
+        await goBack(tester);
+        await goBack(tester);
+        await goBack(tester);
+
         await _openModule(tester, 'المذاكرة');
         await tester.tap(find.byType(FloatingActionButton));
         await _shot(tester, 'm_${tag}_focus');
