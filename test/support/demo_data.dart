@@ -2,9 +2,15 @@ import 'package:nizam/core/database/app_database.dart';
 import 'package:nizam/core/time/day.dart';
 import 'package:nizam/features/habits/data/drift_habit_repository.dart';
 import 'package:nizam/features/habits/domain/habit.dart';
+import 'package:nizam/features/gym/data/gym_repository.dart';
+import 'package:nizam/features/gym/domain/workout.dart';
+import 'package:nizam/features/health/data/health_repository.dart';
+import 'package:nizam/features/health/domain/health.dart';
 import 'package:nizam/features/prayer/data/drift_prayer_repository.dart';
 import 'package:nizam/features/prayer/domain/prayer.dart';
 import 'package:nizam/features/prayer/domain/prayer_times.dart';
+import 'package:nizam/features/study/data/study_repository.dart';
+import 'package:nizam/features/study/domain/study.dart';
 import 'package:nizam/features/tasks/data/drift_task_repository.dart';
 import 'package:nizam/features/tasks/domain/task.dart';
 
@@ -205,6 +211,103 @@ Future<AppDatabase> createDemoDatabase() async {
     _today,
     Prayer.fajr,
     const PrayerRecord(status: PrayerStatus.onTime),
+  );
+
+  // Study: two subjects, a week of sessions and an exam.
+  final study = StudyRepository(db, clock: () => demoNow);
+  await study.saveSubject(
+    Subject(
+      id: 'math',
+      name: 'رياضيات',
+      colorValue: 0xFF1E88E5,
+      weeklyGoalMinutes: 300,
+      createdAt: demoNow,
+    ),
+  );
+  await study.saveSubject(
+    Subject(
+      id: 'phys',
+      name: 'فيزياء',
+      colorValue: 0xFF8E24AA,
+      weeklyGoalMinutes: 240,
+      createdAt: demoNow,
+      sortOrder: 1,
+    ),
+  );
+  for (var back = 6; back >= 0; back--) {
+    final day = addDays(_today, -back);
+    await study.addSession(
+      StudySession(
+        id: 'ss$back',
+        subjectId: back.isEven ? 'math' : 'phys',
+        day: day,
+        startedAt: day.add(const Duration(hours: 16)),
+        minutes: 25 + back * 10,
+      ),
+    );
+  }
+  await study.saveExam(
+    Exam(
+      id: 'ex1',
+      title: 'امتحان شهر الرياضيات',
+      date: DateTime(2026, 1, 20),
+      subjectId: 'math',
+      createdAt: demoNow,
+    ),
+  );
+
+  // Gym: two workouts this month.
+  final gym = GymRepository(db, clock: () => demoNow);
+  await gym.save(
+    Workout(
+      id: 'w1',
+      day: addDays(_today, -2),
+      name: 'Push',
+      durationMinutes: 55,
+      createdAt: demoNow,
+      sets: const [
+        WorkoutSet(exercise: 'Bench press', reps: 8, weightKg: 60),
+        WorkoutSet(exercise: 'Bench press', reps: 6, weightKg: 65),
+        WorkoutSet(exercise: 'Overhead press', reps: 8, weightKg: 35),
+      ],
+    ),
+  );
+  await gym.save(
+    Workout(
+      id: 'w2',
+      day: addDays(_today, -4),
+      name: 'Legs',
+      durationMinutes: 60,
+      createdAt: demoNow,
+      sets: const [WorkoutSet(exercise: 'Squat', reps: 5, weightKg: 90)],
+    ),
+  );
+
+  // A week of check-ins and today's breakfast.
+  final health = HealthRepository(db, clock: () => demoNow);
+  for (var back = 6; back >= 0; back--) {
+    await health.saveDayLog(
+      DayLog(
+        day: addDays(_today, -back),
+        waterGlasses: back == 0 ? 3 : 5 + back % 3,
+        bedtimeMinutes: 23 * 60 + (back % 3) * 30,
+        wakeMinutes: back == 0 ? 6 * 60 + 30 : 7 * 60,
+        sleepQuality: 3 + back % 3,
+        mood: 3 + back % 3,
+        energy: 4,
+      ),
+    );
+  }
+  await health.addMeal(
+    Meal(
+      id: 'm1',
+      day: _today,
+      name: 'فول وبيض',
+      type: MealType.breakfast,
+      calories: 450,
+      proteinGrams: 25,
+      createdAt: demoNow,
+    ),
   );
   return db;
 }

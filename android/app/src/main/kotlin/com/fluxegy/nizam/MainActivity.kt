@@ -43,6 +43,15 @@ class MainActivity : FlutterActivity() {
                         }
                     // One reading of the phone's position, for prayer times.
                     "currentLocation" -> currentLocation(result)
+                    // New text for the home-screen widget.
+                    "updateWidget" -> {
+                        NizamWidget.save(
+                            this,
+                            call.argument<String>("title") ?: "",
+                            call.argument<String>("subtitle") ?: "",
+                        )
+                        result.success(null)
+                    }
                     else -> result.notImplemented()
                 }
             }

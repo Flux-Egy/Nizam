@@ -610,5 +610,404 @@
   },
   "qiblaNoCompass": "موبايلك مفيهوش بوصلة. استخدم الزاوية اللي تحت مع بوصلة أو خريطة.",
   "qiblaCalibrate": "البوصلة محتاجة معايرة: حرّك الموبايل على شكل رقم 8 كام مرة.",
-  "qiblaHint": "ابعد عن الحديد والأجهزة الكهربا عشان البوصلة تبقى دقيقة."
+  "qiblaHint": "ابعد عن الحديد والأجهزة الكهربا عشان البوصلة تبقى دقيقة.",
+  "modulesTitle": "أقسامك",
+  "plannerTitle": "خطة اليوم",
+  "studyTitle": "المذاكرة",
+  "gymTitle": "الجيم",
+  "nutritionTitle": "الأكل والمية",
+  "sleepMoodTitle": "النوم والمزاج",
+  "statsTitle": "الإحصائيات",
+  "scoreStudy": "المذاكرة",
+  "scoreWater": "المية",
+  "plannerEmptyTitle": "مفيش حاجة تتخطط",
+  "plannerEmptyMessage": "ضيف مهام النهارده، أو حدد هدف مذاكرة أو وِرد قرآن، أو اختار مدينتك عشان الصلوات تظهر في الخطة.",
+  "plannerSummary": "متخطط لك {time} شغل حوالين الصلوات",
+  "@plannerSummary": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerNoRoom": "مش هيلحق النهارده",
+  "plannerNoRoomHint": "مفيش وقت فاضي كفاية في يومك لدول. أجّل حاجة أو مدّ يومك من الأهداف.",
+  "planStudy": "مذاكرة",
+  "planQuran": "وِرد القرآن ({pages} صفحة)",
+  "@planQuran": {
+    "placeholders": {
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "planRest": "راحة {minutes} د",
+  "@planRest": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "thisWeek": "الأسبوع ده",
+  "studyStreak": "أيام ورا بعض",
+  "logStudyTime": "سجّل وقت مذاكرة",
+  "subjects": "المواد",
+  "subjectsEmpty": "ضيف المواد اللي بتذاكرها عشان نحسب وقتك لكل مادة.",
+  "addSubject": "ضيف مادة",
+  "editSubject": "تعديل المادة",
+  "subjectNameHint": "اسم المادة",
+  "weeklyGoal": "هدف الأسبوع",
+  "minutesOfGoal": "{minutes} من {goal} د",
+  "@minutesOfGoal": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "exams": "الامتحانات",
+  "examsEmpty": "مفيش امتحانات جاية.",
+  "addExam": "ضيف امتحان",
+  "examTitleHint": "امتحان إيه؟",
+  "examIn": "{days, plural, =0{النهارده!} =1{بكرة} =2{بعد يومين} few{بعد {days} أيام} other{بعد {days} يوم}}",
+  "@examIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "studyNoSessions": "لسه مفيش مذاكرة متسجلة.",
+  "minutesLabel": "الدقايق",
+  "startFocus": "ابدأ تركيز",
+  "focusTitle": "مؤقت التركيز",
+  "focusReady": "جاهز",
+  "focusRunning": "ركّز…",
+  "restRunning": "استريح",
+  "focusBlocksDone": "خلصت {count} جلسة النهارده في الشاشة دي",
+  "@focusBlocksDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stopAndSave": "وقّف واحفظ",
+  "skipRest": "اقطع الراحة",
+  "focusHint": "{focus} دقيقة تركيز، بعدها {rest} دقايق راحة. الوقت بيتسجل لوحده.",
+  "@focusHint": {
+    "placeholders": {
+      "focus": {
+        "type": "int"
+      },
+      "rest": {
+        "type": "int"
+      }
+    }
+  },
+  "focusDoneTitle": "خلصت جلسة التركيز 🎉",
+  "focusDoneBody": "خد راحة قصيرة، اشرب مية وحرّك جسمك.",
+  "restDoneTitle": "الراحة خلصت",
+  "restDoneBody": "يلا جلسة كمان؟",
+  "newWorkout": "تمرين جديد",
+  "editWorkout": "تعديل التمرين",
+  "workoutNameHint": "اسم التمرين (Push، رجل…)",
+  "templates": "ابدأ من جاهز",
+  "durationLabel": "المدة",
+  "exerciseHint": "التمرين",
+  "reps": "العدات",
+  "weightKg": "الوزن (كجم)",
+  "addSet": "ضيف سِت",
+  "workoutsThisWeek": "{count, plural, =0{لسه مفيش تمرين الأسبوع ده} =1{تمرين واحد الأسبوع ده} =2{تمرينين الأسبوع ده} few{{count} تمارين الأسبوع ده} other{{count} تمرين الأسبوع ده}}",
+  "@workoutsThisWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "volumeThisWeek": "حجم التمرين: {kg} كجم",
+  "@volumeThisWeek": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "personalRecords": "أرقامك القياسية",
+  "setLabel": "{kg} كجم × {reps}",
+  "@setLabel": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "setsCount": "{count} سِت",
+  "@setsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutsEmpty": "لسه مفيش تمارين. ابدأ أول تمرين ليك!",
+  "water": "المية",
+  "glasses": "كوبايات",
+  "glassesCount": "{count} كوباية",
+  "@glassesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addGlass": "كوباية كمان",
+  "todayFood": "أكل النهارده",
+  "caloriesTotal": "{count} سعرة",
+  "@caloriesTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caloriesOfTarget": "{count} من {target} سعرة",
+  "@caloriesOfTarget": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "proteinTotal": "{grams} جم بروتين",
+  "@proteinTotal": {
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
+  "proteinOfTarget": "{grams} من {target} جم بروتين",
+  "@proteinOfTarget": {
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "mealsEmpty": "لسه مسجلتش أكل النهارده.",
+  "addMeal": "سجّل أكلة",
+  "mealNameHint": "أكلت إيه؟",
+  "mealBreakfast": "فطار",
+  "mealLunch": "غدا",
+  "mealDinner": "عشا",
+  "mealSnack": "سناك",
+  "calories": "السعرات",
+  "proteinGrams": "البروتين (جم)",
+  "lastNightSleep": "نوم امبارح",
+  "bedtime": "نمت",
+  "wakeTime": "صحيت",
+  "sleptHours": "نمت {hours} ساعة",
+  "@sleptHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepQuality": "جودة النوم",
+  "howAreYou": "عامل إيه النهارده؟",
+  "mood": "المزاج",
+  "energy": "الطاقة",
+  "dayNoteHint": "حاجة عايز تفتكرها عن النهارده؟",
+  "sleepHoursChart": "ساعات النوم",
+  "moodChart": "المزاج",
+  "goalsTitle": "أهدافي",
+  "goalsSubtitle": "المذاكرة والمية والأكل وخطة اليوم",
+  "goalsHint": "كل هدف بتحدده بيدخل في سكور يومك. سيبه 'من غير' لو مش عايز تتابعه.",
+  "goalsDaily": "أهداف كل يوم",
+  "studyDailyGoal": "مذاكرة",
+  "waterTarget": "مية",
+  "calorieTarget": "سعرات",
+  "proteinTarget": "بروتين",
+  "focusLength": "مدة التركيز",
+  "breakLength": "مدة الراحة",
+  "dayStarts": "يومي بيبدأ",
+  "dayEnds": "يومي بيخلص",
+  "dailyReview": "مراجعة اليوم",
+  "dailyReviewHint": "إشعار بالليل تشوف فيه يومك ونصايح لبكرة",
+  "reminderTime": "الميعاد",
+  "reviewTitle": "راجع يومك 🌙",
+  "reviewBody": "شوف عملت إيه النهارده وجهّز لبكرة.",
+  "insightsTitle": "نصايح ليك",
+  "insightsEmpty": "سجّل كام يوم كمان وهنبدأ نديك ملاحظات عن نفسك.",
+  "insightSleepMood": "مزاجك في الأيام اللي بتنام فيها 7 ساعات أو أكتر {good}/5، وفي الباقي {bad}/5. النوم بيفرق معاك!",
+  "@insightSleepMood": {
+    "placeholders": {
+      "good": {
+        "type": "String"
+      },
+      "bad": {
+        "type": "String"
+      }
+    }
+  },
+  "insightPrayersUp": "صليت {now} صلاة في وقتها الأسبوع ده مقابل {before} اللي قبله. ما شاء الله، كمّل!",
+  "@insightPrayersUp": {
+    "placeholders": {
+      "now": {
+        "type": "int"
+      },
+      "before": {
+        "type": "int"
+      }
+    }
+  },
+  "insightPrayersDown": "صلوات الوقت قلّت: {now} الأسبوع ده مقابل {before}. فعّل تنبيه الصلاة وحاول تتوضى أول ما الأذان يأذن.",
+  "@insightPrayersDown": {
+    "placeholders": {
+      "now": {
+        "type": "int"
+      },
+      "before": {
+        "type": "int"
+      }
+    }
+  },
+  "insightStudyBelow": "متوسط مذاكرتك {avg} دقيقة في اليوم من هدف {goal}. جرّب جلسة تركيز زيادة الصبح بدري.",
+  "@insightStudyBelow": {
+    "placeholders": {
+      "avg": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "insightStudyStreak": "بقالك {days} يوم بتذاكر ورا بعض. ماتقطعش السلسلة!",
+  "@insightStudyStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "insightBestDay": "أحسن يوم ليك الأسبوع ده كان {day} بسكور {score}%. إيه اللي عملته وتقدر تكرره؟",
+  "@insightBestDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "insightLateBedtime": "متوسط نومك الساعة {time}. النوم بدري بيسهّل الفجر ويقوّي تركيزك.",
+  "@insightLateBedtime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "insightNoWorkout": "لسه متمرنتش الأسبوع ده. حتى 20 دقيقة في البيت تفرق.",
+  "insightLowWater": "بتشرب {avg} كوبايات في المتوسط من هدف {target}. خلّي إزازة مية جنبك وانت بتذاكر.",
+  "@insightLowWater": {
+    "placeholders": {
+      "avg": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "insightHabitsAtRisk": "لسه فاضل {count} عادة النهارده. لسه فيه وقت تحافظ على السلسلة!",
+  "@insightHabitsAtRisk": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightSteadyWeek": "{days} أيام الأسبوع ده بمتوسط {score}%. ثبات جامد!",
+  "@insightSteadyWeek": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "averageScore": "متوسط سكورك الأسبوع ده {score}%",
+  "@averageScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "statsNoScores": "السكور بيتسجل كل يوم من النهارده.",
+  "onTimeThisWeek": "{count} من {total} صلاة في وقتها آخر 7 أيام",
+  "@onTimeThisWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "studyThisWeek": "ذاكرت {time} الأسبوع ده",
+  "@studyThisWeek": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "statsNoSleep": "سجّل نومك من 'النوم والمزاج'.",
+  "averageSleep": "متوسط نومك {hours} ساعة",
+  "@averageSleep": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "averageMood": "متوسط مزاجك {mood}/5",
+  "@averageMood": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "habitsRate": "التزامك بالعادات آخر 30 يوم {rate}%",
+  "@habitsRate": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  }
 }

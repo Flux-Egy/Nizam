@@ -24,6 +24,16 @@ class AppSettings {
     this.calculationMethod = CalculationMethod.egyptian,
     this.asrMethod = AsrMethod.standard,
     this.quranDailyPages = 0,
+    this.studyDailyMinutes = 0,
+    this.waterTargetGlasses = 0,
+    this.calorieTarget = 0,
+    this.proteinTarget = 0,
+    this.focusMinutes = 25,
+    this.breakMinutes = 5,
+    this.dayStartMinutes = 7 * 60,
+    this.dayEndMinutes = 23 * 60,
+    this.dailyReview = false,
+    this.dailyReviewMinutes = 21 * 60 + 30,
   });
 
   /// Which look the app uses.
@@ -65,6 +75,37 @@ class AppSettings {
   /// Daily Quran reading goal in mushaf pages; 0 = no goal.
   final int quranDailyPages;
 
+  /// Daily study goal in minutes; 0 = none (then study does not count
+  /// towards the life score).
+  final int studyDailyMinutes;
+
+  /// Daily water target in glasses; 0 = not tracked in the score.
+  final int waterTargetGlasses;
+
+  /// Daily calorie target; 0 = none.
+  final int calorieTarget;
+
+  /// Daily protein target in grams; 0 = none.
+  final int proteinTarget;
+
+  /// Length of a focus session on the study timer.
+  final int focusMinutes;
+
+  /// Length of the break after it.
+  final int breakMinutes;
+
+  /// When the planner may start scheduling, minutes after midnight.
+  final int dayStartMinutes;
+
+  /// When the planner stops scheduling, minutes after midnight.
+  final int dayEndMinutes;
+
+  /// An evening notification to review the day.
+  final bool dailyReview;
+
+  /// When the daily review notification fires.
+  final int dailyReviewMinutes;
+
   static const List<String> supportedLanguages = ['ar', 'en'];
 
   AppSettings copyWith({
@@ -83,6 +124,16 @@ class AppSettings {
     CalculationMethod? calculationMethod,
     AsrMethod? asrMethod,
     int? quranDailyPages,
+    int? studyDailyMinutes,
+    int? waterTargetGlasses,
+    int? calorieTarget,
+    int? proteinTarget,
+    int? focusMinutes,
+    int? breakMinutes,
+    int? dayStartMinutes,
+    int? dayEndMinutes,
+    bool? dailyReview,
+    int? dailyReviewMinutes,
   }) => AppSettings(
     themeStyle: themeStyle ?? this.themeStyle,
     accent: identical(accent, _unset) ? this.accent : accent as int?,
@@ -101,6 +152,16 @@ class AppSettings {
     calculationMethod: calculationMethod ?? this.calculationMethod,
     asrMethod: asrMethod ?? this.asrMethod,
     quranDailyPages: quranDailyPages ?? this.quranDailyPages,
+    studyDailyMinutes: studyDailyMinutes ?? this.studyDailyMinutes,
+    waterTargetGlasses: waterTargetGlasses ?? this.waterTargetGlasses,
+    calorieTarget: calorieTarget ?? this.calorieTarget,
+    proteinTarget: proteinTarget ?? this.proteinTarget,
+    focusMinutes: focusMinutes ?? this.focusMinutes,
+    breakMinutes: breakMinutes ?? this.breakMinutes,
+    dayStartMinutes: dayStartMinutes ?? this.dayStartMinutes,
+    dayEndMinutes: dayEndMinutes ?? this.dayEndMinutes,
+    dailyReview: dailyReview ?? this.dailyReview,
+    dailyReviewMinutes: dailyReviewMinutes ?? this.dailyReviewMinutes,
   );
 
   Map<String, Object?> toJson() => {
@@ -119,6 +180,16 @@ class AppSettings {
     'calculationMethod': calculationMethod.name,
     'asrMethod': asrMethod.name,
     'quranDailyPages': quranDailyPages,
+    'studyDailyMinutes': studyDailyMinutes,
+    'waterTargetGlasses': waterTargetGlasses,
+    'calorieTarget': calorieTarget,
+    'proteinTarget': proteinTarget,
+    'focusMinutes': focusMinutes,
+    'breakMinutes': breakMinutes,
+    'dayStartMinutes': dayStartMinutes,
+    'dayEndMinutes': dayEndMinutes,
+    'dailyReview': dailyReview,
+    'dailyReviewMinutes': dailyReviewMinutes,
   };
 
   /// Tolerant parser: unknown or missing values fall back to the defaults, so
@@ -128,6 +199,12 @@ class AppSettings {
     final language = json['languageCode'];
     bool flag(String key, bool fallback) => switch (json[key]) {
       final bool value => value,
+      _ => fallback,
+    };
+    // Whole numbers from 0 to a day's worth of minutes cover every numeric
+    // setting; anything else falls back to the default.
+    int number(String key, int fallback) => switch (json[key]) {
+      final int value when value >= 0 && value <= 100000 => value,
       _ => fallback,
     };
     return AppSettings(
@@ -169,6 +246,16 @@ class AppSettings {
         final int pages when pages >= 0 && pages <= 604 => pages,
         _ => defaults.quranDailyPages,
       },
+      studyDailyMinutes: number('studyDailyMinutes', defaults.studyDailyMinutes),
+      waterTargetGlasses: number('waterTargetGlasses', defaults.waterTargetGlasses),
+      calorieTarget: number('calorieTarget', defaults.calorieTarget),
+      proteinTarget: number('proteinTarget', defaults.proteinTarget),
+      focusMinutes: number('focusMinutes', defaults.focusMinutes),
+      breakMinutes: number('breakMinutes', defaults.breakMinutes),
+      dayStartMinutes: number('dayStartMinutes', defaults.dayStartMinutes),
+      dayEndMinutes: number('dayEndMinutes', defaults.dayEndMinutes),
+      dailyReviewMinutes: number('dailyReviewMinutes', defaults.dailyReviewMinutes),
+      dailyReview: flag('dailyReview', defaults.dailyReview),
     );
   }
 

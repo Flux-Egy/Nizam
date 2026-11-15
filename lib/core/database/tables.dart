@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../../features/adhkar/domain/dhikr.dart';
 import '../../features/habits/domain/habit.dart';
+import '../../features/health/domain/health.dart';
 import '../../features/prayer/domain/prayer.dart';
 import '../../features/tasks/domain/task.dart';
 
@@ -139,6 +140,105 @@ class QuranReadings extends Table with SyncColumns {
   /// First and last page read, inclusive.
   IntColumn get fromPage => integer()();
   IntColumn get toPage => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+// ── Version 3 (phases 3 and 4) ────────────────────────────────────────────
+
+@DataClassName('SubjectRow')
+class Subjects extends Table with SyncColumns {
+  TextColumn get name => text()();
+  IntColumn get colorValue => integer()();
+  IntColumn get weeklyGoalMinutes =>
+      integer().withDefault(const Constant(0))();
+  BoolColumn get isArchived => boolean().withDefault(const Constant(false))();
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('StudySessionRow')
+@TableIndex(name: 'study_sessions_day', columns: {#day})
+class StudySessions extends Table with SyncColumns {
+  TextColumn get subjectId => text().references(Subjects, #id)();
+
+  /// `yyyy-MM-dd`.
+  TextColumn get day => text()();
+  DateTimeColumn get startedAt => dateTime()();
+  IntColumn get minutes => integer()();
+  TextColumn get note => text().withDefault(const Constant(''))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('ExamRow')
+class Exams extends Table with SyncColumns {
+  TextColumn get title => text()();
+
+  /// `yyyy-MM-dd`.
+  TextColumn get date => text()();
+  TextColumn get subjectId => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('WorkoutRow')
+@TableIndex(name: 'workouts_day', columns: {#day})
+class Workouts extends Table with SyncColumns {
+  /// `yyyy-MM-dd`.
+  TextColumn get day => text()();
+  TextColumn get name => text()();
+  IntColumn get durationMinutes => integer().withDefault(const Constant(0))();
+  TextColumn get notes => text().withDefault(const Constant(''))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('WorkoutSetRow')
+@TableIndex(name: 'workout_sets_workout', columns: {#workoutId})
+class WorkoutSets extends Table with SyncColumns {
+  TextColumn get workoutId => text().references(Workouts, #id)();
+  TextColumn get exercise => text()();
+  IntColumn get reps => integer()();
+  RealColumn get weightKg => real().withDefault(const Constant(0))();
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('MealRow')
+@TableIndex(name: 'meals_day', columns: {#day})
+class Meals extends Table with SyncColumns {
+  /// `yyyy-MM-dd`.
+  TextColumn get day => text()();
+  TextColumn get name => text()();
+  TextColumn get mealType => textEnum<MealType>()();
+  IntColumn get calories => integer().withDefault(const Constant(0))();
+  IntColumn get proteinGrams => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// One row per day (id = `yyyy-MM-dd`): water, sleep, mood and energy.
+@DataClassName('DayLogRow')
+class DayLogs extends Table with SyncColumns {
+  /// `yyyy-MM-dd`.
+  TextColumn get day => text()();
+  IntColumn get waterGlasses => integer().withDefault(const Constant(0))();
+  IntColumn get bedtimeMinutes => integer().nullable()();
+  IntColumn get wakeMinutes => integer().nullable()();
+  IntColumn get sleepQuality => integer().nullable()();
+  IntColumn get mood => integer().nullable()();
+  IntColumn get energy => integer().nullable()();
+  TextColumn get note => text().withDefault(const Constant(''))();
 
   @override
   Set<Column> get primaryKey => {id};

@@ -1063,4 +1063,479 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get qiblaHint =>
       'Keep away from metal and electronics for an accurate reading.';
+
+  @override
+  String get modulesTitle => 'Your areas';
+
+  @override
+  String get plannerTitle => 'Day plan';
+
+  @override
+  String get studyTitle => 'Study';
+
+  @override
+  String get gymTitle => 'Gym';
+
+  @override
+  String get nutritionTitle => 'Food & water';
+
+  @override
+  String get sleepMoodTitle => 'Sleep & mood';
+
+  @override
+  String get statsTitle => 'Statistics';
+
+  @override
+  String get scoreStudy => 'Study';
+
+  @override
+  String get scoreWater => 'Water';
+
+  @override
+  String get plannerEmptyTitle => 'Nothing to plan';
+
+  @override
+  String get plannerEmptyMessage =>
+      'Add today\'s tasks, set a study goal or a Quran wird, or choose your city so the prayers appear in the plan.';
+
+  @override
+  String plannerSummary(String time) {
+    return '$time of work planned around the prayers';
+  }
+
+  @override
+  String get plannerNoRoom => 'No room today';
+
+  @override
+  String get plannerNoRoomHint =>
+      'There isn\'t enough free time for these. Move something or widen your day in Goals.';
+
+  @override
+  String get planStudy => 'Study';
+
+  @override
+  String planQuran(int pages) {
+    return 'Quran wird ($pages pages)';
+  }
+
+  @override
+  String planRest(int minutes) {
+    return '$minutes min break';
+  }
+
+  @override
+  String get thisWeek => 'This week';
+
+  @override
+  String get studyStreak => 'Day streak';
+
+  @override
+  String get logStudyTime => 'Log study time';
+
+  @override
+  String get subjects => 'Subjects';
+
+  @override
+  String get subjectsEmpty =>
+      'Add the subjects you study to track time per subject.';
+
+  @override
+  String get addSubject => 'Add subject';
+
+  @override
+  String get editSubject => 'Edit subject';
+
+  @override
+  String get subjectNameHint => 'Subject name';
+
+  @override
+  String get weeklyGoal => 'Weekly goal';
+
+  @override
+  String minutesOfGoal(int minutes, int goal) {
+    return '$minutes of $goal min';
+  }
+
+  @override
+  String get exams => 'Exams';
+
+  @override
+  String get examsEmpty => 'No upcoming exams.';
+
+  @override
+  String get addExam => 'Add exam';
+
+  @override
+  String get examTitleHint => 'Which exam?';
+
+  @override
+  String examIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'In $days days',
+      one: 'Tomorrow',
+      zero: 'Today!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studyNoSessions => 'No study logged yet.';
+
+  @override
+  String get minutesLabel => 'Minutes';
+
+  @override
+  String get startFocus => 'Start focus';
+
+  @override
+  String get focusTitle => 'Focus timer';
+
+  @override
+  String get focusReady => 'Ready';
+
+  @override
+  String get focusRunning => 'Focus…';
+
+  @override
+  String get restRunning => 'Break';
+
+  @override
+  String focusBlocksDone(int count) {
+    return '$count sessions finished here';
+  }
+
+  @override
+  String get stopAndSave => 'Stop and save';
+
+  @override
+  String get skipRest => 'Skip break';
+
+  @override
+  String focusHint(int focus, int rest) {
+    return '$focus min of focus, then a $rest min break. Time is logged for you.';
+  }
+
+  @override
+  String get focusDoneTitle => 'Focus session done 🎉';
+
+  @override
+  String get focusDoneBody =>
+      'Take a short break: drink water and move a little.';
+
+  @override
+  String get restDoneTitle => 'Break\'s over';
+
+  @override
+  String get restDoneBody => 'Ready for another session?';
+
+  @override
+  String get newWorkout => 'New workout';
+
+  @override
+  String get editWorkout => 'Edit workout';
+
+  @override
+  String get workoutNameHint => 'Workout name (Push, Legs…)';
+
+  @override
+  String get templates => 'Start from a template';
+
+  @override
+  String get durationLabel => 'Duration';
+
+  @override
+  String get exerciseHint => 'Exercise';
+
+  @override
+  String get reps => 'Reps';
+
+  @override
+  String get weightKg => 'Weight (kg)';
+
+  @override
+  String get addSet => 'Add set';
+
+  @override
+  String workoutsThisWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count workouts this week',
+      one: '1 workout this week',
+      zero: 'No workouts this week yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String volumeThisWeek(String kg) {
+    return 'Volume: $kg kg';
+  }
+
+  @override
+  String get personalRecords => 'Personal records';
+
+  @override
+  String setLabel(String kg, int reps) {
+    return '$kg kg × $reps';
+  }
+
+  @override
+  String setsCount(int count) {
+    return '$count sets';
+  }
+
+  @override
+  String get workoutsEmpty => 'No workouts yet. Log your first one!';
+
+  @override
+  String get water => 'Water';
+
+  @override
+  String get glasses => 'glasses';
+
+  @override
+  String glassesCount(int count) {
+    return '$count glasses';
+  }
+
+  @override
+  String get addGlass => 'One more glass';
+
+  @override
+  String get todayFood => 'Today\'s food';
+
+  @override
+  String caloriesTotal(int count) {
+    return '$count kcal';
+  }
+
+  @override
+  String caloriesOfTarget(int count, int target) {
+    return '$count of $target kcal';
+  }
+
+  @override
+  String proteinTotal(int grams) {
+    return '$grams g protein';
+  }
+
+  @override
+  String proteinOfTarget(int grams, int target) {
+    return '$grams of $target g protein';
+  }
+
+  @override
+  String get mealsEmpty => 'No food logged today.';
+
+  @override
+  String get addMeal => 'Log a meal';
+
+  @override
+  String get mealNameHint => 'What did you eat?';
+
+  @override
+  String get mealBreakfast => 'Breakfast';
+
+  @override
+  String get mealLunch => 'Lunch';
+
+  @override
+  String get mealDinner => 'Dinner';
+
+  @override
+  String get mealSnack => 'Snack';
+
+  @override
+  String get calories => 'Calories';
+
+  @override
+  String get proteinGrams => 'Protein (g)';
+
+  @override
+  String get lastNightSleep => 'Last night\'s sleep';
+
+  @override
+  String get bedtime => 'Bed';
+
+  @override
+  String get wakeTime => 'Up';
+
+  @override
+  String sleptHours(String hours) {
+    return 'You slept $hours hours';
+  }
+
+  @override
+  String get sleepQuality => 'Sleep quality';
+
+  @override
+  String get howAreYou => 'How are you today?';
+
+  @override
+  String get mood => 'Mood';
+
+  @override
+  String get energy => 'Energy';
+
+  @override
+  String get dayNoteHint => 'Anything to remember about today?';
+
+  @override
+  String get sleepHoursChart => 'Hours of sleep';
+
+  @override
+  String get moodChart => 'Mood';
+
+  @override
+  String get goalsTitle => 'My goals';
+
+  @override
+  String get goalsSubtitle => 'Study, water, food and the day plan';
+
+  @override
+  String get goalsHint =>
+      'Every goal you set counts towards your daily score. Leave it at \'None\' to skip it.';
+
+  @override
+  String get goalsDaily => 'Daily goals';
+
+  @override
+  String get studyDailyGoal => 'Study';
+
+  @override
+  String get waterTarget => 'Water';
+
+  @override
+  String get calorieTarget => 'Calories';
+
+  @override
+  String get proteinTarget => 'Protein';
+
+  @override
+  String get focusLength => 'Focus length';
+
+  @override
+  String get breakLength => 'Break length';
+
+  @override
+  String get dayStarts => 'My day starts';
+
+  @override
+  String get dayEnds => 'My day ends';
+
+  @override
+  String get dailyReview => 'Daily review';
+
+  @override
+  String get dailyReviewHint =>
+      'An evening notification to look back and plan tomorrow';
+
+  @override
+  String get reminderTime => 'Time';
+
+  @override
+  String get reviewTitle => 'Review your day 🌙';
+
+  @override
+  String get reviewBody => 'See how today went and get ready for tomorrow.';
+
+  @override
+  String get insightsTitle => 'Insights for you';
+
+  @override
+  String get insightsEmpty =>
+      'Log a few more days and personal insights will start to appear.';
+
+  @override
+  String insightSleepMood(String good, String bad) {
+    return 'Your mood averages $good/5 after 7+ hours of sleep and $bad/5 otherwise. Sleep matters for you!';
+  }
+
+  @override
+  String insightPrayersUp(int now, int before) {
+    return '$now prayers on time this week, up from $before. Keep it up!';
+  }
+
+  @override
+  String insightPrayersDown(int now, int before) {
+    return 'On-time prayers fell to $now from $before. Turn on prayer alerts and make wudu when the adhan comes.';
+  }
+
+  @override
+  String insightStudyBelow(int avg, int goal) {
+    return 'You average $avg min of study a day against a $goal min goal. Try one extra focus session early in the day.';
+  }
+
+  @override
+  String insightStudyStreak(int days) {
+    return '$days days of study in a row. Don\'t break the chain!';
+  }
+
+  @override
+  String insightBestDay(String day, int score) {
+    return 'Your best day this week was $day at $score%. What did you do that you can repeat?';
+  }
+
+  @override
+  String insightLateBedtime(String time) {
+    return 'You go to bed around $time on average. Sleeping earlier makes Fajr easier and sharpens your focus.';
+  }
+
+  @override
+  String get insightNoWorkout =>
+      'No workout yet this week. Even 20 minutes at home makes a difference.';
+
+  @override
+  String insightLowWater(int avg, int target) {
+    return 'You drink $avg glasses a day against a target of $target. Keep a bottle next to you while you study.';
+  }
+
+  @override
+  String insightHabitsAtRisk(int count) {
+    return '$count habits still open today. There\'s still time to keep the streak!';
+  }
+
+  @override
+  String insightSteadyWeek(int days, int score) {
+    return '$days days this week averaging $score%. Great consistency!';
+  }
+
+  @override
+  String averageScore(int score) {
+    return 'This week\'s average score: $score%';
+  }
+
+  @override
+  String get statsNoScores => 'Scores are recorded every day from today.';
+
+  @override
+  String onTimeThisWeek(int count, int total) {
+    return '$count of $total prayers on time in the last 7 days';
+  }
+
+  @override
+  String studyThisWeek(String time) {
+    return '$time of study this week';
+  }
+
+  @override
+  String get statsNoSleep => 'Log your sleep in \'Sleep & mood\'.';
+
+  @override
+  String averageSleep(String hours) {
+    return 'You sleep $hours hours on average';
+  }
+
+  @override
+  String averageMood(String mood) {
+    return 'Average mood $mood/5';
+  }
+
+  @override
+  String habitsRate(int rate) {
+    return 'Habit completion over 30 days: $rate%';
+  }
 }

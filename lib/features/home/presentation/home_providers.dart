@@ -4,7 +4,9 @@ import '../../../core/providers.dart';
 import '../../habits/presentation/habit_providers.dart';
 import '../../prayer/presentation/prayer_providers.dart';
 import '../../quran/presentation/quran_providers.dart';
+import '../../health/presentation/health_providers.dart';
 import '../../settings/presentation/settings_controller.dart';
+import '../../study/presentation/study_providers.dart';
 import '../../tasks/presentation/task_providers.dart';
 import '../data/quotes.dart';
 import '../domain/daily_quote.dart';
@@ -26,6 +28,19 @@ final lifeScoreProvider = Provider<LifeScore>((ref) {
   final quranToday = quranGoal == 0
       ? 0
       : ref.watch(quranProgressProvider.select((p) => p.pagesToday));
+  // Study and water count once their daily targets are set.
+  final studyGoal = ref.watch(
+    settingsProvider.select((s) => s.studyDailyMinutes),
+  );
+  final studyToday = studyGoal == 0
+      ? 0
+      : ref.watch(studyStatsProvider.select((s) => s.minutesToday));
+  final waterGoal = ref.watch(
+    settingsProvider.select((s) => s.waterTargetGlasses),
+  );
+  final waterToday = waterGoal == 0
+      ? 0
+      : ref.watch(todayLogProvider.select((l) => l.waterGlasses));
   final openToday = ref.watch(todayTasksProvider).value ?? const [];
   final doneToday = ref.watch(completedTodayProvider).value ?? const [];
 
@@ -39,6 +54,10 @@ final lifeScoreProvider = Provider<LifeScore>((ref) {
     prayersTotal: prayers.length,
     quranDone: quranToday.clamp(0, quranGoal),
     quranTotal: quranGoal,
+    studyDone: studyToday.clamp(0, studyGoal),
+    studyTotal: studyGoal,
+    waterDone: waterToday.clamp(0, waterGoal),
+    waterTotal: waterGoal,
   );
 });
 

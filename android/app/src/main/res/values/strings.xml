@@ -2,4 +2,5 @@
 <resources>
     <!-- Name shown under the launcher icon. -->
     <string name="app_name">Nizam</string>
+    <string name="widget_description">Next prayer and today\'s life score</string>
 </resources>

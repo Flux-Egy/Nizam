@@ -1,0 +1,122 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:nizam/features/home/presentation/home_screen.dart';
+import 'package:nizam/features/prayer/domain/prayer_times.dart';
+import 'package:nizam/features/settings/domain/app_settings.dart';
+
+import 'support/test_app.dart';
+
+/// Phases 3 to 5, end to end.
+void main() {
+  final now = DateTime(2026, 1, 14, 10);
+
+  Future<void> openModule(WidgetTester tester, String name) async {
+    await scrollPageTo(tester, HomeScreen, find.text(name));
+    await tester.tap(find.text(name));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('water counts towards the score once a target is set', (
+    tester,
+  ) async {
+    final app = await pumpNizamApp(
+      tester,
+      now: now,
+      settings: const AppSettings(waterTargetGlasses: 2),
+    );
+    await openModule(tester, 'الأكل والمية');
+    await tester.tap(find.byTooltip('كوباية كمان'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('كوباية كمان'));
+    await tester.pumpAndSettle();
+    expect(find.text('2 / 2'), findsOneWidget);
+    final rows = await app.db.select(app.db.dayLogs).get();
+    expect(rows.single.waterGlasses, 2);
+
+    await goBack(tester);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 2000));
+    await tester.pumpAndSettle();
+    expect(find.text('100%'), findsOneWidget);
+    expect(find.text('المية 2/2'), findsOneWidget);
+
+    await disposeNizamApp(tester, app);
+  });
+
+  testWidgets('add a subject and log study time', (tester) async {
+    final app = await pumpNizamApp(tester, now: now);
+    await openModule(tester, 'المذاكرة');
+
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'رياضيات');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('حفظ'));
+    await tester.pumpAndSettle();
+    expect(find.text('رياضيات'), findsOneWidget);
+
+    await tester.tap(find.text('سجّل وقت مذاكرة'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('حفظ'));
+    await tester.pumpAndSettle();
+
+    final sessions = await app.db.select(app.db.studySessions).get();
+    expect(sessions.single.minutes, 30);
+    await disposeNizamApp(tester, app);
+  });
+
+  testWidgets('the day plan is built around the prayers', (tester) async {
+    final app = await pumpNizamApp(
+      tester,
+      now: now,
+      settings: const AppSettings(
+        prayerLocation: PrayerLocation(
+          name: 'القاهرة',
+          latitude: 30.0444,
+          longitude: 31.2357,
+        ),
+        studyDailyMinutes: 60,
+      ),
+    );
+    await openModule(tester, 'خطة اليوم');
+    expect(find.text('العصر'), findsOneWidget);
+    expect(find.text('مذاكرة'), findsWidgets);
+    await disposeNizamApp(tester, app);
+  });
+
+  testWidgets('log a workout from a template', (tester) async {
+    final app = await pumpNizamApp(tester, now: now);
+    await openModule(tester, 'الجيم');
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Legs (رجل)'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('حفظ'));
+    await tester.pumpAndSettle();
+
+    final sets = await app.db.select(app.db.workoutSets).get();
+    expect(sets, hasLength(15));
+    expect(find.text('تمرين واحد الأسبوع ده'), findsOneWidget);
+    await disposeNizamApp(tester, app);
+  });
+
+  testWidgets('a daily review notification can be switched on', (
+    tester,
+  ) async {
+    final app = await pumpNizamApp(tester, now: now);
+    await tester.tap(find.text('الإعدادات'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('أهدافي').last);
+    await tester.pumpAndSettle();
+    final hint = find.text('إشعار بالليل تشوف فيه يومك ونصايح لبكرة');
+    await tester.scrollUntilVisible(hint, 200);
+    await tester.ensureVisible(hint);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('إشعار بالليل تشوف فيه يومك ونصايح لبكرة'));
+    await tester.pumpAndSettle();
+    final review = app.notifications.all.singleWhere(
+      (n) => n.payload == '/home/stats',
+    );
+    expect(review.minutesOfDay, 21 * 60 + 30);
+    await disposeNizamApp(tester, app);
+  });
+}

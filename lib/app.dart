@@ -1,13 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/platform/home_widget.dart';
 import 'core/platform/system_colors.dart';
 import 'core/providers.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_options.dart';
 import 'features/habits/presentation/habit_providers.dart';
+import 'features/home/presentation/home_providers.dart';
 import 'features/prayer/presentation/prayer_providers.dart';
+import 'features/stats/presentation/review_reminder.dart';
+import 'features/stats/presentation/stats_providers.dart';
+import 'features/stats/presentation/widget_text.dart';
 import 'features/settings/domain/app_settings.dart';
 import 'features/settings/presentation/settings_controller.dart';
 import 'features/tasks/presentation/task_providers.dart';
@@ -41,6 +46,19 @@ class _NizamAppState extends ConsumerState<NizamApp> {
     // Make sure the scheduled reminders match the database. This repairs
     // them after things the app cannot observe, like a time-zone change.
     WidgetsBinding.instance.addPostFrameCallback((_) => _resyncReminders());
+
+    // Remember each day's score for the stats screen.
+    ref.listenManual(lifeScoreProvider, (_, score) {
+      if (score.isEmpty) return;
+      ref
+          .read(scoreHistoryProvider.notifier)
+          .record(ref.read(todayProvider), score.percent);
+    }, fireImmediately: true);
+    // Keep the home-screen widget current.
+    ref.listenManual(widgetTextProvider, (previous, next) {
+      if (previous == next) return;
+      HomeWidget.update(title: next.title, subtitle: next.subtitle);
+    }, fireImmediately: true);
   }
 
   Future<void> _resyncReminders() async {
@@ -51,6 +69,11 @@ class _NizamAppState extends ConsumerState<NizamApp> {
       debugPrint('Could not resync reminders: $error');
     }
     await _resyncPrayerReminders();
+    try {
+      await ref.read(reviewReminderProvider).sync();
+    } on Object catch (error) {
+      debugPrint('Could not schedule the daily review: $error');
+    }
   }
 
   Future<void> _resyncPrayerReminders() async {

@@ -56,6 +56,19 @@
             </intent-filter>
         </receiver>
 
+        <!-- Home-screen widget: next prayer and today's score. The app pushes
+             new values to it whenever they change (see NizamWidget.kt). -->
+        <receiver
+            android:name=".NizamWidget"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/nizam_widget_info" />
+        </receiver>
+
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

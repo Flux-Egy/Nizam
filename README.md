@@ -26,17 +26,18 @@ Android phone. There are more in `docs/screenshots/`.
 
 ## What is built so far
 
-The app is being built in six phases. **Phases 1 and 2 are done.**
+The app is being built in six phases. **Phases 1 to 5 are done.** Phase 6 was dropped on purpose: Nizam stays
+fully local, with no account, no cloud and no AI service.
 
 | Phase | Contents | Status |
 | --- | --- | --- |
 | 1 | Project setup, database, Home, To-Do, Habits, backup | Done |
 | – | Theme system: six themes, accent colours, fonts | Done |
 | 2 | Prayer tracker, adhkar, Quran wird, Qibla | Done |
-| 3 | Study, Smart Planner | Not started |
-| 4 | Gym, Nutrition, Sleep and mood | Not started |
-| 5 | Stats, home-screen widgets, notification polish | Not started |
-| 6 | Supabase sync, AI companion | Not started |
+| 3 | Study, Smart Planner | Done |
+| 4 | Gym, Nutrition, Sleep and mood | Done |
+| 5 | Stats, insights, home-screen widget, daily review | Done |
+| 6 | ~~Cloud sync, AI companion~~ | Dropped: the app stays fully local |
 
 ### Phase 1 features
 
@@ -107,6 +108,48 @@ The app is being built in six phases. **Phases 1 and 2 are done.**
 - The bearing and distance to the Kaaba from your location, and a compass
   dial that tells you which way to turn. Phones without a compass still get
   the angle from north.
+
+### Phases 3 to 5: the rest of your day
+
+Open them from **Your areas** at the bottom of Home.
+
+**Day plan (Smart Planner)**
+- Builds the rest of today around the prayer times: tasks with a time stay
+  put, important tasks come first, then the rest of your study goal (split
+  into focus blocks), your Quran wird and other tasks, with short breaks in
+  between. Whatever doesn't fit before your day ends is listed separately.
+
+**Study**
+- Subjects with a weekly goal, time per subject this week, a 7-day chart and
+  your study streak.
+- A focus timer (25 + 5 minutes by default) that logs the time by itself
+  and keeps running with the screen off, plus manual logging.
+- Exams with a countdown.
+
+**Gym**
+- Log workouts set by set, or start from Push / Pull / Legs / Full body /
+  home templates. Weekly count and volume, plus personal records per
+  exercise.
+
+**Food & water** and **Sleep & mood**
+- Water counter, meals with calories and protein against optional targets.
+- Bedtime and wake time, sleep quality, mood, energy and a note, with
+  7-day charts.
+
+**Statistics and insights**
+- The week at a glance across every area, and a coach that runs entirely on
+  your phone. It looks at your own numbers and tells you things like "your
+  mood is a point higher after 7 hours of sleep", "on-time prayers dropped
+  this week", or "two habits are still open tonight".
+
+**Goals**
+- Settings → My goals: daily study, water, calories and protein, focus and
+  break length, when your day starts and ends, and an optional evening
+  "review your day" notification. Every goal you set joins the life score.
+
+**Home-screen widget**
+- Long-press the home screen → Widgets → Nizam: the next prayer and today's
+  score, updated by the app.
 
 ### Themes
 
