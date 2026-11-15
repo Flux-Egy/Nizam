@@ -2284,4 +2284,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String wordCount(int count) {
     return '$count words';
   }
+
+  @override
+  String indexOfTotal(int index, int total) {
+    return '$index of $total';
+  }
 }

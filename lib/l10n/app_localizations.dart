@@ -4020,6 +4020,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{count} كلمة'**
   String wordCount(int count);
+
+  /// No description provided for @indexOfTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'{index} من {total}'**
+  String indexOfTotal(int index, int total);
 }
 
 class _AppLocalizationsDelegate

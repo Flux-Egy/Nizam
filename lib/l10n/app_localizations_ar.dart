@@ -2296,4 +2296,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String wordCount(int count) {
     return '$count كلمة';
   }
+
+  @override
+  String indexOfTotal(int index, int total) {
+    return '$index من $total';
+  }
 }
