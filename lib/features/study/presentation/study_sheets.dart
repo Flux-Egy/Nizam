@@ -255,7 +255,7 @@ class _ExamEditorState extends ConsumerState<_ExamEditor> {
                         Exam(
                           id: newId(),
                           title: _title.text.trim(),
-                          date: date!,
+                          date: date,
                           subjectId: _subjectId,
                           createdAt: ref.read(clockProvider)(),
                         ),

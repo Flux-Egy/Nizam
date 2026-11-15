@@ -1950,6 +1950,780 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'ابعد عن الحديد والأجهزة الكهربا عشان البوصلة تبقى دقيقة.'**
   String get qiblaHint;
+
+  /// No description provided for @modulesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقسامك'**
+  String get modulesTitle;
+
+  /// No description provided for @plannerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة اليوم'**
+  String get plannerTitle;
+
+  /// No description provided for @studyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المذاكرة'**
+  String get studyTitle;
+
+  /// No description provided for @gymTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجيم'**
+  String get gymTitle;
+
+  /// No description provided for @nutritionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأكل والمية'**
+  String get nutritionTitle;
+
+  /// No description provided for @sleepMoodTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'النوم والمزاج'**
+  String get sleepMoodTitle;
+
+  /// No description provided for @statsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإحصائيات'**
+  String get statsTitle;
+
+  /// No description provided for @scoreStudy.
+  ///
+  /// In ar, this message translates to:
+  /// **'المذاكرة'**
+  String get scoreStudy;
+
+  /// No description provided for @scoreWater.
+  ///
+  /// In ar, this message translates to:
+  /// **'المية'**
+  String get scoreWater;
+
+  /// No description provided for @plannerEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش حاجة تتخطط'**
+  String get plannerEmptyTitle;
+
+  /// No description provided for @plannerEmptyMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف مهام النهارده، أو حدد هدف مذاكرة أو وِرد قرآن، أو اختار مدينتك عشان الصلوات تظهر في الخطة.'**
+  String get plannerEmptyMessage;
+
+  /// No description provided for @plannerSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'متخطط لك {time} شغل حوالين الصلوات'**
+  String plannerSummary(String time);
+
+  /// No description provided for @plannerNoRoom.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش هيلحق النهارده'**
+  String get plannerNoRoom;
+
+  /// No description provided for @plannerNoRoomHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش وقت فاضي كفاية في يومك لدول. أجّل حاجة أو مدّ يومك من الأهداف.'**
+  String get plannerNoRoomHint;
+
+  /// No description provided for @planStudy.
+  ///
+  /// In ar, this message translates to:
+  /// **'مذاكرة'**
+  String get planStudy;
+
+  /// No description provided for @planQuran.
+  ///
+  /// In ar, this message translates to:
+  /// **'وِرد القرآن ({pages} صفحة)'**
+  String planQuran(int pages);
+
+  /// No description provided for @planRest.
+  ///
+  /// In ar, this message translates to:
+  /// **'راحة {minutes} د'**
+  String planRest(int minutes);
+
+  /// No description provided for @thisWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسبوع ده'**
+  String get thisWeek;
+
+  /// No description provided for @studyStreak.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام ورا بعض'**
+  String get studyStreak;
+
+  /// No description provided for @logStudyTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل وقت مذاكرة'**
+  String get logStudyTime;
+
+  /// No description provided for @subjects.
+  ///
+  /// In ar, this message translates to:
+  /// **'المواد'**
+  String get subjects;
+
+  /// No description provided for @subjectsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف المواد اللي بتذاكرها عشان نحسب وقتك لكل مادة.'**
+  String get subjectsEmpty;
+
+  /// No description provided for @addSubject.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف مادة'**
+  String get addSubject;
+
+  /// No description provided for @editSubject.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل المادة'**
+  String get editSubject;
+
+  /// No description provided for @subjectNameHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المادة'**
+  String get subjectNameHint;
+
+  /// No description provided for @weeklyGoal.
+  ///
+  /// In ar, this message translates to:
+  /// **'هدف الأسبوع'**
+  String get weeklyGoal;
+
+  /// No description provided for @minutesOfGoal.
+  ///
+  /// In ar, this message translates to:
+  /// **'{minutes} من {goal} د'**
+  String minutesOfGoal(int minutes, int goal);
+
+  /// No description provided for @exams.
+  ///
+  /// In ar, this message translates to:
+  /// **'الامتحانات'**
+  String get exams;
+
+  /// No description provided for @examsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش امتحانات جاية.'**
+  String get examsEmpty;
+
+  /// No description provided for @addExam.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف امتحان'**
+  String get addExam;
+
+  /// No description provided for @examTitleHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'امتحان إيه؟'**
+  String get examTitleHint;
+
+  /// No description provided for @examIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'{days, plural, =0{النهارده!} =1{بكرة} =2{بعد يومين} few{بعد {days} أيام} other{بعد {days} يوم}}'**
+  String examIn(int days);
+
+  /// No description provided for @studyNoSessions.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مفيش مذاكرة متسجلة.'**
+  String get studyNoSessions;
+
+  /// No description provided for @minutesLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدقايق'**
+  String get minutesLabel;
+
+  /// No description provided for @startFocus.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ تركيز'**
+  String get startFocus;
+
+  /// No description provided for @focusTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤقت التركيز'**
+  String get focusTitle;
+
+  /// No description provided for @focusReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاهز'**
+  String get focusReady;
+
+  /// No description provided for @focusRunning.
+  ///
+  /// In ar, this message translates to:
+  /// **'ركّز…'**
+  String get focusRunning;
+
+  /// No description provided for @restRunning.
+  ///
+  /// In ar, this message translates to:
+  /// **'استريح'**
+  String get restRunning;
+
+  /// No description provided for @focusBlocksDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلصت {count} جلسة النهارده في الشاشة دي'**
+  String focusBlocksDone(int count);
+
+  /// No description provided for @stopAndSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقّف واحفظ'**
+  String get stopAndSave;
+
+  /// No description provided for @skipRest.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقطع الراحة'**
+  String get skipRest;
+
+  /// No description provided for @focusHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{focus} دقيقة تركيز، بعدها {rest} دقايق راحة. الوقت بيتسجل لوحده.'**
+  String focusHint(int focus, int rest);
+
+  /// No description provided for @focusDoneTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلصت جلسة التركيز 🎉'**
+  String get focusDoneTitle;
+
+  /// No description provided for @focusDoneBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'خد راحة قصيرة، اشرب مية وحرّك جسمك.'**
+  String get focusDoneBody;
+
+  /// No description provided for @restDoneTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الراحة خلصت'**
+  String get restDoneTitle;
+
+  /// No description provided for @restDoneBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'يلا جلسة كمان؟'**
+  String get restDoneBody;
+
+  /// No description provided for @newWorkout.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمرين جديد'**
+  String get newWorkout;
+
+  /// No description provided for @editWorkout.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل التمرين'**
+  String get editWorkout;
+
+  /// No description provided for @workoutNameHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم التمرين (Push، رجل…)'**
+  String get workoutNameHint;
+
+  /// No description provided for @templates.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ من جاهز'**
+  String get templates;
+
+  /// No description provided for @durationLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدة'**
+  String get durationLabel;
+
+  /// No description provided for @exerciseHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'التمرين'**
+  String get exerciseHint;
+
+  /// No description provided for @reps.
+  ///
+  /// In ar, this message translates to:
+  /// **'العدات'**
+  String get reps;
+
+  /// No description provided for @weightKg.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوزن (كجم)'**
+  String get weightKg;
+
+  /// No description provided for @addSet.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف سِت'**
+  String get addSet;
+
+  /// No description provided for @workoutsThisWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لسه مفيش تمرين الأسبوع ده} =1{تمرين واحد الأسبوع ده} =2{تمرينين الأسبوع ده} few{{count} تمارين الأسبوع ده} other{{count} تمرين الأسبوع ده}}'**
+  String workoutsThisWeek(int count);
+
+  /// No description provided for @volumeThisWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجم التمرين: {kg} كجم'**
+  String volumeThisWeek(String kg);
+
+  /// No description provided for @personalRecords.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرقامك القياسية'**
+  String get personalRecords;
+
+  /// No description provided for @setLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'{kg} كجم × {reps}'**
+  String setLabel(String kg, int reps);
+
+  /// No description provided for @setsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} سِت'**
+  String setsCount(int count);
+
+  /// No description provided for @workoutsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مفيش تمارين. ابدأ أول تمرين ليك!'**
+  String get workoutsEmpty;
+
+  /// No description provided for @water.
+  ///
+  /// In ar, this message translates to:
+  /// **'المية'**
+  String get water;
+
+  /// No description provided for @glasses.
+  ///
+  /// In ar, this message translates to:
+  /// **'كوبايات'**
+  String get glasses;
+
+  /// No description provided for @glassesCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} كوباية'**
+  String glassesCount(int count);
+
+  /// No description provided for @addGlass.
+  ///
+  /// In ar, this message translates to:
+  /// **'كوباية كمان'**
+  String get addGlass;
+
+  /// No description provided for @todayFood.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكل النهارده'**
+  String get todayFood;
+
+  /// No description provided for @caloriesTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} سعرة'**
+  String caloriesTotal(int count);
+
+  /// No description provided for @caloriesOfTarget.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} من {target} سعرة'**
+  String caloriesOfTarget(int count, int target);
+
+  /// No description provided for @proteinTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'{grams} جم بروتين'**
+  String proteinTotal(int grams);
+
+  /// No description provided for @proteinOfTarget.
+  ///
+  /// In ar, this message translates to:
+  /// **'{grams} من {target} جم بروتين'**
+  String proteinOfTarget(int grams, int target);
+
+  /// No description provided for @mealsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مسجلتش أكل النهارده.'**
+  String get mealsEmpty;
+
+  /// No description provided for @addMeal.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل أكلة'**
+  String get addMeal;
+
+  /// No description provided for @mealNameHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكلت إيه؟'**
+  String get mealNameHint;
+
+  /// No description provided for @mealBreakfast.
+  ///
+  /// In ar, this message translates to:
+  /// **'فطار'**
+  String get mealBreakfast;
+
+  /// No description provided for @mealLunch.
+  ///
+  /// In ar, this message translates to:
+  /// **'غدا'**
+  String get mealLunch;
+
+  /// No description provided for @mealDinner.
+  ///
+  /// In ar, this message translates to:
+  /// **'عشا'**
+  String get mealDinner;
+
+  /// No description provided for @mealSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'سناك'**
+  String get mealSnack;
+
+  /// No description provided for @calories.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعرات'**
+  String get calories;
+
+  /// No description provided for @proteinGrams.
+  ///
+  /// In ar, this message translates to:
+  /// **'البروتين (جم)'**
+  String get proteinGrams;
+
+  /// No description provided for @lastNightSleep.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوم امبارح'**
+  String get lastNightSleep;
+
+  /// No description provided for @bedtime.
+  ///
+  /// In ar, this message translates to:
+  /// **'نمت'**
+  String get bedtime;
+
+  /// No description provided for @wakeTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'صحيت'**
+  String get wakeTime;
+
+  /// No description provided for @sleptHours.
+  ///
+  /// In ar, this message translates to:
+  /// **'نمت {hours} ساعة'**
+  String sleptHours(String hours);
+
+  /// No description provided for @sleepQuality.
+  ///
+  /// In ar, this message translates to:
+  /// **'جودة النوم'**
+  String get sleepQuality;
+
+  /// No description provided for @howAreYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'عامل إيه النهارده؟'**
+  String get howAreYou;
+
+  /// No description provided for @mood.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزاج'**
+  String get mood;
+
+  /// No description provided for @energy.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطاقة'**
+  String get energy;
+
+  /// No description provided for @dayNoteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'حاجة عايز تفتكرها عن النهارده؟'**
+  String get dayNoteHint;
+
+  /// No description provided for @sleepHoursChart.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعات النوم'**
+  String get sleepHoursChart;
+
+  /// No description provided for @moodChart.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزاج'**
+  String get moodChart;
+
+  /// No description provided for @goalsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهدافي'**
+  String get goalsTitle;
+
+  /// No description provided for @goalsSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المذاكرة والمية والأكل وخطة اليوم'**
+  String get goalsSubtitle;
+
+  /// No description provided for @goalsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل هدف بتحدده بيدخل في سكور يومك. سيبه \'من غير\' لو مش عايز تتابعه.'**
+  String get goalsHint;
+
+  /// No description provided for @goalsDaily.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهداف كل يوم'**
+  String get goalsDaily;
+
+  /// No description provided for @studyDailyGoal.
+  ///
+  /// In ar, this message translates to:
+  /// **'مذاكرة'**
+  String get studyDailyGoal;
+
+  /// No description provided for @waterTarget.
+  ///
+  /// In ar, this message translates to:
+  /// **'مية'**
+  String get waterTarget;
+
+  /// No description provided for @calorieTarget.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعرات'**
+  String get calorieTarget;
+
+  /// No description provided for @proteinTarget.
+  ///
+  /// In ar, this message translates to:
+  /// **'بروتين'**
+  String get proteinTarget;
+
+  /// No description provided for @focusLength.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة التركيز'**
+  String get focusLength;
+
+  /// No description provided for @breakLength.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة الراحة'**
+  String get breakLength;
+
+  /// No description provided for @dayStarts.
+  ///
+  /// In ar, this message translates to:
+  /// **'يومي بيبدأ'**
+  String get dayStarts;
+
+  /// No description provided for @dayEnds.
+  ///
+  /// In ar, this message translates to:
+  /// **'يومي بيخلص'**
+  String get dayEnds;
+
+  /// No description provided for @dailyReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة اليوم'**
+  String get dailyReview;
+
+  /// No description provided for @dailyReviewHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعار بالليل تشوف فيه يومك ونصايح لبكرة'**
+  String get dailyReviewHint;
+
+  /// No description provided for @reminderTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'الميعاد'**
+  String get reminderTime;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجع يومك 🌙'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'شوف عملت إيه النهارده وجهّز لبكرة.'**
+  String get reviewBody;
+
+  /// No description provided for @insightsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نصايح ليك'**
+  String get insightsTitle;
+
+  /// No description provided for @insightsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل كام يوم كمان وهنبدأ نديك ملاحظات عن نفسك.'**
+  String get insightsEmpty;
+
+  /// No description provided for @insightSleepMood.
+  ///
+  /// In ar, this message translates to:
+  /// **'مزاجك في الأيام اللي بتنام فيها 7 ساعات أو أكتر {good}/5، وفي الباقي {bad}/5. النوم بيفرق معاك!'**
+  String insightSleepMood(String good, String bad);
+
+  /// No description provided for @insightPrayersUp.
+  ///
+  /// In ar, this message translates to:
+  /// **'صليت {now} صلاة في وقتها الأسبوع ده مقابل {before} اللي قبله. ما شاء الله، كمّل!'**
+  String insightPrayersUp(int now, int before);
+
+  /// No description provided for @insightPrayersDown.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلوات الوقت قلّت: {now} الأسبوع ده مقابل {before}. فعّل تنبيه الصلاة وحاول تتوضى أول ما الأذان يأذن.'**
+  String insightPrayersDown(int now, int before);
+
+  /// No description provided for @insightStudyBelow.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط مذاكرتك {avg} دقيقة في اليوم من هدف {goal}. جرّب جلسة تركيز زيادة الصبح بدري.'**
+  String insightStudyBelow(int avg, int goal);
+
+  /// No description provided for @insightStudyStreak.
+  ///
+  /// In ar, this message translates to:
+  /// **'بقالك {days} يوم بتذاكر ورا بعض. ماتقطعش السلسلة!'**
+  String insightStudyStreak(int days);
+
+  /// No description provided for @insightBestDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحسن يوم ليك الأسبوع ده كان {day} بسكور {score}%. إيه اللي عملته وتقدر تكرره؟'**
+  String insightBestDay(String day, int score);
+
+  /// No description provided for @insightLateBedtime.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط نومك الساعة {time}. النوم بدري بيسهّل الفجر ويقوّي تركيزك.'**
+  String insightLateBedtime(String time);
+
+  /// No description provided for @insightNoWorkout.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه متمرنتش الأسبوع ده. حتى 20 دقيقة في البيت تفرق.'**
+  String get insightNoWorkout;
+
+  /// No description provided for @insightLowWater.
+  ///
+  /// In ar, this message translates to:
+  /// **'بتشرب {avg} كوبايات في المتوسط من هدف {target}. خلّي إزازة مية جنبك وانت بتذاكر.'**
+  String insightLowWater(int avg, int target);
+
+  /// No description provided for @insightHabitsAtRisk.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه فاضل {count} عادة النهارده. لسه فيه وقت تحافظ على السلسلة!'**
+  String insightHabitsAtRisk(int count);
+
+  /// No description provided for @insightSteadyWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'{days} أيام الأسبوع ده بمتوسط {score}%. ثبات جامد!'**
+  String insightSteadyWeek(int days, int score);
+
+  /// No description provided for @averageScore.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط سكورك الأسبوع ده {score}%'**
+  String averageScore(int score);
+
+  /// No description provided for @statsNoScores.
+  ///
+  /// In ar, this message translates to:
+  /// **'السكور بيتسجل كل يوم من النهارده.'**
+  String get statsNoScores;
+
+  /// No description provided for @onTimeThisWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} من {total} صلاة في وقتها آخر 7 أيام'**
+  String onTimeThisWeek(int count, int total);
+
+  /// No description provided for @studyThisWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذاكرت {time} الأسبوع ده'**
+  String studyThisWeek(String time);
+
+  /// No description provided for @statsNoSleep.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل نومك من \'النوم والمزاج\'.'**
+  String get statsNoSleep;
+
+  /// No description provided for @averageSleep.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط نومك {hours} ساعة'**
+  String averageSleep(String hours);
+
+  /// No description provided for @averageMood.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط مزاجك {mood}/5'**
+  String averageMood(String mood);
+
+  /// No description provided for @habitsRate.
+  ///
+  /// In ar, this message translates to:
+  /// **'التزامك بالعادات آخر 30 يوم {rate}%'**
+  String habitsRate(int rate);
 }
 
 class _AppLocalizationsDelegate

@@ -1077,4 +1077,480 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get qiblaHint =>
       'ابعد عن الحديد والأجهزة الكهربا عشان البوصلة تبقى دقيقة.';
+
+  @override
+  String get modulesTitle => 'أقسامك';
+
+  @override
+  String get plannerTitle => 'خطة اليوم';
+
+  @override
+  String get studyTitle => 'المذاكرة';
+
+  @override
+  String get gymTitle => 'الجيم';
+
+  @override
+  String get nutritionTitle => 'الأكل والمية';
+
+  @override
+  String get sleepMoodTitle => 'النوم والمزاج';
+
+  @override
+  String get statsTitle => 'الإحصائيات';
+
+  @override
+  String get scoreStudy => 'المذاكرة';
+
+  @override
+  String get scoreWater => 'المية';
+
+  @override
+  String get plannerEmptyTitle => 'مفيش حاجة تتخطط';
+
+  @override
+  String get plannerEmptyMessage =>
+      'ضيف مهام النهارده، أو حدد هدف مذاكرة أو وِرد قرآن، أو اختار مدينتك عشان الصلوات تظهر في الخطة.';
+
+  @override
+  String plannerSummary(String time) {
+    return 'متخطط لك $time شغل حوالين الصلوات';
+  }
+
+  @override
+  String get plannerNoRoom => 'مش هيلحق النهارده';
+
+  @override
+  String get plannerNoRoomHint =>
+      'مفيش وقت فاضي كفاية في يومك لدول. أجّل حاجة أو مدّ يومك من الأهداف.';
+
+  @override
+  String get planStudy => 'مذاكرة';
+
+  @override
+  String planQuran(int pages) {
+    return 'وِرد القرآن ($pages صفحة)';
+  }
+
+  @override
+  String planRest(int minutes) {
+    return 'راحة $minutes د';
+  }
+
+  @override
+  String get thisWeek => 'الأسبوع ده';
+
+  @override
+  String get studyStreak => 'أيام ورا بعض';
+
+  @override
+  String get logStudyTime => 'سجّل وقت مذاكرة';
+
+  @override
+  String get subjects => 'المواد';
+
+  @override
+  String get subjectsEmpty =>
+      'ضيف المواد اللي بتذاكرها عشان نحسب وقتك لكل مادة.';
+
+  @override
+  String get addSubject => 'ضيف مادة';
+
+  @override
+  String get editSubject => 'تعديل المادة';
+
+  @override
+  String get subjectNameHint => 'اسم المادة';
+
+  @override
+  String get weeklyGoal => 'هدف الأسبوع';
+
+  @override
+  String minutesOfGoal(int minutes, int goal) {
+    return '$minutes من $goal د';
+  }
+
+  @override
+  String get exams => 'الامتحانات';
+
+  @override
+  String get examsEmpty => 'مفيش امتحانات جاية.';
+
+  @override
+  String get addExam => 'ضيف امتحان';
+
+  @override
+  String get examTitleHint => 'امتحان إيه؟';
+
+  @override
+  String examIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'بعد $days يوم',
+      few: 'بعد $days أيام',
+      two: 'بعد يومين',
+      one: 'بكرة',
+      zero: 'النهارده!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studyNoSessions => 'لسه مفيش مذاكرة متسجلة.';
+
+  @override
+  String get minutesLabel => 'الدقايق';
+
+  @override
+  String get startFocus => 'ابدأ تركيز';
+
+  @override
+  String get focusTitle => 'مؤقت التركيز';
+
+  @override
+  String get focusReady => 'جاهز';
+
+  @override
+  String get focusRunning => 'ركّز…';
+
+  @override
+  String get restRunning => 'استريح';
+
+  @override
+  String focusBlocksDone(int count) {
+    return 'خلصت $count جلسة النهارده في الشاشة دي';
+  }
+
+  @override
+  String get stopAndSave => 'وقّف واحفظ';
+
+  @override
+  String get skipRest => 'اقطع الراحة';
+
+  @override
+  String focusHint(int focus, int rest) {
+    return '$focus دقيقة تركيز، بعدها $rest دقايق راحة. الوقت بيتسجل لوحده.';
+  }
+
+  @override
+  String get focusDoneTitle => 'خلصت جلسة التركيز 🎉';
+
+  @override
+  String get focusDoneBody => 'خد راحة قصيرة، اشرب مية وحرّك جسمك.';
+
+  @override
+  String get restDoneTitle => 'الراحة خلصت';
+
+  @override
+  String get restDoneBody => 'يلا جلسة كمان؟';
+
+  @override
+  String get newWorkout => 'تمرين جديد';
+
+  @override
+  String get editWorkout => 'تعديل التمرين';
+
+  @override
+  String get workoutNameHint => 'اسم التمرين (Push، رجل…)';
+
+  @override
+  String get templates => 'ابدأ من جاهز';
+
+  @override
+  String get durationLabel => 'المدة';
+
+  @override
+  String get exerciseHint => 'التمرين';
+
+  @override
+  String get reps => 'العدات';
+
+  @override
+  String get weightKg => 'الوزن (كجم)';
+
+  @override
+  String get addSet => 'ضيف سِت';
+
+  @override
+  String workoutsThisWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تمرين الأسبوع ده',
+      few: '$count تمارين الأسبوع ده',
+      two: 'تمرينين الأسبوع ده',
+      one: 'تمرين واحد الأسبوع ده',
+      zero: 'لسه مفيش تمرين الأسبوع ده',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String volumeThisWeek(String kg) {
+    return 'حجم التمرين: $kg كجم';
+  }
+
+  @override
+  String get personalRecords => 'أرقامك القياسية';
+
+  @override
+  String setLabel(String kg, int reps) {
+    return '$kg كجم × $reps';
+  }
+
+  @override
+  String setsCount(int count) {
+    return '$count سِت';
+  }
+
+  @override
+  String get workoutsEmpty => 'لسه مفيش تمارين. ابدأ أول تمرين ليك!';
+
+  @override
+  String get water => 'المية';
+
+  @override
+  String get glasses => 'كوبايات';
+
+  @override
+  String glassesCount(int count) {
+    return '$count كوباية';
+  }
+
+  @override
+  String get addGlass => 'كوباية كمان';
+
+  @override
+  String get todayFood => 'أكل النهارده';
+
+  @override
+  String caloriesTotal(int count) {
+    return '$count سعرة';
+  }
+
+  @override
+  String caloriesOfTarget(int count, int target) {
+    return '$count من $target سعرة';
+  }
+
+  @override
+  String proteinTotal(int grams) {
+    return '$grams جم بروتين';
+  }
+
+  @override
+  String proteinOfTarget(int grams, int target) {
+    return '$grams من $target جم بروتين';
+  }
+
+  @override
+  String get mealsEmpty => 'لسه مسجلتش أكل النهارده.';
+
+  @override
+  String get addMeal => 'سجّل أكلة';
+
+  @override
+  String get mealNameHint => 'أكلت إيه؟';
+
+  @override
+  String get mealBreakfast => 'فطار';
+
+  @override
+  String get mealLunch => 'غدا';
+
+  @override
+  String get mealDinner => 'عشا';
+
+  @override
+  String get mealSnack => 'سناك';
+
+  @override
+  String get calories => 'السعرات';
+
+  @override
+  String get proteinGrams => 'البروتين (جم)';
+
+  @override
+  String get lastNightSleep => 'نوم امبارح';
+
+  @override
+  String get bedtime => 'نمت';
+
+  @override
+  String get wakeTime => 'صحيت';
+
+  @override
+  String sleptHours(String hours) {
+    return 'نمت $hours ساعة';
+  }
+
+  @override
+  String get sleepQuality => 'جودة النوم';
+
+  @override
+  String get howAreYou => 'عامل إيه النهارده؟';
+
+  @override
+  String get mood => 'المزاج';
+
+  @override
+  String get energy => 'الطاقة';
+
+  @override
+  String get dayNoteHint => 'حاجة عايز تفتكرها عن النهارده؟';
+
+  @override
+  String get sleepHoursChart => 'ساعات النوم';
+
+  @override
+  String get moodChart => 'المزاج';
+
+  @override
+  String get goalsTitle => 'أهدافي';
+
+  @override
+  String get goalsSubtitle => 'المذاكرة والمية والأكل وخطة اليوم';
+
+  @override
+  String get goalsHint =>
+      'كل هدف بتحدده بيدخل في سكور يومك. سيبه \'من غير\' لو مش عايز تتابعه.';
+
+  @override
+  String get goalsDaily => 'أهداف كل يوم';
+
+  @override
+  String get studyDailyGoal => 'مذاكرة';
+
+  @override
+  String get waterTarget => 'مية';
+
+  @override
+  String get calorieTarget => 'سعرات';
+
+  @override
+  String get proteinTarget => 'بروتين';
+
+  @override
+  String get focusLength => 'مدة التركيز';
+
+  @override
+  String get breakLength => 'مدة الراحة';
+
+  @override
+  String get dayStarts => 'يومي بيبدأ';
+
+  @override
+  String get dayEnds => 'يومي بيخلص';
+
+  @override
+  String get dailyReview => 'مراجعة اليوم';
+
+  @override
+  String get dailyReviewHint => 'إشعار بالليل تشوف فيه يومك ونصايح لبكرة';
+
+  @override
+  String get reminderTime => 'الميعاد';
+
+  @override
+  String get reviewTitle => 'راجع يومك 🌙';
+
+  @override
+  String get reviewBody => 'شوف عملت إيه النهارده وجهّز لبكرة.';
+
+  @override
+  String get insightsTitle => 'نصايح ليك';
+
+  @override
+  String get insightsEmpty => 'سجّل كام يوم كمان وهنبدأ نديك ملاحظات عن نفسك.';
+
+  @override
+  String insightSleepMood(String good, String bad) {
+    return 'مزاجك في الأيام اللي بتنام فيها 7 ساعات أو أكتر $good/5، وفي الباقي $bad/5. النوم بيفرق معاك!';
+  }
+
+  @override
+  String insightPrayersUp(int now, int before) {
+    return 'صليت $now صلاة في وقتها الأسبوع ده مقابل $before اللي قبله. ما شاء الله، كمّل!';
+  }
+
+  @override
+  String insightPrayersDown(int now, int before) {
+    return 'صلوات الوقت قلّت: $now الأسبوع ده مقابل $before. فعّل تنبيه الصلاة وحاول تتوضى أول ما الأذان يأذن.';
+  }
+
+  @override
+  String insightStudyBelow(int avg, int goal) {
+    return 'متوسط مذاكرتك $avg دقيقة في اليوم من هدف $goal. جرّب جلسة تركيز زيادة الصبح بدري.';
+  }
+
+  @override
+  String insightStudyStreak(int days) {
+    return 'بقالك $days يوم بتذاكر ورا بعض. ماتقطعش السلسلة!';
+  }
+
+  @override
+  String insightBestDay(String day, int score) {
+    return 'أحسن يوم ليك الأسبوع ده كان $day بسكور $score%. إيه اللي عملته وتقدر تكرره؟';
+  }
+
+  @override
+  String insightLateBedtime(String time) {
+    return 'متوسط نومك الساعة $time. النوم بدري بيسهّل الفجر ويقوّي تركيزك.';
+  }
+
+  @override
+  String get insightNoWorkout =>
+      'لسه متمرنتش الأسبوع ده. حتى 20 دقيقة في البيت تفرق.';
+
+  @override
+  String insightLowWater(int avg, int target) {
+    return 'بتشرب $avg كوبايات في المتوسط من هدف $target. خلّي إزازة مية جنبك وانت بتذاكر.';
+  }
+
+  @override
+  String insightHabitsAtRisk(int count) {
+    return 'لسه فاضل $count عادة النهارده. لسه فيه وقت تحافظ على السلسلة!';
+  }
+
+  @override
+  String insightSteadyWeek(int days, int score) {
+    return '$days أيام الأسبوع ده بمتوسط $score%. ثبات جامد!';
+  }
+
+  @override
+  String averageScore(int score) {
+    return 'متوسط سكورك الأسبوع ده $score%';
+  }
+
+  @override
+  String get statsNoScores => 'السكور بيتسجل كل يوم من النهارده.';
+
+  @override
+  String onTimeThisWeek(int count, int total) {
+    return '$count من $total صلاة في وقتها آخر 7 أيام';
+  }
+
+  @override
+  String studyThisWeek(String time) {
+    return 'ذاكرت $time الأسبوع ده';
+  }
+
+  @override
+  String get statsNoSleep => 'سجّل نومك من \'النوم والمزاج\'.';
+
+  @override
+  String averageSleep(String hours) {
+    return 'متوسط نومك $hours ساعة';
+  }
+
+  @override
+  String averageMood(String mood) {
+    return 'متوسط مزاجك $mood/5';
+  }
+
+  @override
+  String habitsRate(int rate) {
+    return 'التزامك بالعادات آخر 30 يوم $rate%';
+  }
 }

@@ -94,7 +94,7 @@ final dayPlanProvider = Provider<DayPlan>((ref) {
         kind: PlanKind.quran,
         title: l10n.planQuran(quranLeft),
         // About two minutes a page.
-        minutes: (quranLeft * 2).clamp(10, 120),
+        minutes: (quranLeft * 2).clamp(10, 120).toInt(),
       ),
     for (final t in untimed.where((t) => !t.isImportant))
       FlexibleItem(kind: PlanKind.task, title: t.title, minutes: 30, refId: t.id),
@@ -107,6 +107,6 @@ final dayPlanProvider = Provider<DayPlan>((ref) {
     dayEndMinutes: settings.dayEndMinutes,
     fixed: fixed,
     flexible: flexible,
-    maxBlockMinutes: settings.focusMinutes.clamp(15, 120) + 25,
+    maxBlockMinutes: settings.focusMinutes.clamp(15, 120).toInt() + 25,
   );
 });
