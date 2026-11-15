@@ -82,6 +82,14 @@ class _FloatingBar extends StatelessWidget {
         data: NavigationBarTheme.of(context).copyWith(
           backgroundColor: decor.barColor.withValues(alpha: 0),
           height: 66,
+          // The pill is narrower than the screen: slightly smaller labels
+          // keep long ones like "الإعدادات" clear of its rounded ends.
+          labelTextStyle: WidgetStateProperty.resolveWith((states) {
+            final base = NavigationBarTheme.of(
+              context,
+            ).labelTextStyle?.resolve(states);
+            return base?.copyWith(fontSize: 11);
+          }),
         ),
         child: child,
       ),

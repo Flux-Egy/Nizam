@@ -8819,6 +8819,621 @@ class DayLogsCompanion extends UpdateCompanion<DayLogRow> {
   }
 }
 
+class $RevisionTopicsTable extends RevisionTopics
+    with TableInfo<$RevisionTopicsTable, RevisionTopicRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RevisionTopicsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isDirtyMeta = const VerificationMeta(
+    'isDirty',
+  );
+  @override
+  late final GeneratedColumn<bool> isDirty = GeneratedColumn<bool>(
+    'is_dirty',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_dirty" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _subjectIdMeta = const VerificationMeta(
+    'subjectId',
+  );
+  @override
+  late final GeneratedColumn<String> subjectId = GeneratedColumn<String>(
+    'subject_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _studiedOnMeta = const VerificationMeta(
+    'studiedOn',
+  );
+  @override
+  late final GeneratedColumn<String> studiedOn = GeneratedColumn<String>(
+    'studied_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stageMeta = const VerificationMeta('stage');
+  @override
+  late final GeneratedColumn<int> stage = GeneratedColumn<int>(
+    'stage',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _nextReviewMeta = const VerificationMeta(
+    'nextReview',
+  );
+  @override
+  late final GeneratedColumn<String> nextReview = GeneratedColumn<String>(
+    'next_review',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    isDirty,
+    subjectId,
+    title,
+    studiedOn,
+    stage,
+    nextReview,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'revision_topics';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RevisionTopicRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('is_dirty')) {
+      context.handle(
+        _isDirtyMeta,
+        isDirty.isAcceptableOrUnknown(data['is_dirty']!, _isDirtyMeta),
+      );
+    }
+    if (data.containsKey('subject_id')) {
+      context.handle(
+        _subjectIdMeta,
+        subjectId.isAcceptableOrUnknown(data['subject_id']!, _subjectIdMeta),
+      );
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('studied_on')) {
+      context.handle(
+        _studiedOnMeta,
+        studiedOn.isAcceptableOrUnknown(data['studied_on']!, _studiedOnMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_studiedOnMeta);
+    }
+    if (data.containsKey('stage')) {
+      context.handle(
+        _stageMeta,
+        stage.isAcceptableOrUnknown(data['stage']!, _stageMeta),
+      );
+    }
+    if (data.containsKey('next_review')) {
+      context.handle(
+        _nextReviewMeta,
+        nextReview.isAcceptableOrUnknown(data['next_review']!, _nextReviewMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RevisionTopicRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RevisionTopicRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      isDirty: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_dirty'],
+      )!,
+      subjectId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}subject_id'],
+      ),
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      studiedOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}studied_on'],
+      )!,
+      stage: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}stage'],
+      )!,
+      nextReview: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}next_review'],
+      ),
+    );
+  }
+
+  @override
+  $RevisionTopicsTable createAlias(String alias) {
+    return $RevisionTopicsTable(attachedDatabase, alias);
+  }
+}
+
+class RevisionTopicRow extends DataClass
+    implements Insertable<RevisionTopicRow> {
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final bool isDirty;
+  final String? subjectId;
+  final String title;
+
+  /// `yyyy-MM-dd` the topic was first studied.
+  final String studiedOn;
+
+  /// How many reviews are done (index into the interval list).
+  final int stage;
+
+  /// `yyyy-MM-dd` of the next review; null once fully learnt.
+  final String? nextReview;
+  const RevisionTopicRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.isDirty,
+    this.subjectId,
+    required this.title,
+    required this.studiedOn,
+    required this.stage,
+    this.nextReview,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['is_dirty'] = Variable<bool>(isDirty);
+    if (!nullToAbsent || subjectId != null) {
+      map['subject_id'] = Variable<String>(subjectId);
+    }
+    map['title'] = Variable<String>(title);
+    map['studied_on'] = Variable<String>(studiedOn);
+    map['stage'] = Variable<int>(stage);
+    if (!nullToAbsent || nextReview != null) {
+      map['next_review'] = Variable<String>(nextReview);
+    }
+    return map;
+  }
+
+  RevisionTopicsCompanion toCompanion(bool nullToAbsent) {
+    return RevisionTopicsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      isDirty: Value(isDirty),
+      subjectId: subjectId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(subjectId),
+      title: Value(title),
+      studiedOn: Value(studiedOn),
+      stage: Value(stage),
+      nextReview: nextReview == null && nullToAbsent
+          ? const Value.absent()
+          : Value(nextReview),
+    );
+  }
+
+  factory RevisionTopicRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RevisionTopicRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      isDirty: serializer.fromJson<bool>(json['isDirty']),
+      subjectId: serializer.fromJson<String?>(json['subjectId']),
+      title: serializer.fromJson<String>(json['title']),
+      studiedOn: serializer.fromJson<String>(json['studiedOn']),
+      stage: serializer.fromJson<int>(json['stage']),
+      nextReview: serializer.fromJson<String?>(json['nextReview']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'isDirty': serializer.toJson<bool>(isDirty),
+      'subjectId': serializer.toJson<String?>(subjectId),
+      'title': serializer.toJson<String>(title),
+      'studiedOn': serializer.toJson<String>(studiedOn),
+      'stage': serializer.toJson<int>(stage),
+      'nextReview': serializer.toJson<String?>(nextReview),
+    };
+  }
+
+  RevisionTopicRow copyWith({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    bool? isDirty,
+    Value<String?> subjectId = const Value.absent(),
+    String? title,
+    String? studiedOn,
+    int? stage,
+    Value<String?> nextReview = const Value.absent(),
+  }) => RevisionTopicRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    isDirty: isDirty ?? this.isDirty,
+    subjectId: subjectId.present ? subjectId.value : this.subjectId,
+    title: title ?? this.title,
+    studiedOn: studiedOn ?? this.studiedOn,
+    stage: stage ?? this.stage,
+    nextReview: nextReview.present ? nextReview.value : this.nextReview,
+  );
+  RevisionTopicRow copyWithCompanion(RevisionTopicsCompanion data) {
+    return RevisionTopicRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      isDirty: data.isDirty.present ? data.isDirty.value : this.isDirty,
+      subjectId: data.subjectId.present ? data.subjectId.value : this.subjectId,
+      title: data.title.present ? data.title.value : this.title,
+      studiedOn: data.studiedOn.present ? data.studiedOn.value : this.studiedOn,
+      stage: data.stage.present ? data.stage.value : this.stage,
+      nextReview: data.nextReview.present
+          ? data.nextReview.value
+          : this.nextReview,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RevisionTopicRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('isDirty: $isDirty, ')
+          ..write('subjectId: $subjectId, ')
+          ..write('title: $title, ')
+          ..write('studiedOn: $studiedOn, ')
+          ..write('stage: $stage, ')
+          ..write('nextReview: $nextReview')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    isDirty,
+    subjectId,
+    title,
+    studiedOn,
+    stage,
+    nextReview,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RevisionTopicRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.isDirty == this.isDirty &&
+          other.subjectId == this.subjectId &&
+          other.title == this.title &&
+          other.studiedOn == this.studiedOn &&
+          other.stage == this.stage &&
+          other.nextReview == this.nextReview);
+}
+
+class RevisionTopicsCompanion extends UpdateCompanion<RevisionTopicRow> {
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<bool> isDirty;
+  final Value<String?> subjectId;
+  final Value<String> title;
+  final Value<String> studiedOn;
+  final Value<int> stage;
+  final Value<String?> nextReview;
+  final Value<int> rowid;
+  const RevisionTopicsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.isDirty = const Value.absent(),
+    this.subjectId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.studiedOn = const Value.absent(),
+    this.stage = const Value.absent(),
+    this.nextReview = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RevisionTopicsCompanion.insert({
+    required String id,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.isDirty = const Value.absent(),
+    this.subjectId = const Value.absent(),
+    required String title,
+    required String studiedOn,
+    this.stage = const Value.absent(),
+    this.nextReview = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       title = Value(title),
+       studiedOn = Value(studiedOn);
+  static Insertable<RevisionTopicRow> custom({
+    Expression<String>? id,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<bool>? isDirty,
+    Expression<String>? subjectId,
+    Expression<String>? title,
+    Expression<String>? studiedOn,
+    Expression<int>? stage,
+    Expression<String>? nextReview,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (isDirty != null) 'is_dirty': isDirty,
+      if (subjectId != null) 'subject_id': subjectId,
+      if (title != null) 'title': title,
+      if (studiedOn != null) 'studied_on': studiedOn,
+      if (stage != null) 'stage': stage,
+      if (nextReview != null) 'next_review': nextReview,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RevisionTopicsCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<bool>? isDirty,
+    Value<String?>? subjectId,
+    Value<String>? title,
+    Value<String>? studiedOn,
+    Value<int>? stage,
+    Value<String?>? nextReview,
+    Value<int>? rowid,
+  }) {
+    return RevisionTopicsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      isDirty: isDirty ?? this.isDirty,
+      subjectId: subjectId ?? this.subjectId,
+      title: title ?? this.title,
+      studiedOn: studiedOn ?? this.studiedOn,
+      stage: stage ?? this.stage,
+      nextReview: nextReview ?? this.nextReview,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (isDirty.present) {
+      map['is_dirty'] = Variable<bool>(isDirty.value);
+    }
+    if (subjectId.present) {
+      map['subject_id'] = Variable<String>(subjectId.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (studiedOn.present) {
+      map['studied_on'] = Variable<String>(studiedOn.value);
+    }
+    if (stage.present) {
+      map['stage'] = Variable<int>(stage.value);
+    }
+    if (nextReview.present) {
+      map['next_review'] = Variable<String>(nextReview.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RevisionTopicsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('isDirty: $isDirty, ')
+          ..write('subjectId: $subjectId, ')
+          ..write('title: $title, ')
+          ..write('studiedOn: $studiedOn, ')
+          ..write('stage: $stage, ')
+          ..write('nextReview: $nextReview, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -8836,6 +9451,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $WorkoutSetsTable workoutSets = $WorkoutSetsTable(this);
   late final $MealsTable meals = $MealsTable(this);
   late final $DayLogsTable dayLogs = $DayLogsTable(this);
+  late final $RevisionTopicsTable revisionTopics = $RevisionTopicsTable(this);
   late final Index tasksDueAt = Index(
     'tasks_due_at',
     'CREATE INDEX tasks_due_at ON tasks (due_at)',
@@ -8876,6 +9492,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'meals_day',
     'CREATE INDEX meals_day ON meals (day)',
   );
+  late final Index revisionTopicsNext = Index(
+    'revision_topics_next',
+    'CREATE INDEX revision_topics_next ON revision_topics (next_review)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -8895,6 +9515,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     workoutSets,
     meals,
     dayLogs,
+    revisionTopics,
     tasksDueAt,
     subtasksTaskId,
     habitLogsHabitDay,
@@ -8905,6 +9526,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     workoutsDay,
     workoutSetsWorkout,
     mealsDay,
+    revisionTopicsNext,
   ];
   @override
   DriftDatabaseOptions get options =>
@@ -14044,6 +14666,318 @@ typedef $$DayLogsTableProcessedTableManager =
       DayLogRow,
       PrefetchHooks Function()
     >;
+typedef $$RevisionTopicsTableCreateCompanionBuilder =
+    RevisionTopicsCompanion Function({
+      required String id,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<bool> isDirty,
+      Value<String?> subjectId,
+      required String title,
+      required String studiedOn,
+      Value<int> stage,
+      Value<String?> nextReview,
+      Value<int> rowid,
+    });
+typedef $$RevisionTopicsTableUpdateCompanionBuilder =
+    RevisionTopicsCompanion Function({
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<bool> isDirty,
+      Value<String?> subjectId,
+      Value<String> title,
+      Value<String> studiedOn,
+      Value<int> stage,
+      Value<String?> nextReview,
+      Value<int> rowid,
+    });
+
+class $$RevisionTopicsTableFilterComposer
+    extends Composer<_$AppDatabase, $RevisionTopicsTable> {
+  $$RevisionTopicsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDirty => $composableBuilder(
+    column: $table.isDirty,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get subjectId => $composableBuilder(
+    column: $table.subjectId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get studiedOn => $composableBuilder(
+    column: $table.studiedOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get stage => $composableBuilder(
+    column: $table.stage,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nextReview => $composableBuilder(
+    column: $table.nextReview,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RevisionTopicsTableOrderingComposer
+    extends Composer<_$AppDatabase, $RevisionTopicsTable> {
+  $$RevisionTopicsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDirty => $composableBuilder(
+    column: $table.isDirty,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get subjectId => $composableBuilder(
+    column: $table.subjectId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get studiedOn => $composableBuilder(
+    column: $table.studiedOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get stage => $composableBuilder(
+    column: $table.stage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get nextReview => $composableBuilder(
+    column: $table.nextReview,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RevisionTopicsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RevisionTopicsTable> {
+  $$RevisionTopicsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDirty =>
+      $composableBuilder(column: $table.isDirty, builder: (column) => column);
+
+  GeneratedColumn<String> get subjectId =>
+      $composableBuilder(column: $table.subjectId, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get studiedOn =>
+      $composableBuilder(column: $table.studiedOn, builder: (column) => column);
+
+  GeneratedColumn<int> get stage =>
+      $composableBuilder(column: $table.stage, builder: (column) => column);
+
+  GeneratedColumn<String> get nextReview => $composableBuilder(
+    column: $table.nextReview,
+    builder: (column) => column,
+  );
+}
+
+class $$RevisionTopicsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RevisionTopicsTable,
+          RevisionTopicRow,
+          $$RevisionTopicsTableFilterComposer,
+          $$RevisionTopicsTableOrderingComposer,
+          $$RevisionTopicsTableAnnotationComposer,
+          $$RevisionTopicsTableCreateCompanionBuilder,
+          $$RevisionTopicsTableUpdateCompanionBuilder,
+          (
+            RevisionTopicRow,
+            BaseReferences<
+              _$AppDatabase,
+              $RevisionTopicsTable,
+              RevisionTopicRow
+            >,
+          ),
+          RevisionTopicRow,
+          PrefetchHooks Function()
+        > {
+  $$RevisionTopicsTableTableManager(
+    _$AppDatabase db,
+    $RevisionTopicsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RevisionTopicsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RevisionTopicsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RevisionTopicsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<bool> isDirty = const Value.absent(),
+                Value<String?> subjectId = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> studiedOn = const Value.absent(),
+                Value<int> stage = const Value.absent(),
+                Value<String?> nextReview = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RevisionTopicsCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                isDirty: isDirty,
+                subjectId: subjectId,
+                title: title,
+                studiedOn: studiedOn,
+                stage: stage,
+                nextReview: nextReview,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<bool> isDirty = const Value.absent(),
+                Value<String?> subjectId = const Value.absent(),
+                required String title,
+                required String studiedOn,
+                Value<int> stage = const Value.absent(),
+                Value<String?> nextReview = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RevisionTopicsCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                isDirty: isDirty,
+                subjectId: subjectId,
+                title: title,
+                studiedOn: studiedOn,
+                stage: stage,
+                nextReview: nextReview,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RevisionTopicsTable, RevisionTopicRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RevisionTopicsTable,
+                    RevisionTopicRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RevisionTopicsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RevisionTopicsTable,
+      RevisionTopicRow,
+      $$RevisionTopicsTableFilterComposer,
+      $$RevisionTopicsTableOrderingComposer,
+      $$RevisionTopicsTableAnnotationComposer,
+      $$RevisionTopicsTableCreateCompanionBuilder,
+      $$RevisionTopicsTableUpdateCompanionBuilder,
+      (
+        RevisionTopicRow,
+        BaseReferences<_$AppDatabase, $RevisionTopicsTable, RevisionTopicRow>,
+      ),
+      RevisionTopicRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -14076,4 +15010,6 @@ class $AppDatabaseManager {
       $$MealsTableTableManager(_db, _db.meals);
   $$DayLogsTableTableManager get dayLogs =>
       $$DayLogsTableTableManager(_db, _db.dayLogs);
+  $$RevisionTopicsTableTableManager get revisionTopics =>
+      $$RevisionTopicsTableTableManager(_db, _db.revisionTopics);
 }
