@@ -77,8 +77,7 @@ final dayPlanProvider = Provider<DayPlan>((ref) {
   final studyLeft =
       settings.studyDailyMinutes - ref.watch(studyStatsProvider).minutesToday;
   final quranLeft =
-      settings.quranDailyPages -
-      ref.watch(quranProgressProvider.select((p) => p.pagesToday));
+      settings.quranDailyPages - ref.watch(quranProgressProvider).pagesToday;
 
   final flexible = <FlexibleItem>[
     for (final t in untimed.where((t) => t.isImportant))
