@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/providers.dart';
 import '../../../core/time/day.dart';
 import '../../../core/utils/ids.dart';
+import '../../gym/domain/workout.dart';
 import '../../gym/presentation/gym_providers.dart';
 import '../../settings/presentation/settings_controller.dart';
 import '../data/health_repository.dart';
@@ -193,7 +194,7 @@ final energyTodayProvider = Provider<EnergyDay>((ref) {
       if (isSameDay(a.day, today)) a,
   ];
   final workouts = [
-    for (final w in ref.watch(workoutsProvider).value ?? const [])
+    for (final w in ref.watch(workoutsProvider).value ?? const <Workout>[])
       if (isSameDay(w.day, today)) w,
   ];
   final burnedActivities = activities.fold<int>(0, (s, a) => s + a.calories);
