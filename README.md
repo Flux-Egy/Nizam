@@ -20,6 +20,18 @@ no internet at all.
   <img src="docs/screenshots/habit_detail.png" width="24%" alt="Habit details" />
   <img src="docs/screenshots/theme_ocean_home.png" width="24%" alt="Home, Ocean theme" />
 </p>
+<p>
+  <img src="docs/screenshots/mushaf_arabic.png" width="24%" alt="The mushaf" />
+  <img src="docs/screenshots/mushaf_midnight.png" width="24%" alt="Mushaf with translation, Midnight" />
+  <img src="docs/screenshots/theme_glassLight_home.png" width="24%" alt="Home, Glass Light" />
+  <img src="docs/screenshots/achievements.png" width="24%" alt="Streaks and badges" />
+</p>
+<p>
+  <img src="docs/screenshots/planner.png" width="24%" alt="Day plan" />
+  <img src="docs/screenshots/study.png" width="24%" alt="Study" />
+  <img src="docs/screenshots/stats.png" width="24%" alt="Statistics and insights" />
+  <img src="docs/screenshots/theme_sunset_home.png" width="24%" alt="Home, Sunset" />
+</p>
 
 All screenshots are rendered at 360 × 800 dp, the size of a small budget
 Android phone. There are more in `docs/screenshots/`.
@@ -151,6 +163,26 @@ Open them from **Your areas** at the bottom of Home.
 - Long-press the home screen → Widgets → Nizam: the next prayer and today's
   score, updated by the app.
 
+### Growth: never stop getting better
+
+- **The full Quran (mushaf):** all 604 pages of the Madani mushaf in Arabic,
+  with the Saheeh International English translation. Read in Arabic only,
+  Arabic with English, or English, at any size. Tap an ayah to read and
+  copy it with its translation. *Read up to here* adds the pages to your
+  daily wird, and the app remembers where you stopped.
+- **Streaks with no ceiling:** all five prayers, study, Quran, morning and
+  evening adhkar, gym weeks, habits and days above 70%. Every streak counts
+  your whole history, so 345 days shows as 345 days.
+- **Badges:** twelve achievements with bronze → silver → gold → platinum →
+  diamond tiers, then endless *Legend* levels.
+- **Weekly challenge** on Home: accept it, or ask for another.
+- **Monthly report:** "your best version", each month against the one
+  before.
+- **Spaced revision:** add a lesson and revise it after 1, 3, 7, 21 and 60
+  days. Revisions due today go into the day plan.
+- *Never miss twice* and Friday-reflection insights, and *beat last time*
+  hints in the workout editor.
+
 ### Themes
 
 Open **Settings → Theme & colours**. Every choice is applied to the whole
@@ -160,10 +192,18 @@ app the moment you tap it, with an animated transition.
 | --- | --- |
 | Automatic | Classic Light or Dark, following the phone |
 | Classic Light / Classic Dark | Standard Material 3 |
-| Glass | Frosted, blurred cards over a soft gradient mesh |
+| Glass | Liquid Glass: deep blur, a bright rim of light on every card, a floating frosted tab bar |
+| Glass Light | The same, milky white over soft pastels |
 | Midnight | True black for AMOLED screens with one neon accent |
 | Sand | Warm beige with an Islamic geometric star pattern |
 | Ocean | Deep blue fading into teal |
+| Rose / Lavender | Soft blush pink / lilac |
+| Forest / Mocha / Nord | Deep evergreen / warm coffee / cool arctic slate |
+| Sunset | Plum fading into ember |
+
+**Customize** (in the same screen): corner style (sharp, rounded, extra
+round), text size, *reduce motion*, and which cards appear on Home.
+Pages slide and fade in smoothly, and cards sink slightly under your finger.
 
 - **Accent colour:** ten colours, the theme's own, or *wallpaper colours*
   (Material You, Android 12 and newer).
@@ -418,7 +458,18 @@ To add or change UI text, edit `lib/l10n/app_ar.arb` and
 
 ## Credits
 
-- Typefaces, all under the SIL Open Font License (the licence texts are next
+- **Quran text:** Tanzil Quran Text (Uthmani, version 1.1), © 2007–2026
+  Tanzil Project, CC BY 3.0, <https://tanzil.net>. The text is included
+  verbatim with its copyright notice and must not be changed
+  (`assets/quran/quran-uthmani.txt`).
+- **English translation:** Saheeh International, from Tanzil
+  (`assets/quran/en.sahih.txt`). Tanzil provides translations for
+  non-commercial use. If the app is ever sold, swap it for a public-domain
+  translation such as Pickthall's.
+- **Quran typeface:** Amiri Quran, © The Amiri Project Authors, SIL Open
+  Font License (`assets/fonts/AmiriQuran-OFL.txt`).
+
+- Interface typefaces, all under the SIL Open Font License (the licence texts are next
   to the font files in `assets/fonts/`):
   [Cairo](https://fonts.google.com/specimen/Cairo),
   [Tajawal](https://fonts.google.com/specimen/Tajawal) and
