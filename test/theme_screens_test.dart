@@ -23,7 +23,13 @@ ThemeData _themeOf(WidgetTester tester) =>
     Theme.of(tester.element(find.byType(Scaffold).first));
 
 Future<void> _openAppearance(WidgetTester tester) async {
-  await tester.tap(find.text('الإعدادات'));
+  // The tab, not the settings page title (which may already be showing).
+  await tester.tap(
+    find.descendant(
+      of: find.byType(NavigationBar),
+      matching: find.text('الإعدادات'),
+    ),
+  );
   await tester.pumpAndSettle();
   await tester.tap(find.text('الثيم والألوان'));
   await tester.pumpAndSettle();

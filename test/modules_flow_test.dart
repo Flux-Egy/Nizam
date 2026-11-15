@@ -107,7 +107,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('أهدافي').last);
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('إشعار بالليل تشوف فيه يومك ونصايح لبكرة'), 200);
+    final hint = find.text('إشعار بالليل تشوف فيه يومك ونصايح لبكرة');
+    await tester.scrollUntilVisible(hint, 200);
+    await tester.ensureVisible(hint);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('إشعار بالليل تشوف فيه يومك ونصايح لبكرة'));
     await tester.pumpAndSettle();
     final review = app.notifications.all.singleWhere(
