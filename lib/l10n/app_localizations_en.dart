@@ -1902,4 +1902,386 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeCardQuote => 'Verse / hadith of the day';
+
+  @override
+  String get exerciseLibrary => 'Exercise library';
+
+  @override
+  String get exerciseLibraryHint =>
+      'Photos, muscles worked and how to do each one right';
+
+  @override
+  String get pickExercise => 'Pick an exercise';
+
+  @override
+  String get searchExercise => 'Search exercises…';
+
+  @override
+  String get allExercises => 'All';
+
+  @override
+  String get groupChest => 'Chest';
+
+  @override
+  String get groupBack => 'Back';
+
+  @override
+  String get groupShoulders => 'Shoulders';
+
+  @override
+  String get groupArms => 'Arms';
+
+  @override
+  String get groupLegs => 'Legs';
+
+  @override
+  String get groupCore => 'Core';
+
+  @override
+  String get groupCardio => 'Cardio';
+
+  @override
+  String get kindWeights => 'Weights';
+
+  @override
+  String get kindBodyweight => 'Bodyweight';
+
+  @override
+  String get kindTimed => 'Timed';
+
+  @override
+  String get kindCardio => 'Cardio';
+
+  @override
+  String metLabel(String value) {
+    return 'MET $value';
+  }
+
+  @override
+  String get yourHistory => 'Your history';
+
+  @override
+  String get noExerciseHistory =>
+      'You haven\'t done this one yet. Add it to your next workout!';
+
+  @override
+  String get howToDoIt => 'Step by step';
+
+  @override
+  String get addToWorkout => 'Add to workout';
+
+  @override
+  String get addExercise => 'From the library';
+
+  @override
+  String repsCount(int count) {
+    return '$count reps';
+  }
+
+  @override
+  String cardioSummary(String km, int minutes) {
+    return '$km km · $minutes min';
+  }
+
+  @override
+  String lastTimeBeat(String value) {
+    return 'Last time: $value. Beat it!';
+  }
+
+  @override
+  String get extraWeightKg => 'Extra weight (kg)';
+
+  @override
+  String get holdSeconds => 'Hold (seconds)';
+
+  @override
+  String get distanceKm => 'Distance (km)';
+
+  @override
+  String get effortHint => 'How hard was it?';
+
+  @override
+  String effortValue(int value) {
+    return 'Effort: $value / 10';
+  }
+
+  @override
+  String kcalBurned(int count) {
+    return '$count kcal burned';
+  }
+
+  @override
+  String kcalBurnedEstimate(int count) {
+    return 'About $count kcal burned';
+  }
+
+  @override
+  String get kcalEaten => 'kcal eaten';
+
+  @override
+  String kcalEatenValue(int count) {
+    return '$count kcal eaten';
+  }
+
+  @override
+  String get kcalLeft => 'kcal left';
+
+  @override
+  String get kcalOver => 'kcal over';
+
+  @override
+  String kcalTarget(int count) {
+    return 'Today\'s target $count kcal';
+  }
+
+  @override
+  String kcalRemainingToday(int count) {
+    return '$count kcal left today';
+  }
+
+  @override
+  String kcalOverToday(int count) {
+    return '$count kcal over today\'s target';
+  }
+
+  @override
+  String activeMinutes(int count) {
+    return '$count active minutes';
+  }
+
+  @override
+  String get bodyTitle => 'Activity & body';
+
+  @override
+  String get energyToday => 'Today\'s energy';
+
+  @override
+  String get energyNeedsProfile =>
+      'Fill in your profile below (height and age) or set a calorie goal to get a daily target.';
+
+  @override
+  String get todayActivities => 'Today\'s activities';
+
+  @override
+  String get activitiesEmpty =>
+      'Log a walk, a run, a match… every bit of movement counts.';
+
+  @override
+  String get logActivity => 'Log activity';
+
+  @override
+  String kmValue(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get actWalking => 'Walking';
+
+  @override
+  String get actBriskWalking => 'Brisk walking';
+
+  @override
+  String get actRunning => 'Running';
+
+  @override
+  String get actCycling => 'Cycling';
+
+  @override
+  String get actSwimming => 'Swimming';
+
+  @override
+  String get actFootball => 'Football';
+
+  @override
+  String get actBasketball => 'Basketball';
+
+  @override
+  String get actJumpRope => 'Jump rope';
+
+  @override
+  String get actHiking => 'Hiking';
+
+  @override
+  String get actYoga => 'Yoga / stretching';
+
+  @override
+  String get actStairs => 'Stairs';
+
+  @override
+  String get actHousework => 'Housework';
+
+  @override
+  String get actOther => 'Other';
+
+  @override
+  String get weightTitle => 'Weight';
+
+  @override
+  String get logWeight => 'Log weight';
+
+  @override
+  String get weightEmpty =>
+      'Log your weight so calories are estimated accurately.';
+
+  @override
+  String weightNow(String kg, String change) {
+    return '$kg kg ($change since your first weigh-in)';
+  }
+
+  @override
+  String get profileTitle => 'Your profile';
+
+  @override
+  String get profileHint =>
+      'Used only to estimate your metabolism and suggest a calorie target. It stays on your phone.';
+
+  @override
+  String bmrValue(int count) {
+    return 'Your body burns about $count kcal a day at rest';
+  }
+
+  @override
+  String get heightCm => 'Height (cm)';
+
+  @override
+  String get birthYear => 'Year of birth';
+
+  @override
+  String get male => 'Male';
+
+  @override
+  String get female => 'Female';
+
+  @override
+  String get goalLose => 'Lose';
+
+  @override
+  String get goalMaintain => 'Maintain';
+
+  @override
+  String get goalGain => 'Gain';
+
+  @override
+  String get estimatesNote =>
+      'Calories are estimates: good for spotting trends, not exact numbers.';
+
+  @override
+  String get scoreMove => 'Movement';
+
+  @override
+  String get activityTarget => 'Daily activity';
+
+  @override
+  String get carbs => 'Carbs';
+
+  @override
+  String get fat => 'Fat';
+
+  @override
+  String get protein => 'Protein';
+
+  @override
+  String get carbsGrams => 'Carbs (g)';
+
+  @override
+  String get fatGrams => 'Fat (g)';
+
+  @override
+  String macrosShort(int protein, int carbs, int fat) {
+    return 'P $protein · C $carbs · F $fat g';
+  }
+
+  @override
+  String get quickAddFood => 'Quick add';
+
+  @override
+  String get searchFood => 'Search food…';
+
+  @override
+  String get servings => 'Servings';
+
+  @override
+  String foodAdded(String name) {
+    return 'Added: $name';
+  }
+
+  @override
+  String get foodEstimatesNote =>
+      'Approximate values for a typical serving. Adjust the servings to your plate.';
+
+  @override
+  String get goToPage => 'Go to page';
+
+  @override
+  String goToPageN(int page) {
+    return 'Go to page $page';
+  }
+
+  @override
+  String get diaryTitle => 'Diary';
+
+  @override
+  String get diaryWrite => 'Write';
+
+  @override
+  String get diaryEmptyTitle => 'Your private space';
+
+  @override
+  String get diaryEmptyMessage =>
+      'Write about your day, your thoughts, something you learnt or are grateful for. It all stays on your phone.';
+
+  @override
+  String get diarySearch => 'Search your diary…';
+
+  @override
+  String get diaryTitleHint => 'Title (optional)';
+
+  @override
+  String get diaryBodyHint => 'Today was…';
+
+  @override
+  String get diaryLocked => 'Your diary is locked';
+
+  @override
+  String get diaryNewPin => 'Choose a 4-digit PIN';
+
+  @override
+  String get diaryConfirmPin => 'Enter it again to confirm';
+
+  @override
+  String get diaryPinHint =>
+      'It can\'t be recovered if forgotten, so pick one you\'ll remember.';
+
+  @override
+  String get diaryPinSet => 'Diary locked with your PIN';
+
+  @override
+  String get diarySetPin => 'Lock with a PIN';
+
+  @override
+  String get diaryChangePin => 'Change PIN';
+
+  @override
+  String get diaryRemovePin => 'Remove lock';
+
+  @override
+  String get diaryLockNow => 'Lock now';
+
+  @override
+  String get diaryLockSuggestion =>
+      'Lock your diary with a PIN so only you can read it.';
+
+  @override
+  String get diaryShareAll => 'Share all entries';
+
+  @override
+  String get diaryShare => 'Share';
+
+  @override
+  String get diaryPin => 'Pin to top';
+
+  @override
+  String wordCount(int count) {
+    return '$count words';
+  }
 }

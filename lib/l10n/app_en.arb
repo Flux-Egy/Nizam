@@ -652,5 +652,6 @@
   "diaryShareAll": "Share all entries",
   "diaryShare": "Share",
   "diaryPin": "Pin to top",
-  "wordCount": "{count} words"
+  "wordCount": "{count} words",
+  "indexOfTotal": "{index} of {total}"
 }

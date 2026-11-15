@@ -1,6 +1,6 @@
 # Nizam – رفيقك لحياة أحسن
 
-An offline-first "life companion" Android app for a student: prayers, tasks,
+An offline-first "life companion" app for Android and iPhone for a student: prayers, tasks,
 habits, study, gym, nutrition and sleep in one place. The interface is in
 Egyptian Arabic (right-to-left), with English as a second language, in light
 and dark themes.
@@ -163,6 +163,36 @@ Open them from **Your areas** at the bottom of Home.
 - Long-press the home screen → Widgets → Nizam: the next prayer and today's
   score, updated by the app.
 
+### Fitness, food and the diary
+
+- **Exercise library:** 52 exercises with photos of the start and end
+  position, played as a short loop. Browse by muscle group, swipe from one
+  to the next, or jump with the thumbnail index. Each one shows the muscles
+  worked, a form tip in Arabic, step-by-step instructions, and your own
+  history of it.
+- **Detailed workout log:** every set records what fits the exercise:
+  weight × reps, bodyweight reps for push-ups, pull-ups and dips (extra
+  weight optional), seconds for a plank, minutes and km for cardio. Rate
+  the effort and see the calories burned as you log. Templates include
+  Push, Pull, Legs, Full body, Calisthenics, Home and Cardio, and personal
+  records include bodyweight max reps.
+- **Activity & body:** log walking, running, cycling, swimming, football
+  and 8 more activities, with calories burned. Weigh-ins with a chart, and a
+  profile (height, age, sex, goal) for your metabolic rate and a suggested
+  daily calorie target. Today's energy balance shows eaten, burned and
+  remaining calories.
+- **Food:** calories, protein, carbs and fat against your targets, and a
+  quick-add list of everyday Egyptian foods (ful, ta'ameya, koshary…) with
+  adjustable servings.
+- **Mushaf index:** jump to any page, juz or surah from inside the reader.
+- **Diary:** private entries with mood, pinning and search. Lock it with a
+  PIN (only a salted hash is stored, and it relocks when you leave the app),
+  and share one entry or all of them.
+
+Calories are estimates (MET values from the Compendium of Physical
+Activities, Mifflin–St Jeor for the metabolic rate). They're good for
+trends, not lab measurements.
+
 ### Growth: never stop getting better
 
 - **The full Quran (mushaf):** all 604 pages of the Madani mushaf in Arabic,
@@ -225,15 +255,30 @@ Pages slide and fade in smoothly, and cards sink slightly under your finger.
 
 There are two ways. The first needs nothing installed on your computer.
 
-### Option A: download the APK built by GitHub
+### Option A: download the app built by GitHub
 
-Every time code is pushed, GitHub builds the app automatically.
+Every time code is pushed, GitHub builds both versions automatically.
+Open the repository's **Actions** tab, click the newest run with a green
+tick, and scroll down to **Artifacts**.
 
-1. Open the repository on GitHub and click the **Actions** tab.
-2. Click the newest run with a green tick.
-3. Scroll down to **Artifacts** and download **nizam-apk**.
-4. Unzip it, copy `app-release.apk` to your phone and open it.
-   Android will ask you to allow installing from this source: allow it.
+**Android:** download **nizam-android-apk**, unzip it, copy
+`app-release.apk` to your phone and open it. Android will ask you to allow
+installing from this source: allow it.
+
+**iPhone:** download **nizam-ios-ipa** and unzip it to get
+`Nizam-unsigned.ipa`. Apple only lets signed apps onto an iPhone, so sign
+and install it with your own Apple ID using a sideloading tool:
+
+1. Install **AltStore** (<https://altstore.io>) or **Sideloadly**
+   (<https://sideloadly.io>) on a computer.
+2. Connect the iPhone, open the tool, choose `Nizam-unsigned.ipa`, and sign
+   in with your Apple ID when it asks.
+3. On the iPhone, open **Settings → General → VPN & Device Management** and
+   trust your Apple ID.
+
+With a free Apple ID the app must be re-signed every 7 days (AltStore can
+do it automatically). With a paid Apple Developer account ($99 a year) you
+can sign it for a year or distribute it through TestFlight instead.
 
 ### Option B: build it yourself
 
@@ -346,6 +391,17 @@ key as the installed app.
 Keep the `.jks` file and the password somewhere safe. Both files are ignored
 by git on purpose, so they are never uploaded.
 
+### Building the iPhone version yourself (on a Mac)
+
+```
+bash tool/ios/prepare_ios.sh      # app name, permission texts, icon
+flutter build ios --release       # or open ios/Runner.xcworkspace in Xcode
+```
+
+Location and the Qibla compass on iPhone are answered by the small plugin
+in `packages/nizam_ios/` (Swift). There is no home-screen widget or
+wallpaper colour on iOS yet; everything else works the same.
+
 ### Prayer alerts
 
 Prayer times change a little every day, so alerts are scheduled one week
@@ -416,11 +472,15 @@ lib/
     ├── quran/
     │   ├── domain/               Mushaf page index, reading log, progress
     │   ├── data/                 Full-text mushaf loader, page / juz map
-    │   └── presentation/         Wird card and screen, mushaf/ (index, reader)
+    │   └── presentation/         Wird card and screen, mushaf/ (index, reader,
+    │                             go-to-page)
     ├── study/                    Subjects, sessions, exams, focus timer
     ├── planner/                  Smart day planner around the prayers
-    ├── gym/                      Workouts, sets, templates, personal records
-    ├── health/                   Food & water, sleep & mood check-ins
+    ├── gym/                      Exercise library (photos, tips, MET),
+    │                             workouts by exercise type, records
+    ├── health/                   Food & macros, quick-add foods, water,
+    │                             sleep & mood, activities, weight, energy
+    ├── diary/                    PIN-locked, shareable diary
     ├── stats/                    Statistics, offline insights coach, score
     │                             history, daily review, widget text
     ├── growth/                   All-time streaks, badges, weekly challenge,
@@ -436,6 +496,9 @@ lib/
                                   Home layout), goals
 
 assets/quran/                     Quran text + English translation (Tanzil)
+assets/exercises/                 Exercise photos (free-exercise-db)
+packages/nizam_ios/               iOS plugin: location and compass (Swift)
+ios/                              Xcode project (prepared by tool/ios/)
 assets/fonts/                     Cairo, Tajawal, IBM Plex Sans Arabic,
                                   Amiri Quran (with their licences)
 test/                             Unit, database and UI tests
@@ -444,8 +507,9 @@ android/                          Android project (manifest, icons, Gradle);
                                   MainActivity.kt answers location, compass
                                   and wallpaper questions, NizamWidget.kt is
                                   the home-screen widget
-.github/workflows/build.yml       Analyze + test + APK build, and a parallel
-                                  job that renders all screenshots
+.github/workflows/build.yml       Analyze + test + Android APK, a macOS job
+                                  that builds the iPhone .ipa, and a job
+                                  that renders all screenshots
 ```
 
 ### Fully local, sync-ready
@@ -484,7 +548,8 @@ and every theme's Home, Tasks and Habits screens with demo data. Download
 the **screenshots** artifact from the run to review them.
 
 **Database versions:** 1 (Phase 1), 2 (prayer, adhkar and Quran logs),
-3 (study, gym, food, sleep and mood), 4 (spaced revision). Each upgrade is a
+3 (study, gym, food, sleep and mood), 4 (spaced revision), 5 (detailed
+sets, effort and calories, carbs and fat, activities, weigh-ins, diary). Each upgrade is a
 step in `AppDatabase.migration`, and backups from older versions restore
 into newer ones.
 
@@ -501,6 +566,9 @@ To add or change UI text, edit `lib/l10n/app_ar.arb` and
   (`assets/quran/en.sahih.txt`). Tanzil provides translations for
   non-commercial use. If the app is ever sold, swap it for a public-domain
   translation such as Pickthall's.
+- **Exercise photos and instructions:** free-exercise-db
+  (<https://github.com/yuhonas/free-exercise-db>), released into the
+  public domain (The Unlicense). Arabic names and tips are Nizam's own.
 - **Quran typeface:** Amiri Quran, © The Amiri Project Authors, SIL Open
   Font License (`assets/fonts/AmiriQuran-OFL.txt`).
 

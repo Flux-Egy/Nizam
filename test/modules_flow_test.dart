@@ -134,7 +134,7 @@ void main() {
     await tester.tap(find.text('عقلة'));
     await tester.pumpAndSettle();
     expect(find.textContaining('اسحب لحد ما دقنك'), findsOneWidget);
-    expect(find.textContaining('1 / '), findsOneWidget);
+    expect(find.text('1 من 10'), findsOneWidget);
 
     // The thumbnail strip jumps straight to another exercise.
     final strip = find.byKey(const ValueKey('exercise-index'));
@@ -142,7 +142,7 @@ void main() {
       find.descendant(of: strip, matching: find.byType(GestureDetector)).at(2),
     );
     await tester.pumpAndSettle();
-    expect(find.textContaining('3 / '), findsOneWidget);
+    expect(find.text('3 من 10'), findsOneWidget);
 
     await disposeNizamApp(tester, app);
   });

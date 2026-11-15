@@ -1537,5 +1537,16 @@
         "type": "int"
       }
     }
+  },
+  "indexOfTotal": "{index} من {total}",
+  "@indexOfTotal": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }

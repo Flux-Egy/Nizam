@@ -254,7 +254,7 @@ class _ExercisePagerScreenState extends ConsumerState<ExercisePagerScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('${_index + 1} / ${list.length}'),
+        title: Text(l10n.indexOfTotal(_index + 1, list.length)),
       ),
       bottomNavigationBar: SafeArea(
         child: Column(

@@ -1918,4 +1918,382 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeCardQuote => 'آية / حديث اليوم';
+
+  @override
+  String get exerciseLibrary => 'مكتبة التمارين';
+
+  @override
+  String get exerciseLibraryHint =>
+      'صور كل تمرين، العضلات اللي بيشغّلها، وإزاي تعمله صح';
+
+  @override
+  String get pickExercise => 'اختار تمرين';
+
+  @override
+  String get searchExercise => 'دوّر على تمرين…';
+
+  @override
+  String get allExercises => 'الكل';
+
+  @override
+  String get groupChest => 'صدر';
+
+  @override
+  String get groupBack => 'ضهر';
+
+  @override
+  String get groupShoulders => 'أكتاف';
+
+  @override
+  String get groupArms => 'دراع';
+
+  @override
+  String get groupLegs => 'رجل';
+
+  @override
+  String get groupCore => 'بطن';
+
+  @override
+  String get groupCardio => 'كارديو';
+
+  @override
+  String get kindWeights => 'أوزان';
+
+  @override
+  String get kindBodyweight => 'وزن الجسم';
+
+  @override
+  String get kindTimed => 'بالوقت';
+
+  @override
+  String get kindCardio => 'كارديو';
+
+  @override
+  String metLabel(String value) {
+    return 'MET $value';
+  }
+
+  @override
+  String get yourHistory => 'سجلك في التمرين ده';
+
+  @override
+  String get noExerciseHistory => 'لسه ماعملتش التمرين ده. ضيفه لتمرينك الجاي!';
+
+  @override
+  String get howToDoIt => 'الخطوات بالتفصيل (بالإنجليزي)';
+
+  @override
+  String get addToWorkout => 'ضيفه للتمرين';
+
+  @override
+  String get addExercise => 'تمرين من المكتبة';
+
+  @override
+  String repsCount(int count) {
+    return '$count عدة';
+  }
+
+  @override
+  String cardioSummary(String km, int minutes) {
+    return '$km كم · $minutes د';
+  }
+
+  @override
+  String lastTimeBeat(String value) {
+    return 'آخر مرة: $value، اكسرها!';
+  }
+
+  @override
+  String get extraWeightKg => 'وزن زيادة (كجم)';
+
+  @override
+  String get holdSeconds => 'الثبات (ثانية)';
+
+  @override
+  String get distanceKm => 'المسافة (كم)';
+
+  @override
+  String get effortHint => 'التمرين كان صعب قد إيه؟';
+
+  @override
+  String effortValue(int value) {
+    return 'المجهود: $value من 10';
+  }
+
+  @override
+  String kcalBurned(int count) {
+    return '$count سعرة اتحرقت';
+  }
+
+  @override
+  String kcalBurnedEstimate(int count) {
+    return 'هتحرق حوالي $count سعرة';
+  }
+
+  @override
+  String get kcalEaten => 'سعرة أكلتها';
+
+  @override
+  String kcalEatenValue(int count) {
+    return 'أكلت $count سعرة';
+  }
+
+  @override
+  String get kcalLeft => 'سعرة فاضلة';
+
+  @override
+  String get kcalOver => 'سعرة زيادة';
+
+  @override
+  String kcalTarget(int count) {
+    return 'هدف النهارده $count سعرة';
+  }
+
+  @override
+  String kcalRemainingToday(int count) {
+    return 'فاضلك $count سعرة النهارده';
+  }
+
+  @override
+  String kcalOverToday(int count) {
+    return 'عدّيت هدفك بـ $count سعرة';
+  }
+
+  @override
+  String activeMinutes(int count) {
+    return '$count دقيقة حركة';
+  }
+
+  @override
+  String get bodyTitle => 'النشاط والجسم';
+
+  @override
+  String get energyToday => 'طاقة النهارده';
+
+  @override
+  String get energyNeedsProfile =>
+      'املأ بياناتك تحت (الطول والسن) أو حدد هدف سعرات، وهنحسبلك هدف يومي.';
+
+  @override
+  String get todayActivities => 'نشاط النهارده';
+
+  @override
+  String get activitiesEmpty => 'سجّل مشي أو جري أو كورة… كل حركة بتفرق.';
+
+  @override
+  String get logActivity => 'سجّل نشاط';
+
+  @override
+  String kmValue(String km) {
+    return '$km كم';
+  }
+
+  @override
+  String get actWalking => 'مشي';
+
+  @override
+  String get actBriskWalking => 'مشي سريع';
+
+  @override
+  String get actRunning => 'جري';
+
+  @override
+  String get actCycling => 'عجلة';
+
+  @override
+  String get actSwimming => 'سباحة';
+
+  @override
+  String get actFootball => 'كورة قدم';
+
+  @override
+  String get actBasketball => 'باسكت';
+
+  @override
+  String get actJumpRope => 'نط حبل';
+
+  @override
+  String get actHiking => 'هايكنج';
+
+  @override
+  String get actYoga => 'يوجا / إطالة';
+
+  @override
+  String get actStairs => 'سلالم';
+
+  @override
+  String get actHousework => 'شغل بيت';
+
+  @override
+  String get actOther => 'نشاط تاني';
+
+  @override
+  String get weightTitle => 'الوزن';
+
+  @override
+  String get logWeight => 'سجّل وزنك';
+
+  @override
+  String get weightEmpty => 'سجّل وزنك عشان حساب السعرات يبقى دقيق.';
+
+  @override
+  String weightNow(String kg, String change) {
+    return 'وزنك $kg كجم (اتغير $change من أول تسجيل)';
+  }
+
+  @override
+  String get profileTitle => 'بياناتك';
+
+  @override
+  String get profileHint =>
+      'بنستخدمها بس عشان نحسب حرق جسمك ونقترح هدف سعرات. كلها على موبايلك.';
+
+  @override
+  String bmrValue(int count) {
+    return 'جسمك بيحرق حوالي $count سعرة في اليوم وهو مرتاح';
+  }
+
+  @override
+  String get heightCm => 'الطول (سم)';
+
+  @override
+  String get birthYear => 'سنة الميلاد';
+
+  @override
+  String get male => 'ذكر';
+
+  @override
+  String get female => 'أنثى';
+
+  @override
+  String get goalLose => 'أخس';
+
+  @override
+  String get goalMaintain => 'أحافظ';
+
+  @override
+  String get goalGain => 'أزوّد';
+
+  @override
+  String get estimatesNote =>
+      'السعرات تقديرية، كويسة عشان تتابع اتجاهك مش أرقام مظبوطة.';
+
+  @override
+  String get scoreMove => 'الحركة';
+
+  @override
+  String get activityTarget => 'حركة يومية';
+
+  @override
+  String get carbs => 'كارب';
+
+  @override
+  String get fat => 'دهون';
+
+  @override
+  String get protein => 'بروتين';
+
+  @override
+  String get carbsGrams => 'الكارب (جم)';
+
+  @override
+  String get fatGrams => 'الدهون (جم)';
+
+  @override
+  String macrosShort(int protein, int carbs, int fat) {
+    return 'ب $protein · ك $carbs · د $fat جم';
+  }
+
+  @override
+  String get quickAddFood => 'أكلات جاهزة';
+
+  @override
+  String get searchFood => 'دوّر على أكلة…';
+
+  @override
+  String get servings => 'الكمية (حصص)';
+
+  @override
+  String foodAdded(String name) {
+    return 'اتضاف: $name';
+  }
+
+  @override
+  String get foodEstimatesNote =>
+      'قيم تقريبية لحصة عادية. عدّل الكمية حسب طبقك.';
+
+  @override
+  String get goToPage => 'روح لصفحة';
+
+  @override
+  String goToPageN(int page) {
+    return 'روح لصفحة $page';
+  }
+
+  @override
+  String get diaryTitle => 'اليوميات';
+
+  @override
+  String get diaryWrite => 'اكتب';
+
+  @override
+  String get diaryEmptyTitle => 'مساحتك الخاصة';
+
+  @override
+  String get diaryEmptyMessage =>
+      'اكتب يومك، أفكارك، حاجة اتعلمتها أو حاجة شاكر عليها. كله بيفضل على موبايلك.';
+
+  @override
+  String get diarySearch => 'دوّر في يومياتك…';
+
+  @override
+  String get diaryTitleHint => 'عنوان (اختياري)';
+
+  @override
+  String get diaryBodyHint => 'النهارده كان…';
+
+  @override
+  String get diaryLocked => 'اليوميات مقفولة';
+
+  @override
+  String get diaryNewPin => 'اختار رقم سري (4 أرقام)';
+
+  @override
+  String get diaryConfirmPin => 'اكتبه تاني للتأكيد';
+
+  @override
+  String get diaryPinHint => 'مش هنقدر نرجّعه لو نسيته، فاختار حاجة تفتكرها.';
+
+  @override
+  String get diaryPinSet => 'اليوميات اتقفلت بالرقم السري';
+
+  @override
+  String get diarySetPin => 'اقفل برقم سري';
+
+  @override
+  String get diaryChangePin => 'غيّر الرقم السري';
+
+  @override
+  String get diaryRemovePin => 'شيل القفل';
+
+  @override
+  String get diaryLockNow => 'اقفل دلوقتي';
+
+  @override
+  String get diaryLockSuggestion =>
+      'اقفل يومياتك برقم سري عشان محدش يقراها غيرك.';
+
+  @override
+  String get diaryShareAll => 'شارك كل اليوميات';
+
+  @override
+  String get diaryShare => 'شارك';
+
+  @override
+  String get diaryPin => 'ثبّت فوق';
+
+  @override
+  String wordCount(int count) {
+    return '$count كلمة';
+  }
 }

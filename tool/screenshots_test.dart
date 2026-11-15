@@ -23,6 +23,10 @@ import '../test/support/test_app.dart';
 
 Future<void> _shot(WidgetTester tester, String name) async {
   await tester.pumpAndSettle();
+  // Let photos (exercise images) finish decoding, which happens outside
+  // the test's fake clock.
+  await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
+  await tester.pumpAndSettle();
   await expectLater(
     find.byType(NizamApp),
     matchesGoldenFile('../docs/screenshots/$name.png'),
