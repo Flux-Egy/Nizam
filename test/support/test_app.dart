@@ -44,6 +44,7 @@ Future<TestApp> pumpNizamApp(
   Size screen = lowEndPhone,
   Stream<CompassReading> Function(double, double)? compass,
   Mushaf? mushaf,
+  bool onboarded = true,
 }) async {
   // Lay the app out on a phone-sized screen, drawn at 2 pixels per dp.
   tester.view.physicalSize = screen * 2;
@@ -54,6 +55,7 @@ Future<TestApp> pumpNizamApp(
   configureDateFormatting();
   SharedPreferences.setMockInitialValues({
     'app_settings': jsonEncode(settings.toJson()),
+    'onboarding_done': onboarded,
   });
   final prefs = await SharedPreferences.getInstance();
   final db = database ?? createTestDatabase();

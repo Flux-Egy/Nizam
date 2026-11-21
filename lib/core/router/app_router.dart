@@ -18,10 +18,13 @@ import '../../features/health/presentation/nutrition_screen.dart';
 import '../../features/health/presentation/sleep_mood_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/planner/presentation/planner_screen.dart';
+import '../../features/settings/presentation/about_screen.dart';
 import '../../features/settings/presentation/goals_screen.dart';
 import '../../features/stats/presentation/stats_screen.dart';
 import '../../features/study/presentation/focus_screen.dart';
 import '../../features/study/presentation/study_screen.dart';
+import '../../features/onboarding/onboarding.dart';
+import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/prayer/presentation/prayer_settings_screen.dart';
 import '../../features/quran/presentation/mushaf/mushaf_index_screen.dart';
 import '../../features/quran/presentation/mushaf/mushaf_reader_screen.dart';
@@ -37,6 +40,7 @@ import 'app_shell.dart';
 /// Paths of the main tabs. Notification payloads use these too.
 abstract final class AppRoutes {
   static const String home = '/home';
+  static const String welcome = '/welcome';
   static const String planner = '/home/planner';
   static const String study = '/home/study';
   static const String focus = '/home/study/focus';
@@ -51,6 +55,7 @@ abstract final class AppRoutes {
   static const String achievements = '/home/achievements';
   static const String report = '/home/report';
   static const String goals = '/settings/goals';
+  static const String about = '/settings/about';
   static const String tasks = '/tasks';
   static const String habits = '/habits';
   static const String deen = '/deen';
@@ -73,7 +78,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     navigatorKey: rootKey,
     // If a notification launched the app, start on the screen it points to.
     initialLocation: ref.watch(launchRouteProvider) ?? AppRoutes.home,
+    // A new user first goes through the short setup.
+    redirect: (context, state) {
+      final done = ref.read(onboardingDoneProvider);
+      final atWelcome = state.matchedLocation == AppRoutes.welcome;
+      if (!done && !atWelcome) return AppRoutes.welcome;
+      if (done && atWelcome) return AppRoutes.home;
+      return null;
+    },
     routes: [
+      GoRoute(
+        path: AppRoutes.welcome,
+        builder: (context, state) =>
+            const PageBackground(child: OnboardingScreen()),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) =>
             PageBackground(child: AppShell(navigationShell: shell)),
@@ -223,6 +241,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 builder: (context, state) => const SettingsScreen(),
                 routes: [
                   _page(rootKey, 'goals', (_) => const GoalsScreen()),
+                  _page(rootKey, 'about', (_) => const AboutScreen()),
                   GoRoute(
                     path: 'appearance',
                     parentNavigatorKey: rootKey,

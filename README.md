@@ -1,6 +1,8 @@
 # Nizam – رفيقك لحياة أحسن
 
-An offline-first "life companion" app for Android and iPhone for a student: prayers, tasks,
+**Lead developer: Ahmed Badr (أحمد بدر)** · © 2026 Ahmed Badr. All rights reserved.
+
+An offline-first "life companion" Android app for a student: prayers, tasks,
 habits, study, gym, nutrition and sleep in one place. The interface is in
 Egyptian Arabic (right-to-left), with English as a second language, in light
 and dark themes.
@@ -255,30 +257,15 @@ Pages slide and fade in smoothly, and cards sink slightly under your finger.
 
 There are two ways. The first needs nothing installed on your computer.
 
-### Option A: download the app built by GitHub
+### Option A: download the APK built by GitHub
 
-Every time code is pushed, GitHub builds both versions automatically.
-Open the repository's **Actions** tab, click the newest run with a green
-tick, and scroll down to **Artifacts**.
+Every time code is pushed, GitHub builds the app automatically.
 
-**Android:** download **nizam-android-apk**, unzip it, copy
-`app-release.apk` to your phone and open it. Android will ask you to allow
-installing from this source: allow it.
-
-**iPhone:** download **nizam-ios-ipa** and unzip it to get
-`Nizam-unsigned.ipa`. Apple only lets signed apps onto an iPhone, so sign
-and install it with your own Apple ID using a sideloading tool:
-
-1. Install **AltStore** (<https://altstore.io>) or **Sideloadly**
-   (<https://sideloadly.io>) on a computer.
-2. Connect the iPhone, open the tool, choose `Nizam-unsigned.ipa`, and sign
-   in with your Apple ID when it asks.
-3. On the iPhone, open **Settings → General → VPN & Device Management** and
-   trust your Apple ID.
-
-With a free Apple ID the app must be re-signed every 7 days (AltStore can
-do it automatically). With a paid Apple Developer account ($99 a year) you
-can sign it for a year or distribute it through TestFlight instead.
+1. Open the repository on GitHub and click the **Actions** tab.
+2. Click the newest run with a green tick.
+3. Scroll down to **Artifacts** and download **nizam-android-apk**.
+4. Unzip it, copy `app-release.apk` to your phone and open it.
+   Android will ask you to allow installing from this source: allow it.
 
 ### Option B: build it yourself
 
@@ -391,17 +378,6 @@ key as the installed app.
 Keep the `.jks` file and the password somewhere safe. Both files are ignored
 by git on purpose, so they are never uploaded.
 
-### Building the iPhone version yourself (on a Mac)
-
-```
-bash tool/ios/prepare_ios.sh      # app name, permission texts, icon
-flutter build ios --release       # or open ios/Runner.xcworkspace in Xcode
-```
-
-Location and the Qibla compass on iPhone are answered by the small plugin
-in `packages/nizam_ios/` (Swift). There is no home-screen widget or
-wallpaper colour on iOS yet; everything else works the same.
-
 ### Prayer alerts
 
 Prayer times change a little every day, so alerts are scheduled one week
@@ -507,8 +483,7 @@ android/                          Android project (manifest, icons, Gradle);
                                   MainActivity.kt answers location, compass
                                   and wallpaper questions, NizamWidget.kt is
                                   the home-screen widget
-.github/workflows/build.yml       Analyze + test + Android APK, a macOS job
-                                  that builds the iPhone .ipa, and a job
+.github/workflows/build.yml       Analyze + test + Android APK, and a job
                                   that renders all screenshots
 ```
 
@@ -557,6 +532,8 @@ To add or change UI text, edit `lib/l10n/app_ar.arb` and
 `lib/l10n/app_en.arb` (the same key in both files).
 
 ## Credits
+
+- **Lead developer and owner:** Ahmed Badr (أحمد بدر).
 
 - **Quran text:** Tanzil Quran Text (Uthmani, version 1.1), © 2007–2026
   Tanzil Project, CC BY 3.0, <https://tanzil.net>. The text is included

@@ -1,3 +1,5 @@
+import 'dart:isolate';
+
 import 'package:flutter/services.dart';
 
 import 'mushaf_meta.dart';
@@ -33,8 +35,13 @@ class Mushaf {
   }();
 
   static Future<Mushaf> load(AssetBundle bundle) async {
-    final arabic = _parse(await bundle.loadString(arabicAsset));
-    final english = _parse(await bundle.loadString(englishAsset));
+    final arabicText = await bundle.loadString(arabicAsset, cache: false);
+    final englishText = await bundle.loadString(englishAsset, cache: false);
+    // Splitting 2.3 MB of text into 12,472 ayat takes long enough to drop
+    // frames, so it happens on a background isolate.
+    final (arabic, english) = await Isolate.run(
+      () => (_parse(arabicText), _parse(englishText)),
+    );
     return Mushaf._(arabic, english);
   }
 

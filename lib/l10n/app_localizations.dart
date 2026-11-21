@@ -4026,6 +4026,174 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{index} من {total}'**
   String indexOfTotal(int index, int total);
+
+  /// No description provided for @developedBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'تطوير {name}'**
+  String developedBy(String name);
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن نظام'**
+  String get aboutTitle;
+
+  /// No description provided for @leadDeveloper.
+  ///
+  /// In ar, this message translates to:
+  /// **'المطوّر الرئيسي'**
+  String get leadDeveloper;
+
+  /// No description provided for @developerRole.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفكرة والتصميم والتطوير'**
+  String get developerRole;
+
+  /// No description provided for @aboutPromise.
+  ///
+  /// In ar, this message translates to:
+  /// **'وعدنا ليك'**
+  String get aboutPromise;
+
+  /// No description provided for @aboutPromiseBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل بياناتك على موبايلك وبس: من غير حساب، ومن غير إعلانات، ومن غير ما حاجة تتبعت لأي سيرفر.'**
+  String get aboutPromiseBody;
+
+  /// No description provided for @builtWith.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتعمل بمساعدة'**
+  String get builtWith;
+
+  /// No description provided for @creditQuran.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص المصحف من مشروع تنزيل (Tanzil)، كما هو بدون أي تعديل'**
+  String get creditQuran;
+
+  /// No description provided for @creditTranslation.
+  ///
+  /// In ar, this message translates to:
+  /// **'الترجمة الإنجليزية: Saheeh International'**
+  String get creditTranslation;
+
+  /// No description provided for @creditFonts.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطوط Amiri Quran وCairo وTajawal وIBM Plex Sans Arabic (رخصة OFL)'**
+  String get creditFonts;
+
+  /// No description provided for @creditExercises.
+  ///
+  /// In ar, this message translates to:
+  /// **'صور وشروحات التمارين من free-exercise-db (ملكية عامة)'**
+  String get creditExercises;
+
+  /// No description provided for @openSourceLicences.
+  ///
+  /// In ar, this message translates to:
+  /// **'التراخيص'**
+  String get openSourceLicences;
+
+  /// No description provided for @madeWithCare.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتعمل بحب عشان يساعدك تبقى أحسن نسخة من نفسك'**
+  String get madeWithCare;
+
+  /// No description provided for @skip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخطّي'**
+  String get skip;
+
+  /// No description provided for @next.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get next;
+
+  /// No description provided for @letsStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'يلا نبدأ'**
+  String get letsStart;
+
+  /// No description provided for @welcomeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلاً بيك في نظام 👋'**
+  String get welcomeTitle;
+
+  /// No description provided for @welcomeBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفيقك لحياة أحسن: صلاتك، مذاكرتك، عاداتك، جسمك ويومك كله في مكان واحد. اكتب اسمك عشان نرحّب بيك كل يوم.'**
+  String get welcomeBody;
+
+  /// No description provided for @onboardingPrayerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواعيد صلاتك'**
+  String get onboardingPrayerTitle;
+
+  /// No description provided for @onboardingPrayerBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار مدينتك وهنحسب مواعيد الصلاة واتجاه القبلة على موبايلك، من غير نت.'**
+  String get onboardingPrayerBody;
+
+  /// No description provided for @onboardingGoalsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهدافك اليومية'**
+  String get onboardingGoalsTitle;
+
+  /// No description provided for @onboardingGoalsBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار اللي يناسبك، وتقدر تغيّره بعدين من الإعدادات. كل هدف بيدخل في سكور يومك.'**
+  String get onboardingGoalsBody;
+
+  /// No description provided for @onboardingLookTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'شكل التطبيق'**
+  String get onboardingLookTitle;
+
+  /// No description provided for @onboardingLookBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار ثيم، وفعّل الإشعارات عشان توصلك مواعيد الصلاة والتذكيرات.'**
+  String get onboardingLookBody;
+
+  /// No description provided for @enableReminders.
+  ///
+  /// In ar, this message translates to:
+  /// **'فعّل الإشعارات'**
+  String get enableReminders;
+
+  /// No description provided for @quickActionsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختصارات سريعة'**
+  String get quickActionsTitle;
+
+  /// No description provided for @quickWater.
+  ///
+  /// In ar, this message translates to:
+  /// **'كوباية مية'**
+  String get quickWater;
+
+  /// No description provided for @waterLogged.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتسجلت 💧 ({count} النهارده)'**
+  String waterLogged(int count);
 }
 
 class _AppLocalizationsDelegate

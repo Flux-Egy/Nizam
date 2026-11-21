@@ -68,6 +68,11 @@ abstract interface class NotificationGateway {
 
   /// Cancels every pending notification whose payload starts with [prefix].
   Future<void> cancelByPayloadPrefix(String prefix);
+
+  /// The ids of pending notifications whose payload starts with [prefix].
+  /// Lets a scheduler change only what differs instead of cancelling and
+  /// re-creating everything.
+  Future<Set<int>> pendingIds(String prefix);
 }
 
 /// A gateway that does nothing. Used in tests and as a safe fallback when the
@@ -117,6 +122,9 @@ class NoopNotificationGateway implements NotificationGateway {
 
   @override
   Future<void> cancelByPayloadPrefix(String prefix) async {}
+
+  @override
+  Future<Set<int>> pendingIds(String prefix) async => const {};
 }
 
 /// Turns a string key into a stable, positive 31-bit notification id.

@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/platform/home_widget.dart';
 import 'core/platform/system_colors.dart';
 import 'core/providers.dart';
+import 'core/time/day.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_options.dart';
@@ -37,15 +40,26 @@ class _NizamAppState extends ConsumerState<NizamApp> {
       onResume: () {
         ref.read(todayProvider.notifier).refresh();
         ref.read(prayerNowProvider.notifier).refresh();
-        // Prayer alerts are scheduled a week ahead; roll the window on.
-        _resyncPrayerReminders();
+        // Prayer alerts are scheduled a week ahead; roll the window on, but
+        // not on every glance at the app.
+        final now = ref.read(clockProvider)();
+        final last = _lastPrayerSync;
+        if (last == null ||
+            !isSameDay(last, now) ||
+            now.difference(last) > const Duration(hours: 3)) {
+          _resyncPrayerReminders();
+        }
         // The wallpaper (and so the "Material You" accent) may have changed.
         ref.invalidate(wallpaperAccentProvider);
       },
     );
     // Make sure the scheduled reminders match the database. This repairs
     // them after things the app cannot observe, like a time-zone change.
-    WidgetsBinding.instance.addPostFrameCallback((_) => _resyncReminders());
+    // It waits until the first screens have drawn, so opening the app stays
+    // smooth.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _startupSync = Timer(const Duration(seconds: 3), _resyncReminders);
+    });
 
     // Remember each day's score for the stats screen.
     ref.listenManual(lifeScoreProvider, (_, score) {
@@ -61,22 +75,34 @@ class _NizamAppState extends ConsumerState<NizamApp> {
     }, fireImmediately: true);
   }
 
+  Timer? _startupSync;
+  DateTime? _lastPrayerSync;
+
+  /// Rebuilding every task and habit reminder is the heaviest thing the app
+  /// does (the notification plugin rewrites its stored list on each one),
+  /// so it happens once a day, not on every launch. Saving a task or habit
+  /// still updates its own reminder straight away.
   Future<void> _resyncReminders() async {
-    try {
-      await ref.read(taskControllerProvider).resyncReminders();
-      await ref.read(habitControllerProvider).resyncReminders();
-    } on Object catch (error) {
-      debugPrint('Could not resync reminders: $error');
+    if (!mounted) return;
+    final prefs = ref.read(sharedPreferencesProvider);
+    const key = 'reminders_full_sync_day';
+    final today = dayKey(ref.read(todayProvider));
+    if (prefs.getString(key) != today) {
+      try {
+        await ref.read(taskControllerProvider).resyncReminders();
+        await ref.read(habitControllerProvider).resyncReminders();
+        await ref.read(reviewReminderProvider).sync();
+        await prefs.setString(key, today);
+      } on Object catch (error) {
+        debugPrint('Could not resync reminders: $error');
+      }
     }
     await _resyncPrayerReminders();
-    try {
-      await ref.read(reviewReminderProvider).sync();
-    } on Object catch (error) {
-      debugPrint('Could not schedule the daily review: $error');
-    }
   }
 
   Future<void> _resyncPrayerReminders() async {
+    if (!mounted) return;
+    _lastPrayerSync = ref.read(clockProvider)();
     try {
       await ref.read(prayerControllerProvider).resyncReminders();
     } on Object catch (error) {
@@ -86,6 +112,7 @@ class _NizamAppState extends ConsumerState<NizamApp> {
 
   @override
   void dispose() {
+    _startupSync?.cancel();
     _lifecycle.dispose();
     super.dispose();
   }

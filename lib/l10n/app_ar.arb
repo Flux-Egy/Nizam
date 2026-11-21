@@ -1548,5 +1548,47 @@
         "type": "int"
       }
     }
+  },
+  "developedBy": "تطوير {name}",
+  "@developedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutTitle": "عن نظام",
+  "leadDeveloper": "المطوّر الرئيسي",
+  "developerRole": "الفكرة والتصميم والتطوير",
+  "aboutPromise": "وعدنا ليك",
+  "aboutPromiseBody": "كل بياناتك على موبايلك وبس: من غير حساب، ومن غير إعلانات، ومن غير ما حاجة تتبعت لأي سيرفر.",
+  "builtWith": "اتعمل بمساعدة",
+  "creditQuran": "نص المصحف من مشروع تنزيل (Tanzil)، كما هو بدون أي تعديل",
+  "creditTranslation": "الترجمة الإنجليزية: Saheeh International",
+  "creditFonts": "خطوط Amiri Quran وCairo وTajawal وIBM Plex Sans Arabic (رخصة OFL)",
+  "creditExercises": "صور وشروحات التمارين من free-exercise-db (ملكية عامة)",
+  "openSourceLicences": "التراخيص",
+  "madeWithCare": "اتعمل بحب عشان يساعدك تبقى أحسن نسخة من نفسك",
+  "skip": "تخطّي",
+  "next": "التالي",
+  "letsStart": "يلا نبدأ",
+  "welcomeTitle": "أهلاً بيك في نظام 👋",
+  "welcomeBody": "رفيقك لحياة أحسن: صلاتك، مذاكرتك، عاداتك، جسمك ويومك كله في مكان واحد. اكتب اسمك عشان نرحّب بيك كل يوم.",
+  "onboardingPrayerTitle": "مواعيد صلاتك",
+  "onboardingPrayerBody": "اختار مدينتك وهنحسب مواعيد الصلاة واتجاه القبلة على موبايلك، من غير نت.",
+  "onboardingGoalsTitle": "أهدافك اليومية",
+  "onboardingGoalsBody": "اختار اللي يناسبك، وتقدر تغيّره بعدين من الإعدادات. كل هدف بيدخل في سكور يومك.",
+  "onboardingLookTitle": "شكل التطبيق",
+  "onboardingLookBody": "اختار ثيم، وفعّل الإشعارات عشان توصلك مواعيد الصلاة والتذكيرات.",
+  "enableReminders": "فعّل الإشعارات",
+  "quickActionsTitle": "اختصارات سريعة",
+  "quickWater": "كوباية مية",
+  "waterLogged": "اتسجلت 💧 ({count} النهارده)",
+  "@waterLogged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

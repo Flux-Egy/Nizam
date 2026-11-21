@@ -13,11 +13,10 @@ import '../../prayer/presentation/prayer_providers.dart';
 import '../../stats/presentation/review_reminder.dart';
 import '../../tasks/presentation/task_providers.dart';
 import '../domain/app_settings.dart';
+import 'about_screen.dart';
 import 'appearance_screen.dart';
 import 'settings_controller.dart';
 
-/// Shown in the About row. Keep in step with `version:` in pubspec.yaml.
-const String appVersion = '2.0.0';
 
 /// Whether the system currently lets the app post notifications.
 final notificationPermissionProvider = FutureProvider<bool>(
@@ -213,8 +212,11 @@ class SettingsScreen extends ConsumerWidget {
               ListTile(
                 leading: const Icon(Icons.info_outline_rounded),
                 title: Text(l10n.appName),
-                subtitle: Text(l10n.appTagline),
-                trailing: Text(l10n.versionLabel(appVersion)),
+                subtitle: Text(
+                  l10n.developedBy(AppInfo.developer(context.languageCode)),
+                ),
+                trailing: Text(l10n.versionLabel(AppInfo.version)),
+                onTap: () => context.push(AppRoutes.about),
               ),
               ListTile(
                 leading: const Icon(Icons.cloud_off_rounded),

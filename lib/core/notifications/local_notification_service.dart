@@ -91,6 +91,7 @@ class LocalNotificationService implements NotificationGateway {
     }
     final android = _android;
     if (android == null) return false;
+    _exactCache = null;
     final granted = await android.requestNotificationsPermission() ?? false;
     // Exact alarms make reminders fire on the minute. If the user declines,
     // [_scheduleMode] falls back to inexact delivery.
@@ -181,6 +182,12 @@ class LocalNotificationService implements NotificationGateway {
   Future<void> cancel(int id) => _plugin.cancel(id: id);
 
   @override
+  Future<Set<int>> pendingIds(String prefix) async => {
+    for (final request in await _plugin.pendingNotificationRequests())
+      if (request.payload?.startsWith(prefix) ?? false) request.id,
+  };
+
+  @override
   Future<void> cancelByPayloadPrefix(String prefix) async {
     final pending = await _plugin.pendingNotificationRequests();
     for (final request in pending) {
@@ -229,10 +236,23 @@ class LocalNotificationService implements NotificationGateway {
 
   /// Exact delivery when the user allowed exact alarms, otherwise the system
   /// may delay the notification by a few minutes to save battery.
+  ///
+  /// Asking Android is a round trip to the platform, so the answer is kept
+  /// for a minute: scheduling a week of prayer alerts asks once, not 50
+  /// times.
   Future<AndroidScheduleMode> _scheduleMode() async {
+    final now = DateTime.now();
+    final cached = _exactCache;
+    if (cached != null && now.difference(cached.$1) < const Duration(minutes: 1)) {
+      return cached.$2;
+    }
     final exact = await _android?.canScheduleExactNotifications() ?? false;
-    return exact
+    final mode = exact
         ? AndroidScheduleMode.exactAllowWhileIdle
         : AndroidScheduleMode.inexactAllowWhileIdle;
+    _exactCache = (now, mode);
+    return mode;
   }
+
+  (DateTime, AndroidScheduleMode)? _exactCache;
 }
