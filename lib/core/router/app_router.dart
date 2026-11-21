@@ -14,6 +14,8 @@ import '../../features/gym/presentation/gym_screen.dart';
 import '../../features/gym/presentation/workout_editor_screen.dart';
 import '../../features/diary/presentation/diary_screen.dart';
 import '../../features/health/presentation/body_screen.dart';
+import '../../features/health/presentation/health_screen.dart';
+import '../../features/health/presentation/steps_screen.dart';
 import '../../features/health/presentation/nutrition_screen.dart';
 import '../../features/health/presentation/sleep_mood_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
@@ -67,10 +69,12 @@ abstract final class AppRoutes {
   static String adhkar(AdhkarCategory category) =>
       '/deen/adhkar/${category.name}';
   static const String settings = '/settings';
+  static const String health = '/health';
+  static const String steps = '/health/steps';
   static const String appearance = '/settings/appearance';
 }
 
-/// The app's navigation: five tabs inside a shell with a bottom bar, plus
+/// The app's navigation: five tabs (Home, Tasks, Habits, Health, Worship) inside a shell with a bottom bar, plus
 /// full-screen detail pages on top of it.
 final appRouterProvider = Provider<GoRouter>((ref) {
   final rootKey = GlobalKey<NavigatorState>();
@@ -179,6 +183,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
+                path: AppRoutes.health,
+                builder: (context, state) => const HealthScreen(),
+                routes: [
+                  _page(rootKey, 'steps', (_) => const StepsScreen()),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
                 path: AppRoutes.deen,
                 builder: (context, state) => const DeenScreen(),
                 routes: [
@@ -234,24 +249,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.settings,
-                builder: (context, state) => const SettingsScreen(),
-                routes: [
-                  _page(rootKey, 'goals', (_) => const GoalsScreen()),
-                  _page(rootKey, 'about', (_) => const AboutScreen()),
-                  GoRoute(
-                    path: 'appearance',
-                    parentNavigatorKey: rootKey,
-                    builder: (context, state) =>
-                        const PageBackground(child: AppearanceScreen()),
-                  ),
-                ],
-              ),
-            ],
-          ),
+        ],
+      ),
+      // Settings: a full page opened from the gear on Home (its tab went to
+      // Health).
+      GoRoute(
+        path: AppRoutes.settings,
+        builder: (context, state) =>
+            const PageBackground(child: SettingsScreen()),
+        routes: [
+          _page(rootKey, 'goals', (_) => const GoalsScreen()),
+          _page(rootKey, 'about', (_) => const AboutScreen()),
+          _page(rootKey, 'appearance', (_) => const AppearanceScreen()),
         ],
       ),
     ],

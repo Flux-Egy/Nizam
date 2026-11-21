@@ -46,6 +46,8 @@ class AppSettings {
     this.carbTarget = 0,
     this.fatTarget = 0,
     this.activityTargetMinutes = 0,
+    this.stepGoal = 8000,
+    this.stepSource = 0,
     this.hiddenHomeCards = const {},
   });
 
@@ -155,6 +157,13 @@ class AppSettings {
   /// Daily minutes of activity (workouts and activities); 0 = none.
   final int activityTargetMinutes;
 
+  /// Daily step goal.
+  final int stepGoal;
+
+  /// Where steps come from: 0 not set up, 1 Health Connect (phone and
+  /// smartwatch apps), 2 the phone's step sensor.
+  final int stepSource;
+
   /// Home cards the user switched off (see `HomeCard`).
   final Set<String> hiddenHomeCards;
 
@@ -198,6 +207,8 @@ class AppSettings {
     int? carbTarget,
     int? fatTarget,
     int? activityTargetMinutes,
+    int? stepGoal,
+    int? stepSource,
     Set<String>? hiddenHomeCards,
   }) => AppSettings(
     themeStyle: themeStyle ?? this.themeStyle,
@@ -239,6 +250,8 @@ class AppSettings {
     carbTarget: carbTarget ?? this.carbTarget,
     fatTarget: fatTarget ?? this.fatTarget,
     activityTargetMinutes: activityTargetMinutes ?? this.activityTargetMinutes,
+    stepGoal: stepGoal ?? this.stepGoal,
+    stepSource: stepSource ?? this.stepSource,
     hiddenHomeCards: hiddenHomeCards ?? this.hiddenHomeCards,
   );
 
@@ -280,6 +293,8 @@ class AppSettings {
     'carbTarget': carbTarget,
     'fatTarget': fatTarget,
     'activityTargetMinutes': activityTargetMinutes,
+    'stepGoal': stepGoal,
+    'stepSource': stepSource,
     'hiddenHomeCards': hiddenHomeCards.toList(),
   };
 
@@ -359,6 +374,8 @@ class AppSettings {
       carbTarget: number('carbTarget', defaults.carbTarget),
       fatTarget: number('fatTarget', defaults.fatTarget),
       activityTargetMinutes: number('activityTargetMinutes', defaults.activityTargetMinutes),
+      stepGoal: number('stepGoal', defaults.stepGoal),
+      stepSource: number('stepSource', defaults.stepSource),
       hiddenHomeCards: switch (json['hiddenHomeCards']) {
         final List<Object?> list => {...list.whereType<String>()},
         _ => defaults.hiddenHomeCards,

@@ -143,6 +143,7 @@ class _ComponentChip extends StatelessWidget {
       ScoreArea.study => (Icons.school_rounded, l10n.scoreStudy),
       ScoreArea.water => (Icons.water_drop_rounded, l10n.scoreWater),
       ScoreArea.move => (Icons.directions_run_rounded, l10n.scoreMove),
+      ScoreArea.steps => (Icons.directions_walk_rounded, l10n.ringSteps),
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),

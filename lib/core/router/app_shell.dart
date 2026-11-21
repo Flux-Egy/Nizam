@@ -42,14 +42,14 @@ class AppShell extends StatelessWidget {
             label: l10n.navHabits,
           ),
           NavigationDestination(
+            icon: const Icon(Icons.favorite_outline_rounded),
+            selectedIcon: const Icon(Icons.favorite_rounded),
+            label: l10n.navHealth,
+          ),
+          NavigationDestination(
             icon: const Icon(Icons.mosque_outlined),
             selectedIcon: const Icon(Icons.mosque_rounded),
             label: l10n.navDeen,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.settings_outlined),
-            selectedIcon: const Icon(Icons.settings_rounded),
-            label: l10n.navSettings,
           ),
         ],
       );

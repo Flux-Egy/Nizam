@@ -8,7 +8,7 @@ import '../../../l10n/l10n.dart';
 
 /// The app's author. Shown on the About screen and in the licences page.
 abstract final class AppInfo {
-  static const String version = '2.1.0';
+  static const String version = '2.2.0';
   static const String developerAr = 'أحمد بدر';
   static const String developerEn = 'Ahmed Badr';
   static const int year = 2026;

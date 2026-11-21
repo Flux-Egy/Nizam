@@ -44,7 +44,7 @@ void main() {
 
   testWidgets('About shows the lead developer', (tester) async {
     final app = await pumpNizamApp(tester, now: now);
-    await tester.tap(find.text('الإعدادات'));
+    await openSettings(tester);
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('تطوير أحمد بدر'), 300);
     await tester.tap(find.text('تطوير أحمد بدر'));

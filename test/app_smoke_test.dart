@@ -152,7 +152,7 @@ void main() {
   testWidgets('switching the language to English flips the UI', (tester) async {
     final app = await pumpNizamApp(tester, now: now);
 
-    await tester.tap(find.text('الإعدادات'));
+    await openSettings(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();

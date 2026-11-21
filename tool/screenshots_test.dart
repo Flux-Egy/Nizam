@@ -125,7 +125,7 @@ void main() {
       await _shot(tester, 'habit_editor');
       await goBack(tester);
 
-      await tester.tap(find.text('الإعدادات'));
+      await openSettings(tester);
       await _shot(tester, 'settings');
 
       await tester.tap(find.text('الثيم والألوان'));
@@ -204,15 +204,31 @@ void main() {
           ('خطة اليوم', 'planner'),
           ('المذاكرة', 'study'),
           ('الجيم', 'gym'),
-          ('الأكل والمية', 'nutrition'),
-          ('النوم والمزاج', 'sleep'),
           ('الإحصائيات', 'stats'),
           ('الإنجازات', 'achievements'),
           ('تقرير الشهر', 'report'),
-          ('النشاط والجسم', 'body'),
           ('اليوميات', 'diary'),
         ]) {
           await _openModule(tester, module);
+          await _shot(tester, 'm_${tag}_$name');
+          await goBack(tester);
+        }
+
+        // The Health tab and its sections.
+        await tester.tap(
+          find.descendant(
+            of: find.byType(NavigationBar),
+            matching: find.text('صحتي'),
+          ),
+        );
+        await _shot(tester, 'm_${tag}_health');
+        for (final (section, name) in [
+          ('الأكل والمية', 'nutrition'),
+          ('النوم والمزاج', 'sleep'),
+          ('النشاط والجسم', 'body'),
+          ('الخطوات', 'steps'),
+        ]) {
+          await openHealthSection(tester, section);
           await _shot(tester, 'm_${tag}_$name');
           await goBack(tester);
         }
@@ -252,7 +268,7 @@ void main() {
         await goBack(tester);
         await goBack(tester);
 
-        await tester.tap(find.text('الإعدادات'));
+        await openSettings(tester);
         await tester.pumpAndSettle();
         await tester.tap(find.text('أهدافي').last);
         await _shot(tester, 'm_${tag}_goals');

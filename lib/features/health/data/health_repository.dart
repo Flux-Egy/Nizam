@@ -206,4 +206,70 @@ class HealthRepository {
           ),
         );
   }
+
+  // ── Steps and watch data ───────────────────────────────────────────────
+
+  /// Health days on or after [since], by day key.
+  Stream<Map<String, HealthDay>> watchHealthDays({required DateTime since}) {
+    final from = dayKey(since);
+    final query = _db.select(_db.healthDays)
+      ..where((h) => h.deletedAt.isNull() & h.day.isBiggerOrEqualValue(from));
+    return query.watch().map(
+      (rows) => {
+        for (final r in rows)
+          r.day: HealthDay(
+            day: parseDayKey(r.day),
+            steps: r.steps,
+            distanceM: r.distanceM,
+            activeKcal: r.activeKcal,
+            avgHr: r.avgHr,
+            restingHr: r.restingHr,
+            source: r.source,
+          ),
+      },
+    );
+  }
+
+  Future<HealthDay?> healthDay(DateTime day) async {
+    final r = await (_db.select(
+      _db.healthDays,
+    )..where((h) => h.id.equals(dayKey(day)) & h.deletedAt.isNull())).getSingleOrNull();
+    if (r == null) return null;
+    return HealthDay(
+      day: parseDayKey(r.day),
+      steps: r.steps,
+      distanceM: r.distanceM,
+      activeKcal: r.activeKcal,
+      avgHr: r.avgHr,
+      restingHr: r.restingHr,
+      source: r.source,
+    );
+  }
+
+  /// Writes one day (one row per day: a later sync replaces it).
+  Future<void> saveHealthDay(HealthDay day) async {
+    final now = _now();
+    final row = HealthDaysCompanion(
+      id: Value(day.key),
+      day: Value(day.key),
+      createdAt: Value(now),
+      updatedAt: Value(now),
+      deletedAt: const Value(null),
+      isDirty: const Value(true),
+      steps: Value(day.steps),
+      distanceM: Value(day.distanceM),
+      activeKcal: Value(day.activeKcal),
+      avgHr: Value(day.avgHr),
+      restingHr: Value(day.restingHr),
+      source: Value(day.source),
+    );
+    await _db
+        .into(_db.healthDays)
+        .insert(
+          row,
+          onConflict: DoUpdate(
+            (_) => row.copyWith(createdAt: const Value.absent()),
+          ),
+        );
+  }
 }

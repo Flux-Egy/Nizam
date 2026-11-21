@@ -324,3 +324,25 @@ class DiaryEntries extends Table with SyncColumns {
   @override
   Set<Column> get primaryKey => {id};
 }
+
+// ── Version 6: steps and smartwatch data ────────────────────────────────────
+
+/// One row per day (id = `yyyy-MM-dd`): steps, distance, active calories and
+/// heart rate, from Health Connect (phone and smartwatch apps) or the
+/// phone's step sensor.
+@DataClassName('HealthDayRow')
+class HealthDays extends Table with SyncColumns {
+  /// `yyyy-MM-dd`.
+  TextColumn get day => text()();
+  IntColumn get steps => integer().withDefault(const Constant(0))();
+  RealColumn get distanceM => real().withDefault(const Constant(0))();
+  IntColumn get activeKcal => integer().withDefault(const Constant(0))();
+  IntColumn get avgHr => integer().nullable()();
+  IntColumn get restingHr => integer().nullable()();
+
+  /// `health_connect`, `sensor` or `manual`.
+  TextColumn get source => text().withDefault(const Constant(''))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}

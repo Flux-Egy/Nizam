@@ -92,3 +92,28 @@ class DayLog {
     note: note ?? this.note,
   );
 }
+
+/// Steps, distance, active calories and heart rate for one day.
+class HealthDay {
+  const HealthDay({
+    required this.day,
+    this.steps = 0,
+    this.distanceM = 0,
+    this.activeKcal = 0,
+    this.avgHr,
+    this.restingHr,
+    this.source = '',
+  });
+
+  final DateTime day;
+  final int steps;
+  final double distanceM;
+  final int activeKcal;
+  final int? avgHr;
+  final int? restingHr;
+
+  /// `health_connect`, `sensor` or `manual`.
+  final String source;
+
+  String get key => dayKey(day);
+}
