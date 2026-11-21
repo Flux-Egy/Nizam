@@ -44,14 +44,11 @@ class HealthSyncResult {
 ///   is why Health Connect is preferred.)
 class HealthSync {
   HealthSync({
-    required HealthPlatform platform,
+    required this._platform,
     required HealthRepository repository,
-    required SharedPreferences prefs,
-    required DateTime Function() clock,
-  }) : _platform = platform,
-       _repo = repository,
-       _prefs = prefs,
-       _clock = clock;
+    required this._prefs,
+    required this._clock,
+  }) : _repo = repository;
 
   final HealthPlatform _platform;
   final HealthRepository _repo;

@@ -166,6 +166,9 @@ Future<void> openSettings(WidgetTester tester) async {
           .first,
     );
   }
+  // Built but scrolled out of view: bring it back before tapping.
+  await tester.ensureVisible(gear);
+  await tester.pumpAndSettle();
   await tester.tap(gear);
   await tester.pumpAndSettle();
 }

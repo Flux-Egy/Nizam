@@ -75,7 +75,7 @@ final lifeScoreProvider = Provider<LifeScore>((ref) {
     waterTotal: waterGoal,
     moveDone: moveToday.clamp(0, moveGoal),
     moveTotal: moveGoal,
-    stepsDone: stepsToday.clamp(0, stepsGoal),
+    stepsDone: stepsToday < stepsGoal ? stepsToday : stepsGoal,
     stepsTotal: stepsGoal,
   );
 });
