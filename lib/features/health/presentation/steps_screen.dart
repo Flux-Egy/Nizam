@@ -65,11 +65,15 @@ class StepsScreen extends ConsumerWidget {
                   children: [
                     Text(l10n.stepsWeekAverage(number.format(stats.weekAverage))),
                     Text(l10n.stepsBest(number.format(best))),
-                    Text(
-                      l10n.stepsStreak(stats.streak.current),
-                      style: TextStyle(color: context.colors.streak),
-                    ),
-                    Text(l10n.bestStreakValue(l10n.daysCount(stats.streak.best))),
+                    if (stats.streak.current > 0)
+                      Text(
+                        l10n.stepsStreak(stats.streak.current),
+                        style: TextStyle(color: context.colors.streak),
+                      ),
+                    if (stats.streak.best > 0)
+                      Text(
+                        l10n.bestStreakValue(l10n.daysCount(stats.streak.best)),
+                      ),
                   ],
                 ),
                 const SizedBox(height: 16),

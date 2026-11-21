@@ -189,7 +189,7 @@ class _Rings extends ConsumerWidget {
                     Text(
                       goal == 0
                           ? label
-                          : '$label / ${NumberFormat.compact(locale: 'en').format(goal)}',
+                          : '$label / ${NumberFormat.decimalPattern('en').format(goal)}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.labelSmall?.copyWith(
