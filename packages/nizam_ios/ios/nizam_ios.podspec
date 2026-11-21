@@ -4,7 +4,7 @@ Pod::Spec.new do |s|
   s.summary          = 'Location and compass bridges for Nizam on iOS.'
   s.homepage         = 'https://github.com/Flux-Egy/Nizam'
   s.license          = { :type => 'Proprietary' }
-  s.author           = { 'Nizam' => 'nizam@example.invalid' }
+  s.author           = 'Ahmed Badr'
   s.source           = { :path => '.' }
   s.source_files     = 'Classes/**/*'
   s.dependency 'Flutter'

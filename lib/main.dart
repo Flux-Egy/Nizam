@@ -11,10 +11,12 @@ import 'core/notifications/notification_gateway.dart';
 import 'core/providers.dart';
 import 'core/router/app_router.dart';
 import 'core/time/date_formatting.dart';
+import 'features/settings/presentation/about_screen.dart';
 
 /// App entry point: start the services the app needs, then show the UI.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerBundledLicences();
 
   await initializeDateFormatting();
   configureDateFormatting();

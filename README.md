@@ -1,5 +1,7 @@
 # Nizam – رفيقك لحياة أحسن
 
+**Lead developer: Ahmed Badr (أحمد بدر)** · © 2026 Ahmed Badr. All rights reserved.
+
 An offline-first "life companion" app for Android and iPhone for a student: prayers, tasks,
 habits, study, gym, nutrition and sleep in one place. The interface is in
 Egyptian Arabic (right-to-left), with English as a second language, in light
@@ -557,6 +559,8 @@ To add or change UI text, edit `lib/l10n/app_ar.arb` and
 `lib/l10n/app_en.arb` (the same key in both files).
 
 ## Credits
+
+- **Lead developer and owner:** Ahmed Badr (أحمد بدر).
 
 - **Quran text:** Tanzil Quran Text (Uthmani, version 1.1), © 2007–2026
   Tanzil Project, CC BY 3.0, <https://tanzil.net>. The text is included

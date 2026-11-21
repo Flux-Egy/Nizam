@@ -2,7 +2,7 @@ name: nizam
 description: "Nizam – رفيقك لحياة أحسن. An offline-first life companion (prayer, tasks, habits, study, gym, nutrition)."
 publish_to: 'none'
 
-version: 2.0.0+2
+version: 2.1.0+3
 
 environment:
   sdk: ^3.14.0
@@ -57,6 +57,12 @@ flutter:
     - assets/quran/
     # Exercise photos (free-exercise-db, public domain).
     - assets/exercises/
+    # App icon (About screen) and the font licences (licences page).
+    - assets/branding/
+    - assets/fonts/AmiriQuran-OFL.txt
+    - assets/fonts/Cairo-OFL.txt
+    - assets/fonts/Tajawal-OFL.txt
+    - assets/fonts/IBMPlexSansArabic-OFL.txt
 
   fonts:
     # Quran typeface with proper ayah markers (SIL Open Font License).

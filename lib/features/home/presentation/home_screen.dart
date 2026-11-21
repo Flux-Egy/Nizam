@@ -13,6 +13,7 @@ import '../../growth/presentation/widgets/streaks_strip.dart';
 import 'home_cards.dart';
 import 'widgets/life_score_card.dart';
 import 'widgets/modules_card.dart';
+import 'widgets/quick_actions.dart';
 import 'widgets/quote_card.dart';
 import 'widgets/today_habits_card.dart';
 import 'widgets/today_tasks_card.dart';
@@ -38,6 +39,7 @@ class HomeScreen extends ConsumerWidget {
     final cards = <Widget>[
       const _Header(),
       const LifeScoreCard(),
+      if (show(HomeCard.quickActions)) const QuickActions(),
       if (hasStreak && show(HomeCard.streaks)) const StreaksStrip(),
       // Prayer times need a location; until one is set the worship tab
       // asks for it instead.

@@ -17,10 +17,9 @@ class PrayerReminderScheduler {
   PrayerReminderScheduler(
     this._gateway, {
     required this._l10n,
-    String? Function()? loadSignature,
-    void Function(String)? saveSignature,
-  }) : _loadSignature = loadSignature,
-       _saveSignature = saveSignature;
+    this._loadSignature,
+    this._saveSignature,
+  });
 
   /// Keep the signature across app launches, so a restart does not rebuild
   /// every alert either.
