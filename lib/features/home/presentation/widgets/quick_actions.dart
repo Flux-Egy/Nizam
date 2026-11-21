@@ -34,8 +34,9 @@ class QuickActions extends ConsumerWidget {
         () async {
           final messenger = ScaffoldMessenger.of(context);
           HapticFeedback.lightImpact();
+          // Count before saving: the stored value updates a moment later.
+          final glasses = ref.read(todayLogProvider).waterGlasses + 1;
           await ref.read(healthActionsProvider).addWater(1);
-          final glasses = ref.read(todayLogProvider).waterGlasses;
           messenger
             ..hideCurrentSnackBar()
             ..showSnackBar(
