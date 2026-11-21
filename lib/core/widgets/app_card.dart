@@ -108,6 +108,22 @@ class _AppCardState extends State<AppCard> {
       );
     }
 
+    // The glow is skipped when the theme has none (most of them), which
+    // saves a blurred shadow per card.
+    if (decor.glow.a > 0) {
+      card = DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: borderRadius,
+          boxShadow: [
+            BoxShadow(color: decor.glow, blurRadius: 18, spreadRadius: -4),
+          ],
+        ),
+        child: card,
+      );
+    }
+
+    // Only tappable cards need the press animation.
+    if (widget.onTap == null) return card;
     return Listener(
       onPointerDown: (_) => _press(true),
       onPointerUp: (_) => _press(false),
@@ -116,15 +132,7 @@ class _AppCardState extends State<AppCard> {
         scale: _pressed && !reduceMotion ? 0.975 : 1,
         duration: const Duration(milliseconds: 140),
         curve: Curves.easeOutCubic,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: borderRadius,
-            boxShadow: [
-              BoxShadow(color: decor.glow, blurRadius: 18, spreadRadius: -4),
-            ],
-          ),
-          child: card,
-        ),
+        child: card,
       ),
     );
   }

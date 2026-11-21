@@ -23,6 +23,12 @@ final prayerReminderSchedulerProvider = Provider<PrayerReminderScheduler>(
   (ref) => PrayerReminderScheduler(
     ref.watch(notificationGatewayProvider),
     l10n: () => ref.read(l10nProvider),
+    loadSignature: () => ref
+        .read(sharedPreferencesProvider)
+        .getString('prayer_alerts_signature'),
+    saveSignature: (value) => ref
+        .read(sharedPreferencesProvider)
+        .setString('prayer_alerts_signature', value),
   ),
 );
 

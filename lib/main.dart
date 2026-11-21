@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
+import 'core/notifications/deferred_notification_gateway.dart';
 import 'core/notifications/local_notification_service.dart';
 import 'core/notifications/notification_gateway.dart';
 import 'core/providers.dart';
@@ -17,27 +20,38 @@ Future<void> main() async {
   configureDateFormatting();
   final prefs = await SharedPreferences.getInstance();
 
-  // Notifications are a nice-to-have: if the plugin cannot start, the app
-  // still runs, just without reminders.
-  NotificationGateway notifications = const NoopNotificationGateway();
-  String? launchRoute;
+  // Notifications are a nice-to-have: they start in the background (the
+  // time-zone database takes a moment to load) so the first screen shows
+  // straight away. Until then, and if they fail to start, reminder calls
+  // simply wait or do nothing.
   final service = LocalNotificationService();
-  try {
-    launchRoute = await service.init();
-    notifications = service;
-  } on Object catch (error) {
-    debugPrint('Notifications unavailable: $error');
-  }
+  final launch = Completer<String?>();
+  final started = service.init().then<NotificationGateway?>(
+    (route) {
+      launch.complete(route);
+      return service;
+    },
+    onError: (Object error) {
+      debugPrint('Notifications unavailable: $error');
+      launch.complete(null);
+      return null;
+    },
+  );
 
   final container = ProviderContainer(
     overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs),
-      notificationGatewayProvider.overrideWithValue(notifications),
-      launchRouteProvider.overrideWithValue(launchRoute),
+      notificationGatewayProvider.overrideWithValue(
+        DeferredNotificationGateway(started),
+      ),
     ],
   );
-  // Tapping a notification while the app is open jumps to its screen.
+  // Tapping a notification while the app is open jumps to its screen…
   service.onTap = (route) => container.read(appRouterProvider).go(route);
+  // …and so does opening the app from one.
+  launch.future.then((route) {
+    if (route != null) container.read(appRouterProvider).go(route);
+  });
 
   runApp(
     UncontrolledProviderScope(container: container, child: const NizamApp()),

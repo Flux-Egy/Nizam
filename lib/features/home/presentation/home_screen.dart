@@ -56,8 +56,13 @@ class HomeScreen extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
           itemCount: cards.length,
           separatorBuilder: (_, _) => const SizedBox(height: 14),
-          itemBuilder: (context, index) =>
-              FadeSlideIn(index: index, child: cards[index]),
+          // Keyed by card type, so a card appearing or disappearing above
+          // does not make the ones below replay their entrance.
+          itemBuilder: (context, index) => FadeSlideIn(
+            key: ValueKey(cards[index].runtimeType),
+            index: index,
+            child: cards[index],
+          ),
         ),
       ),
     );

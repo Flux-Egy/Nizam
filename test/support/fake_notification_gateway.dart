@@ -103,6 +103,12 @@ class FakeNotificationGateway implements NotificationGateway {
   Future<void> cancel(int id) async => scheduled.remove(id);
 
   @override
+  Future<Set<int>> pendingIds(String prefix) async => {
+    for (final n in scheduled.values)
+      if (n.payload.startsWith(prefix)) n.id,
+  };
+
+  @override
   Future<void> cancelByPayloadPrefix(String prefix) async =>
       scheduled.removeWhere((_, n) => n.payload.startsWith(prefix));
 }
