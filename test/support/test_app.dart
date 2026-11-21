@@ -4,15 +4,21 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart'
+    show ListTile, NavigationBar, ScaffoldMessenger, ScaffoldMessengerState;
 import 'package:nizam/app.dart';
 import 'package:nizam/core/database/app_database.dart';
+import 'package:nizam/core/platform/health_platform.dart';
 import 'package:nizam/core/platform/system_colors.dart';
 import 'package:nizam/core/platform/system_compass.dart';
 import 'package:nizam/core/providers.dart';
 import 'package:nizam/core/time/date_formatting.dart';
+import 'package:nizam/features/health/presentation/health_screen.dart';
+import 'package:nizam/features/home/presentation/home_screen.dart';
 import 'package:nizam/features/quran/data/mushaf.dart';
 import 'package:nizam/features/quran/presentation/mushaf/mushaf_providers.dart';
 import 'package:nizam/features/settings/domain/app_settings.dart';
+import 'package:nizam/features/settings/presentation/settings_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_notification_gateway.dart';
@@ -44,6 +50,7 @@ Future<TestApp> pumpNizamApp(
   Size screen = lowEndPhone,
   Stream<CompassReading> Function(double, double)? compass,
   Mushaf? mushaf,
+  HealthPlatform? health,
   bool onboarded = true,
 }) async {
   // Lay the app out on a phone-sized screen, drawn at 2 pixels per dp.
@@ -71,6 +78,7 @@ Future<TestApp> pumpNizamApp(
         wallpaperAccentProvider.overrideWith((ref) => wallpaperAccent),
         if (compass != null) compassSourceProvider.overrideWithValue(compass),
         if (mushaf != null) mushafProvider.overrideWith((ref) async => mushaf),
+        if (health != null) healthPlatformProvider.overrideWithValue(health),
       ],
       child: const NizamApp(),
     ),
@@ -127,5 +135,62 @@ Future<void> scrollPageTo(
         .descendant(of: find.byType(page), matching: find.byType(Scrollable))
         .first,
   );
+  await tester.pumpAndSettle();
+}
+
+/// Opens Settings, which is now reached from the gear at the top of Home.
+Future<void> openSettings(WidgetTester tester) async {
+  // Already open, perhaps under one of its own pages: go back to it.
+  if (find.byType(SettingsScreen).evaluate().isNotEmpty) {
+    for (var i = 0; i < 5; i++) {
+      if (find.byType(SettingsScreen).hitTestable().evaluate().isNotEmpty) {
+        return;
+      }
+      await goBack(tester);
+    }
+    return;
+  }
+  await tester.tap(
+    find.descendant(
+      of: find.byType(NavigationBar),
+      matching: find.text('الرئيسية'),
+    ),
+  );
+  await tester.pumpAndSettle();
+  final gear = find.byTooltip('الإعدادات');
+  if (gear.evaluate().isEmpty) {
+    await tester.scrollUntilVisible(
+      gear,
+      -300,
+      scrollable: find
+          .descendant(of: find.byType(HomeScreen), matching: find.byType(Scrollable))
+          .first,
+    );
+  }
+  // Built but scrolled out of view: bring it back before tapping.
+  await tester.ensureVisible(gear);
+  await tester.pumpAndSettle();
+  await tester.tap(gear);
+  await tester.pumpAndSettle();
+}
+
+/// Opens a section of the Health tab (food, activity, sleep, steps).
+Future<void> openHealthSection(WidgetTester tester, String name) async {
+  await tester.tap(
+    find.descendant(of: find.byType(NavigationBar), matching: find.text('صحتي')),
+  );
+  await tester.pumpAndSettle();
+  // A snack bar at the bottom would take the tap.
+  for (final messenger in tester.stateList<ScaffoldMessengerState>(
+    find.byType(ScaffoldMessenger),
+  )) {
+    messenger.clearSnackBars();
+  }
+  await tester.pumpAndSettle();
+  final tile = find.widgetWithText(ListTile, name);
+  await scrollPageTo(tester, HealthScreen, tile);
+  await tester.ensureVisible(tile);
+  await tester.pumpAndSettle();
+  await tester.tap(tile);
   await tester.pumpAndSettle();
 }

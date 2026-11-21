@@ -2384,4 +2384,156 @@ class AppLocalizationsEn extends AppLocalizations {
   String waterLogged(int count) {
     return 'Logged 💧 ($count today)';
   }
+
+  @override
+  String get navHealth => 'Health';
+
+  @override
+  String get healthTitle => 'My health';
+
+  @override
+  String get healthSyncNow => 'Sync now';
+
+  @override
+  String get healthSynced => 'Health data updated';
+
+  @override
+  String get healthSyncFailed =>
+      'Couldn\'t read your data. Check the permissions.';
+
+  @override
+  String get ringSteps => 'Steps';
+
+  @override
+  String get ringWater => 'Water';
+
+  @override
+  String get ringFood => 'Calories';
+
+  @override
+  String get ringMove => 'Move';
+
+  @override
+  String get connectStepsTitle => 'Connect your watch or step counter';
+
+  @override
+  String get connectStepsBody =>
+      'Bring in steps, heart rate, sleep and weight from your smartwatch or the phone itself. It all stays on your phone.';
+
+  @override
+  String get connectNow => 'Connect';
+
+  @override
+  String get recommended => 'Recommended';
+
+  @override
+  String get sourceHealthConnect => 'Smartwatch & health apps (Health Connect)';
+
+  @override
+  String get sourceHealthConnectBody =>
+      'Android\'s health store. Reads data from Samsung Health, Google Fit, Fitbit, Garmin, Xiaomi and more. Accurate per day, including past days.';
+
+  @override
+  String get sourceSensor => 'The phone\'s step sensor';
+
+  @override
+  String get sourceSensorBody =>
+      'No other app needed. Counts while you carry the phone, and is read when you open the app.';
+
+  @override
+  String get sourceNone => 'Not connected yet';
+
+  @override
+  String get healthPrivacyNote =>
+      'Read only: nothing is written or sent off your phone.';
+
+  @override
+  String get stepsConnected => 'Connected! Fetching your steps now';
+
+  @override
+  String get healthConnectMissing =>
+      'Health Connect isn\'t installed. Opening its page so you can install it.';
+
+  @override
+  String get healthConnectUpdate =>
+      'Health Connect needs an update. Opening its page.';
+
+  @override
+  String get healthPermissionDenied =>
+      'Permission to read steps is needed to continue.';
+
+  @override
+  String get stepsTitle => 'Steps';
+
+  @override
+  String stepsOfGoal(String goal) {
+    return 'of $goal steps';
+  }
+
+  @override
+  String stepsStreak(int days) {
+    return '🔥 $days-day goal streak';
+  }
+
+  @override
+  String stepsWeekAverage(String steps) {
+    return 'Week average: $steps';
+  }
+
+  @override
+  String stepsBest(String steps) {
+    return 'Best day: $steps';
+  }
+
+  @override
+  String get last30Days => 'Last 30 days';
+
+  @override
+  String get stepGoal => 'Daily step goal';
+
+  @override
+  String get stepsSource => 'Data source';
+
+  @override
+  String lastSynced(String time) {
+    return 'Last updated: $time';
+  }
+
+  @override
+  String get watchAppsHint =>
+      'Have a watch? In its app (Samsung Health, Fitbit, Garmin, Xiaomi…) turn on sharing with Health Connect, and its data shows up here.';
+
+  @override
+  String get changeSource => 'Change source';
+
+  @override
+  String get openHealthConnect => 'Open Health Connect';
+
+  @override
+  String get disconnect => 'Disconnect';
+
+  @override
+  String get heartRate => 'Heart rate';
+
+  @override
+  String restingHeartRate(int bpm) {
+    return 'Resting: $bpm bpm';
+  }
+
+  @override
+  String averageHeartRate(int bpm) {
+    return 'Today\'s average: $bpm bpm';
+  }
+
+  @override
+  String get sectionFoodHint => 'Calories, macros and quick foods';
+
+  @override
+  String get sectionBodyHint => 'Activity, weight and today\'s energy';
+
+  @override
+  String get sectionSleepHint => 'Sleep, mood and energy';
+
+  @override
+  String get sectionStepsHint => 'Goal, last 30 days and source';
 }

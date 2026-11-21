@@ -2,7 +2,7 @@ name: nizam
 description: "Nizam – رفيقك لحياة أحسن. An offline-first life companion (prayer, tasks, habits, study, gym, nutrition)."
 publish_to: 'none'
 
-version: 2.1.0+3
+version: 2.2.0+4
 
 environment:
   sdk: ^3.14.0

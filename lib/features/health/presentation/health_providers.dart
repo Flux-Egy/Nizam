@@ -1,12 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/platform/health_platform.dart';
 import '../../../core/providers.dart';
 import '../../../core/time/day.dart';
+import '../../../core/time/streaks.dart';
 import '../../../core/utils/ids.dart';
 import '../../gym/domain/workout.dart';
 import '../../gym/presentation/gym_providers.dart';
 import '../../settings/presentation/settings_controller.dart';
 import '../data/health_repository.dart';
+import '../data/health_sync.dart';
 import '../domain/activity.dart';
 import '../domain/energy.dart';
 import '../domain/health.dart';
@@ -218,3 +221,131 @@ final energyTodayProvider = Provider<EnergyDay>((ref) {
     target: base == null ? null : base + burnedActivities + burnedWorkouts,
   );
 });
+
+// ── Steps and smartwatch data ──────────────────────────────────────────────
+
+final healthSyncProvider = Provider<HealthSync>(
+  (ref) => HealthSync(
+    platform: ref.watch(healthPlatformProvider),
+    repository: ref.watch(healthRepositoryProvider),
+    prefs: ref.watch(sharedPreferencesProvider),
+    clock: ref.watch(clockProvider),
+  ),
+);
+
+/// Steps, distance, calories and heart rate for the last 30 days.
+final healthDaysProvider = StreamProvider<Map<String, HealthDay>>((ref) {
+  final today = ref.watch(todayProvider);
+  return ref
+      .watch(healthRepositoryProvider)
+      .watchHealthDays(since: addDays(today, -30));
+});
+
+/// Today's steps and watch data (empty until synced).
+final todayHealthProvider = Provider<HealthDay>((ref) {
+  final today = ref.watch(todayProvider);
+  final days = ref.watch(healthDaysProvider).value ?? const {};
+  return days[dayKey(today)] ?? HealthDay(day: today);
+});
+
+/// Steps against the goal: today, the last 7 days and the streak of days
+/// that reached it.
+class StepsStats {
+  const StepsStats({
+    required this.today,
+    required this.goal,
+    required this.lastSevenDays,
+    required this.streak,
+    required this.weekAverage,
+  });
+
+  final int today;
+  final int goal;
+  final List<int> lastSevenDays;
+  final Streak streak;
+  final int weekAverage;
+}
+
+final stepsStatsProvider = Provider<StepsStats>((ref) {
+  final today = ref.watch(todayProvider);
+  final goal = ref.watch(settingsProvider.select((s) => s.stepGoal));
+  final days = ref.watch(healthDaysProvider).value ?? const {};
+  final week = [
+    for (var i = 6; i >= 0; i--) days[dayKey(addDays(today, -i))]?.steps ?? 0,
+  ];
+  return StepsStats(
+    today: week.last,
+    goal: goal,
+    lastSevenDays: week,
+    streak: dailyStreak([
+      for (final MapEntry(:key, :value) in days.entries)
+        if (goal > 0 && value.steps >= goal) key,
+    ], today),
+    weekAverage: week.reduce((a, b) => a + b) ~/ week.length,
+  );
+});
+
+/// Connecting a step source and syncing it.
+final stepSourceActionsProvider = Provider<StepSourceActions>(
+  StepSourceActions.new,
+);
+
+/// Why connecting did not work, for the message shown.
+enum ConnectProblem { none, notInstalled, updateRequired, denied }
+
+class StepSourceActions {
+  StepSourceActions(this._ref);
+
+  final Ref _ref;
+
+  /// Asks for Health Connect access (steps, distance, calories, heart rate,
+  /// sleep, weight) and switches steps to it if steps were granted.
+  Future<ConnectProblem> connectHealthConnect() async {
+    final platform = _ref.read(healthPlatformProvider);
+    switch (await platform.status()) {
+      case HealthConnectStatus.unavailable:
+        return ConnectProblem.notInstalled;
+      case HealthConnectStatus.updateRequired:
+        return ConnectProblem.updateRequired;
+      case HealthConnectStatus.available:
+        break;
+    }
+    var granted = await platform.grantedPermissions();
+    if (!granted.contains('steps')) {
+      granted = await platform.requestPermissions();
+    }
+    if (!granted.contains('steps')) return ConnectProblem.denied;
+    await _ref
+        .read(settingsProvider.notifier)
+        .change((s) => s.copyWith(stepSource: StepSource.healthConnect));
+    await syncNow();
+    return ConnectProblem.none;
+  }
+
+  /// Uses the phone's step sensor instead.
+  Future<ConnectProblem> useSensor() async {
+    final platform = _ref.read(healthPlatformProvider);
+    if (!await platform.sensorAvailable()) return ConnectProblem.notInstalled;
+    if (!await platform.requestActivityRecognition()) {
+      return ConnectProblem.denied;
+    }
+    await _ref
+        .read(settingsProvider.notifier)
+        .change((s) => s.copyWith(stepSource: StepSource.sensor));
+    await syncNow();
+    return ConnectProblem.none;
+  }
+
+  Future<void> disconnect() => _ref
+      .read(settingsProvider.notifier)
+      .change((s) => s.copyWith(stepSource: StepSource.none));
+
+  Future<HealthSyncResult> syncNow() async {
+    final source = _ref.read(settingsProvider).stepSource;
+    if (source == StepSource.none) return const HealthSyncResult(ok: false);
+    return _ref.read(healthSyncProvider).sync(source);
+  }
+
+  Future<void> openHealthConnect() =>
+      _ref.read(healthPlatformProvider).openHealthConnect();
+}

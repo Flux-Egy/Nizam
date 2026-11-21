@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/providers.dart';
+import '../../../core/router/app_router.dart';
 import '../../../core/widgets/fade_slide_in.dart';
 import '../../../l10n/l10n.dart';
 import '../../prayer/presentation/widgets/today_prayers_card.dart';
@@ -91,21 +93,36 @@ class _Header extends ConsumerWidget {
     };
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-      child: Column(
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 0, 4),
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            DateFormat.MMMMEEEEd(l10n.localeName).format(today),
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: scheme.onSurfaceVariant,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  DateFormat.MMMMEEEEd(l10n.localeName).format(today),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+                Text(
+                  name.isEmpty
+                      ? greeting
+                      : l10n.greetingWithName(greeting, name),
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+              ],
             ),
           ),
-          Text(
-            name.isEmpty ? greeting : l10n.greetingWithName(greeting, name),
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w900,
-            ),
+          // Settings live here now; their tab went to Health.
+          IconButton.filledTonal(
+            tooltip: l10n.settingsTitle,
+            onPressed: () => context.push(AppRoutes.settings),
+            icon: const Icon(Icons.settings_rounded),
           ),
         ],
       ),

@@ -48,6 +48,14 @@ final lifeScoreProvider = Provider<LifeScore>((ref) {
   final moveToday = moveGoal == 0
       ? 0
       : ref.watch(energyTodayProvider.select((e) => e.activeMinutes));
+  // Steps count once a source is connected: steps against the goal.
+  final stepsSource = ref.watch(settingsProvider.select((s) => s.stepSource));
+  final stepsGoal = stepsSource == 0
+      ? 0
+      : ref.watch(settingsProvider.select((s) => s.stepGoal));
+  final stepsToday = stepsGoal == 0
+      ? 0
+      : ref.watch(stepsStatsProvider.select((s) => s.today));
   final openToday = ref.watch(todayTasksProvider).value ?? const [];
   final doneToday = ref.watch(completedTodayProvider).value ?? const [];
 
@@ -67,6 +75,8 @@ final lifeScoreProvider = Provider<LifeScore>((ref) {
     waterTotal: waterGoal,
     moveDone: moveToday.clamp(0, moveGoal),
     moveTotal: moveGoal,
+    stepsDone: stepsToday < stepsGoal ? stepsToday : stepsGoal,
+    stepsTotal: stepsGoal,
   );
 });
 

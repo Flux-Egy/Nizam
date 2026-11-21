@@ -23,13 +23,7 @@ ThemeData _themeOf(WidgetTester tester) =>
     Theme.of(tester.element(find.byType(Scaffold).first));
 
 Future<void> _openAppearance(WidgetTester tester) async {
-  // The tab, not the settings page title (which may already be showing).
-  await tester.tap(
-    find.descendant(
-      of: find.byType(NavigationBar),
-      matching: find.text('الإعدادات'),
-    ),
-  );
+  await openSettings(tester);
   await tester.pumpAndSettle();
   await tester.tap(find.text('الثيم والألوان'));
   await tester.pumpAndSettle();
@@ -108,12 +102,9 @@ void main() {
           'خطة اليوم',
           'المذاكرة',
           'الجيم',
-          'الأكل والمية',
-          'النوم والمزاج',
           'الإحصائيات',
           'الإنجازات',
           'تقرير الشهر',
-          'النشاط والجسم',
           'اليوميات',
         ]) {
           await scrollPageTo(tester, HomeScreen, find.text(module));
@@ -122,7 +113,13 @@ void main() {
           expect(find.widgetWithText(AppBar, module), findsOneWidget);
           await goBack(tester);
         }
-        await tester.tap(find.text('الإعدادات'));
+        // Food, sleep and activity now live in the Health tab.
+        for (final section in ['الأكل والمية', 'النوم والمزاج', 'النشاط والجسم']) {
+          await openHealthSection(tester, section);
+          expect(find.widgetWithText(AppBar, section), findsOneWidget);
+          await goBack(tester);
+        }
+        await openSettings(tester);
         await tester.pumpAndSettle();
         await tester.tap(find.text('أهدافي').last);
         await tester.pumpAndSettle();
@@ -314,6 +311,8 @@ void main() {
 
       expect((await _savedSettings()).reduceBlur, isTrue);
       expect(blurs(), findsNothing);
+      // Appearance, then Settings (a page of its own above the tabs).
+      await goBack(tester);
       await goBack(tester);
       await tester.tap(find.text('الرئيسية'));
       await tester.pumpAndSettle();

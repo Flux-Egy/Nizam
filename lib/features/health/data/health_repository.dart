@@ -37,6 +37,40 @@ class HealthRepository {
     );
   }
 
+  /// The days on or after [since] that already have a bedtime or wake
+  /// time (a one-off read, for the health sync).
+  Future<Set<String>> daysWithSleep({required DateTime since}) async {
+    final rows =
+        await (_db.select(_db.dayLogs)..where(
+              (d) =>
+                  d.deletedAt.isNull() &
+                  d.day.isBiggerOrEqualValue(dayKey(since)) &
+                  (d.bedtimeMinutes.isNotNull() | d.wakeMinutes.isNotNull()),
+            ))
+            .get();
+    return {for (final r in rows) r.day};
+  }
+
+  /// One day's check-in, or null (a one-off read).
+  Future<DayLog?> dayLog(DateTime day) async {
+    final r =
+        await (_db.select(_db.dayLogs)..where(
+              (d) => d.deletedAt.isNull() & d.day.equals(dayKey(day)),
+            ))
+            .getSingleOrNull();
+    if (r == null) return null;
+    return DayLog(
+      day: parseDayKey(r.day),
+      waterGlasses: r.waterGlasses,
+      bedtimeMinutes: r.bedtimeMinutes,
+      wakeMinutes: r.wakeMinutes,
+      sleepQuality: r.sleepQuality,
+      mood: r.mood,
+      energy: r.energy,
+      note: r.note,
+    );
+  }
+
   Future<void> saveDayLog(DayLog log) async {
     final now = _now();
     final row = DayLogsCompanion(
@@ -184,6 +218,14 @@ class HealthRepository {
     );
   }
 
+  /// The days that have a weigh-in (a one-off read, for the health sync).
+  Future<Set<String>> weighInDays() async {
+    final rows = await (_db.select(
+      _db.weightLogs,
+    )..where((w) => w.deletedAt.isNull())).get();
+    return {for (final r in rows) r.day};
+  }
+
   /// Records [kg] for [day], replacing an earlier weigh-in that day.
   Future<void> logWeight(DateTime day, double kg) async {
     final now = _now();
@@ -199,6 +241,72 @@ class HealthRepository {
     );
     await _db
         .into(_db.weightLogs)
+        .insert(
+          row,
+          onConflict: DoUpdate(
+            (_) => row.copyWith(createdAt: const Value.absent()),
+          ),
+        );
+  }
+
+  // ── Steps and watch data ───────────────────────────────────────────────
+
+  /// Health days on or after [since], by day key.
+  Stream<Map<String, HealthDay>> watchHealthDays({required DateTime since}) {
+    final from = dayKey(since);
+    final query = _db.select(_db.healthDays)
+      ..where((h) => h.deletedAt.isNull() & h.day.isBiggerOrEqualValue(from));
+    return query.watch().map(
+      (rows) => {
+        for (final r in rows)
+          r.day: HealthDay(
+            day: parseDayKey(r.day),
+            steps: r.steps,
+            distanceM: r.distanceM,
+            activeKcal: r.activeKcal,
+            avgHr: r.avgHr,
+            restingHr: r.restingHr,
+            source: r.source,
+          ),
+      },
+    );
+  }
+
+  Future<HealthDay?> healthDay(DateTime day) async {
+    final r = await (_db.select(
+      _db.healthDays,
+    )..where((h) => h.id.equals(dayKey(day)) & h.deletedAt.isNull())).getSingleOrNull();
+    if (r == null) return null;
+    return HealthDay(
+      day: parseDayKey(r.day),
+      steps: r.steps,
+      distanceM: r.distanceM,
+      activeKcal: r.activeKcal,
+      avgHr: r.avgHr,
+      restingHr: r.restingHr,
+      source: r.source,
+    );
+  }
+
+  /// Writes one day (one row per day: a later sync replaces it).
+  Future<void> saveHealthDay(HealthDay day) async {
+    final now = _now();
+    final row = HealthDaysCompanion(
+      id: Value(day.key),
+      day: Value(day.key),
+      createdAt: Value(now),
+      updatedAt: Value(now),
+      deletedAt: const Value(null),
+      isDirty: const Value(true),
+      steps: Value(day.steps),
+      distanceM: Value(day.distanceM),
+      activeKcal: Value(day.activeKcal),
+      avgHr: Value(day.avgHr),
+      restingHr: Value(day.restingHr),
+      source: Value(day.source),
+    );
+    await _db
+        .into(_db.healthDays)
         .insert(
           row,
           onConflict: DoUpdate(

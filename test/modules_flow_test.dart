@@ -24,7 +24,7 @@ void main() {
       now: now,
       settings: const AppSettings(waterTargetGlasses: 2),
     );
-    await openModule(tester, 'الأكل والمية');
+    await openHealthSection(tester, 'الأكل والمية');
     await tester.tap(find.byTooltip('كوباية كمان'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('كوباية كمان'));
@@ -34,6 +34,11 @@ void main() {
     expect(rows.single.waterGlasses, 2);
 
     await goBack(tester);
+    // Back on the Health tab; the score is on Home.
+    await tester.tap(
+      find.descendant(of: find.byType(NavigationBar), matching: find.text('الرئيسية')),
+    );
+    await tester.pumpAndSettle();
     await tester.drag(find.byType(Scrollable).first, const Offset(0, 2000));
     await tester.pumpAndSettle();
     expect(find.text('100%'), findsOneWidget);
@@ -103,7 +108,7 @@ void main() {
     tester,
   ) async {
     final app = await pumpNizamApp(tester, now: now);
-    await tester.tap(find.text('الإعدادات'));
+    await openSettings(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.text('أهدافي').last);
     await tester.pumpAndSettle();
@@ -184,7 +189,7 @@ void main() {
 
   testWidgets('log a run on the activity screen', (tester) async {
     final app = await pumpNizamApp(tester, now: now);
-    await openModule(tester, 'النشاط والجسم');
+    await openHealthSection(tester, 'النشاط والجسم');
     await tester.tap(find.text('سجّل نشاط'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, 'جري'));

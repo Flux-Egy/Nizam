@@ -52,6 +52,7 @@ fully local, with no account, no cloud and no AI service.
 | 4 | Gym, Nutrition, Sleep and mood | Done |
 | 5 | Stats, insights, home-screen widget, daily review | Done |
 | 6 | ~~Cloud sync, AI companion~~ | Dropped: the app stays fully local |
+| – | Health tab, step counter, smartwatch data | Done |
 
 ### Phase 1 features
 
@@ -194,6 +195,29 @@ Open them from **Your areas** at the bottom of Home.
 Calories are estimates (MET values from the Compendium of Physical
 Activities, Mifflin–St Jeor for the metabolic rate). They're good for
 trends, not lab measurements.
+
+### The Health tab («صحتي»), steps and smartwatches
+
+The fourth tab gathers everything about your body. (Settings moved to the
+⚙️ gear at the top of Home.)
+
+- **Today's rings:** steps, water, calories and active minutes against your
+  goals. Tap a ring to open its section.
+- **Quick logging:** a glass of water, a meal, an activity or last night's
+  sleep in one tap.
+- **Step counter:** today's steps, distance and calories burned, a daily
+  goal (8,000 by default), a streak of days that reached it, and the last 7
+  and 30 days. Steps also count towards the day's score.
+- **Smartwatches:** Nizam reads **Health Connect**, Android's shared health
+  store. Samsung Health, Google Fit, Fitbit, Garmin Connect, Mi Fitness,
+  Zepp and other watch apps write there, so turning on sharing in your
+  watch's app brings in its steps, distance, active calories, heart rate,
+  sleep and weigh-ins. Sleep and weight only fill days you have not logged
+  yourself, so nothing you typed is overwritten.
+- **No watch?** The phone's own step sensor works with no other app.
+- Read only: Nizam never writes to Health Connect, and nothing leaves the
+  phone. On Android 13 and older, Health Connect is a separate app from the
+  Play Store; the app offers to open its page.
 
 ### Growth: never stop getting better
 

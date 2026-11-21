@@ -11,6 +11,7 @@ import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_options.dart';
 import 'features/habits/presentation/habit_providers.dart';
+import 'features/health/presentation/health_providers.dart';
 import 'features/home/presentation/home_providers.dart';
 import 'features/prayer/presentation/prayer_providers.dart';
 import 'features/stats/presentation/review_reminder.dart';
@@ -49,6 +50,8 @@ class _NizamAppState extends ConsumerState<NizamApp> {
             now.difference(last) > const Duration(hours: 3)) {
           _resyncPrayerReminders();
         }
+        // Fresh steps and watch data, at most every 15 minutes.
+        _syncHealth();
         // The wallpaper (and so the "Material You" accent) may have changed.
         ref.invalidate(wallpaperAccentProvider);
       },
@@ -98,6 +101,25 @@ class _NizamAppState extends ConsumerState<NizamApp> {
       }
     }
     await _resyncPrayerReminders();
+    await _syncHealth();
+  }
+
+  DateTime? _lastHealthSync;
+
+  /// Steps and smartwatch data from Health Connect or the step sensor.
+  Future<void> _syncHealth() async {
+    if (!mounted) return;
+    final now = ref.read(clockProvider)();
+    final last = _lastHealthSync;
+    if (last != null && now.difference(last) < const Duration(minutes: 15)) {
+      return;
+    }
+    _lastHealthSync = now;
+    try {
+      await ref.read(stepSourceActionsProvider).syncNow();
+    } on Object catch (error) {
+      debugPrint('Could not sync health data: $error');
+    }
   }
 
   Future<void> _resyncPrayerReminders() async {

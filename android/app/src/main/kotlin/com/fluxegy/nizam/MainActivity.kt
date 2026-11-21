@@ -1,6 +1,7 @@
 package com.fluxegy.nizam
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.hardware.GeomagneticField
 import android.hardware.Sensor
@@ -27,6 +28,9 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterActivity() {
     /** The Dart call waiting for the location permission prompt. */
     private var pendingLocation: MethodChannel.Result? = null
+
+    /** Steps and smartwatch data (Health Connect, step sensor). */
+    private var health: HealthBridge? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -57,6 +61,18 @@ class MainActivity : FlutterActivity() {
             }
         EventChannel(flutterEngine.dartExecutor.binaryMessenger, "nizam/compass")
             .setStreamHandler(CompassStream())
+        health = HealthBridge(this, flutterEngine.dartExecutor.binaryMessenger)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (health?.onActivityResult(requestCode, resultCode, data) == true) return
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
+    }
+
+    override fun onDestroy() {
+        health?.dispose()
+        super.onDestroy()
     }
 
     /**
@@ -135,6 +151,7 @@ class MainActivity : FlutterActivity() {
         grantResults: IntArray,
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (health?.onRequestPermissionsResult(requestCode) == true) return
         if (requestCode != LOCATION_REQUEST) return
         val result = pendingLocation ?: return
         pendingLocation = null

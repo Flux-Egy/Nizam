@@ -1590,5 +1590,97 @@
         "type": "int"
       }
     }
-  }
+  },
+  "navHealth": "صحتي",
+  "healthTitle": "صحتي",
+  "healthSyncNow": "حدّث البيانات",
+  "healthSynced": "البيانات اتحدّثت",
+  "healthSyncFailed": "معرفناش نقرا البيانات. اتأكد من الصلاحيات.",
+  "ringSteps": "خطوات",
+  "ringWater": "مية",
+  "ringFood": "سعرات",
+  "ringMove": "حركة",
+  "connectStepsTitle": "اربط ساعتك أو عدّاد الخطوات",
+  "connectStepsBody": "نجيب خطواتك ونبضك ونومك ووزنك من ساعتك الذكية أو من الموبايل نفسه، وكلها بتفضل على موبايلك.",
+  "connectNow": "اربط دلوقتي",
+  "recommended": "مقترح",
+  "sourceHealthConnect": "الساعة الذكية وتطبيقات الصحة (هيلث كونكت)",
+  "sourceHealthConnectBody": "مخزن الصحة في أندرويد. بيجيب البيانات من سامسونج هيلث وجوجل فيت وفيتبت وجارمن وشاومي وغيرهم. دقيق في كل يوم وبيجيب الأيام اللي فاتت.",
+  "sourceSensor": "حسّاس الخطوات في الموبايل",
+  "sourceSensorBody": "من غير أي تطبيق تاني. بيعدّ وانت ماسك الموبايل، وبيحسب الخطوات لما تفتح التطبيق.",
+  "sourceNone": "لسه مش متربط",
+  "healthPrivacyNote": "بنقرا بس، ومش بنكتب أو نبعت أي حاجة برا موبايلك.",
+  "stepsConnected": "اتربط! هنجيب خطواتك دلوقتي",
+  "healthConnectMissing": "هيلث كونكت مش موجود. هنفتحلك صفحته عشان تنزّله.",
+  "healthConnectUpdate": "هيلث كونكت محتاج تحديث. هنفتحلك صفحته.",
+  "healthPermissionDenied": "محتاجين إذن قراءة الخطوات عشان نكمّل.",
+  "stepsTitle": "الخطوات",
+  "stepsOfGoal": "من {goal} خطوة",
+  "@stepsOfGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "stepsStreak": "🔥 {days} يوم وصلت هدفك",
+  "@stepsStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "stepsWeekAverage": "متوسط الأسبوع: {steps}",
+  "@stepsWeekAverage": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      }
+    }
+  },
+  "stepsBest": "أحسن يوم: {steps}",
+  "@stepsBest": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      }
+    }
+  },
+  "last30Days": "آخر 30 يوم",
+  "stepGoal": "هدف الخطوات اليومي",
+  "stepsSource": "مصدر البيانات",
+  "lastSynced": "آخر تحديث: {time}",
+  "@lastSynced": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "watchAppsHint": "لو عندك ساعة: افتح تطبيقها (سامسونج هيلث، فيتبت، جارمن، شاومي…) وفعّل المشاركة مع هيلث كونكت، وبياناتها هتظهر هنا.",
+  "changeSource": "غيّر المصدر",
+  "openHealthConnect": "افتح هيلث كونكت",
+  "disconnect": "افصل",
+  "heartRate": "النبض",
+  "restingHeartRate": "النبض وانت مرتاح: {bpm} نبضة/دقيقة",
+  "@restingHeartRate": {
+    "placeholders": {
+      "bpm": {
+        "type": "int"
+      }
+    }
+  },
+  "averageHeartRate": "متوسط النهارده: {bpm} نبضة/دقيقة",
+  "@averageHeartRate": {
+    "placeholders": {
+      "bpm": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionFoodHint": "السعرات والبروتين والأكلات الجاهزة",
+  "sectionBodyHint": "النشاط والوزن وطاقة اليوم",
+  "sectionSleepHint": "ساعات النوم والمزاج والطاقة",
+  "sectionStepsHint": "الهدف وآخر 30 يوم والمصدر"
 }

@@ -2,7 +2,7 @@
 ///
 /// Each app module contributes one component. Modules that are not part of
 /// the day yet (nothing planned in them) simply do not count.
-enum ScoreArea { prayers, habits, tasks, quran, study, water, move }
+enum ScoreArea { prayers, habits, tasks, quran, study, water, move, steps }
 
 /// One area's progress for the day, e.g. "3 of 5 habits done".
 class ScoreComponent {
@@ -41,6 +41,7 @@ class LifeScore {
     ScoreArea.study: 2,
     ScoreArea.water: 1,
     ScoreArea.move: 2,
+    ScoreArea.steps: 2,
   };
 
   final List<ScoreComponent> components;
@@ -80,6 +81,8 @@ class LifeScore {
     int waterTotal = 0,
     int moveDone = 0,
     int moveTotal = 0,
+    int stepsDone = 0,
+    int stepsTotal = 0,
   }) => LifeScore([
     ScoreComponent(
       area: ScoreArea.prayers,
@@ -122,6 +125,12 @@ class LifeScore {
       done: moveDone,
       total: moveTotal,
       weight: weights[ScoreArea.move]!,
+    ),
+    ScoreComponent(
+      area: ScoreArea.steps,
+      done: stepsDone,
+      total: stepsTotal,
+      weight: weights[ScoreArea.steps]!,
     ),
   ]);
 }
