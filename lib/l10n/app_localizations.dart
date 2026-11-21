@@ -4194,6 +4194,264 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اتسجلت 💧 ({count} النهارده)'**
   String waterLogged(int count);
+
+  /// No description provided for @navHealth.
+  ///
+  /// In ar, this message translates to:
+  /// **'صحتي'**
+  String get navHealth;
+
+  /// No description provided for @healthTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صحتي'**
+  String get healthTitle;
+
+  /// No description provided for @healthSyncNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّث البيانات'**
+  String get healthSyncNow;
+
+  /// No description provided for @healthSynced.
+  ///
+  /// In ar, this message translates to:
+  /// **'البيانات اتحدّثت'**
+  String get healthSynced;
+
+  /// No description provided for @healthSyncFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'معرفناش نقرا البيانات. اتأكد من الصلاحيات.'**
+  String get healthSyncFailed;
+
+  /// No description provided for @ringSteps.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطوات'**
+  String get ringSteps;
+
+  /// No description provided for @ringWater.
+  ///
+  /// In ar, this message translates to:
+  /// **'مية'**
+  String get ringWater;
+
+  /// No description provided for @ringFood.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعرات'**
+  String get ringFood;
+
+  /// No description provided for @ringMove.
+  ///
+  /// In ar, this message translates to:
+  /// **'حركة'**
+  String get ringMove;
+
+  /// No description provided for @connectStepsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اربط ساعتك أو عدّاد الخطوات'**
+  String get connectStepsTitle;
+
+  /// No description provided for @connectStepsBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'نجيب خطواتك ونبضك ونومك ووزنك من ساعتك الذكية أو من الموبايل نفسه، وكلها بتفضل على موبايلك.'**
+  String get connectStepsBody;
+
+  /// No description provided for @connectNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'اربط دلوقتي'**
+  String get connectNow;
+
+  /// No description provided for @recommended.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقترح'**
+  String get recommended;
+
+  /// No description provided for @sourceHealthConnect.
+  ///
+  /// In ar, this message translates to:
+  /// **'الساعة الذكية وتطبيقات الصحة (هيلث كونكت)'**
+  String get sourceHealthConnect;
+
+  /// No description provided for @sourceHealthConnectBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'مخزن الصحة في أندرويد. بيجيب البيانات من سامسونج هيلث وجوجل فيت وفيتبت وجارمن وشاومي وغيرهم. دقيق في كل يوم وبيجيب الأيام اللي فاتت.'**
+  String get sourceHealthConnectBody;
+
+  /// No description provided for @sourceSensor.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسّاس الخطوات في الموبايل'**
+  String get sourceSensor;
+
+  /// No description provided for @sourceSensorBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'من غير أي تطبيق تاني. بيعدّ وانت ماسك الموبايل، وبيحسب الخطوات لما تفتح التطبيق.'**
+  String get sourceSensorBody;
+
+  /// No description provided for @sourceNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مش متربط'**
+  String get sourceNone;
+
+  /// No description provided for @healthPrivacyNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنقرا بس، ومش بنكتب أو نبعت أي حاجة برا موبايلك.'**
+  String get healthPrivacyNote;
+
+  /// No description provided for @stepsConnected.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتربط! هنجيب خطواتك دلوقتي'**
+  String get stepsConnected;
+
+  /// No description provided for @healthConnectMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'هيلث كونكت مش موجود. هنفتحلك صفحته عشان تنزّله.'**
+  String get healthConnectMissing;
+
+  /// No description provided for @healthConnectUpdate.
+  ///
+  /// In ar, this message translates to:
+  /// **'هيلث كونكت محتاج تحديث. هنفتحلك صفحته.'**
+  String get healthConnectUpdate;
+
+  /// No description provided for @healthPermissionDenied.
+  ///
+  /// In ar, this message translates to:
+  /// **'محتاجين إذن قراءة الخطوات عشان نكمّل.'**
+  String get healthPermissionDenied;
+
+  /// No description provided for @stepsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطوات'**
+  String get stepsTitle;
+
+  /// No description provided for @stepsOfGoal.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {goal} خطوة'**
+  String stepsOfGoal(String goal);
+
+  /// No description provided for @stepsStreak.
+  ///
+  /// In ar, this message translates to:
+  /// **'🔥 {days} يوم وصلت هدفك'**
+  String stepsStreak(int days);
+
+  /// No description provided for @stepsWeekAverage.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط الأسبوع: {steps}'**
+  String stepsWeekAverage(String steps);
+
+  /// No description provided for @stepsBest.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحسن يوم: {steps}'**
+  String stepsBest(String steps);
+
+  /// No description provided for @last30Days.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر 30 يوم'**
+  String get last30Days;
+
+  /// No description provided for @stepGoal.
+  ///
+  /// In ar, this message translates to:
+  /// **'هدف الخطوات اليومي'**
+  String get stepGoal;
+
+  /// No description provided for @stepsSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصدر البيانات'**
+  String get stepsSource;
+
+  /// No description provided for @lastSynced.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر تحديث: {time}'**
+  String lastSynced(String time);
+
+  /// No description provided for @watchAppsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'لو عندك ساعة: افتح تطبيقها (سامسونج هيلث، فيتبت، جارمن، شاومي…) وفعّل المشاركة مع هيلث كونكت، وبياناتها هتظهر هنا.'**
+  String get watchAppsHint;
+
+  /// No description provided for @changeSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'غيّر المصدر'**
+  String get changeSource;
+
+  /// No description provided for @openHealthConnect.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح هيلث كونكت'**
+  String get openHealthConnect;
+
+  /// No description provided for @disconnect.
+  ///
+  /// In ar, this message translates to:
+  /// **'افصل'**
+  String get disconnect;
+
+  /// No description provided for @heartRate.
+  ///
+  /// In ar, this message translates to:
+  /// **'النبض'**
+  String get heartRate;
+
+  /// No description provided for @restingHeartRate.
+  ///
+  /// In ar, this message translates to:
+  /// **'النبض وانت مرتاح: {bpm} نبضة/دقيقة'**
+  String restingHeartRate(int bpm);
+
+  /// No description provided for @averageHeartRate.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط النهارده: {bpm} نبضة/دقيقة'**
+  String averageHeartRate(int bpm);
+
+  /// No description provided for @sectionFoodHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعرات والبروتين والأكلات الجاهزة'**
+  String get sectionFoodHint;
+
+  /// No description provided for @sectionBodyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'النشاط والوزن وطاقة اليوم'**
+  String get sectionBodyHint;
+
+  /// No description provided for @sectionSleepHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعات النوم والمزاج والطاقة'**
+  String get sectionSleepHint;
+
+  /// No description provided for @sectionStepsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهدف وآخر 30 يوم والمصدر'**
+  String get sectionStepsHint;
 }
 
 class _AppLocalizationsDelegate

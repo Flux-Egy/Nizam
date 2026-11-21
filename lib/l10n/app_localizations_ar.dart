@@ -2397,4 +2397,153 @@ class AppLocalizationsAr extends AppLocalizations {
   String waterLogged(int count) {
     return 'اتسجلت 💧 ($count النهارده)';
   }
+
+  @override
+  String get navHealth => 'صحتي';
+
+  @override
+  String get healthTitle => 'صحتي';
+
+  @override
+  String get healthSyncNow => 'حدّث البيانات';
+
+  @override
+  String get healthSynced => 'البيانات اتحدّثت';
+
+  @override
+  String get healthSyncFailed => 'معرفناش نقرا البيانات. اتأكد من الصلاحيات.';
+
+  @override
+  String get ringSteps => 'خطوات';
+
+  @override
+  String get ringWater => 'مية';
+
+  @override
+  String get ringFood => 'سعرات';
+
+  @override
+  String get ringMove => 'حركة';
+
+  @override
+  String get connectStepsTitle => 'اربط ساعتك أو عدّاد الخطوات';
+
+  @override
+  String get connectStepsBody =>
+      'نجيب خطواتك ونبضك ونومك ووزنك من ساعتك الذكية أو من الموبايل نفسه، وكلها بتفضل على موبايلك.';
+
+  @override
+  String get connectNow => 'اربط دلوقتي';
+
+  @override
+  String get recommended => 'مقترح';
+
+  @override
+  String get sourceHealthConnect => 'الساعة الذكية وتطبيقات الصحة (هيلث كونكت)';
+
+  @override
+  String get sourceHealthConnectBody =>
+      'مخزن الصحة في أندرويد. بيجيب البيانات من سامسونج هيلث وجوجل فيت وفيتبت وجارمن وشاومي وغيرهم. دقيق في كل يوم وبيجيب الأيام اللي فاتت.';
+
+  @override
+  String get sourceSensor => 'حسّاس الخطوات في الموبايل';
+
+  @override
+  String get sourceSensorBody =>
+      'من غير أي تطبيق تاني. بيعدّ وانت ماسك الموبايل، وبيحسب الخطوات لما تفتح التطبيق.';
+
+  @override
+  String get sourceNone => 'لسه مش متربط';
+
+  @override
+  String get healthPrivacyNote =>
+      'بنقرا بس، ومش بنكتب أو نبعت أي حاجة برا موبايلك.';
+
+  @override
+  String get stepsConnected => 'اتربط! هنجيب خطواتك دلوقتي';
+
+  @override
+  String get healthConnectMissing =>
+      'هيلث كونكت مش موجود. هنفتحلك صفحته عشان تنزّله.';
+
+  @override
+  String get healthConnectUpdate => 'هيلث كونكت محتاج تحديث. هنفتحلك صفحته.';
+
+  @override
+  String get healthPermissionDenied => 'محتاجين إذن قراءة الخطوات عشان نكمّل.';
+
+  @override
+  String get stepsTitle => 'الخطوات';
+
+  @override
+  String stepsOfGoal(String goal) {
+    return 'من $goal خطوة';
+  }
+
+  @override
+  String stepsStreak(int days) {
+    return '🔥 $days يوم وصلت هدفك';
+  }
+
+  @override
+  String stepsWeekAverage(String steps) {
+    return 'متوسط الأسبوع: $steps';
+  }
+
+  @override
+  String stepsBest(String steps) {
+    return 'أحسن يوم: $steps';
+  }
+
+  @override
+  String get last30Days => 'آخر 30 يوم';
+
+  @override
+  String get stepGoal => 'هدف الخطوات اليومي';
+
+  @override
+  String get stepsSource => 'مصدر البيانات';
+
+  @override
+  String lastSynced(String time) {
+    return 'آخر تحديث: $time';
+  }
+
+  @override
+  String get watchAppsHint =>
+      'لو عندك ساعة: افتح تطبيقها (سامسونج هيلث، فيتبت، جارمن، شاومي…) وفعّل المشاركة مع هيلث كونكت، وبياناتها هتظهر هنا.';
+
+  @override
+  String get changeSource => 'غيّر المصدر';
+
+  @override
+  String get openHealthConnect => 'افتح هيلث كونكت';
+
+  @override
+  String get disconnect => 'افصل';
+
+  @override
+  String get heartRate => 'النبض';
+
+  @override
+  String restingHeartRate(int bpm) {
+    return 'النبض وانت مرتاح: $bpm نبضة/دقيقة';
+  }
+
+  @override
+  String averageHeartRate(int bpm) {
+    return 'متوسط النهارده: $bpm نبضة/دقيقة';
+  }
+
+  @override
+  String get sectionFoodHint => 'السعرات والبروتين والأكلات الجاهزة';
+
+  @override
+  String get sectionBodyHint => 'النشاط والوزن وطاقة اليوم';
+
+  @override
+  String get sectionSleepHint => 'ساعات النوم والمزاج والطاقة';
+
+  @override
+  String get sectionStepsHint => 'الهدف وآخر 30 يوم والمصدر';
 }
