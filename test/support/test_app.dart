@@ -4,7 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' show ListTile, NavigationBar;
+import 'package:material_ui/material_ui.dart'
+    show ListTile, NavigationBar, ScaffoldMessenger, ScaffoldMessengerState;
 import 'package:nizam/app.dart';
 import 'package:nizam/core/database/app_database.dart';
 import 'package:nizam/core/platform/health_platform.dart';
@@ -178,6 +179,13 @@ Future<void> openHealthSection(WidgetTester tester, String name) async {
   await tester.tap(
     find.descendant(of: find.byType(NavigationBar), matching: find.text('صحتي')),
   );
+  await tester.pumpAndSettle();
+  // A snack bar at the bottom would take the tap.
+  for (final messenger in tester.stateList<ScaffoldMessengerState>(
+    find.byType(ScaffoldMessenger),
+  )) {
+    messenger.clearSnackBars();
+  }
   await tester.pumpAndSettle();
   final tile = find.widgetWithText(ListTile, name);
   await scrollPageTo(tester, HealthScreen, tile);
