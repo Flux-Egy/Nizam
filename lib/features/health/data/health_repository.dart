@@ -37,6 +37,40 @@ class HealthRepository {
     );
   }
 
+  /// The days on or after [since] that already have a bedtime or wake
+  /// time (a one-off read, for the health sync).
+  Future<Set<String>> daysWithSleep({required DateTime since}) async {
+    final rows =
+        await (_db.select(_db.dayLogs)..where(
+              (d) =>
+                  d.deletedAt.isNull() &
+                  d.day.isBiggerOrEqualValue(dayKey(since)) &
+                  (d.bedtimeMinutes.isNotNull() | d.wakeMinutes.isNotNull()),
+            ))
+            .get();
+    return {for (final r in rows) r.day};
+  }
+
+  /// One day's check-in, or null (a one-off read).
+  Future<DayLog?> dayLog(DateTime day) async {
+    final r =
+        await (_db.select(_db.dayLogs)..where(
+              (d) => d.deletedAt.isNull() & d.day.equals(dayKey(day)),
+            ))
+            .getSingleOrNull();
+    if (r == null) return null;
+    return DayLog(
+      day: parseDayKey(r.day),
+      waterGlasses: r.waterGlasses,
+      bedtimeMinutes: r.bedtimeMinutes,
+      wakeMinutes: r.wakeMinutes,
+      sleepQuality: r.sleepQuality,
+      mood: r.mood,
+      energy: r.energy,
+      note: r.note,
+    );
+  }
+
   Future<void> saveDayLog(DayLog log) async {
     final now = _now();
     final row = DayLogsCompanion(
@@ -182,6 +216,14 @@ class HealthRepository {
           WeightEntry(day: parseDayKey(r.day), weightKg: r.weightKg),
       ],
     );
+  }
+
+  /// The days that have a weigh-in (a one-off read, for the health sync).
+  Future<Set<String>> weighInDays() async {
+    final rows = await (_db.select(
+      _db.weightLogs,
+    )..where((w) => w.deletedAt.isNull())).get();
+    return {for (final r in rows) r.day};
   }
 
   /// Records [kg] for [day], replacing an earlier weigh-in that day.

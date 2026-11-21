@@ -311,6 +311,8 @@ void main() {
 
       expect((await _savedSettings()).reduceBlur, isTrue);
       expect(blurs(), findsNothing);
+      // Appearance, then Settings (a page of its own above the tabs).
+      await goBack(tester);
       await goBack(tester);
       await tester.tap(find.text('الرئيسية'));
       await tester.pumpAndSettle();

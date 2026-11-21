@@ -100,9 +100,7 @@ class HealthSync {
     // Sleep: the night ending on a day fills that day's bed and wake times,
     // if they are still empty. With several sessions (naps), the longest.
     final sleeps = await _platform.readSleep(days);
-    final logs = await _repo
-        .watchDayLogs(since: addDays(today, -days))
-        .first;
+    final slept = await _repo.daysWithSleep(since: addDays(today, -days));
     final longest = <String, SleepData>{};
     for (final s in sleeps) {
       final key = dayKey(s.end);
@@ -114,10 +112,9 @@ class HealthSync {
     }
     var sleepsAdded = 0;
     for (final MapEntry(key: key, value: s) in longest.entries) {
-      final existing = logs[key] ?? DayLog(day: parseDayKey(key));
-      if (existing.bedtimeMinutes != null || existing.wakeMinutes != null) {
-        continue;
-      }
+      if (slept.contains(key)) continue;
+      final existing =
+          await _repo.dayLog(parseDayKey(key)) ?? DayLog(day: parseDayKey(key));
       await _repo.saveDayLog(
         existing.copyWith(
           bedtimeMinutes: () => s.start.hour * 60 + s.start.minute,
@@ -129,9 +126,7 @@ class HealthSync {
 
     // Weigh-ins: the latest of each day, on days without one of the user's.
     final weights = await _platform.readWeights(days);
-    final logged = {
-      for (final w in await _repo.watchWeights().first) dayKey(w.day),
-    };
+    final logged = await _repo.weighInDays();
     final latest = <String, WeightData>{};
     for (final w in weights) {
       final key = dayKey(w.time);

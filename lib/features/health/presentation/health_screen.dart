@@ -357,15 +357,23 @@ class _StepsCard extends ConsumerWidget {
             children: [
               Text(
                 number.format(stats.today),
-                style: theme.textTheme.displaySmall?.copyWith(
+                style: theme.textTheme.headlineLarge?.copyWith(
                   fontWeight: FontWeight.w900,
                   color: reached ? context.colors.success : null,
                 ),
               ),
               const SizedBox(width: 8),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Text(l10n.stepsOfGoal(number.format(stats.goal))),
+              // Shrinks rather than overflowing on narrow phones or with
+              // large text.
+              Flexible(
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Text(
+                    l10n.stepsOfGoal(number.format(stats.goal)),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ),
             ],
           ),
