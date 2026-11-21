@@ -2289,4 +2289,99 @@ class AppLocalizationsEn extends AppLocalizations {
   String indexOfTotal(int index, int total) {
     return '$index of $total';
   }
+
+  @override
+  String developedBy(String name) {
+    return 'Developed by $name';
+  }
+
+  @override
+  String get aboutTitle => 'About Nizam';
+
+  @override
+  String get leadDeveloper => 'Lead developer';
+
+  @override
+  String get developerRole => 'Idea, design and development';
+
+  @override
+  String get aboutPromise => 'Our promise';
+
+  @override
+  String get aboutPromiseBody =>
+      'Your data stays on your phone: no account, no ads, nothing sent to any server.';
+
+  @override
+  String get builtWith => 'Built with';
+
+  @override
+  String get creditQuran => 'Quran text from the Tanzil Project, unchanged';
+
+  @override
+  String get creditTranslation => 'English translation: Saheeh International';
+
+  @override
+  String get creditFonts =>
+      'Amiri Quran, Cairo, Tajawal and IBM Plex Sans Arabic fonts (OFL)';
+
+  @override
+  String get creditExercises =>
+      'Exercise photos and instructions from free-exercise-db (public domain)';
+
+  @override
+  String get openSourceLicences => 'Licences';
+
+  @override
+  String get madeWithCare => 'Made with care to help you become your best self';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get letsStart => 'Let\'s start';
+
+  @override
+  String get welcomeTitle => 'Welcome to Nizam 👋';
+
+  @override
+  String get welcomeBody =>
+      'Your companion for a better life: prayer, study, habits, body and your whole day in one place. What should we call you?';
+
+  @override
+  String get onboardingPrayerTitle => 'Your prayer times';
+
+  @override
+  String get onboardingPrayerBody =>
+      'Pick your city and prayer times and the Qibla are calculated on your phone, offline.';
+
+  @override
+  String get onboardingGoalsTitle => 'Your daily goals';
+
+  @override
+  String get onboardingGoalsBody =>
+      'Pick what suits you; you can change it later in Settings. Every goal counts towards your daily score.';
+
+  @override
+  String get onboardingLookTitle => 'Make it yours';
+
+  @override
+  String get onboardingLookBody =>
+      'Choose a theme, and turn on notifications for prayer times and reminders.';
+
+  @override
+  String get enableReminders => 'Turn on notifications';
+
+  @override
+  String get quickActionsTitle => 'Quick actions';
+
+  @override
+  String get quickWater => 'Glass of water';
+
+  @override
+  String waterLogged(int count) {
+    return 'Logged 💧 ($count today)';
+  }
 }

@@ -2301,4 +2301,100 @@ class AppLocalizationsAr extends AppLocalizations {
   String indexOfTotal(int index, int total) {
     return '$index من $total';
   }
+
+  @override
+  String developedBy(String name) {
+    return 'تطوير $name';
+  }
+
+  @override
+  String get aboutTitle => 'عن نظام';
+
+  @override
+  String get leadDeveloper => 'المطوّر الرئيسي';
+
+  @override
+  String get developerRole => 'الفكرة والتصميم والتطوير';
+
+  @override
+  String get aboutPromise => 'وعدنا ليك';
+
+  @override
+  String get aboutPromiseBody =>
+      'كل بياناتك على موبايلك وبس: من غير حساب، ومن غير إعلانات، ومن غير ما حاجة تتبعت لأي سيرفر.';
+
+  @override
+  String get builtWith => 'اتعمل بمساعدة';
+
+  @override
+  String get creditQuran =>
+      'نص المصحف من مشروع تنزيل (Tanzil)، كما هو بدون أي تعديل';
+
+  @override
+  String get creditTranslation => 'الترجمة الإنجليزية: Saheeh International';
+
+  @override
+  String get creditFonts =>
+      'خطوط Amiri Quran وCairo وTajawal وIBM Plex Sans Arabic (رخصة OFL)';
+
+  @override
+  String get creditExercises =>
+      'صور وشروحات التمارين من free-exercise-db (ملكية عامة)';
+
+  @override
+  String get openSourceLicences => 'التراخيص';
+
+  @override
+  String get madeWithCare => 'اتعمل بحب عشان يساعدك تبقى أحسن نسخة من نفسك';
+
+  @override
+  String get skip => 'تخطّي';
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get letsStart => 'يلا نبدأ';
+
+  @override
+  String get welcomeTitle => 'أهلاً بيك في نظام 👋';
+
+  @override
+  String get welcomeBody =>
+      'رفيقك لحياة أحسن: صلاتك، مذاكرتك، عاداتك، جسمك ويومك كله في مكان واحد. اكتب اسمك عشان نرحّب بيك كل يوم.';
+
+  @override
+  String get onboardingPrayerTitle => 'مواعيد صلاتك';
+
+  @override
+  String get onboardingPrayerBody =>
+      'اختار مدينتك وهنحسب مواعيد الصلاة واتجاه القبلة على موبايلك، من غير نت.';
+
+  @override
+  String get onboardingGoalsTitle => 'أهدافك اليومية';
+
+  @override
+  String get onboardingGoalsBody =>
+      'اختار اللي يناسبك، وتقدر تغيّره بعدين من الإعدادات. كل هدف بيدخل في سكور يومك.';
+
+  @override
+  String get onboardingLookTitle => 'شكل التطبيق';
+
+  @override
+  String get onboardingLookBody =>
+      'اختار ثيم، وفعّل الإشعارات عشان توصلك مواعيد الصلاة والتذكيرات.';
+
+  @override
+  String get enableReminders => 'فعّل الإشعارات';
+
+  @override
+  String get quickActionsTitle => 'اختصارات سريعة';
+
+  @override
+  String get quickWater => 'كوباية مية';
+
+  @override
+  String waterLogged(int count) {
+    return 'اتسجلت 💧 ($count النهارده)';
+  }
 }
