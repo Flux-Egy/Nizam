@@ -72,15 +72,15 @@ class StudyRepository {
           isDirty: const Value(true),
         ),
       );
-      await (_db.update(_db.studySessions)
-            ..where((s) => s.subjectId.equals(id) & s.deletedAt.isNull()))
-          .write(
-            StudySessionsCompanion(
-              deletedAt: Value(now),
-              updatedAt: Value(now),
-              isDirty: const Value(true),
-            ),
-          );
+      await (_db.update(
+        _db.studySessions,
+      )..where((s) => s.subjectId.equals(id) & s.deletedAt.isNull())).write(
+        StudySessionsCompanion(
+          deletedAt: Value(now),
+          updatedAt: Value(now),
+          isDirty: const Value(true),
+        ),
+      );
     });
   }
 
@@ -126,14 +126,13 @@ class StudyRepository {
 
   Future<void> deleteSession(String id) {
     final now = _now();
-    return (_db.update(_db.studySessions)..where((s) => s.id.equals(id)))
-        .write(
-          StudySessionsCompanion(
-            deletedAt: Value(now),
-            updatedAt: Value(now),
-            isDirty: const Value(true),
-          ),
-        );
+    return (_db.update(_db.studySessions)..where((s) => s.id.equals(id))).write(
+      StudySessionsCompanion(
+        deletedAt: Value(now),
+        updatedAt: Value(now),
+        isDirty: const Value(true),
+      ),
+    );
   }
 
   // ── Exams ───────────────────────────────────────────────────────────────

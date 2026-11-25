@@ -71,7 +71,11 @@ class _SubjectEditorState extends ConsumerState<_SubjectEditor> {
     final repo = ref.read(studyRepositoryProvider);
     final existing = widget.subject;
     await repo.saveSubject(
-      existing?.copyWith(name: name, colorValue: _color, weeklyGoalMinutes: _goal) ??
+      existing?.copyWith(
+            name: name,
+            colorValue: _color,
+            weeklyGoalMinutes: _goal,
+          ) ??
           Subject(
             id: newId(),
             name: name,
@@ -260,6 +264,7 @@ class _ExamEditorState extends ConsumerState<_ExamEditor> {
                           createdAt: ref.read(clockProvider)(),
                         ),
                       );
+                  await resyncStudyReminders(ref);
                   navigator.pop();
                 },
           child: Text(l10n.save),
@@ -334,9 +339,7 @@ class _StudyLogState extends ConsumerState<_StudyLog> {
                           id: newId(),
                           subjectId: subjectId,
                           day: dateOnly(now),
-                          startedAt: now.subtract(
-                            Duration(minutes: _minutes),
-                          ),
+                          startedAt: now.subtract(Duration(minutes: _minutes)),
                           minutes: _minutes,
                         ),
                       );

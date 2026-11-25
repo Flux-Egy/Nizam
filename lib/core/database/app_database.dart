@@ -43,6 +43,9 @@ part 'app_database.g.dart';
     Budgets,
     SavingsGoals,
     Debts,
+    Flashcards,
+    TimetableEntries,
+    SubjectNotes,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -54,7 +57,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump this and add a step to [migration] whenever the tables change.
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -119,6 +122,11 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(budgets);
         await m.createTable(savingsGoals);
         await m.createTable(debts);
+      }
+      // Version 8: flashcards.
+      if (from < 8) {
+        await m.createTable(flashcards);
+        await m.createIndex(flashcardsNext);
       }
     },
     beforeOpen: (details) async {

@@ -805,5 +805,102 @@
   "tasbeehOpenEnded": "Open",
   "tasbeehOf": "of {target}",
   "tasbeehRoundDone": "Round done!",
-  "tasbeehTotal": "{count} in total"
+  "tasbeehTotal": "{count} in total",
+  "flashcardsTitle": "Flashcards",
+  "flashcardsAdd": "New card",
+  "flashcardsManage": "All cards",
+  "flashcardsReview": "Review",
+  "flashcardsEmpty": "No cards yet",
+  "flashcardsEmptyHint": "Add a question and its answer, and review a little every day.",
+  "flashcardsTapToReveal": "Tap to see the answer",
+  "flashcardsKnown": "Knew it",
+  "flashcardsForgot": "Forgot",
+  "flashcardsRemaining": "{remaining} due · {reviewed} done",
+  "flashcardsLearnt": "Learnt",
+  "flashcardsStage": "Stage {stage}",
+  "flashcardsNoneDue": "Nothing due today",
+  "flashcardsDueCount": "{count} due today",
+  "flashcardsQuestion": "Question",
+  "flashcardsAnswer": "Answer",
+  "flashcardsSubject": "Subject (optional)",
+  "flashcardsNoSubject": "No subject",
+  "timetableTitle": "Weekly timetable",
+  "timetableAdd": "New class",
+  "timetableEdit": "Edit class",
+  "timetableEmpty": "No classes yet",
+  "timetableEmptyHint": "Add your lectures and sections, and we will remind you before each one.",
+  "timetableCount": "{count, plural, =0{No classes yet} =1{1 class} other{{count} classes}}",
+  "@timetableCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timetableEntryTitle": "Class name",
+  "timetableEntryTitleHint": "e.g. Maths lecture",
+  "timetableLocation": "Location (optional)",
+  "timetableDay": "Day",
+  "timetableStart": "From",
+  "timetableEnd": "To",
+  "timetableReminder": "Reminder",
+  "timetableReminderNone": "No reminder",
+  "timetableReminderBefore": "{minutes} min before",
+  "@timetableReminderBefore": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timetableReminderTitle": "{title} is coming up",
+  "@timetableReminderTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "timetableReminderBody": "Starts in {minutes} minutes",
+  "@timetableReminderBody": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "notesTitle": "Notes bank",
+  "notesAdd": "New note",
+  "notesEdit": "Edit note",
+  "notesEmpty": "No notes yet",
+  "notesNoResults": "No results for this search",
+  "notesEmptyHint": "Write a summary of each lesson, and find it in seconds when revising.",
+  "notesCount": "{count, plural, =0{No notes yet} =1{1 note} other{{count} notes}}",
+  "@notesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notesSearchHint": "Search notes…",
+  "notesNoteTitle": "Title",
+  "notesNoteTitleHint": "e.g. Differentiation rules",
+  "notesBody": "Note",
+  "examReminderTitle": "Exam coming up: {title}",
+  "@examReminderTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "examReminderBody": "{days, plural, =1{1 day left, review your summaries today} other{{days} days left, plan your revision}}",
+  "@examReminderBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  }
 }

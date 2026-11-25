@@ -2799,4 +2799,191 @@ class AppLocalizationsEn extends AppLocalizations {
   String tasbeehTotal(Object count) {
     return '$count in total';
   }
+
+  @override
+  String get flashcardsTitle => 'Flashcards';
+
+  @override
+  String get flashcardsAdd => 'New card';
+
+  @override
+  String get flashcardsManage => 'All cards';
+
+  @override
+  String get flashcardsReview => 'Review';
+
+  @override
+  String get flashcardsEmpty => 'No cards yet';
+
+  @override
+  String get flashcardsEmptyHint =>
+      'Add a question and its answer, and review a little every day.';
+
+  @override
+  String get flashcardsTapToReveal => 'Tap to see the answer';
+
+  @override
+  String get flashcardsKnown => 'Knew it';
+
+  @override
+  String get flashcardsForgot => 'Forgot';
+
+  @override
+  String flashcardsRemaining(Object remaining, Object reviewed) {
+    return '$remaining due · $reviewed done';
+  }
+
+  @override
+  String get flashcardsLearnt => 'Learnt';
+
+  @override
+  String flashcardsStage(Object stage) {
+    return 'Stage $stage';
+  }
+
+  @override
+  String get flashcardsNoneDue => 'Nothing due today';
+
+  @override
+  String flashcardsDueCount(Object count) {
+    return '$count due today';
+  }
+
+  @override
+  String get flashcardsQuestion => 'Question';
+
+  @override
+  String get flashcardsAnswer => 'Answer';
+
+  @override
+  String get flashcardsSubject => 'Subject (optional)';
+
+  @override
+  String get flashcardsNoSubject => 'No subject';
+
+  @override
+  String get timetableTitle => 'Weekly timetable';
+
+  @override
+  String get timetableAdd => 'New class';
+
+  @override
+  String get timetableEdit => 'Edit class';
+
+  @override
+  String get timetableEmpty => 'No classes yet';
+
+  @override
+  String get timetableEmptyHint =>
+      'Add your lectures and sections, and we will remind you before each one.';
+
+  @override
+  String timetableCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes',
+      one: '1 class',
+      zero: 'No classes yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timetableEntryTitle => 'Class name';
+
+  @override
+  String get timetableEntryTitleHint => 'e.g. Maths lecture';
+
+  @override
+  String get timetableLocation => 'Location (optional)';
+
+  @override
+  String get timetableDay => 'Day';
+
+  @override
+  String get timetableStart => 'From';
+
+  @override
+  String get timetableEnd => 'To';
+
+  @override
+  String get timetableReminder => 'Reminder';
+
+  @override
+  String get timetableReminderNone => 'No reminder';
+
+  @override
+  String timetableReminderBefore(int minutes) {
+    return '$minutes min before';
+  }
+
+  @override
+  String timetableReminderTitle(String title) {
+    return '$title is coming up';
+  }
+
+  @override
+  String timetableReminderBody(int minutes) {
+    return 'Starts in $minutes minutes';
+  }
+
+  @override
+  String get notesTitle => 'Notes bank';
+
+  @override
+  String get notesAdd => 'New note';
+
+  @override
+  String get notesEdit => 'Edit note';
+
+  @override
+  String get notesEmpty => 'No notes yet';
+
+  @override
+  String get notesNoResults => 'No results for this search';
+
+  @override
+  String get notesEmptyHint =>
+      'Write a summary of each lesson, and find it in seconds when revising.';
+
+  @override
+  String notesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes',
+      one: '1 note',
+      zero: 'No notes yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notesSearchHint => 'Search notes…';
+
+  @override
+  String get notesNoteTitle => 'Title';
+
+  @override
+  String get notesNoteTitleHint => 'e.g. Differentiation rules';
+
+  @override
+  String get notesBody => 'Note';
+
+  @override
+  String examReminderTitle(String title) {
+    return 'Exam coming up: $title';
+  }
+
+  @override
+  String examReminderBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left, plan your revision',
+      one: '1 day left, review your summaries today',
+    );
+    return '$_temp0';
+  }
 }
