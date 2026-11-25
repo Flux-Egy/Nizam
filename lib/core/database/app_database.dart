@@ -47,6 +47,11 @@ part 'app_database.g.dart';
     TimetableEntries,
     SubjectNotes,
     Measurements,
+    Books,
+    Ideas,
+    MealPlans,
+    GroceryItems,
+    YearlyGoals,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -58,7 +63,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump this and add a step to [migration] whenever the tables change.
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -136,6 +141,15 @@ class AppDatabase extends _$AppDatabase {
       // Version 9: body measurements.
       if (from < 9) {
         await m.createTable(measurements);
+      }
+      // Version 10: books, ideas, meal plans, groceries and yearly goals.
+      if (from < 10) {
+        await m.createTable(books);
+        await m.createTable(ideas);
+        await m.createTable(mealPlans);
+        await m.createIndex(mealPlansDay);
+        await m.createTable(groceryItems);
+        await m.createTable(yearlyGoals);
       }
     },
     beforeOpen: (details) async {

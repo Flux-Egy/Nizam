@@ -381,7 +381,7 @@
   "proteinOfTarget": "{grams} of {target} g protein",
   "mealsEmpty": "No food logged today.",
   "addMeal": "Log a meal",
-  "mealNameHint": "What did you eat?",
+  "mealNameHint": "e.g. Koshari",
   "mealBreakfast": "Breakfast",
   "mealLunch": "Lunch",
   "mealDinner": "Dinner",
@@ -951,5 +951,125 @@
   "gymPlanPull": "Pull",
   "gymPlanLegs": "Legs",
   "gymPlanUpper": "Upper",
-  "gymPlanLower": "Lower"
+  "gymPlanLower": "Lower",
+  "lifeTitle": "Life",
+  "booksTitle": "Books",
+  "booksAdd": "New book",
+  "booksEdit": "Edit book",
+  "booksEmpty": "No books on your list yet",
+  "booksEmptyHint": "Add what you're reading or plan to read, and track your progress.",
+  "booksCount": "{count, plural, =0{No books} =1{1 book} other{{count} books}}",
+  "@booksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "booksReading": "Reading {reading} · {total} total",
+  "@booksReading": {
+    "placeholders": {
+      "reading": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "bookTitle": "Book title",
+  "bookAuthor": "Author (optional)",
+  "bookStatusWant": "Want to read",
+  "bookStatusReading": "Reading",
+  "bookStatusDone": "Done",
+  "bookTotalPages": "Total pages",
+  "bookCurrentPage": "Current page",
+  "bookProgress": "{current} of {total} pages",
+  "@bookProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ideasTitle": "Ideas inbox",
+  "ideasHint": "Write the idea before it flies away…",
+  "ideasEmpty": "No ideas yet",
+  "ideasEmptyHint": "Capture any thought here and come back to it later.",
+  "ideasCount": "{count, plural, =0{No ideas yet} =1{1 idea} other{{count} ideas}}",
+  "@ideasCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mealPlannerTitle": "Weekly meals",
+  "mealPlannerHint": "Plan your meals and groceries",
+  "mealEmpty": "Not planned yet",
+  "groceryTitle": "Grocery list",
+  "groceryHint": "Add something to buy…",
+  "groceryEmpty": "The list is empty",
+  "groceryClearDone": "Clear bought items",
+  "groceriesLeft": "{count} left on the grocery list",
+  "@groceriesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yearlyGoalsTitle": "Yearly goals",
+  "yearlyGoalAdd": "New goal",
+  "yearlyGoalEdit": "Edit goal",
+  "yearlyGoalsEmpty": "No goals for this year yet",
+  "yearlyGoalsEmptyHint": "Set one big goal for the year, and we split it into months and weeks.",
+  "yearlyGoalsCount": "{count, plural, =0{No goals yet} =1{1 goal} other{{count} goals}}",
+  "@yearlyGoalsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yearlyGoalTitle": "Goal",
+  "yearlyGoalTitleHint": "e.g. Read 12 books",
+  "yearlyGoalUnit": "Unit",
+  "yearlyGoalUnitHint": "books, hours, kg…",
+  "yearlyGoalTarget": "Total target",
+  "yearlyGoalCurrent": "Reached",
+  "yearlyGoalOnTrack": "On track 👏 Target: {monthly} {unit}/month · {weekly}/week",
+  "@yearlyGoalOnTrack": {
+    "placeholders": {
+      "monthly": {
+        "type": "int"
+      },
+      "weekly": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "yearlyGoalBehind": "You should be at {expected} {unit} by now. Target: {monthly} {unit}/month · {weekly}/week",
+  "@yearlyGoalBehind": {
+    "placeholders": {
+      "expected": {
+        "type": "int"
+      },
+      "monthly": {
+        "type": "int"
+      },
+      "weekly": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

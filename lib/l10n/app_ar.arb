@@ -811,7 +811,7 @@
   },
   "mealsEmpty": "لسه مسجلتش أكل النهارده.",
   "addMeal": "سجّل أكلة",
-  "mealNameHint": "أكلت إيه؟",
+  "mealNameHint": "مثلاً: كشري",
   "mealBreakfast": "فطار",
   "mealLunch": "غدا",
   "mealDinner": "عشا",
@@ -1909,5 +1909,125 @@
   "gymPlanPull": "سحب",
   "gymPlanLegs": "رجلين",
   "gymPlanUpper": "علوي",
-  "gymPlanLower": "سفلي"
+  "gymPlanLower": "سفلي",
+  "lifeTitle": "الحياة",
+  "booksTitle": "الكتب",
+  "booksAdd": "كتاب جديد",
+  "booksEdit": "تعديل الكتاب",
+  "booksEmpty": "مفيش كتب في قايمتك لسه",
+  "booksEmptyHint": "ضيف اللي بتقراه أو ناوي تقراه، وتابع وصلت لفين.",
+  "booksCount": "{count, plural, =0{مفيش كتب} =1{كتاب واحد} =2{كتابين} few{{count} كتب} other{{count} كتاب}}",
+  "@booksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "booksReading": "بتقرا {reading} · المجموع {total}",
+  "@booksReading": {
+    "placeholders": {
+      "reading": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "bookTitle": "اسم الكتاب",
+  "bookAuthor": "المؤلف (اختياري)",
+  "bookStatusWant": "ناوي أقراه",
+  "bookStatusReading": "بقراه",
+  "bookStatusDone": "خلصته",
+  "bookTotalPages": "عدد الصفحات",
+  "bookCurrentPage": "وصلت لصفحة",
+  "bookProgress": "{current} من {total} صفحة",
+  "@bookProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ideasTitle": "صندوق الأفكار",
+  "ideasHint": "اكتب الفكرة قبل ما تطير…",
+  "ideasEmpty": "مفيش أفكار لسه",
+  "ideasEmptyHint": "أي فكرة تيجي في دماغك اكتبها هنا، وارجعلها بعدين.",
+  "ideasCount": "{count, plural, =0{مفيش أفكار لسه} =1{فكرة واحدة} =2{فكرتين} few{{count} أفكار} other{{count} فكرة}}",
+  "@ideasCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mealPlannerTitle": "أكل الأسبوع",
+  "mealPlannerHint": "خطط أكلك وقايمة المشتريات",
+  "mealEmpty": "لسه متحددش",
+  "groceryTitle": "قايمة المشتريات",
+  "groceryHint": "ضيف حاجة تشتريها…",
+  "groceryEmpty": "القايمة فاضية",
+  "groceryClearDone": "امسح اللي اشتريته",
+  "groceriesLeft": "فاضل {count} في قايمة المشتريات",
+  "@groceriesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yearlyGoalsTitle": "أهداف السنة",
+  "yearlyGoalAdd": "هدف جديد",
+  "yearlyGoalEdit": "تعديل الهدف",
+  "yearlyGoalsEmpty": "مفيش أهداف للسنة دي لسه",
+  "yearlyGoalsEmptyHint": "حدد هدف كبير للسنة، وهنقسمهولك على الشهور والأسابيع.",
+  "yearlyGoalsCount": "{count, plural, =0{مفيش أهداف لسه} =1{هدف واحد} =2{هدفين} few{{count} أهداف} other{{count} هدف}}",
+  "@yearlyGoalsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yearlyGoalTitle": "الهدف",
+  "yearlyGoalTitleHint": "مثلاً: اقرا 12 كتاب",
+  "yearlyGoalUnit": "الوحدة",
+  "yearlyGoalUnitHint": "كتاب، ساعة، كيلو…",
+  "yearlyGoalTarget": "الهدف الكلي",
+  "yearlyGoalCurrent": "وصلت لحد",
+  "yearlyGoalOnTrack": "ماشي كويس 👏 الهدف: {monthly} {unit} في الشهر · {weekly} في الأسبوع",
+  "@yearlyGoalOnTrack": {
+    "placeholders": {
+      "monthly": {
+        "type": "int"
+      },
+      "weekly": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "yearlyGoalBehind": "المفروض تكون وصلت {expected} {unit}. الهدف: {monthly} {unit} في الشهر · {weekly} في الأسبوع",
+  "@yearlyGoalBehind": {
+    "placeholders": {
+      "expected": {
+        "type": "int"
+      },
+      "monthly": {
+        "type": "int"
+      },
+      "weekly": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }
