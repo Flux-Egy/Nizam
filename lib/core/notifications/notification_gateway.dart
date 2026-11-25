@@ -16,7 +16,8 @@ enum NotificationChannel {
     'الصيام · Fasting',
     'تذكير بصيام الاثنين والخميس والأيام البيض',
   ),
-  study('nizam_study', 'الدراسة · Study', 'تذكير بالحصص وقرب الامتحانات');
+  study('nizam_study', 'الدراسة · Study', 'تذكير بالحصص وقرب الامتحانات'),
+  health('nizam_health', 'الصحة · Health', 'تذكير بشرب المية وموعد النوم');
 
   const NotificationChannel(this.id, this.label, this.description);
 

@@ -153,8 +153,7 @@ class QuranReadings extends Table with SyncColumns {
 class Subjects extends Table with SyncColumns {
   TextColumn get name => text()();
   IntColumn get colorValue => integer()();
-  IntColumn get weeklyGoalMinutes =>
-      integer().withDefault(const Constant(0))();
+  IntColumn get weeklyGoalMinutes => integer().withDefault(const Constant(0))();
   BoolColumn get isArchived => boolean().withDefault(const Constant(false))();
   IntColumn get sortOrder => integer().withDefault(const Constant(0))();
 
@@ -458,6 +457,23 @@ class SubjectNotes extends Table with SyncColumns {
   TextColumn get subjectId => text().nullable()();
   TextColumn get title => text()();
   TextColumn get body => text().withDefault(const Constant(''))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+// ── Version 9: health extras ────────────────────────────────────────────────
+
+/// One body-measurement entry per day (id = `yyyy-MM-dd`). Every field is
+/// optional: you log the measurements you care about.
+@DataClassName('MeasurementRow')
+class Measurements extends Table with SyncColumns {
+  /// `yyyy-MM-dd`.
+  TextColumn get day => text()();
+  RealColumn get waistCm => real().nullable()();
+  RealColumn get chestCm => real().nullable()();
+  RealColumn get hipsCm => real().nullable()();
+  RealColumn get armCm => real().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};

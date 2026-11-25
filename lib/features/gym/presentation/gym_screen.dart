@@ -7,6 +7,7 @@ import '../../../core/router/app_router.dart';
 import '../../../core/theme/nizam_theme.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../l10n/l10n.dart';
+import 'gym_plan_card.dart';
 import 'gym_providers.dart';
 
 /// Gym: this week's training, personal records and the workout log.
@@ -77,6 +78,8 @@ class GymScreen extends ConsumerWidget {
               ],
             ),
           ),
+          const SizedBox(height: 14),
+          const GymPlanCard(),
           const SizedBox(height: 14),
           AppCard(
             onTap: () => context.push(AppRoutes.exerciseLibrary),
@@ -155,10 +158,7 @@ class GymScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SectionHeader(
-                  title: l10n.history,
-                  icon: Icons.history_rounded,
-                ),
+                SectionHeader(title: l10n.history, icon: Icons.history_rounded),
                 if (workouts.isEmpty)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),

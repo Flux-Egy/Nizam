@@ -60,3 +60,36 @@ class WeightEntry {
   final DateTime day;
   final double weightKg;
 }
+
+/// The body measurements logged on one day. Every field is optional.
+class Measurement {
+  const Measurement({
+    required this.day,
+    this.waistCm,
+    this.chestCm,
+    this.hipsCm,
+    this.armCm,
+  });
+
+  final DateTime day;
+  final double? waistCm;
+  final double? chestCm;
+  final double? hipsCm;
+  final double? armCm;
+
+  bool get isEmpty =>
+      waistCm == null && chestCm == null && hipsCm == null && armCm == null;
+
+  Measurement copyWith({
+    double? Function()? waistCm,
+    double? Function()? chestCm,
+    double? Function()? hipsCm,
+    double? Function()? armCm,
+  }) => Measurement(
+    day: day,
+    waistCm: waistCm == null ? this.waistCm : waistCm(),
+    chestCm: chestCm == null ? this.chestCm : chestCm(),
+    hipsCm: hipsCm == null ? this.hipsCm : hipsCm(),
+    armCm: armCm == null ? this.armCm : armCm(),
+  );
+}

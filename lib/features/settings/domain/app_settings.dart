@@ -22,6 +22,8 @@ class AppSettings {
     this.adhkarReminders = true,
     this.fastingMonThuReminders = true,
     this.fastingWhiteDayReminders = true,
+    this.waterReminders = true,
+    this.fajrBedtimeReminder = false,
     this.prayerLocation,
     this.calculationMethod = CalculationMethod.egyptian,
     this.asrMethod = AsrMethod.standard,
@@ -86,6 +88,13 @@ class AppSettings {
   /// three "white days" (13-15 of each hijri month).
   final bool fastingMonThuReminders;
   final bool fastingWhiteDayReminders;
+
+  /// Nudges through the day while you are behind on the water target.
+  final bool waterReminders;
+
+  /// A bedtime reminder set from tomorrow's Fajr, so you sleep early enough
+  /// to wake up for it. Off by default.
+  final bool fajrBedtimeReminder;
 
   /// Where prayer times are calculated for; `null` until the user picks a
   /// city or uses their location. Prayers only count towards the life score
@@ -190,6 +199,8 @@ class AppSettings {
     bool? adhkarReminders,
     bool? fastingMonThuReminders,
     bool? fastingWhiteDayReminders,
+    bool? waterReminders,
+    bool? fajrBedtimeReminder,
     Object? prayerLocation = _unset,
     CalculationMethod? calculationMethod,
     AsrMethod? asrMethod,
@@ -235,6 +246,8 @@ class AppSettings {
         fastingMonThuReminders ?? this.fastingMonThuReminders,
     fastingWhiteDayReminders:
         fastingWhiteDayReminders ?? this.fastingWhiteDayReminders,
+    waterReminders: waterReminders ?? this.waterReminders,
+    fajrBedtimeReminder: fajrBedtimeReminder ?? this.fajrBedtimeReminder,
     prayerLocation: identical(prayerLocation, _unset)
         ? this.prayerLocation
         : prayerLocation as PrayerLocation?,
@@ -282,6 +295,8 @@ class AppSettings {
     'adhkarReminders': adhkarReminders,
     'fastingMonThuReminders': fastingMonThuReminders,
     'fastingWhiteDayReminders': fastingWhiteDayReminders,
+    'waterReminders': waterReminders,
+    'fajrBedtimeReminder': fajrBedtimeReminder,
     'prayerLocation': prayerLocation?.toJson(),
     'calculationMethod': calculationMethod.name,
     'asrMethod': asrMethod.name,
@@ -362,6 +377,11 @@ class AppSettings {
         'fastingWhiteDayReminders',
         defaults.fastingWhiteDayReminders,
       ),
+      waterReminders: flag('waterReminders', defaults.waterReminders),
+      fajrBedtimeReminder: flag(
+        'fajrBedtimeReminder',
+        defaults.fajrBedtimeReminder,
+      ),
       prayerLocation: PrayerLocation.fromJson(json['prayerLocation']),
       calculationMethod: CalculationMethod.values.firstWhere(
         (m) => m.name == json['calculationMethod'],
@@ -375,15 +395,24 @@ class AppSettings {
         final int pages when pages >= 0 && pages <= 604 => pages,
         _ => defaults.quranDailyPages,
       },
-      studyDailyMinutes: number('studyDailyMinutes', defaults.studyDailyMinutes),
-      waterTargetGlasses: number('waterTargetGlasses', defaults.waterTargetGlasses),
+      studyDailyMinutes: number(
+        'studyDailyMinutes',
+        defaults.studyDailyMinutes,
+      ),
+      waterTargetGlasses: number(
+        'waterTargetGlasses',
+        defaults.waterTargetGlasses,
+      ),
       calorieTarget: number('calorieTarget', defaults.calorieTarget),
       proteinTarget: number('proteinTarget', defaults.proteinTarget),
       focusMinutes: number('focusMinutes', defaults.focusMinutes),
       breakMinutes: number('breakMinutes', defaults.breakMinutes),
       dayStartMinutes: number('dayStartMinutes', defaults.dayStartMinutes),
       dayEndMinutes: number('dayEndMinutes', defaults.dayEndMinutes),
-      dailyReviewMinutes: number('dailyReviewMinutes', defaults.dailyReviewMinutes),
+      dailyReviewMinutes: number(
+        'dailyReviewMinutes',
+        defaults.dailyReviewMinutes,
+      ),
       dailyReview: flag('dailyReview', defaults.dailyReview),
       quranReaderMode: number('quranReaderMode', defaults.quranReaderMode),
       quranFontSize: number('quranFontSize', defaults.quranFontSize),
@@ -396,7 +425,10 @@ class AppSettings {
       weightGoalIndex: number('weightGoalIndex', defaults.weightGoalIndex),
       carbTarget: number('carbTarget', defaults.carbTarget),
       fatTarget: number('fatTarget', defaults.fatTarget),
-      activityTargetMinutes: number('activityTargetMinutes', defaults.activityTargetMinutes),
+      activityTargetMinutes: number(
+        'activityTargetMinutes',
+        defaults.activityTargetMinutes,
+      ),
       stepGoal: number('stepGoal', defaults.stepGoal),
       stepSource: number('stepSource', defaults.stepSource),
       hiddenHomeCards: switch (json['hiddenHomeCards']) {

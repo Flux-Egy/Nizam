@@ -5226,6 +5226,156 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{days, plural, =1{فاضل يوم واحد، راجع الملخصات النهارده} =2{فاضل يومين} few{فاضل {days} أيام، نظم مراجعتك} other{فاضل {days} يوم، نظم مراجعتك}}'**
   String examReminderBody(int days);
+
+  /// No description provided for @measurementsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المقاسات'**
+  String get measurementsTitle;
+
+  /// No description provided for @logMeasurements.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل المقاسات'**
+  String get logMeasurements;
+
+  /// No description provided for @measurementsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مسجلتش مقاساتك. سجّلها كل أسبوعين مثلاً وشوف التغيير.'**
+  String get measurementsEmpty;
+
+  /// No description provided for @measurementsWaist.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوسط'**
+  String get measurementsWaist;
+
+  /// No description provided for @measurementsChest.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصدر'**
+  String get measurementsChest;
+
+  /// No description provided for @measurementsHips.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأرداف'**
+  String get measurementsHips;
+
+  /// No description provided for @measurementsArm.
+  ///
+  /// In ar, this message translates to:
+  /// **'الذراع'**
+  String get measurementsArm;
+
+  /// No description provided for @measurementsValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{label}: {cm} سم'**
+  String measurementsValue(String label, String cm);
+
+  /// No description provided for @waterReminders.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير بالمية'**
+  String get waterReminders;
+
+  /// No description provided for @waterRemindersHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'فكّرك تشرب على مدار اليوم لحد ما توصل لهدفك'**
+  String get waterRemindersHint;
+
+  /// No description provided for @fajrBedtimeReminder.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير بالنوم قبل الفجر'**
+  String get fajrBedtimeReminder;
+
+  /// No description provided for @fajrBedtimeReminderHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحسبلك موعد النوم عشان تصحى للفجر (8 ساعات نوم)'**
+  String get fajrBedtimeReminderHint;
+
+  /// No description provided for @waterReminderTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشرب مية 💧'**
+  String get waterReminderTitle;
+
+  /// No description provided for @waterReminderBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاضل {remaining} على هدفك النهارده'**
+  String waterReminderBody(int remaining);
+
+  /// No description provided for @bedtimeReminderTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت النوم 🌙'**
+  String get bedtimeReminderTitle;
+
+  /// No description provided for @bedtimeReminderBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'نام دلوقتي عشان تصحى للفجر منتعش'**
+  String get bedtimeReminderBody;
+
+  /// No description provided for @gymPlanTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة الأسبوع'**
+  String get gymPlanTitle;
+
+  /// No description provided for @gymPlanFromLastWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسبوع اللي فات: {count} يوم'**
+  String gymPlanFromLastWeek(int count);
+
+  /// No description provided for @gymPlanDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلّصت خطة الأسبوع ده، برافو 👏'**
+  String get gymPlanDone;
+
+  /// No description provided for @gymPlanFullBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'جسم كامل'**
+  String get gymPlanFullBody;
+
+  /// No description provided for @gymPlanPush.
+  ///
+  /// In ar, this message translates to:
+  /// **'دفع'**
+  String get gymPlanPush;
+
+  /// No description provided for @gymPlanPull.
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب'**
+  String get gymPlanPull;
+
+  /// No description provided for @gymPlanLegs.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجلين'**
+  String get gymPlanLegs;
+
+  /// No description provided for @gymPlanUpper.
+  ///
+  /// In ar, this message translates to:
+  /// **'علوي'**
+  String get gymPlanUpper;
+
+  /// No description provided for @gymPlanLower.
+  ///
+  /// In ar, this message translates to:
+  /// **'سفلي'**
+  String get gymPlanLower;
 }
 
 class _AppLocalizationsDelegate

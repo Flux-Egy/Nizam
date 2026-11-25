@@ -9,6 +9,7 @@ import '../../../core/router/app_router.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../l10n/l10n.dart';
 import '../../habits/presentation/habit_providers.dart';
+import '../../health/presentation/health_providers.dart';
 import '../../prayer/presentation/prayer_providers.dart';
 import '../../stats/presentation/review_reminder.dart';
 import '../../tasks/presentation/task_providers.dart';
@@ -16,7 +17,6 @@ import '../domain/app_settings.dart';
 import 'about_screen.dart';
 import 'appearance_screen.dart';
 import 'settings_controller.dart';
-
 
 /// Whether the system currently lets the app post notifications.
 final notificationPermissionProvider = FutureProvider<bool>(
@@ -159,6 +159,28 @@ class SettingsScreen extends ConsumerWidget {
                   await controller.setAdhkarReminders(enabled);
                   if (enabled) await _requestPermission(ref);
                   await ref.read(prayerControllerProvider).resyncReminders();
+                },
+              ),
+              SwitchListTile(
+                secondary: const Icon(Icons.water_drop_outlined),
+                title: Text(l10n.waterReminders),
+                subtitle: Text(l10n.waterRemindersHint),
+                value: settings.waterReminders,
+                onChanged: (enabled) async {
+                  await controller.setWaterReminders(enabled);
+                  if (enabled) await _requestPermission(ref);
+                  await ref.read(healthReminderControllerProvider).resync();
+                },
+              ),
+              SwitchListTile(
+                secondary: const Icon(Icons.bedtime_outlined),
+                title: Text(l10n.fajrBedtimeReminder),
+                subtitle: Text(l10n.fajrBedtimeReminderHint),
+                value: settings.fajrBedtimeReminder,
+                onChanged: (enabled) async {
+                  await controller.setFajrBedtimeReminder(enabled);
+                  if (enabled) await _requestPermission(ref);
+                  await ref.read(healthReminderControllerProvider).resync();
                 },
               ),
             ],

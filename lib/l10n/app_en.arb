@@ -902,5 +902,54 @@
         "type": "int"
       }
     }
-  }
+  },
+  "measurementsTitle": "Measurements",
+  "logMeasurements": "Log measurements",
+  "measurementsEmpty": "No measurements yet. Log them every couple of weeks and watch the change.",
+  "measurementsWaist": "Waist",
+  "measurementsChest": "Chest",
+  "measurementsHips": "Hips",
+  "measurementsArm": "Arm",
+  "measurementsValue": "{label}: {cm} cm",
+  "@measurementsValue": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "cm": {
+        "type": "String"
+      }
+    }
+  },
+  "waterReminders": "Water reminders",
+  "waterRemindersHint": "Nudges you to drink through the day until you hit your target",
+  "fajrBedtimeReminder": "Bedtime before Fajr",
+  "fajrBedtimeReminderHint": "Works out your bedtime so you wake up for Fajr (8 hours of sleep)",
+  "waterReminderTitle": "Drink water 💧",
+  "waterReminderBody": "{remaining} glasses left to hit today's target",
+  "@waterReminderBody": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "bedtimeReminderTitle": "Bedtime 🌙",
+  "bedtimeReminderBody": "Sleep now to wake up for Fajr refreshed",
+  "gymPlanTitle": "This week's plan",
+  "gymPlanFromLastWeek": "Last week: {count} days",
+  "@gymPlanFromLastWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gymPlanDone": "This week's plan is done, well done 👏",
+  "gymPlanFullBody": "Full body",
+  "gymPlanPush": "Push",
+  "gymPlanPull": "Pull",
+  "gymPlanLegs": "Legs",
+  "gymPlanUpper": "Upper",
+  "gymPlanLower": "Lower"
 }
