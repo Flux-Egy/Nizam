@@ -5,6 +5,7 @@ import '../../features/adhkar/domain/dhikr.dart';
 import '../../features/habits/domain/habit.dart';
 import '../../features/health/domain/activity.dart';
 import '../../features/health/domain/health.dart';
+import '../../features/money/domain/money.dart';
 import '../../features/prayer/domain/prayer.dart';
 import '../../features/tasks/domain/task.dart';
 import 'tables.dart';
@@ -38,6 +39,10 @@ part 'app_database.g.dart';
     WeightLogs,
     DiaryEntries,
     HealthDays,
+    Expenses,
+    Budgets,
+    SavingsGoals,
+    Debts,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -49,7 +54,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump this and add a step to [migration] whenever the tables change.
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -106,6 +111,14 @@ class AppDatabase extends _$AppDatabase {
       // Version 6: steps and smartwatch data per day.
       if (from < 6) {
         await m.createTable(healthDays);
+      }
+      // Version 7: expenses, budgets, savings goals and debts.
+      if (from < 7) {
+        await m.createTable(expenses);
+        await m.createIndex(expensesDay);
+        await m.createTable(budgets);
+        await m.createTable(savingsGoals);
+        await m.createTable(debts);
       }
     },
     beforeOpen: (details) async {

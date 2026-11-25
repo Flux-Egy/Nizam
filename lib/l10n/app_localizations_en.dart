@@ -2536,4 +2536,123 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sectionStepsHint => 'Goal, last 30 days and source';
+
+  @override
+  String get moneyTitle => 'Money';
+
+  @override
+  String get moneyAddExpense => 'Add expense';
+
+  @override
+  String get moneyThisMonth => 'This month';
+
+  @override
+  String get moneyNoBudget => 'No budget set yet';
+
+  @override
+  String moneyOverBudget(Object amount) {
+    return '$amount over budget';
+  }
+
+  @override
+  String moneyBudgetLeft(Object amount) {
+    return '$amount left of the budget';
+  }
+
+  @override
+  String get moneySetBudget => 'Monthly budget';
+
+  @override
+  String get moneyBudget => 'Budget (EGP)';
+
+  @override
+  String get moneyByCategory => 'Where it went';
+
+  @override
+  String get moneyNoExpenses => 'No expenses yet this month';
+
+  @override
+  String get moneyGoals => 'Savings goals';
+
+  @override
+  String get moneyAddGoal => 'New savings goal';
+
+  @override
+  String get moneyNoGoals => 'No goals yet. Add something you\'re saving for.';
+
+  @override
+  String moneyGoalProgress(Object saved, Object target) {
+    return '$saved of $target';
+  }
+
+  @override
+  String get moneyGoalAdd => 'Add amount';
+
+  @override
+  String get moneyGoalName => 'Goal name';
+
+  @override
+  String get moneyGoalTarget => 'Target (EGP)';
+
+  @override
+  String get moneyDebts => 'Debts';
+
+  @override
+  String get moneyAddDebt => 'Record a debt';
+
+  @override
+  String get moneyNoDebts => 'No open debts. Nice.';
+
+  @override
+  String moneyDue(Object day) {
+    return 'due $day';
+  }
+
+  @override
+  String get moneySettle => 'Mark settled';
+
+  @override
+  String get moneyRecent => 'Recent expenses';
+
+  @override
+  String get moneyExpenseDeleted => 'Expense deleted';
+
+  @override
+  String get moneyAmount => 'Amount (EGP)';
+
+  @override
+  String get moneyNote => 'Note (optional)';
+
+  @override
+  String get moneyCatFood => 'Food';
+
+  @override
+  String get moneyCatTransport => 'Transport';
+
+  @override
+  String get moneyCatEducation => 'Study';
+
+  @override
+  String get moneyCatEntertainment => 'Fun';
+
+  @override
+  String get moneyCatBills => 'Bills';
+
+  @override
+  String get moneyCatClothes => 'Clothes';
+
+  @override
+  String get moneyCatHealth => 'Health';
+
+  @override
+  String get moneyCatOther => 'Other';
+
+  @override
+  String get moneyOwedToMe => 'They owe me';
+
+  @override
+  String get moneyIOwe => 'I owe them';
+
+  @override
+  String get moneyDebtPerson => 'Person\'s name';
 }
