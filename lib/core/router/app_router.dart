@@ -25,7 +25,10 @@ import '../../features/planner/presentation/planner_screen.dart';
 import '../../features/settings/presentation/about_screen.dart';
 import '../../features/settings/presentation/goals_screen.dart';
 import '../../features/stats/presentation/stats_screen.dart';
+import '../../features/study/presentation/flashcards_screen.dart';
 import '../../features/study/presentation/focus_screen.dart';
+import '../../features/study/presentation/notes_screen.dart';
+import '../../features/study/presentation/timetable_screen.dart';
 import '../../features/study/presentation/study_screen.dart';
 import '../../features/onboarding/onboarding.dart';
 import '../../features/tasbeeh/presentation/tasbeeh_screen.dart';
@@ -49,6 +52,9 @@ abstract final class AppRoutes {
   static const String planner = '/home/planner';
   static const String study = '/home/study';
   static const String focus = '/home/study/focus';
+  static const String flashcards = '/home/study/flashcards';
+  static const String timetable = '/home/study/timetable';
+  static const String notes = '/home/study/notes';
   static const String gym = '/home/gym';
   static String workout(String id) => '/home/gym/$id';
   static const String exerciseLibrary = '/home/gym/library';
@@ -120,6 +126,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                         const PageBackground(child: StudyScreen()),
                     routes: [
                       _page(rootKey, 'focus', (_) => const FocusScreen()),
+                      _page(
+                        rootKey,
+                        'flashcards',
+                        (_) => const FlashcardsScreen(),
+                      ),
+                      _page(
+                        rootKey,
+                        'timetable',
+                        (_) => const TimetableScreen(),
+                      ),
+                      _page(rootKey, 'notes', (_) => const NotesScreen()),
                     ],
                   ),
                   GoRoute(
@@ -192,9 +209,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.health,
                 builder: (context, state) => const HealthScreen(),
-                routes: [
-                  _page(rootKey, 'steps', (_) => const StepsScreen()),
-                ],
+                routes: [_page(rootKey, 'steps', (_) => const StepsScreen())],
               ),
             ],
           ),

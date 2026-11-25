@@ -29,10 +29,18 @@ class StudyStats {
     final bySubject = <String, int>{};
     var week = 0;
     for (final s in sessions) {
-      perDay.update(dayKey(s.day), (m) => m + s.minutes, ifAbsent: () => s.minutes);
+      perDay.update(
+        dayKey(s.day),
+        (m) => m + s.minutes,
+        ifAbsent: () => s.minutes,
+      );
       if (!s.day.isBefore(weekStart) && !s.day.isAfter(today)) {
         week += s.minutes;
-        bySubject.update(s.subjectId, (m) => m + s.minutes, ifAbsent: () => s.minutes);
+        bySubject.update(
+          s.subjectId,
+          (m) => m + s.minutes,
+          ifAbsent: () => s.minutes,
+        );
       }
     }
     var cursor = perDay.containsKey(dayKey(today)) ? today : addDays(today, -1);

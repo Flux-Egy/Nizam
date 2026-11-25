@@ -16,6 +16,8 @@ import '../../prayer/presentation/prayer_labels.dart';
 import '../domain/study.dart';
 import '../../growth/presentation/growth_providers.dart';
 import '../../growth/presentation/widgets/revision_card.dart';
+import 'flashcards_card.dart';
+import 'study_extras_card.dart';
 import 'study_providers.dart';
 import 'study_sheets.dart';
 
@@ -44,9 +46,7 @@ class StudyScreen extends ConsumerWidget {
         onPressed: () => subjects.isEmpty
             ? showSubjectEditor(context)
             : context.push(AppRoutes.focus),
-        icon: Icon(
-          subjects.isEmpty ? Icons.add_rounded : Icons.timer_rounded,
-        ),
+        icon: Icon(subjects.isEmpty ? Icons.add_rounded : Icons.timer_rounded),
         label: Text(subjects.isEmpty ? l10n.addSubject : l10n.startFocus),
       ),
       body: ListView(
@@ -67,7 +67,8 @@ class StudyScreen extends ConsumerWidget {
                       label: l10n.thisWeek,
                     ),
                     _Figure(
-                      value: '${ref.watch(streaksProvider)[StreakKind.study]!.current}',
+                      value:
+                          '${ref.watch(streaksProvider)[StreakKind.study]!.current}',
                       label: l10n.studyStreak,
                       color: context.colors.streak,
                     ),
@@ -127,7 +128,12 @@ class StudyScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 14),
-          const RevisionCard(),          const SizedBox(height: 14),
+          const RevisionCard(),
+          const SizedBox(height: 14),
+          const FlashcardsCard(),
+          const SizedBox(height: 14),
+          const StudyExtrasCard(),
+          const SizedBox(height: 14),
           AppCard(
             padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
             child: Column(
@@ -170,8 +176,12 @@ class StudyScreen extends ConsumerWidget {
                     trailing: IconButton(
                       tooltip: l10n.delete,
                       icon: const Icon(Icons.delete_outline_rounded),
-                      onPressed: () =>
-                          ref.read(studyRepositoryProvider).deleteExam(exam.id),
+                      onPressed: () async {
+                        await ref
+                            .read(studyRepositoryProvider)
+                            .deleteExam(exam.id);
+                        await resyncStudyReminders(ref);
+                      },
                     ),
                   ),
               ],
@@ -183,10 +193,7 @@ class StudyScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SectionHeader(
-                  title: l10n.history,
-                  icon: Icons.history_rounded,
-                ),
+                SectionHeader(title: l10n.history, icon: Icons.history_rounded),
                 if (sessions.isEmpty)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
@@ -204,7 +211,9 @@ class StudyScreen extends ConsumerWidget {
                       Icons.circle,
                       size: 14,
                       color: context.colors.readable(
-                        Color(names[session.subjectId]?.colorValue ?? 0xFF78909C),
+                        Color(
+                          names[session.subjectId]?.colorValue ?? 0xFF78909C,
+                        ),
                       ),
                     ),
                     title: Text(names[session.subjectId]?.name ?? '—'),

@@ -409,3 +409,56 @@ class Debts extends Table with SyncColumns {
   @override
   Set<Column> get primaryKey => {id};
 }
+
+// ── Version 8: study extras ─────────────────────────────────────────────────
+
+/// A question/answer card for spaced-repetition review.
+@DataClassName('FlashcardRow')
+@TableIndex(name: 'flashcards_next', columns: {#nextReview})
+class Flashcards extends Table with SyncColumns {
+  TextColumn get subjectId => text().nullable()();
+  TextColumn get question => text()();
+  TextColumn get answer => text()();
+  IntColumn get stage => integer().withDefault(const Constant(0))();
+
+  /// `yyyy-MM-dd`; null once the card is learnt.
+  TextColumn get nextReview => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// One recurring class or section in the weekly timetable.
+@DataClassName('TimetableEntryRow')
+@TableIndex(name: 'timetable_weekday', columns: {#weekday})
+class TimetableEntries extends Table with SyncColumns {
+  TextColumn get subjectId => text().nullable()();
+  TextColumn get title => text()();
+
+  /// Monday = 1 … Sunday = 7.
+  IntColumn get weekday => integer()();
+
+  /// Minutes after midnight.
+  IntColumn get startMinutes => integer()();
+  IntColumn get endMinutes => integer()();
+  TextColumn get location => text().withDefault(const Constant(''))();
+
+  /// Reminder this long before the class; 0 = no reminder.
+  IntColumn get reminderMinutesBefore =>
+      integer().withDefault(const Constant(10))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// A quick note attached to a subject (the lesson bank).
+@DataClassName('SubjectNoteRow')
+@TableIndex(name: 'subject_notes_subject', columns: {#subjectId})
+class SubjectNotes extends Table with SyncColumns {
+  TextColumn get subjectId => text().nullable()();
+  TextColumn get title => text()();
+  TextColumn get body => text().withDefault(const Constant(''))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}

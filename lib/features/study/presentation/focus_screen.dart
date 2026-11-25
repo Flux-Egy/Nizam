@@ -69,7 +69,9 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
         .scheduleOnce(
           id: _notificationId,
           channel: NotificationChannel.focus,
-          title: phase == _Phase.focus ? l10n.focusDoneTitle : l10n.restDoneTitle,
+          title: phase == _Phase.focus
+              ? l10n.focusDoneTitle
+              : l10n.restDoneTitle,
           body: phase == _Phase.focus ? l10n.focusDoneBody : l10n.restDoneBody,
           when: ends,
           payload: FocusScreen.payload,
@@ -194,14 +196,11 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
                       ),
                     ),
                   ),
-                  Text(
-                    switch (_phase) {
-                      _Phase.idle => l10n.focusReady,
-                      _Phase.focus => l10n.focusRunning,
-                      _Phase.rest => l10n.restRunning,
-                    },
-                    style: theme.textTheme.titleSmall?.copyWith(color: color),
-                  ),
+                  Text(switch (_phase) {
+                    _Phase.idle => l10n.focusReady,
+                    _Phase.focus => l10n.focusRunning,
+                    _Phase.rest => l10n.restRunning,
+                  }, style: theme.textTheme.titleSmall?.copyWith(color: color)),
                 ],
               ),
             ),

@@ -12,6 +12,7 @@ import 'core/theme/app_theme.dart';
 import 'core/theme/theme_options.dart';
 import 'features/deen/presentation/deen_providers.dart';
 import 'features/habits/presentation/habit_providers.dart';
+import 'features/study/presentation/study_providers.dart';
 import 'features/health/presentation/health_providers.dart';
 import 'features/home/presentation/home_providers.dart';
 import 'features/prayer/presentation/prayer_providers.dart';
@@ -99,6 +100,7 @@ class _NizamAppState extends ConsumerState<NizamApp> {
         await ref
             .read(fastingReminderSchedulerProvider)
             .resync(ref.read(settingsProvider), ref.read(clockProvider)());
+        await resyncStudyReminders(ref);
         await prefs.setString(key, today);
       } on Object catch (error) {
         debugPrint('Could not resync reminders: $error');
@@ -171,7 +173,8 @@ class _NizamAppState extends ConsumerState<NizamApp> {
       // of the phone's own accessibility settings.
       builder: (context, child) {
         final media = MediaQuery.of(context);
-        final scale = media.textScaler.scale(1) * settings.textScalePercent / 100;
+        final scale =
+            media.textScaler.scale(1) * settings.textScalePercent / 100;
         return MediaQuery(
           data: media.copyWith(
             textScaler: TextScaler.linear(scale.clamp(0.8, 2.0)),

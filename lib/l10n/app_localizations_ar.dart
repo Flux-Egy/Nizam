@@ -2806,4 +2806,196 @@ class AppLocalizationsAr extends AppLocalizations {
   String tasbeehTotal(Object count) {
     return 'الإجمالي $count';
   }
+
+  @override
+  String get flashcardsTitle => 'كروت المراجعة';
+
+  @override
+  String get flashcardsAdd => 'كارت جديد';
+
+  @override
+  String get flashcardsManage => 'كل الكروت';
+
+  @override
+  String get flashcardsReview => 'راجع';
+
+  @override
+  String get flashcardsEmpty => 'مفيش كروت لسه';
+
+  @override
+  String get flashcardsEmptyHint => 'ضيف سؤال وإجابته، وراجع شوية كل يوم.';
+
+  @override
+  String get flashcardsTapToReveal => 'دوس عشان تشوف الإجابة';
+
+  @override
+  String get flashcardsKnown => 'عارفها';
+
+  @override
+  String get flashcardsForgot => 'نسيتها';
+
+  @override
+  String flashcardsRemaining(Object remaining, Object reviewed) {
+    return 'متبقي $remaining · خلصت $reviewed';
+  }
+
+  @override
+  String get flashcardsLearnt => 'اتحفظت';
+
+  @override
+  String flashcardsStage(Object stage) {
+    return 'مرحلة $stage';
+  }
+
+  @override
+  String get flashcardsNoneDue => 'مفيش حاجة عليك النهارده';
+
+  @override
+  String flashcardsDueCount(Object count) {
+    return 'عليك $count النهارده';
+  }
+
+  @override
+  String get flashcardsQuestion => 'السؤال';
+
+  @override
+  String get flashcardsAnswer => 'الإجابة';
+
+  @override
+  String get flashcardsSubject => 'المادة (اختياري)';
+
+  @override
+  String get flashcardsNoSubject => 'من غير مادة';
+
+  @override
+  String get timetableTitle => 'جدول الأسبوع';
+
+  @override
+  String get timetableAdd => 'حصة جديدة';
+
+  @override
+  String get timetableEdit => 'تعديل الحصة';
+
+  @override
+  String get timetableEmpty => 'مفيش حصص في جدولك لسه';
+
+  @override
+  String get timetableEmptyHint =>
+      'ضيف مواعيد المحاضرات والسكاشن، وهنفكرك قبل كل واحدة.';
+
+  @override
+  String timetableCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حصة',
+      few: '$count حصص',
+      two: 'حصتين',
+      one: 'حصة واحدة',
+      zero: 'مفيش حصص لسه',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timetableEntryTitle => 'اسم الحصة';
+
+  @override
+  String get timetableEntryTitleHint => 'مثلاً: محاضرة رياضيات';
+
+  @override
+  String get timetableLocation => 'المكان (اختياري)';
+
+  @override
+  String get timetableDay => 'اليوم';
+
+  @override
+  String get timetableStart => 'من';
+
+  @override
+  String get timetableEnd => 'لـ';
+
+  @override
+  String get timetableReminder => 'التذكير';
+
+  @override
+  String get timetableReminderNone => 'من غير تذكير';
+
+  @override
+  String timetableReminderBefore(int minutes) {
+    return 'قبلها بـ $minutes دقيقة';
+  }
+
+  @override
+  String timetableReminderTitle(String title) {
+    return 'قرب موعد $title';
+  }
+
+  @override
+  String timetableReminderBody(int minutes) {
+    return 'تبدأ بعد $minutes دقيقة';
+  }
+
+  @override
+  String get notesTitle => 'بنك الملاحظات';
+
+  @override
+  String get notesAdd => 'ملاحظة جديدة';
+
+  @override
+  String get notesEdit => 'تعديل الملاحظة';
+
+  @override
+  String get notesEmpty => 'مفيش ملاحظات لسه';
+
+  @override
+  String get notesNoResults => 'مفيش نتايج للبحث ده';
+
+  @override
+  String get notesEmptyHint =>
+      'اكتب خلاصة كل درس، وهتلاقيها بسرعة وقت المراجعة.';
+
+  @override
+  String notesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ملاحظة',
+      few: '$count ملاحظات',
+      two: 'ملاحظتين',
+      one: 'ملاحظة واحدة',
+      zero: 'مفيش ملاحظات لسه',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notesSearchHint => 'دوّر في الملاحظات…';
+
+  @override
+  String get notesNoteTitle => 'العنوان';
+
+  @override
+  String get notesNoteTitleHint => 'مثلاً: قوانين التفاضل';
+
+  @override
+  String get notesBody => 'الملاحظة';
+
+  @override
+  String examReminderTitle(String title) {
+    return 'الامتحان قرب: $title';
+  }
+
+  @override
+  String examReminderBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'فاضل $days يوم، نظم مراجعتك',
+      few: 'فاضل $days أيام، نظم مراجعتك',
+      two: 'فاضل يومين',
+      one: 'فاضل يوم واحد، راجع الملخصات النهارده',
+    );
+    return '$_temp0';
+  }
 }

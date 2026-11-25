@@ -4938,6 +4938,294 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الإجمالي {count}'**
   String tasbeehTotal(Object count);
+
+  /// No description provided for @flashcardsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كروت المراجعة'**
+  String get flashcardsTitle;
+
+  /// No description provided for @flashcardsAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'كارت جديد'**
+  String get flashcardsAdd;
+
+  /// No description provided for @flashcardsManage.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الكروت'**
+  String get flashcardsManage;
+
+  /// No description provided for @flashcardsReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'راجع'**
+  String get flashcardsReview;
+
+  /// No description provided for @flashcardsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش كروت لسه'**
+  String get flashcardsEmpty;
+
+  /// No description provided for @flashcardsEmptyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف سؤال وإجابته، وراجع شوية كل يوم.'**
+  String get flashcardsEmptyHint;
+
+  /// No description provided for @flashcardsTapToReveal.
+  ///
+  /// In ar, this message translates to:
+  /// **'دوس عشان تشوف الإجابة'**
+  String get flashcardsTapToReveal;
+
+  /// No description provided for @flashcardsKnown.
+  ///
+  /// In ar, this message translates to:
+  /// **'عارفها'**
+  String get flashcardsKnown;
+
+  /// No description provided for @flashcardsForgot.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسيتها'**
+  String get flashcardsForgot;
+
+  /// No description provided for @flashcardsRemaining.
+  ///
+  /// In ar, this message translates to:
+  /// **'متبقي {remaining} · خلصت {reviewed}'**
+  String flashcardsRemaining(Object remaining, Object reviewed);
+
+  /// No description provided for @flashcardsLearnt.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتحفظت'**
+  String get flashcardsLearnt;
+
+  /// No description provided for @flashcardsStage.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرحلة {stage}'**
+  String flashcardsStage(Object stage);
+
+  /// No description provided for @flashcardsNoneDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش حاجة عليك النهارده'**
+  String get flashcardsNoneDue;
+
+  /// No description provided for @flashcardsDueCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'عليك {count} النهارده'**
+  String flashcardsDueCount(Object count);
+
+  /// No description provided for @flashcardsQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'السؤال'**
+  String get flashcardsQuestion;
+
+  /// No description provided for @flashcardsAnswer.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإجابة'**
+  String get flashcardsAnswer;
+
+  /// No description provided for @flashcardsSubject.
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة (اختياري)'**
+  String get flashcardsSubject;
+
+  /// No description provided for @flashcardsNoSubject.
+  ///
+  /// In ar, this message translates to:
+  /// **'من غير مادة'**
+  String get flashcardsNoSubject;
+
+  /// No description provided for @timetableTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جدول الأسبوع'**
+  String get timetableTitle;
+
+  /// No description provided for @timetableAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'حصة جديدة'**
+  String get timetableAdd;
+
+  /// No description provided for @timetableEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الحصة'**
+  String get timetableEdit;
+
+  /// No description provided for @timetableEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش حصص في جدولك لسه'**
+  String get timetableEmpty;
+
+  /// No description provided for @timetableEmptyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف مواعيد المحاضرات والسكاشن، وهنفكرك قبل كل واحدة.'**
+  String get timetableEmptyHint;
+
+  /// No description provided for @timetableCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{مفيش حصص لسه} =1{حصة واحدة} =2{حصتين} few{{count} حصص} other{{count} حصة}}'**
+  String timetableCount(int count);
+
+  /// No description provided for @timetableEntryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الحصة'**
+  String get timetableEntryTitle;
+
+  /// No description provided for @timetableEntryTitleHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلاً: محاضرة رياضيات'**
+  String get timetableEntryTitleHint;
+
+  /// No description provided for @timetableLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكان (اختياري)'**
+  String get timetableLocation;
+
+  /// No description provided for @timetableDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get timetableDay;
+
+  /// No description provided for @timetableStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'من'**
+  String get timetableStart;
+
+  /// No description provided for @timetableEnd.
+  ///
+  /// In ar, this message translates to:
+  /// **'لـ'**
+  String get timetableEnd;
+
+  /// No description provided for @timetableReminder.
+  ///
+  /// In ar, this message translates to:
+  /// **'التذكير'**
+  String get timetableReminder;
+
+  /// No description provided for @timetableReminderNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'من غير تذكير'**
+  String get timetableReminderNone;
+
+  /// No description provided for @timetableReminderBefore.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبلها بـ {minutes} دقيقة'**
+  String timetableReminderBefore(int minutes);
+
+  /// No description provided for @timetableReminderTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قرب موعد {title}'**
+  String timetableReminderTitle(String title);
+
+  /// No description provided for @timetableReminderBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبدأ بعد {minutes} دقيقة'**
+  String timetableReminderBody(int minutes);
+
+  /// No description provided for @notesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنك الملاحظات'**
+  String get notesTitle;
+
+  /// No description provided for @notesAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة جديدة'**
+  String get notesAdd;
+
+  /// No description provided for @notesEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الملاحظة'**
+  String get notesEdit;
+
+  /// No description provided for @notesEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش ملاحظات لسه'**
+  String get notesEmpty;
+
+  /// No description provided for @notesNoResults.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش نتايج للبحث ده'**
+  String get notesNoResults;
+
+  /// No description provided for @notesEmptyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب خلاصة كل درس، وهتلاقيها بسرعة وقت المراجعة.'**
+  String get notesEmptyHint;
+
+  /// No description provided for @notesCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{مفيش ملاحظات لسه} =1{ملاحظة واحدة} =2{ملاحظتين} few{{count} ملاحظات} other{{count} ملاحظة}}'**
+  String notesCount(int count);
+
+  /// No description provided for @notesSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'دوّر في الملاحظات…'**
+  String get notesSearchHint;
+
+  /// No description provided for @notesNoteTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان'**
+  String get notesNoteTitle;
+
+  /// No description provided for @notesNoteTitleHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلاً: قوانين التفاضل'**
+  String get notesNoteTitleHint;
+
+  /// No description provided for @notesBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملاحظة'**
+  String get notesBody;
+
+  /// No description provided for @examReminderTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الامتحان قرب: {title}'**
+  String examReminderTitle(String title);
+
+  /// No description provided for @examReminderBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{days, plural, =1{فاضل يوم واحد، راجع الملخصات النهارده} =2{فاضل يومين} few{فاضل {days} أيام، نظم مراجعتك} other{فاضل {days} يوم، نظم مراجعتك}}'**
+  String examReminderBody(int days);
 }
 
 class _AppLocalizationsDelegate

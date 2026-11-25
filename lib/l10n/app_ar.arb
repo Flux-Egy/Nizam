@@ -1763,5 +1763,102 @@
   "tasbeehOpenEnded": "مفتوح",
   "tasbeehOf": "من {target}",
   "tasbeehRoundDone": "الجولة خلصت!",
-  "tasbeehTotal": "الإجمالي {count}"
+  "tasbeehTotal": "الإجمالي {count}",
+  "flashcardsTitle": "كروت المراجعة",
+  "flashcardsAdd": "كارت جديد",
+  "flashcardsManage": "كل الكروت",
+  "flashcardsReview": "راجع",
+  "flashcardsEmpty": "مفيش كروت لسه",
+  "flashcardsEmptyHint": "ضيف سؤال وإجابته، وراجع شوية كل يوم.",
+  "flashcardsTapToReveal": "دوس عشان تشوف الإجابة",
+  "flashcardsKnown": "عارفها",
+  "flashcardsForgot": "نسيتها",
+  "flashcardsRemaining": "متبقي {remaining} · خلصت {reviewed}",
+  "flashcardsLearnt": "اتحفظت",
+  "flashcardsStage": "مرحلة {stage}",
+  "flashcardsNoneDue": "مفيش حاجة عليك النهارده",
+  "flashcardsDueCount": "عليك {count} النهارده",
+  "flashcardsQuestion": "السؤال",
+  "flashcardsAnswer": "الإجابة",
+  "flashcardsSubject": "المادة (اختياري)",
+  "flashcardsNoSubject": "من غير مادة",
+  "timetableTitle": "جدول الأسبوع",
+  "timetableAdd": "حصة جديدة",
+  "timetableEdit": "تعديل الحصة",
+  "timetableEmpty": "مفيش حصص في جدولك لسه",
+  "timetableEmptyHint": "ضيف مواعيد المحاضرات والسكاشن، وهنفكرك قبل كل واحدة.",
+  "timetableCount": "{count, plural, =0{مفيش حصص لسه} =1{حصة واحدة} =2{حصتين} few{{count} حصص} other{{count} حصة}}",
+  "@timetableCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timetableEntryTitle": "اسم الحصة",
+  "timetableEntryTitleHint": "مثلاً: محاضرة رياضيات",
+  "timetableLocation": "المكان (اختياري)",
+  "timetableDay": "اليوم",
+  "timetableStart": "من",
+  "timetableEnd": "لـ",
+  "timetableReminder": "التذكير",
+  "timetableReminderNone": "من غير تذكير",
+  "timetableReminderBefore": "قبلها بـ {minutes} دقيقة",
+  "@timetableReminderBefore": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timetableReminderTitle": "قرب موعد {title}",
+  "@timetableReminderTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "timetableReminderBody": "تبدأ بعد {minutes} دقيقة",
+  "@timetableReminderBody": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "notesTitle": "بنك الملاحظات",
+  "notesAdd": "ملاحظة جديدة",
+  "notesEdit": "تعديل الملاحظة",
+  "notesEmpty": "مفيش ملاحظات لسه",
+  "notesNoResults": "مفيش نتايج للبحث ده",
+  "notesEmptyHint": "اكتب خلاصة كل درس، وهتلاقيها بسرعة وقت المراجعة.",
+  "notesCount": "{count, plural, =0{مفيش ملاحظات لسه} =1{ملاحظة واحدة} =2{ملاحظتين} few{{count} ملاحظات} other{{count} ملاحظة}}",
+  "@notesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notesSearchHint": "دوّر في الملاحظات…",
+  "notesNoteTitle": "العنوان",
+  "notesNoteTitleHint": "مثلاً: قوانين التفاضل",
+  "notesBody": "الملاحظة",
+  "examReminderTitle": "الامتحان قرب: {title}",
+  "@examReminderTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "examReminderBody": "{days, plural, =1{فاضل يوم واحد، راجع الملخصات النهارده} =2{فاضل يومين} few{فاضل {days} أيام، نظم مراجعتك} other{فاضل {days} يوم، نظم مراجعتك}}",
+  "@examReminderBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  }
 }
