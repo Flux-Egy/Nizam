@@ -36,9 +36,76 @@ enum ChallengeKind {
   /// any re-roll. Rotates so consecutive weeks differ.
   static ChallengeKind suggestedFor(DateTime weekStart, {int skips = 0}) {
     final weekNumber =
-        DateTime.utc(weekStart.year, weekStart.month, weekStart.day)
-            .millisecondsSinceEpoch ~/
+        DateTime.utc(
+          weekStart.year,
+          weekStart.month,
+          weekStart.day,
+        ).millisecondsSinceEpoch ~/
         (7 * 24 * 60 * 60 * 1000);
     return values[(weekNumber + skips) % values.length];
   }
+}
+
+/// A friend's weekly challenge, decoded from their share code.
+class SharedChallenge {
+  const SharedChallenge({
+    required this.kind,
+    required this.progress,
+    required this.weekStart,
+  });
+
+  final ChallengeKind kind;
+  final int progress;
+  final DateTime weekStart;
+}
+
+int _weekNumber(DateTime day) =>
+    DateTime.utc(day.year, day.month, day.day).millisecondsSinceEpoch ~/
+    (7 * 24 * 60 * 60 * 1000);
+
+/// Offline "challenge a friend" codes: the challenge, its progress and the
+/// week, packed into 7 easy-to-type digits (`NZM-1234567`). The last digit
+/// is a checksum, so a typo is caught instead of showing a nonsense
+/// comparison. Nothing leaves the phone except the code itself.
+String encodeChallengeCode(
+  ChallengeKind kind,
+  int progress,
+  DateTime weekStart,
+) {
+  final digits =
+      '${kind.index}'
+      '${progress.clamp(0, 999).toString().padLeft(3, '0')}'
+      '${(_weekNumber(weekStart) % 100).toString().padLeft(2, '0')}';
+  final check = digits.codeUnits.fold<int>(0, (sum, c) => sum + c - 48) % 10;
+  return 'NZM-$digits$check';
+}
+
+/// Parses a code from [encodeChallengeCode], or returns null when it is
+/// mistyped or not a challenge code.
+SharedChallenge? decodeChallengeCode(String code) {
+  final match = RegExp(r'^NZM-?(\d{7})$').firstMatch(code.trim().toUpperCase());
+  if (match == null) return null;
+  final digits = match.group(1)!;
+  final body = digits.substring(0, 6);
+  final check = int.parse(digits[6]);
+  if (body.codeUnits.fold<int>(0, (sum, c) => sum + c - 48) % 10 != check) {
+    return null;
+  }
+  final kindIndex = int.parse(body[0]);
+  if (kindIndex >= ChallengeKind.values.length) return null;
+  final progress = int.parse(body.substring(1, 4));
+  final weekMod = int.parse(body.substring(4, 6));
+  // Rebuild the full week number: the closest one to now with this ending.
+  final now = _weekNumber(DateTime.now());
+  var week = (now ~/ 100) * 100 + weekMod;
+  if (week > now) week -= 100;
+  final weekStart = DateTime.fromMillisecondsSinceEpoch(
+    week * 7 * 24 * 60 * 60 * 1000,
+    isUtc: true,
+  );
+  return SharedChallenge(
+    kind: ChallengeKind.values[kindIndex],
+    progress: progress,
+    weekStart: weekStart,
+  );
 }

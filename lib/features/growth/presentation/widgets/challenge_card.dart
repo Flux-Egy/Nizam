@@ -1,10 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/theme/nizam_theme.dart';
+import '../../../../core/time/day.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../l10n/l10n.dart';
 import '../growth_labels.dart';
+import '../../domain/challenges.dart';
 import '../growth_providers.dart';
 
 /// This week's challenge on Home: accept it, ask for another, then watch
@@ -35,10 +38,7 @@ class ChallengeCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SectionHeader(
-            title: l10n.weeklyChallenge,
-            icon: Icons.flag_rounded,
-          ),
+          SectionHeader(title: l10n.weeklyChallenge, icon: Icons.flag_rounded),
           Row(
             children: [
               Icon(kind.icon, color: color),
@@ -87,6 +87,27 @@ class ChallengeCard extends ConsumerWidget {
                           fontWeight: FontWeight.w700,
                         ),
                       ),
+                      const SizedBox(height: 4),
+                      Wrap(
+                        spacing: 8,
+                        children: [
+                          TextButton.icon(
+                            onPressed: () =>
+                                _shareCode(context, kind, progress, state),
+                            icon: const Icon(Icons.ios_share_rounded, size: 18),
+                            label: Text(l10n.challengeShare),
+                          ),
+                          TextButton.icon(
+                            onPressed: () =>
+                                _compare(context, l10n, progress, state),
+                            icon: const Icon(
+                              Icons.people_outline_rounded,
+                              size: 18,
+                            ),
+                            label: Text(l10n.challengeCompare),
+                          ),
+                        ],
+                      ),
                     ],
                   )
                 : Wrap(
@@ -107,6 +128,135 @@ class ChallengeCard extends ConsumerWidget {
                       ),
                     ],
                   ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _shareCode(
+    BuildContext context,
+    ChallengeKind kind,
+    int progress,
+    ChallengeState state,
+  ) {
+    final l10n = context.l10n;
+    final code = encodeChallengeCode(kind, progress, state.weekStart);
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.challengeCodeTitle),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              code,
+              style: Theme.of(context).textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 2),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              l10n.challengeCodeHint,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+              SharePlus.instance.share(
+                ShareParams(
+                  text: l10n.challengeShareText(kind.title(l10n), code),
+                ),
+              );
+            },
+            child: Text(l10n.challengeShare),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _compare(
+    BuildContext context,
+    AppLocalizations l10n,
+    int myProgress,
+    ChallengeState state,
+  ) async {
+    final controller = TextEditingController();
+    final code = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.challengeEnterCode),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          textCapitalization: TextCapitalization.characters,
+          decoration: const InputDecoration(hintText: 'NZM-1234567'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(controller.text),
+            child: Text(l10n.challengeCompare),
+          ),
+        ],
+      ),
+    );
+    if (code == null || !context.mounted) return;
+    final friend = decodeChallengeCode(code);
+    if (friend == null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.challengeCodeInvalid)));
+      return;
+    }
+    final sameWeek = dayKey(friend.weekStart) == dayKey(state.weekStart);
+    final sameKind = friend.kind == state.kind;
+    final String verdict;
+    if (!sameWeek) {
+      verdict = l10n.challengeOtherWeek;
+    } else if (!sameKind) {
+      verdict = l10n.challengeOtherKind;
+    } else if (myProgress > friend.progress) {
+      verdict = l10n.challengeAhead;
+    } else if (myProgress < friend.progress) {
+      verdict = l10n.challengeBehind;
+    } else {
+      verdict = l10n.challengeTied;
+    }
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(verdict),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '${l10n.challengeYou}: '
+              '${state.kind.title(l10n)} — '
+              '${state.kind.progress(l10n, myProgress)}',
+            ),
+            const SizedBox(height: 6),
+            Text(
+              '${l10n.challengeFriend}: '
+              '${friend.kind.title(l10n)} — '
+              '${friend.kind.progress(l10n, friend.progress)}',
+            ),
+          ],
+        ),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l10n.challengeDone2),
           ),
         ],
       ),

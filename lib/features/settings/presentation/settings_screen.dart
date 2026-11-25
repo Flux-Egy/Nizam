@@ -16,6 +16,7 @@ import '../../tasks/presentation/task_providers.dart';
 import '../domain/app_settings.dart';
 import 'about_screen.dart';
 import 'appearance_screen.dart';
+import 'app_lock.dart';
 import 'settings_controller.dart';
 
 /// Whether the system currently lets the app post notifications.
@@ -198,6 +199,24 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () => context.push(AppRoutes.prayerSettings),
+              ),
+            ],
+          ),
+
+          // ── Privacy ─────────────────────────────────────────────────────
+          _Group(
+            title: l10n.settingsPrivacy,
+            children: [
+              ListTile(
+                leading: const Icon(Icons.lock_outline_rounded),
+                title: Text(l10n.appLockTitle),
+                subtitle: Text(
+                  ref.watch(appLockProvider).hasPin
+                      ? l10n.appLockOn
+                      : l10n.appLockOff,
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => manageAppLock(context, ref),
               ),
             ],
           ),

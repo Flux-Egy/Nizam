@@ -20,6 +20,7 @@ import 'features/stats/presentation/review_reminder.dart';
 import 'features/stats/presentation/stats_providers.dart';
 import 'features/stats/presentation/widget_text.dart';
 import 'features/settings/domain/app_settings.dart';
+import 'features/settings/presentation/app_lock.dart';
 import 'features/settings/presentation/settings_controller.dart';
 import 'features/tasks/presentation/task_providers.dart';
 import 'l10n/l10n.dart';
@@ -40,6 +41,7 @@ class _NizamAppState extends ConsumerState<NizamApp> {
     super.initState();
     // The date may have changed while the app sat in the background.
     _lifecycle = AppLifecycleListener(
+      onPause: () => ref.read(appLockProvider.notifier).lock(),
       onResume: () {
         ref.read(todayProvider.notifier).refresh();
         ref.read(prayerNowProvider.notifier).refresh();
@@ -180,7 +182,12 @@ class _NizamAppState extends ConsumerState<NizamApp> {
             textScaler: TextScaler.linear(scale.clamp(0.8, 2.0)),
             disableAnimations: media.disableAnimations || settings.reduceMotion,
           ),
-          child: child!,
+          // The app-lock gate covers everything, router included.
+          child: Consumer(
+            builder: (context, ref, _) => ref.watch(appLockProvider).isOpen
+                ? child!
+                : const AppLockScreen(),
+          ),
         );
       },
       localizationsDelegates: const [

@@ -66,6 +66,10 @@ class DriftTaskRepository implements TaskRepository {
         reminderMinutesBefore: Value(task.reminderMinutesBefore),
         completedAt: Value(task.completedAt?.toUtc()),
         sortOrder: Value(task.sortOrder),
+        topOnDay: Value(task.topOnDay == null ? null : dayKey(task.topOnDay!)),
+        deferredOnDay: Value(
+          task.deferredOnDay == null ? null : dayKey(task.deferredOnDay!),
+        ),
       );
       await _db
           .into(_db.tasks)
@@ -320,6 +324,10 @@ class DriftTaskRepository implements TaskRepository {
     reminderMinutesBefore: row.reminderMinutesBefore,
     completedAt: row.completedAt?.toLocal(),
     sortOrder: row.sortOrder,
+    topOnDay: row.topOnDay == null ? null : parseDayKey(row.topOnDay!),
+    deferredOnDay: row.deferredOnDay == null
+        ? null
+        : parseDayKey(row.deferredOnDay!),
     createdAt: row.createdAt.toLocal(),
     subtasks: subtasks,
   );

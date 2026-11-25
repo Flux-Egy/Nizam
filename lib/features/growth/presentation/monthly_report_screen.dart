@@ -1,4 +1,10 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -23,6 +29,33 @@ class _MonthlyReportScreenState extends ConsumerState<MonthlyReportScreen> {
   /// Months back from the current one.
   int _back = 0;
 
+  /// Captures the report body for the share-as-image action.
+  final _captureKey = GlobalKey();
+  bool _sharing = false;
+
+  /// Renders the report to a PNG and hands it to the share sheet.
+  Future<void> _shareAsImage(String monthLabel) async {
+    if (_sharing) return;
+    _sharing = true;
+    try {
+      final boundary =
+          _captureKey.currentContext!.findRenderObject()
+              as RenderRepaintBoundary;
+      final image = await boundary.toImage(pixelRatio: 2.5);
+      final bytes = (await image.toByteData(format: ui.ImageByteFormat.png))!
+          .buffer
+          .asUint8List();
+      final dir = await getTemporaryDirectory();
+      final file = File('${dir.path}/nizam-report.png');
+      await file.writeAsBytes(bytes, flush: true);
+      await SharePlus.instance.share(
+        ShareParams(files: [XFile(file.path)], text: monthLabel),
+      );
+    } finally {
+      _sharing = false;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -32,7 +65,17 @@ class _MonthlyReportScreenState extends ConsumerState<MonthlyReportScreen> {
     final report = ref.watch(monthReportProvider(month));
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.reportTitle)),
+      appBar: AppBar(
+        title: Text(l10n.reportTitle),
+        actions: [
+          IconButton(
+            tooltip: l10n.reportShareImage,
+            icon: const Icon(Icons.share_rounded),
+            onPressed: () =>
+                _shareAsImage(DateFormat.yMMMM(l10n.localeName).format(month)),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(
@@ -66,9 +109,15 @@ class _MonthlyReportScreenState extends ConsumerState<MonthlyReportScreen> {
             ),
           ),
           Expanded(
-            child: AsyncView<MonthReport>(
-              value: report,
-              data: (r) => _ReportBody(report: r),
+            child: RepaintBoundary(
+              key: _captureKey,
+              child: ColoredBox(
+                color: theme.scaffoldBackgroundColor,
+                child: AsyncView<MonthReport>(
+                  value: report,
+                  data: (r) => _ReportBody(report: r),
+                ),
+              ),
             ),
           ),
         ],
@@ -88,7 +137,8 @@ class _ReportBody extends StatelessWidget {
     final theme = Theme.of(context);
     final c = report.current;
     final p = report.previous;
-    int pct(int part, int whole) => whole == 0 ? 0 : (part * 100 / whole).round();
+    int pct(int part, int whole) =>
+        whole == 0 ? 0 : (part * 100 / whole).round();
     String hours(int minutes) =>
         remainingLabel(l10n, Duration(minutes: minutes));
 
@@ -181,7 +231,8 @@ class _ReportBody extends StatelessWidget {
               if (report.bestDay != null)
                 Text(
                   l10n.reportBestDay(
-                    DateFormat.MMMEd(l10n.localeName).format(report.bestDay!.$1),
+                    DateFormat.MMMEd(l10n.localeName)
+                        .format(report.bestDay!.$1),
                     report.bestDay!.$2,
                   ),
                 ),

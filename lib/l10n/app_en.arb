@@ -1071,5 +1071,81 @@
         "type": "String"
       }
     }
+  },
+  "taskTopMarker": "Top pick",
+  "taskMakeTop": "One of today's top 3",
+  "taskRemoveTop": "Remove from top picks",
+  "taskNotToday": "Not today",
+  "taskBackToday": "Back on today's list",
+  "taskTopFull": "The top 3 is full, remove one first",
+  "taskTopToday": "Today's top 3",
+  "tasksNotToday": "Not today ({count}) — tap to bring back",
+  "@tasksNotToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportShareImage": "Share report as image",
+  "settingsPrivacy": "Privacy",
+  "appLockTitle": "App lock",
+  "appLockOn": "On — PIN required to open",
+  "appLockOff": "Off",
+  "appLocked": "Nizam is locked",
+  "appLockEnterCurrent": "Enter your current PIN",
+  "appLockNewPin": "Choose a new PIN",
+  "appLockConfirmPin": "Enter it again to confirm",
+  "appLockPinHint": "4 digits",
+  "appLockChange": "Change PIN",
+  "appLockRemove": "Remove lock",
+  "appLockRemoved": "App lock removed",
+  "appLockSet": "App lock is on",
+  "challengeShare": "Share challenge",
+  "challengeCompare": "Compare with a friend",
+  "challengeCodeTitle": "Your challenge code",
+  "challengeCodeHint": "Send it to a friend and enter theirs here",
+  "challengeShareText": "This week's Nizam challenge: {challenge}. Code: {code}",
+  "@challengeShareText": {
+    "placeholders": {
+      "challenge": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "challengeEnterCode": "Enter your friend's code",
+  "challengeCodeInvalid": "That code doesn't check out, verify the digits",
+  "challengeOtherWeek": "That code is for a different week; compare within the same week",
+  "challengeOtherKind": "You're each doing a different challenge, but here are the numbers",
+  "challengeYou": "You",
+  "challengeFriend": "Your friend",
+  "challengeAhead": "You're ahead 🎉",
+  "challengeBehind": "Your friend is ahead",
+  "challengeTied": "It's a tie",
+  "challengeDone2": "OK",
+  "screenTimeTitle": "Screen time",
+  "screenTimeGrantHint": "To show screen time, turn on usage access for Nizam in the phone settings",
+  "screenTimeGrant": "Turn on",
+  "screenTimeToday": "Today: {duration}",
+  "@screenTimeToday": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "screenTimeDuration": "{hours}h {minutes}m",
+  "@screenTimeDuration": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -15,6 +15,8 @@ void main() {
     bool urgent = false,
     bool important = false,
     DateTime? completedAt,
+    DateTime? topOnDay,
+    DateTime? deferredOnDay,
   }) => Task(
     id: id,
     title: id,
@@ -26,6 +28,8 @@ void main() {
     isUrgent: urgent,
     isImportant: important,
     completedAt: completedAt,
+    topOnDay: topOnDay,
+    deferredOnDay: deferredOnDay,
   );
 
   final open = [
@@ -127,5 +131,29 @@ void main() {
       // Omitted fields are left untouched.
       expect(t.copyWith(title: 'x').dueAt, DateTime(2026, 1, 10));
     });
+  });
+
+  test('today excludes tasks deferred for today but keeps older deferrals',
+      () {
+    final due = DateTime(2026, 1, 10);
+    final tasks = [
+      task('deferredToday', dueAt: due, deferredOnDay: due),
+      task('deferredYesterday',
+          dueAt: due, deferredOnDay: DateTime(2026, 1, 9)),
+      task('normal', dueAt: due),
+    ];
+    expect(TaskFilters.today(tasks, today).map((t) => t.id), [
+      'deferredYesterday',
+      'normal',
+    ]);
+  });
+
+  test('isTopOn and isDeferredOn match only the same day', () {
+    final top = task('t', topOnDay: DateTime(2026, 1, 10, 15));
+    expect(isTopOn(top, today), isTrue);
+    expect(isTopOn(top, DateTime(2026, 1, 11)), isFalse);
+    final deferred = task('d', deferredOnDay: DateTime(2026, 1, 10, 23, 59));
+    expect(isDeferredOn(deferred, today), isTrue);
+    expect(isDeferredOn(deferred, DateTime(2026, 1, 9)), isFalse);
   });
 }

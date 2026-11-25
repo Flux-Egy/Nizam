@@ -8,6 +8,7 @@ abstract final class TaskFilters {
   static List<Task> today(List<Task> open, DateTime today) {
     final day = dateOnly(today);
     return open.where((t) {
+      if (isDeferredOn(t, day)) return false;
       final due = t.dueDay;
       return due != null && !due.isAfter(day);
     }).toList();

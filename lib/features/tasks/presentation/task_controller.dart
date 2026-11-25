@@ -43,6 +43,31 @@ class TaskController {
     await _reminders.sync(task);
   }
 
+  /// Adds or removes [task] from today's top three. Returns false when the
+  /// top three is already full and the task could not be added.
+  Future<bool> toggleTopToday(Task task, List<Task> openTasks) async {
+    final today = dateOnly(_clock());
+    if (isTopOn(task, today)) {
+      await save(task.copyWith(topOnDay: null));
+      return true;
+    }
+    final tops = openTasks.where((t) => isTopOn(t, today)).length;
+    if (tops >= 3) return false;
+    await save(task.copyWith(topOnDay: today, deferredOnDay: null));
+    return true;
+  }
+
+  /// Marks [task] "not today": off today's list until tomorrow.
+  Future<void> deferForToday(Task task) async {
+    final today = dateOnly(_clock());
+    await save(task.copyWith(deferredOnDay: today, topOnDay: null));
+  }
+
+  /// Brings a deferred task back to today's list.
+  Future<void> restoreForToday(Task task) async {
+    await save(task.copyWith(deferredOnDay: null));
+  }
+
   /// Ticks [task] off.
   ///
   /// A recurring task immediately gets a fresh copy due on its next
