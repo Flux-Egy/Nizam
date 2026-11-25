@@ -2986,4 +2986,88 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get measurementsTitle => 'Measurements';
+
+  @override
+  String get logMeasurements => 'Log measurements';
+
+  @override
+  String get measurementsEmpty =>
+      'No measurements yet. Log them every couple of weeks and watch the change.';
+
+  @override
+  String get measurementsWaist => 'Waist';
+
+  @override
+  String get measurementsChest => 'Chest';
+
+  @override
+  String get measurementsHips => 'Hips';
+
+  @override
+  String get measurementsArm => 'Arm';
+
+  @override
+  String measurementsValue(String label, String cm) {
+    return '$label: $cm cm';
+  }
+
+  @override
+  String get waterReminders => 'Water reminders';
+
+  @override
+  String get waterRemindersHint =>
+      'Nudges you to drink through the day until you hit your target';
+
+  @override
+  String get fajrBedtimeReminder => 'Bedtime before Fajr';
+
+  @override
+  String get fajrBedtimeReminderHint =>
+      'Works out your bedtime so you wake up for Fajr (8 hours of sleep)';
+
+  @override
+  String get waterReminderTitle => 'Drink water 💧';
+
+  @override
+  String waterReminderBody(int remaining) {
+    return '$remaining glasses left to hit today\'s target';
+  }
+
+  @override
+  String get bedtimeReminderTitle => 'Bedtime 🌙';
+
+  @override
+  String get bedtimeReminderBody => 'Sleep now to wake up for Fajr refreshed';
+
+  @override
+  String get gymPlanTitle => 'This week\'s plan';
+
+  @override
+  String gymPlanFromLastWeek(int count) {
+    return 'Last week: $count days';
+  }
+
+  @override
+  String get gymPlanDone => 'This week\'s plan is done, well done 👏';
+
+  @override
+  String get gymPlanFullBody => 'Full body';
+
+  @override
+  String get gymPlanPush => 'Push';
+
+  @override
+  String get gymPlanPull => 'Pull';
+
+  @override
+  String get gymPlanLegs => 'Legs';
+
+  @override
+  String get gymPlanUpper => 'Upper';
+
+  @override
+  String get gymPlanLower => 'Lower';
 }

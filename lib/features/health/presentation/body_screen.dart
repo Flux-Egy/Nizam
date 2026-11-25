@@ -33,7 +33,8 @@ String activityLabel(AppLocalizations l10n, ActivityType type) =>
     };
 
 IconData activityIcon(ActivityType type) => switch (type) {
-  ActivityType.walking || ActivityType.briskWalking => Icons.directions_walk_rounded,
+  ActivityType.walking ||
+  ActivityType.briskWalking => Icons.directions_walk_rounded,
   ActivityType.running => Icons.directions_run_rounded,
   ActivityType.cycling => Icons.directions_bike_rounded,
   ActivityType.swimming => Icons.pool_rounded,
@@ -64,6 +65,8 @@ class BodyScreen extends ConsumerWidget {
         if (isSameDay(a.day, today)) a,
     ];
     final weights = ref.watch(weightsProvider).value ?? const <WeightEntry>[];
+    final measurements =
+        ref.watch(measurementsProvider).value ?? const <Measurement>[];
     final settings = ref.watch(settingsProvider);
     final bmr = ref.watch(bmrProvider);
     final target = energy.target;
@@ -258,6 +261,79 @@ class BodyScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 14),
 
+          // ── Measurements ─────────────────────────────────────────────────
+          AppCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SectionHeader(
+                  title: l10n.measurementsTitle,
+                  icon: Icons.straighten_rounded,
+                  actionLabel: l10n.logMeasurements,
+                  onAction: () => _logMeasurement(context, ref),
+                ),
+                if (measurements.isEmpty)
+                  Text(
+                    l10n.measurementsEmpty,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  )
+                else ...[
+                  Wrap(
+                    spacing: 14,
+                    runSpacing: 4,
+                    children: [
+                      for (final entry in [
+                        (l10n.measurementsWaist, measurements.last.waistCm),
+                        (l10n.measurementsChest, measurements.last.chestCm),
+                        (l10n.measurementsHips, measurements.last.hipsCm),
+                        (l10n.measurementsArm, measurements.last.armCm),
+                      ])
+                        if (entry.$2 != null)
+                          Text(
+                            l10n.measurementsValue(
+                              entry.$1,
+                              entry.$2!.toStringAsFixed(1),
+                            ),
+                            style: theme.textTheme.bodyMedium,
+                          ),
+                    ],
+                  ),
+                  Builder(
+                    builder: (context) {
+                      final waist = [
+                        for (final m in measurements)
+                          if (m.waistCm != null) m,
+                      ];
+                      if (waist.length < 2) return const SizedBox.shrink();
+                      return Padding(
+                        padding: const EdgeInsets.only(top: 10),
+                        child: MiniBars(
+                          values: [
+                            for (final m in waist.skip(
+                              (waist.length - 12).clamp(0, waist.length),
+                            ))
+                              m.waistCm!,
+                          ],
+                          color: context.colors.blue,
+                          height: 56,
+                          labels: [
+                            for (final m in waist.skip(
+                              (waist.length - 12).clamp(0, waist.length),
+                            ))
+                              DateFormat.Md(l10n.localeName).format(m.day),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+
           // ── Profile ──────────────────────────────────────────────────────
           AppCard(
             child: Column(
@@ -268,9 +344,7 @@ class BodyScreen extends ConsumerWidget {
                   icon: Icons.person_rounded,
                 ),
                 Text(
-                  bmr == null
-                      ? l10n.profileHint
-                      : l10n.bmrValue(bmr),
+                  bmr == null ? l10n.profileHint : l10n.bmrValue(bmr),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: scheme.onSurfaceVariant,
                   ),
@@ -310,9 +384,8 @@ class BodyScreen extends ConsumerWidget {
                   onSelectionChanged: (v) => ref
                       .read(settingsProvider.notifier)
                       .change(
-                        (s) => s.copyWith(
-                          sexIndex: v.isEmpty ? 0 : v.first.index,
-                        ),
+                        (s) =>
+                            s.copyWith(sexIndex: v.isEmpty ? 0 : v.first.index),
                       ),
                 ),
                 const SizedBox(height: 10),
@@ -335,7 +408,9 @@ class BodyScreen extends ConsumerWidget {
                   selected: {WeightGoal.values[settings.weightGoalIndex]},
                   onSelectionChanged: (v) => ref
                       .read(settingsProvider.notifier)
-                      .change((s) => s.copyWith(weightGoalIndex: v.first.index)),
+                      .change(
+                        (s) => s.copyWith(weightGoalIndex: v.first.index),
+                      ),
                 ),
               ],
             ),
@@ -351,6 +426,104 @@ class BodyScreen extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  Future<void> _logMeasurement(BuildContext context, WidgetRef ref) async {
+    final l10n = context.l10n;
+    final today = ref.read(todayProvider);
+    final existing =
+        ref.read(measurementsProvider).value ?? const <Measurement>[];
+    Measurement? current;
+    for (final m in existing) {
+      if (dayKey(m.day) == dayKey(today)) current = m;
+    }
+    // Values are kept in half-centimetres so the stepper moves in 0.5 cm;
+    // 0 means "not measured".
+    int half(double? cm) => cm == null ? 0 : (cm * 2).round();
+    var waist = half(current?.waistCm);
+    var chest = half(current?.chestCm);
+    var hips = half(current?.hipsCm);
+    var arm = half(current?.armCm);
+    String cm(int v) => (v / 2).toStringAsFixed(1);
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setState) => AlertDialog(
+          title: Text(l10n.logMeasurements),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              NumberStepper(
+                label: l10n.measurementsWaist,
+                value: waist,
+                max: 400,
+                format: cm,
+                onChanged: (v) => setState(() => waist = v),
+              ),
+              NumberStepper(
+                label: l10n.measurementsChest,
+                value: chest,
+                max: 400,
+                format: cm,
+                onChanged: (v) => setState(() => chest = v),
+              ),
+              NumberStepper(
+                label: l10n.measurementsHips,
+                value: hips,
+                max: 400,
+                format: cm,
+                onChanged: (v) => setState(() => hips = v),
+              ),
+              NumberStepper(
+                label: l10n.measurementsArm,
+                value: arm,
+                max: 200,
+                format: cm,
+                onChanged: (v) => setState(() => arm = v),
+              ),
+            ],
+          ),
+          actions: [
+            if (current != null)
+              TextButton(
+                onPressed: () async {
+                  await ref
+                      .read(healthActionsProvider)
+                      .deleteMeasurement(today);
+                  if (context.mounted) Navigator.of(context).pop(false);
+                },
+                child: Text(
+                  l10n.delete,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ),
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(l10n.cancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(l10n.save),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (saved ?? false) {
+      double? toCm(int v) => v == 0 ? null : v / 2;
+      final measurement = Measurement(
+        day: today,
+        waistCm: toCm(waist),
+        chestCm: toCm(chest),
+        hipsCm: toCm(hips),
+        armCm: toCm(arm),
+      );
+      if (measurement.isEmpty) {
+        await ref.read(healthActionsProvider).deleteMeasurement(today);
+      } else {
+        await ref.read(healthActionsProvider).logMeasurement(measurement);
+      }
+    }
   }
 
   Future<void> _logWeight(BuildContext context, WidgetRef ref) async {

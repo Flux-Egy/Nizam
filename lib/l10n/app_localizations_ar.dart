@@ -2998,4 +2998,88 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get measurementsTitle => 'المقاسات';
+
+  @override
+  String get logMeasurements => 'سجّل المقاسات';
+
+  @override
+  String get measurementsEmpty =>
+      'لسه مسجلتش مقاساتك. سجّلها كل أسبوعين مثلاً وشوف التغيير.';
+
+  @override
+  String get measurementsWaist => 'الوسط';
+
+  @override
+  String get measurementsChest => 'الصدر';
+
+  @override
+  String get measurementsHips => 'الأرداف';
+
+  @override
+  String get measurementsArm => 'الذراع';
+
+  @override
+  String measurementsValue(String label, String cm) {
+    return '$label: $cm سم';
+  }
+
+  @override
+  String get waterReminders => 'تذكير بالمية';
+
+  @override
+  String get waterRemindersHint =>
+      'فكّرك تشرب على مدار اليوم لحد ما توصل لهدفك';
+
+  @override
+  String get fajrBedtimeReminder => 'تذكير بالنوم قبل الفجر';
+
+  @override
+  String get fajrBedtimeReminderHint =>
+      'يحسبلك موعد النوم عشان تصحى للفجر (8 ساعات نوم)';
+
+  @override
+  String get waterReminderTitle => 'اشرب مية 💧';
+
+  @override
+  String waterReminderBody(int remaining) {
+    return 'فاضل $remaining على هدفك النهارده';
+  }
+
+  @override
+  String get bedtimeReminderTitle => 'وقت النوم 🌙';
+
+  @override
+  String get bedtimeReminderBody => 'نام دلوقتي عشان تصحى للفجر منتعش';
+
+  @override
+  String get gymPlanTitle => 'خطة الأسبوع';
+
+  @override
+  String gymPlanFromLastWeek(int count) {
+    return 'الأسبوع اللي فات: $count يوم';
+  }
+
+  @override
+  String get gymPlanDone => 'خلّصت خطة الأسبوع ده، برافو 👏';
+
+  @override
+  String get gymPlanFullBody => 'جسم كامل';
+
+  @override
+  String get gymPlanPush => 'دفع';
+
+  @override
+  String get gymPlanPull => 'سحب';
+
+  @override
+  String get gymPlanLegs => 'رجلين';
+
+  @override
+  String get gymPlanUpper => 'علوي';
+
+  @override
+  String get gymPlanLower => 'سفلي';
 }

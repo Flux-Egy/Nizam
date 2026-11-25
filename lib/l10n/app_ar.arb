@@ -1860,5 +1860,54 @@
         "type": "int"
       }
     }
-  }
+  },
+  "measurementsTitle": "المقاسات",
+  "logMeasurements": "سجّل المقاسات",
+  "measurementsEmpty": "لسه مسجلتش مقاساتك. سجّلها كل أسبوعين مثلاً وشوف التغيير.",
+  "measurementsWaist": "الوسط",
+  "measurementsChest": "الصدر",
+  "measurementsHips": "الأرداف",
+  "measurementsArm": "الذراع",
+  "measurementsValue": "{label}: {cm} سم",
+  "@measurementsValue": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "cm": {
+        "type": "String"
+      }
+    }
+  },
+  "waterReminders": "تذكير بالمية",
+  "waterRemindersHint": "فكّرك تشرب على مدار اليوم لحد ما توصل لهدفك",
+  "fajrBedtimeReminder": "تذكير بالنوم قبل الفجر",
+  "fajrBedtimeReminderHint": "يحسبلك موعد النوم عشان تصحى للفجر (8 ساعات نوم)",
+  "waterReminderTitle": "اشرب مية 💧",
+  "waterReminderBody": "فاضل {remaining} على هدفك النهارده",
+  "@waterReminderBody": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "bedtimeReminderTitle": "وقت النوم 🌙",
+  "bedtimeReminderBody": "نام دلوقتي عشان تصحى للفجر منتعش",
+  "gymPlanTitle": "خطة الأسبوع",
+  "gymPlanFromLastWeek": "الأسبوع اللي فات: {count} يوم",
+  "@gymPlanFromLastWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gymPlanDone": "خلّصت خطة الأسبوع ده، برافو 👏",
+  "gymPlanFullBody": "جسم كامل",
+  "gymPlanPush": "دفع",
+  "gymPlanPull": "سحب",
+  "gymPlanLegs": "رجلين",
+  "gymPlanUpper": "علوي",
+  "gymPlanLower": "سفلي"
 }

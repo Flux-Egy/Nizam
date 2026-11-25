@@ -54,9 +54,8 @@ class HealthRepository {
   /// One day's check-in, or null (a one-off read).
   Future<DayLog?> dayLog(DateTime day) async {
     final r =
-        await (_db.select(_db.dayLogs)..where(
-              (d) => d.deletedAt.isNull() & d.day.equals(dayKey(day)),
-            ))
+        await (_db.select(_db.dayLogs)
+              ..where((d) => d.deletedAt.isNull() & d.day.equals(dayKey(day))))
             .getSingleOrNull();
     if (r == null) return null;
     return DayLog(
@@ -249,6 +248,63 @@ class HealthRepository {
         );
   }
 
+  // ── Body measurements ────────────────────────────────────────────────────
+
+  /// Every measurement entry, oldest first.
+  Stream<List<Measurement>> watchMeasurements() {
+    final query = _db.select(_db.measurements)
+      ..where((m) => m.deletedAt.isNull())
+      ..orderBy([(m) => OrderingTerm.asc(m.day)]);
+    return query.watch().map(
+      (rows) => [
+        for (final r in rows)
+          Measurement(
+            day: parseDayKey(r.day),
+            waistCm: r.waistCm,
+            chestCm: r.chestCm,
+            hipsCm: r.hipsCm,
+            armCm: r.armCm,
+          ),
+      ],
+    );
+  }
+
+  /// Records [measurement] for its day, replacing any earlier entry that day.
+  Future<void> logMeasurement(Measurement measurement) async {
+    final now = _now();
+    final key = dayKey(measurement.day);
+    final row = MeasurementsCompanion(
+      id: Value(key),
+      day: Value(key),
+      waistCm: Value(measurement.waistCm),
+      chestCm: Value(measurement.chestCm),
+      hipsCm: Value(measurement.hipsCm),
+      armCm: Value(measurement.armCm),
+      createdAt: Value(now),
+      updatedAt: Value(now),
+      deletedAt: const Value(null),
+      isDirty: const Value(true),
+    );
+    await _db
+        .into(_db.measurements)
+        .insert(
+          row,
+          onConflict: DoUpdate(
+            (_) => row.copyWith(createdAt: const Value.absent()),
+          ),
+        );
+  }
+
+  /// Soft-deletes the measurements of [day].
+  Future<void> deleteMeasurement(DateTime day) async {
+    final now = _now();
+    await (_db.update(
+      _db.measurements,
+    )..where((m) => m.id.equals(dayKey(day)))).write(
+      MeasurementsCompanion(updatedAt: Value(now), deletedAt: Value(now)),
+    );
+  }
+
   // ── Steps and watch data ───────────────────────────────────────────────
 
   /// Health days on or after [since], by day key.
@@ -273,9 +329,10 @@ class HealthRepository {
   }
 
   Future<HealthDay?> healthDay(DateTime day) async {
-    final r = await (_db.select(
-      _db.healthDays,
-    )..where((h) => h.id.equals(dayKey(day)) & h.deletedAt.isNull())).getSingleOrNull();
+    final r =
+        await (_db.select(_db.healthDays)
+              ..where((h) => h.id.equals(dayKey(day)) & h.deletedAt.isNull()))
+            .getSingleOrNull();
     if (r == null) return null;
     return HealthDay(
       day: parseDayKey(r.day),

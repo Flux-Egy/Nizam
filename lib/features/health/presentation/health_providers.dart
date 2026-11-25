@@ -5,8 +5,11 @@ import '../../../core/providers.dart';
 import '../../../core/time/day.dart';
 import '../../../core/time/streaks.dart';
 import '../../../core/utils/ids.dart';
+import '../../../l10n/l10n.dart';
 import '../../gym/domain/workout.dart';
 import '../../gym/presentation/gym_providers.dart';
+import '../../prayer/presentation/prayer_providers.dart';
+import '../data/health_reminder_scheduler.dart';
 import '../../settings/presentation/settings_controller.dart';
 import '../data/health_repository.dart';
 import '../data/health_sync.dart';
@@ -66,11 +69,20 @@ class HealthActions {
   Future<void> updateToday(DayLog Function(DayLog) change) =>
       _repo.saveDayLog(change(_ref.read(todayLogProvider)));
 
-  Future<void> addWater(int glasses) => updateToday(
-    (log) => log.copyWith(
-      waterGlasses: (log.waterGlasses + glasses).clamp(0, 40),
-    ),
-  );
+  Future<void> addWater(int glasses) async {
+    DayLog? updated;
+    await updateToday((log) {
+      updated = log.copyWith(
+        waterGlasses: (log.waterGlasses + glasses).clamp(0, 40),
+      );
+      return updated!;
+    });
+    // The water nudges are smart: they rebuild (and stop at the target)
+    // every time the intake changes.
+    await _ref
+        .read(healthReminderControllerProvider)
+        .resync(waterOnly: true, todayLog: updated);
+  }
 
   Future<void> addMeal({
     required String name,
@@ -125,6 +137,11 @@ class HealthActions {
   Future<void> logWeight(double kg) =>
       _repo.logWeight(_ref.read(todayProvider), kg);
 
+  Future<void> logMeasurement(Measurement measurement) =>
+      _repo.logMeasurement(measurement);
+
+  Future<void> deleteMeasurement(DateTime day) => _repo.deleteMeasurement(day);
+
   Future<void> deleteMeal(String id) => _repo.deleteMeal(id);
 }
 
@@ -139,6 +156,11 @@ final activitiesProvider = StreamProvider<List<Activity>>((ref) {
 /// Every weigh-in, oldest first.
 final weightsProvider = StreamProvider<List<WeightEntry>>(
   (ref) => ref.watch(healthRepositoryProvider).watchWeights(),
+);
+
+/// Every body-measurement entry, oldest first.
+final measurementsProvider = StreamProvider<List<Measurement>>(
+  (ref) => ref.watch(healthRepositoryProvider).watchMeasurements(),
 );
 
 /// The latest weigh-in, or a typical 70 kg until there is one.
@@ -348,4 +370,42 @@ class StepSourceActions {
 
   Future<void> openHealthConnect() =>
       _ref.read(healthPlatformProvider).openHealthConnect();
+}
+
+final healthReminderSchedulerProvider = Provider<HealthReminderScheduler>(
+  (ref) => HealthReminderScheduler(
+    ref.watch(notificationGatewayProvider),
+    l10n: () => ref.read(l10nProvider),
+  ),
+);
+
+final healthReminderControllerProvider = Provider<HealthReminderController>(
+  HealthReminderController.new,
+);
+
+/// Rebuilds the water and Fajr-bedtime reminders from the latest state.
+/// Widgets and the app shell reach this through the provider, so it works
+/// with a plain [Ref] rather than needing a widget.
+class HealthReminderController {
+  HealthReminderController(this._ref);
+
+  final Ref _ref;
+
+  Future<void> resync({bool waterOnly = false, DayLog? todayLog}) async {
+    final scheduler = _ref.read(healthReminderSchedulerProvider);
+    final settings = _ref.read(settingsProvider);
+    final now = _ref.read(clockProvider)();
+    await scheduler.resyncWater(
+      settings,
+      todayLog ?? _ref.read(todayLogProvider),
+      now,
+    );
+    if (!waterOnly) {
+      await scheduler.resyncBedtime(
+        settings,
+        _ref.read(prayerTimesProvider(addDays(_ref.read(todayProvider), 1))),
+        now,
+      );
+    }
+  }
 }
