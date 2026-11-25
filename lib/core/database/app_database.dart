@@ -123,10 +123,14 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(savingsGoals);
         await m.createTable(debts);
       }
-      // Version 8: flashcards.
+      // Version 8: flashcards, timetable and notes.
       if (from < 8) {
         await m.createTable(flashcards);
         await m.createIndex(flashcardsNext);
+        await m.createTable(timetableEntries);
+        await m.createIndex(timetableWeekday);
+        await m.createTable(subjectNotes);
+        await m.createIndex(subjectNotesSubject);
       }
     },
     beforeOpen: (details) async {
