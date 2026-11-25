@@ -4,6 +4,7 @@ import '../../features/adhkar/domain/dhikr.dart';
 import '../../features/habits/domain/habit.dart';
 import '../../features/health/domain/activity.dart';
 import '../../features/health/domain/health.dart';
+import '../../features/money/domain/money.dart';
 import '../../features/prayer/domain/prayer.dart';
 import '../../features/tasks/domain/task.dart';
 
@@ -342,6 +343,68 @@ class HealthDays extends Table with SyncColumns {
 
   /// `health_connect`, `sensor` or `manual`.
   TextColumn get source => text().withDefault(const Constant(''))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+// ── Version 7: money ────────────────────────────────────────────────────────
+
+/// One expense on a day.
+@DataClassName('ExpenseRow')
+@TableIndex(name: 'expenses_day', columns: {#day})
+class Expenses extends Table with SyncColumns {
+  /// `yyyy-MM-dd`.
+  TextColumn get day => text()();
+
+  /// Amount in piastres (1/100 pound); integers never lose precision.
+  IntColumn get amountCents => integer()();
+  TextColumn get category => textEnum<ExpenseCategory>()();
+  TextColumn get note => text().withDefault(const Constant(''))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// The spending limit of one month, overall or per category. The id is
+/// deterministic (`<month>_<category|all>`), so setting a budget again
+/// overwrites the old one.
+@DataClassName('BudgetRow')
+class Budgets extends Table with SyncColumns {
+  /// `yyyy-MM`.
+  TextColumn get month => text()();
+
+  /// Null means the overall budget.
+  TextColumn get category => textEnum<ExpenseCategory>().nullable()();
+  IntColumn get amountCents => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// A savings goal ("a new phone") with what has been put aside so far.
+@DataClassName('SavingsGoalRow')
+class SavingsGoals extends Table with SyncColumns {
+  TextColumn get name => text()();
+  IntColumn get targetCents => integer()();
+  IntColumn get savedCents => integer().withDefault(const Constant(0))();
+  BoolColumn get isDone => boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Money borrowed or lent.
+@DataClassName('DebtRow')
+class Debts extends Table with SyncColumns {
+  TextColumn get person => text()();
+  TextColumn get direction => textEnum<DebtDirection>()();
+  IntColumn get amountCents => integer()();
+  TextColumn get note => text().withDefault(const Constant(''))();
+
+  /// `yyyy-MM-dd`, or null.
+  TextColumn get dueDay => text().nullable()();
+  BoolColumn get isSettled => boolean().withDefault(const Constant(false))();
 
   @override
   Set<Column> get primaryKey => {id};

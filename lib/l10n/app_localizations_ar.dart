@@ -2546,4 +2546,123 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sectionStepsHint => 'الهدف وآخر 30 يوم والمصدر';
+
+  @override
+  String get moneyTitle => 'الفلوس';
+
+  @override
+  String get moneyAddExpense => 'سجّل مصروف';
+
+  @override
+  String get moneyThisMonth => 'الشهر ده';
+
+  @override
+  String get moneyNoBudget => 'لسه محددتش ميزانية';
+
+  @override
+  String moneyOverBudget(Object amount) {
+    return 'عدّيت الميزانية بـ $amount';
+  }
+
+  @override
+  String moneyBudgetLeft(Object amount) {
+    return 'فاضل $amount من الميزانية';
+  }
+
+  @override
+  String get moneySetBudget => 'ميزانية الشهر';
+
+  @override
+  String get moneyBudget => 'الميزانية (جنيه)';
+
+  @override
+  String get moneyByCategory => 'الفلوس راحت فين';
+
+  @override
+  String get moneyNoExpenses => 'مفيش مصاريف متسجلة الشهر ده';
+
+  @override
+  String get moneyGoals => 'أهداف الادخار';
+
+  @override
+  String get moneyAddGoal => 'هدف ادخار جديد';
+
+  @override
+  String get moneyNoGoals => 'مفيش أهداف لسه. ضيف حاجة بتدخر لها.';
+
+  @override
+  String moneyGoalProgress(Object saved, Object target) {
+    return '$saved من $target';
+  }
+
+  @override
+  String get moneyGoalAdd => 'ضيف مبلغ';
+
+  @override
+  String get moneyGoalName => 'اسم الهدف';
+
+  @override
+  String get moneyGoalTarget => 'المبلغ المطلوب (جنيه)';
+
+  @override
+  String get moneyDebts => 'السلف والديون';
+
+  @override
+  String get moneyAddDebt => 'سجّل دين';
+
+  @override
+  String get moneyNoDebts => 'مفيش ديون مفتوحة. تمام.';
+
+  @override
+  String moneyDue(Object day) {
+    return 'ميعادها $day';
+  }
+
+  @override
+  String get moneySettle => 'اتسددت';
+
+  @override
+  String get moneyRecent => 'آخر المصاريف';
+
+  @override
+  String get moneyExpenseDeleted => 'المصروف اتمسح';
+
+  @override
+  String get moneyAmount => 'المبلغ (جنيه)';
+
+  @override
+  String get moneyNote => 'ملاحظة (اختياري)';
+
+  @override
+  String get moneyCatFood => 'أكل';
+
+  @override
+  String get moneyCatTransport => 'مواصلات';
+
+  @override
+  String get moneyCatEducation => 'مذاكرة';
+
+  @override
+  String get moneyCatEntertainment => 'ترفيه';
+
+  @override
+  String get moneyCatBills => 'فواتير';
+
+  @override
+  String get moneyCatClothes => 'هدوم';
+
+  @override
+  String get moneyCatHealth => 'صحة';
+
+  @override
+  String get moneyCatOther => 'أخرى';
+
+  @override
+  String get moneyOwedToMe => 'لي عنده';
+
+  @override
+  String get moneyIOwe => 'عليّا له';
+
+  @override
+  String get moneyDebtPerson => 'اسم الشخص';
 }

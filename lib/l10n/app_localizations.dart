@@ -4452,6 +4452,228 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الهدف وآخر 30 يوم والمصدر'**
   String get sectionStepsHint;
+
+  /// No description provided for @moneyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفلوس'**
+  String get moneyTitle;
+
+  /// No description provided for @moneyAddExpense.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل مصروف'**
+  String get moneyAddExpense;
+
+  /// No description provided for @moneyThisMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشهر ده'**
+  String get moneyThisMonth;
+
+  /// No description provided for @moneyNoBudget.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه محددتش ميزانية'**
+  String get moneyNoBudget;
+
+  /// No description provided for @moneyOverBudget.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدّيت الميزانية بـ {amount}'**
+  String moneyOverBudget(Object amount);
+
+  /// No description provided for @moneyBudgetLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاضل {amount} من الميزانية'**
+  String moneyBudgetLeft(Object amount);
+
+  /// No description provided for @moneySetBudget.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميزانية الشهر'**
+  String get moneySetBudget;
+
+  /// No description provided for @moneyBudget.
+  ///
+  /// In ar, this message translates to:
+  /// **'الميزانية (جنيه)'**
+  String get moneyBudget;
+
+  /// No description provided for @moneyByCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفلوس راحت فين'**
+  String get moneyByCategory;
+
+  /// No description provided for @moneyNoExpenses.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش مصاريف متسجلة الشهر ده'**
+  String get moneyNoExpenses;
+
+  /// No description provided for @moneyGoals.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهداف الادخار'**
+  String get moneyGoals;
+
+  /// No description provided for @moneyAddGoal.
+  ///
+  /// In ar, this message translates to:
+  /// **'هدف ادخار جديد'**
+  String get moneyAddGoal;
+
+  /// No description provided for @moneyNoGoals.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش أهداف لسه. ضيف حاجة بتدخر لها.'**
+  String get moneyNoGoals;
+
+  /// No description provided for @moneyGoalProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'{saved} من {target}'**
+  String moneyGoalProgress(Object saved, Object target);
+
+  /// No description provided for @moneyGoalAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف مبلغ'**
+  String get moneyGoalAdd;
+
+  /// No description provided for @moneyGoalName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الهدف'**
+  String get moneyGoalName;
+
+  /// No description provided for @moneyGoalTarget.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ المطلوب (جنيه)'**
+  String get moneyGoalTarget;
+
+  /// No description provided for @moneyDebts.
+  ///
+  /// In ar, this message translates to:
+  /// **'السلف والديون'**
+  String get moneyDebts;
+
+  /// No description provided for @moneyAddDebt.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل دين'**
+  String get moneyAddDebt;
+
+  /// No description provided for @moneyNoDebts.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش ديون مفتوحة. تمام.'**
+  String get moneyNoDebts;
+
+  /// No description provided for @moneyDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميعادها {day}'**
+  String moneyDue(Object day);
+
+  /// No description provided for @moneySettle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتسددت'**
+  String get moneySettle;
+
+  /// No description provided for @moneyRecent.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر المصاريف'**
+  String get moneyRecent;
+
+  /// No description provided for @moneyExpenseDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصروف اتمسح'**
+  String get moneyExpenseDeleted;
+
+  /// No description provided for @moneyAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ (جنيه)'**
+  String get moneyAmount;
+
+  /// No description provided for @moneyNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة (اختياري)'**
+  String get moneyNote;
+
+  /// No description provided for @moneyCatFood.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكل'**
+  String get moneyCatFood;
+
+  /// No description provided for @moneyCatTransport.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواصلات'**
+  String get moneyCatTransport;
+
+  /// No description provided for @moneyCatEducation.
+  ///
+  /// In ar, this message translates to:
+  /// **'مذاكرة'**
+  String get moneyCatEducation;
+
+  /// No description provided for @moneyCatEntertainment.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترفيه'**
+  String get moneyCatEntertainment;
+
+  /// No description provided for @moneyCatBills.
+  ///
+  /// In ar, this message translates to:
+  /// **'فواتير'**
+  String get moneyCatBills;
+
+  /// No description provided for @moneyCatClothes.
+  ///
+  /// In ar, this message translates to:
+  /// **'هدوم'**
+  String get moneyCatClothes;
+
+  /// No description provided for @moneyCatHealth.
+  ///
+  /// In ar, this message translates to:
+  /// **'صحة'**
+  String get moneyCatHealth;
+
+  /// No description provided for @moneyCatOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخرى'**
+  String get moneyCatOther;
+
+  /// No description provided for @moneyOwedToMe.
+  ///
+  /// In ar, this message translates to:
+  /// **'لي عنده'**
+  String get moneyOwedToMe;
+
+  /// No description provided for @moneyIOwe.
+  ///
+  /// In ar, this message translates to:
+  /// **'عليّا له'**
+  String get moneyIOwe;
+
+  /// No description provided for @moneyDebtPerson.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الشخص'**
+  String get moneyDebtPerson;
 }
 
 class _AppLocalizationsDelegate
