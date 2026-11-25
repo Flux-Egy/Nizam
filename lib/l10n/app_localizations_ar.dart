@@ -2665,4 +2665,145 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get moneyDebtPerson => 'اسم الشخص';
+
+  @override
+  String get hijriTitle => 'التقويم الهجري';
+
+  @override
+  String hijriNextOccasion(Object days, Object name) {
+    return '$name بعد $days يوم';
+  }
+
+  @override
+  String hijriOccasionToday(Object name) {
+    return '$name النهارده';
+  }
+
+  @override
+  String get hijriWhiteDayToday => 'يوم أبيض: صيامه مستحب';
+
+  @override
+  String get hijriTabularNote =>
+      'التواريخ بالتقويم الحسابي وقد تختلف يومًا عن التقويم المعتمد على الرؤية.';
+
+  @override
+  String get hijriOccasionMark => 'مناسبة';
+
+  @override
+  String get hijriOccasions => 'المناسبات';
+
+  @override
+  String get hijriWhiteDays => 'الأيام البيض';
+
+  @override
+  String get hijriWhiteDaysHint => '13 و14 و15 من كل شهر هجري، وصيامها مستحب.';
+
+  @override
+  String get hijriMonthMuharram => 'محرم';
+
+  @override
+  String get hijriMonthSafar => 'صفر';
+
+  @override
+  String get hijriMonthRabiAwwal => 'ربيع الأول';
+
+  @override
+  String get hijriMonthRabiThani => 'ربيع الآخر';
+
+  @override
+  String get hijriMonthJumadaAwwal => 'جمادى الأولى';
+
+  @override
+  String get hijriMonthJumadaThani => 'جمادى الآخرة';
+
+  @override
+  String get hijriMonthRajab => 'رجب';
+
+  @override
+  String get hijriMonthShaban => 'شعبان';
+
+  @override
+  String get hijriMonthRamadan => 'رمضان';
+
+  @override
+  String get hijriMonthShawwal => 'شوال';
+
+  @override
+  String get hijriMonthDhulQidah => 'ذو القعدة';
+
+  @override
+  String get hijriMonthDhulHijjah => 'ذو الحجة';
+
+  @override
+  String get hijriOccasionNewYear => 'رأس السنة الهجرية';
+
+  @override
+  String get hijriOccasionAshura => 'يوم عاشوراء';
+
+  @override
+  String get hijriOccasionMawlid => 'المولد النبوي';
+
+  @override
+  String get hijriOccasionIsraMiraj => 'الإسراء والمعراج';
+
+  @override
+  String get hijriOccasionMidShaban => 'ليلة النصف من شعبان';
+
+  @override
+  String get hijriOccasionRamadan => 'بداية رمضان';
+
+  @override
+  String get hijriOccasionLaylatAlQadr => 'ليلة القدر';
+
+  @override
+  String get hijriOccasionEidFitr => 'عيد الفطر';
+
+  @override
+  String get hijriOccasionArafah => 'يوم عرفة';
+
+  @override
+  String get hijriOccasionEidAdha => 'عيد الأضحى';
+
+  @override
+  String get fastingReminders => 'تذكير الصيام';
+
+  @override
+  String get fastingMonThu => 'الاثنين والخميس';
+
+  @override
+  String get fastingWhiteDays => 'الأيام البيض';
+
+  @override
+  String get fastingMonThuTitle => 'يوم صيام';
+
+  @override
+  String get fastingMonThuBody => 'صيام النهارده مستحب (سنة الاثنين والخميس)';
+
+  @override
+  String get fastingWhiteTitle => 'يوم أبيض';
+
+  @override
+  String get fastingWhiteBody => 'من الأيام البيض - يوم كويس للصيام';
+
+  @override
+  String get tasbeehTitle => 'المسبحة';
+
+  @override
+  String get tasbeehReset => 'تصفير الجولة';
+
+  @override
+  String get tasbeehOpenEnded => 'مفتوح';
+
+  @override
+  String tasbeehOf(Object target) {
+    return 'من $target';
+  }
+
+  @override
+  String get tasbeehRoundDone => 'الجولة خلصت!';
+
+  @override
+  String tasbeehTotal(Object count) {
+    return 'الإجمالي $count';
+  }
 }

@@ -13,6 +13,8 @@ import '../../prayer/presentation/widgets/qibla_tile.dart';
 import '../../prayer/presentation/widgets/today_prayers_card.dart';
 import '../../quran/presentation/widgets/quran_card.dart';
 import '../../settings/presentation/settings_controller.dart';
+import 'hijri_card.dart';
+import 'tasbeeh_tile.dart';
 
 /// The worship tab: prayers, adhkar, the Quran wird and the Qibla.
 class DeenScreen extends ConsumerWidget {
@@ -33,6 +35,8 @@ class DeenScreen extends ConsumerWidget {
         const _SetupCard(),
       const QuranCard(),
       const AdhkarCard(),
+      const HijriCard(),
+      const TasbeehTile(),
       if (hasLocation) const PrayerWeekCard(),
       const QiblaTile(),
     ];
