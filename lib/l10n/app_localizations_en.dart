@@ -1334,7 +1334,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addMeal => 'Log a meal';
 
   @override
-  String get mealNameHint => 'What did you eat?';
+  String get mealNameHint => 'e.g. Koshari';
 
   @override
   String get mealBreakfast => 'Breakfast';
@@ -3070,4 +3070,173 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gymPlanLower => 'Lower';
+
+  @override
+  String get lifeTitle => 'Life';
+
+  @override
+  String get booksTitle => 'Books';
+
+  @override
+  String get booksAdd => 'New book';
+
+  @override
+  String get booksEdit => 'Edit book';
+
+  @override
+  String get booksEmpty => 'No books on your list yet';
+
+  @override
+  String get booksEmptyHint =>
+      'Add what you\'re reading or plan to read, and track your progress.';
+
+  @override
+  String booksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count books',
+      one: '1 book',
+      zero: 'No books',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String booksReading(int reading, int total) {
+    return 'Reading $reading · $total total';
+  }
+
+  @override
+  String get bookTitle => 'Book title';
+
+  @override
+  String get bookAuthor => 'Author (optional)';
+
+  @override
+  String get bookStatusWant => 'Want to read';
+
+  @override
+  String get bookStatusReading => 'Reading';
+
+  @override
+  String get bookStatusDone => 'Done';
+
+  @override
+  String get bookTotalPages => 'Total pages';
+
+  @override
+  String get bookCurrentPage => 'Current page';
+
+  @override
+  String bookProgress(int current, int total) {
+    return '$current of $total pages';
+  }
+
+  @override
+  String get ideasTitle => 'Ideas inbox';
+
+  @override
+  String get ideasHint => 'Write the idea before it flies away…';
+
+  @override
+  String get ideasEmpty => 'No ideas yet';
+
+  @override
+  String get ideasEmptyHint =>
+      'Capture any thought here and come back to it later.';
+
+  @override
+  String ideasCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ideas',
+      one: '1 idea',
+      zero: 'No ideas yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mealPlannerTitle => 'Weekly meals';
+
+  @override
+  String get mealPlannerHint => 'Plan your meals and groceries';
+
+  @override
+  String get mealEmpty => 'Not planned yet';
+
+  @override
+  String get groceryTitle => 'Grocery list';
+
+  @override
+  String get groceryHint => 'Add something to buy…';
+
+  @override
+  String get groceryEmpty => 'The list is empty';
+
+  @override
+  String get groceryClearDone => 'Clear bought items';
+
+  @override
+  String groceriesLeft(int count) {
+    return '$count left on the grocery list';
+  }
+
+  @override
+  String get yearlyGoalsTitle => 'Yearly goals';
+
+  @override
+  String get yearlyGoalAdd => 'New goal';
+
+  @override
+  String get yearlyGoalEdit => 'Edit goal';
+
+  @override
+  String get yearlyGoalsEmpty => 'No goals for this year yet';
+
+  @override
+  String get yearlyGoalsEmptyHint =>
+      'Set one big goal for the year, and we split it into months and weeks.';
+
+  @override
+  String yearlyGoalsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count goals',
+      one: '1 goal',
+      zero: 'No goals yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get yearlyGoalTitle => 'Goal';
+
+  @override
+  String get yearlyGoalTitleHint => 'e.g. Read 12 books';
+
+  @override
+  String get yearlyGoalUnit => 'Unit';
+
+  @override
+  String get yearlyGoalUnitHint => 'books, hours, kg…';
+
+  @override
+  String get yearlyGoalTarget => 'Total target';
+
+  @override
+  String get yearlyGoalCurrent => 'Reached';
+
+  @override
+  String yearlyGoalOnTrack(int monthly, int weekly, String unit) {
+    return 'On track 👏 Target: $monthly $unit/month · $weekly/week';
+  }
+
+  @override
+  String yearlyGoalBehind(int expected, int monthly, int weekly, String unit) {
+    return 'You should be at $expected $unit by now. Target: $monthly $unit/month · $weekly/week';
+  }
 }

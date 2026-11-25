@@ -19,40 +19,40 @@ class AppShell extends StatelessWidget {
     final l10n = context.l10n;
     final decor = context.decor;
     final bar = NavigationBar(
-        selectedIndex: navigationShell.currentIndex,
-        onDestinationSelected: (index) => navigationShell.goBranch(
-          index,
-          // Tapping the current tab again returns to its first screen.
-          initialLocation: index == navigationShell.currentIndex,
+      selectedIndex: navigationShell.currentIndex,
+      onDestinationSelected: (index) => navigationShell.goBranch(
+        index,
+        // Tapping the current tab again returns to its first screen.
+        initialLocation: index == navigationShell.currentIndex,
+      ),
+      destinations: [
+        NavigationDestination(
+          icon: const Icon(Icons.home_outlined),
+          selectedIcon: const Icon(Icons.home_rounded),
+          label: l10n.navHome,
         ),
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.home_outlined),
-            selectedIcon: const Icon(Icons.home_rounded),
-            label: l10n.navHome,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.checklist_rounded),
-            selectedIcon: const Icon(Icons.checklist_rtl_rounded),
-            label: l10n.navTasks,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.track_changes_outlined),
-            selectedIcon: const Icon(Icons.track_changes_rounded),
-            label: l10n.navHabits,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.favorite_outline_rounded),
-            selectedIcon: const Icon(Icons.favorite_rounded),
-            label: l10n.navHealth,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.mosque_outlined),
-            selectedIcon: const Icon(Icons.mosque_rounded),
-            label: l10n.navDeen,
-          ),
-        ],
-      );
+        NavigationDestination(
+          icon: const Icon(Icons.checklist_rounded),
+          selectedIcon: const Icon(Icons.checklist_rtl_rounded),
+          label: l10n.navTasks,
+        ),
+        NavigationDestination(
+          icon: const Icon(Icons.track_changes_outlined),
+          selectedIcon: const Icon(Icons.track_changes_rounded),
+          label: l10n.navHabits,
+        ),
+        NavigationDestination(
+          icon: const Icon(Icons.favorite_outline_rounded),
+          selectedIcon: const Icon(Icons.favorite_rounded),
+          label: l10n.navHealth,
+        ),
+        NavigationDestination(
+          icon: const Icon(Icons.mosque_outlined),
+          selectedIcon: const Icon(Icons.mosque_rounded),
+          label: l10n.navDeen,
+        ),
+      ],
+    );
 
     return Scaffold(
       body: navigationShell,
@@ -85,9 +85,8 @@ class _FloatingBar extends StatelessWidget {
           // The pill is narrower than the screen: slightly smaller labels
           // keep long ones like "الإعدادات" clear of its rounded ends.
           labelTextStyle: WidgetStateProperty.resolveWith((states) {
-            final base = NavigationBarTheme.of(
-              context,
-            ).labelTextStyle?.resolve(states);
+            final base = NavigationBarTheme.of(context).labelTextStyle
+                ?.resolve(states);
             return base?.copyWith(fontSize: 11);
           }),
         ),

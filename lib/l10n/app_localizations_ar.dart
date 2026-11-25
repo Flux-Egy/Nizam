@@ -1351,7 +1351,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get addMeal => 'سجّل أكلة';
 
   @override
-  String get mealNameHint => 'أكلت إيه؟';
+  String get mealNameHint => 'مثلاً: كشري';
 
   @override
   String get mealBreakfast => 'فطار';
@@ -3082,4 +3082,179 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gymPlanLower => 'سفلي';
+
+  @override
+  String get lifeTitle => 'الحياة';
+
+  @override
+  String get booksTitle => 'الكتب';
+
+  @override
+  String get booksAdd => 'كتاب جديد';
+
+  @override
+  String get booksEdit => 'تعديل الكتاب';
+
+  @override
+  String get booksEmpty => 'مفيش كتب في قايمتك لسه';
+
+  @override
+  String get booksEmptyHint =>
+      'ضيف اللي بتقراه أو ناوي تقراه، وتابع وصلت لفين.';
+
+  @override
+  String booksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count كتاب',
+      few: '$count كتب',
+      two: 'كتابين',
+      one: 'كتاب واحد',
+      zero: 'مفيش كتب',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String booksReading(int reading, int total) {
+    return 'بتقرا $reading · المجموع $total';
+  }
+
+  @override
+  String get bookTitle => 'اسم الكتاب';
+
+  @override
+  String get bookAuthor => 'المؤلف (اختياري)';
+
+  @override
+  String get bookStatusWant => 'ناوي أقراه';
+
+  @override
+  String get bookStatusReading => 'بقراه';
+
+  @override
+  String get bookStatusDone => 'خلصته';
+
+  @override
+  String get bookTotalPages => 'عدد الصفحات';
+
+  @override
+  String get bookCurrentPage => 'وصلت لصفحة';
+
+  @override
+  String bookProgress(int current, int total) {
+    return '$current من $total صفحة';
+  }
+
+  @override
+  String get ideasTitle => 'صندوق الأفكار';
+
+  @override
+  String get ideasHint => 'اكتب الفكرة قبل ما تطير…';
+
+  @override
+  String get ideasEmpty => 'مفيش أفكار لسه';
+
+  @override
+  String get ideasEmptyHint =>
+      'أي فكرة تيجي في دماغك اكتبها هنا، وارجعلها بعدين.';
+
+  @override
+  String ideasCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فكرة',
+      few: '$count أفكار',
+      two: 'فكرتين',
+      one: 'فكرة واحدة',
+      zero: 'مفيش أفكار لسه',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mealPlannerTitle => 'أكل الأسبوع';
+
+  @override
+  String get mealPlannerHint => 'خطط أكلك وقايمة المشتريات';
+
+  @override
+  String get mealEmpty => 'لسه متحددش';
+
+  @override
+  String get groceryTitle => 'قايمة المشتريات';
+
+  @override
+  String get groceryHint => 'ضيف حاجة تشتريها…';
+
+  @override
+  String get groceryEmpty => 'القايمة فاضية';
+
+  @override
+  String get groceryClearDone => 'امسح اللي اشتريته';
+
+  @override
+  String groceriesLeft(int count) {
+    return 'فاضل $count في قايمة المشتريات';
+  }
+
+  @override
+  String get yearlyGoalsTitle => 'أهداف السنة';
+
+  @override
+  String get yearlyGoalAdd => 'هدف جديد';
+
+  @override
+  String get yearlyGoalEdit => 'تعديل الهدف';
+
+  @override
+  String get yearlyGoalsEmpty => 'مفيش أهداف للسنة دي لسه';
+
+  @override
+  String get yearlyGoalsEmptyHint =>
+      'حدد هدف كبير للسنة، وهنقسمهولك على الشهور والأسابيع.';
+
+  @override
+  String yearlyGoalsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count هدف',
+      few: '$count أهداف',
+      two: 'هدفين',
+      one: 'هدف واحد',
+      zero: 'مفيش أهداف لسه',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get yearlyGoalTitle => 'الهدف';
+
+  @override
+  String get yearlyGoalTitleHint => 'مثلاً: اقرا 12 كتاب';
+
+  @override
+  String get yearlyGoalUnit => 'الوحدة';
+
+  @override
+  String get yearlyGoalUnitHint => 'كتاب، ساعة، كيلو…';
+
+  @override
+  String get yearlyGoalTarget => 'الهدف الكلي';
+
+  @override
+  String get yearlyGoalCurrent => 'وصلت لحد';
+
+  @override
+  String yearlyGoalOnTrack(int monthly, int weekly, String unit) {
+    return 'ماشي كويس 👏 الهدف: $monthly $unit في الشهر · $weekly في الأسبوع';
+  }
+
+  @override
+  String yearlyGoalBehind(int expected, int monthly, int weekly, String unit) {
+    return 'المفروض تكون وصلت $expected $unit. الهدف: $monthly $unit في الشهر · $weekly في الأسبوع';
+  }
 }

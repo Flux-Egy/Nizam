@@ -478,3 +478,67 @@ class Measurements extends Table with SyncColumns {
   @override
   Set<Column> get primaryKey => {id};
 }
+
+// ── Version 10: life extras ─────────────────────────────────────────────────
+
+/// A book on the reading list.
+@DataClassName('BookRow')
+class Books extends Table with SyncColumns {
+  TextColumn get title => text()();
+  TextColumn get author => text().withDefault(const Constant(''))();
+  IntColumn get totalPages => integer().withDefault(const Constant(0))();
+  IntColumn get currentPage => integer().withDefault(const Constant(0))();
+
+  /// 0 want to read, 1 reading, 2 done.
+  IntColumn get status => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// A quick captured idea.
+@DataClassName('IdeaRow')
+class Ideas extends Table with SyncColumns {
+  TextColumn get body => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// A planned meal for one slot of one day.
+@DataClassName('PlannedMealRow')
+@TableIndex(name: 'meal_plans_day', columns: {#day})
+class MealPlans extends Table with SyncColumns {
+  /// `yyyy-MM-dd`.
+  TextColumn get day => text()();
+
+  /// 0 breakfast, 1 lunch, 2 dinner, 3 snack.
+  IntColumn get slot => integer()();
+  TextColumn get name => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// One line on the grocery list.
+@DataClassName('GroceryItemRow')
+class GroceryItems extends Table with SyncColumns {
+  TextColumn get name => text()();
+  BoolColumn get isDone => boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// A yearly goal, split into monthly and weekly targets in the UI.
+@DataClassName('YearlyGoalRow')
+class YearlyGoals extends Table with SyncColumns {
+  TextColumn get title => text()();
+  IntColumn get year => integer()();
+  IntColumn get target => integer().withDefault(const Constant(0))();
+  TextColumn get unit => text().withDefault(const Constant(''))();
+  IntColumn get current => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}

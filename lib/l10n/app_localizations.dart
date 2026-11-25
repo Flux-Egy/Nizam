@@ -2392,7 +2392,7 @@ abstract class AppLocalizations {
   /// No description provided for @mealNameHint.
   ///
   /// In ar, this message translates to:
-  /// **'أكلت إيه؟'**
+  /// **'مثلاً: كشري'**
   String get mealNameHint;
 
   /// No description provided for @mealBreakfast.
@@ -5376,6 +5376,264 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'سفلي'**
   String get gymPlanLower;
+
+  /// No description provided for @lifeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحياة'**
+  String get lifeTitle;
+
+  /// No description provided for @booksTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكتب'**
+  String get booksTitle;
+
+  /// No description provided for @booksAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتاب جديد'**
+  String get booksAdd;
+
+  /// No description provided for @booksEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الكتاب'**
+  String get booksEdit;
+
+  /// No description provided for @booksEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش كتب في قايمتك لسه'**
+  String get booksEmpty;
+
+  /// No description provided for @booksEmptyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف اللي بتقراه أو ناوي تقراه، وتابع وصلت لفين.'**
+  String get booksEmptyHint;
+
+  /// No description provided for @booksCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{مفيش كتب} =1{كتاب واحد} =2{كتابين} few{{count} كتب} other{{count} كتاب}}'**
+  String booksCount(int count);
+
+  /// No description provided for @booksReading.
+  ///
+  /// In ar, this message translates to:
+  /// **'بتقرا {reading} · المجموع {total}'**
+  String booksReading(int reading, int total);
+
+  /// No description provided for @bookTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الكتاب'**
+  String get bookTitle;
+
+  /// No description provided for @bookAuthor.
+  ///
+  /// In ar, this message translates to:
+  /// **'المؤلف (اختياري)'**
+  String get bookAuthor;
+
+  /// No description provided for @bookStatusWant.
+  ///
+  /// In ar, this message translates to:
+  /// **'ناوي أقراه'**
+  String get bookStatusWant;
+
+  /// No description provided for @bookStatusReading.
+  ///
+  /// In ar, this message translates to:
+  /// **'بقراه'**
+  String get bookStatusReading;
+
+  /// No description provided for @bookStatusDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلصته'**
+  String get bookStatusDone;
+
+  /// No description provided for @bookTotalPages.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الصفحات'**
+  String get bookTotalPages;
+
+  /// No description provided for @bookCurrentPage.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلت لصفحة'**
+  String get bookCurrentPage;
+
+  /// No description provided for @bookProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'{current} من {total} صفحة'**
+  String bookProgress(int current, int total);
+
+  /// No description provided for @ideasTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صندوق الأفكار'**
+  String get ideasTitle;
+
+  /// No description provided for @ideasHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب الفكرة قبل ما تطير…'**
+  String get ideasHint;
+
+  /// No description provided for @ideasEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش أفكار لسه'**
+  String get ideasEmpty;
+
+  /// No description provided for @ideasEmptyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أي فكرة تيجي في دماغك اكتبها هنا، وارجعلها بعدين.'**
+  String get ideasEmptyHint;
+
+  /// No description provided for @ideasCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{مفيش أفكار لسه} =1{فكرة واحدة} =2{فكرتين} few{{count} أفكار} other{{count} فكرة}}'**
+  String ideasCount(int count);
+
+  /// No description provided for @mealPlannerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكل الأسبوع'**
+  String get mealPlannerTitle;
+
+  /// No description provided for @mealPlannerHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطط أكلك وقايمة المشتريات'**
+  String get mealPlannerHint;
+
+  /// No description provided for @mealEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه متحددش'**
+  String get mealEmpty;
+
+  /// No description provided for @groceryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قايمة المشتريات'**
+  String get groceryTitle;
+
+  /// No description provided for @groceryHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف حاجة تشتريها…'**
+  String get groceryHint;
+
+  /// No description provided for @groceryEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'القايمة فاضية'**
+  String get groceryEmpty;
+
+  /// No description provided for @groceryClearDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'امسح اللي اشتريته'**
+  String get groceryClearDone;
+
+  /// No description provided for @groceriesLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاضل {count} في قايمة المشتريات'**
+  String groceriesLeft(int count);
+
+  /// No description provided for @yearlyGoalsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهداف السنة'**
+  String get yearlyGoalsTitle;
+
+  /// No description provided for @yearlyGoalAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'هدف جديد'**
+  String get yearlyGoalAdd;
+
+  /// No description provided for @yearlyGoalEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الهدف'**
+  String get yearlyGoalEdit;
+
+  /// No description provided for @yearlyGoalsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش أهداف للسنة دي لسه'**
+  String get yearlyGoalsEmpty;
+
+  /// No description provided for @yearlyGoalsEmptyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدد هدف كبير للسنة، وهنقسمهولك على الشهور والأسابيع.'**
+  String get yearlyGoalsEmptyHint;
+
+  /// No description provided for @yearlyGoalsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{مفيش أهداف لسه} =1{هدف واحد} =2{هدفين} few{{count} أهداف} other{{count} هدف}}'**
+  String yearlyGoalsCount(int count);
+
+  /// No description provided for @yearlyGoalTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهدف'**
+  String get yearlyGoalTitle;
+
+  /// No description provided for @yearlyGoalTitleHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلاً: اقرا 12 كتاب'**
+  String get yearlyGoalTitleHint;
+
+  /// No description provided for @yearlyGoalUnit.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوحدة'**
+  String get yearlyGoalUnit;
+
+  /// No description provided for @yearlyGoalUnitHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتاب، ساعة، كيلو…'**
+  String get yearlyGoalUnitHint;
+
+  /// No description provided for @yearlyGoalTarget.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهدف الكلي'**
+  String get yearlyGoalTarget;
+
+  /// No description provided for @yearlyGoalCurrent.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلت لحد'**
+  String get yearlyGoalCurrent;
+
+  /// No description provided for @yearlyGoalOnTrack.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماشي كويس 👏 الهدف: {monthly} {unit} في الشهر · {weekly} في الأسبوع'**
+  String yearlyGoalOnTrack(int monthly, int weekly, String unit);
+
+  /// No description provided for @yearlyGoalBehind.
+  ///
+  /// In ar, this message translates to:
+  /// **'المفروض تكون وصلت {expected} {unit}. الهدف: {monthly} {unit} في الشهر · {weekly} في الأسبوع'**
+  String yearlyGoalBehind(int expected, int monthly, int weekly, String unit);
 }
 
 class _AppLocalizationsDelegate

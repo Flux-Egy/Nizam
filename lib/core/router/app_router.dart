@@ -28,6 +28,11 @@ import '../../features/stats/presentation/stats_screen.dart';
 import '../../features/study/presentation/flashcards_screen.dart';
 import '../../features/study/presentation/focus_screen.dart';
 import '../../features/study/presentation/notes_screen.dart';
+import '../../features/life/presentation/books_screen.dart';
+import '../../features/life/presentation/ideas_screen.dart';
+import '../../features/life/presentation/life_screen.dart';
+import '../../features/life/presentation/meal_planner_screen.dart';
+import '../../features/life/presentation/yearly_goals_screen.dart';
 import '../../features/study/presentation/timetable_screen.dart';
 import '../../features/study/presentation/study_screen.dart';
 import '../../features/onboarding/onboarding.dart';
@@ -55,6 +60,11 @@ abstract final class AppRoutes {
   static const String flashcards = '/home/study/flashcards';
   static const String timetable = '/home/study/timetable';
   static const String notes = '/home/study/notes';
+  static const String life = '/home/life';
+  static const String books = '/home/life/books';
+  static const String ideas = '/home/life/ideas';
+  static const String mealPlanner = '/home/life/meals';
+  static const String yearlyGoals = '/home/life/goals';
   static const String gym = '/home/gym';
   static String workout(String id) => '/home/gym/$id';
   static const String exerciseLibrary = '/home/gym/library';
@@ -119,6 +129,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 builder: (context, state) => const HomeScreen(),
                 routes: [
                   _page(rootKey, 'planner', (_) => const PlannerScreen()),
+                  GoRoute(
+                    path: 'life',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) =>
+                        const PageBackground(child: LifeScreen()),
+                    routes: [
+                      _page(rootKey, 'books', (_) => const BooksScreen()),
+                      _page(rootKey, 'ideas', (_) => const IdeasScreen()),
+                      _page(rootKey, 'meals', (_) => const MealPlannerScreen()),
+                      _page(rootKey, 'goals', (_) => const YearlyGoalsScreen()),
+                    ],
+                  ),
                   GoRoute(
                     path: 'study',
                     parentNavigatorKey: rootKey,

@@ -15,14 +15,40 @@ class ModulesCard extends StatelessWidget {
     final l10n = context.l10n;
     final colors = context.colors;
     final modules = [
-      (Icons.view_timeline_rounded, l10n.plannerTitle, AppRoutes.planner, colors.orange),
+      (
+        Icons.view_timeline_rounded,
+        l10n.plannerTitle,
+        AppRoutes.planner,
+        colors.orange,
+      ),
       (Icons.school_rounded, l10n.studyTitle, AppRoutes.study, colors.blue),
       (Icons.fitness_center_rounded, l10n.gymTitle, AppRoutes.gym, colors.red),
       (Icons.insights_rounded, l10n.statsTitle, AppRoutes.stats, colors.amber),
-      (Icons.emoji_events_rounded, l10n.achievementsTitle, AppRoutes.achievements, colors.gold),
-      (Icons.calendar_month_rounded, l10n.reportTitle, AppRoutes.report, colors.slate),
-      (Icons.auto_stories_rounded, l10n.diaryTitle, AppRoutes.diary, colors.purple),
-      (Icons.account_balance_wallet_rounded, l10n.moneyTitle, AppRoutes.money, colors.green),
+      (
+        Icons.emoji_events_rounded,
+        l10n.achievementsTitle,
+        AppRoutes.achievements,
+        colors.gold,
+      ),
+      (
+        Icons.calendar_month_rounded,
+        l10n.reportTitle,
+        AppRoutes.report,
+        colors.slate,
+      ),
+      (
+        Icons.auto_stories_rounded,
+        l10n.diaryTitle,
+        AppRoutes.diary,
+        colors.purple,
+      ),
+      (
+        Icons.account_balance_wallet_rounded,
+        l10n.moneyTitle,
+        AppRoutes.money,
+        colors.green,
+      ),
+      (Icons.favorite_rounded, l10n.lifeTitle, AppRoutes.life, colors.purple),
     ];
     return AppCard(
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
