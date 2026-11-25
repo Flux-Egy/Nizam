@@ -20,6 +20,8 @@ class AppSettings {
     this.habitReminders = true,
     this.prayerReminders = true,
     this.adhkarReminders = true,
+    this.fastingMonThuReminders = true,
+    this.fastingWhiteDayReminders = true,
     this.prayerLocation,
     this.calculationMethod = CalculationMethod.egyptian,
     this.asrMethod = AsrMethod.standard,
@@ -79,6 +81,11 @@ class AppSettings {
 
   /// Morning and evening adhkar reminders (after Fajr and after Asr).
   final bool adhkarReminders;
+
+  /// Reminders for the voluntary fasts: Mondays and Thursdays, and the
+  /// three "white days" (13-15 of each hijri month).
+  final bool fastingMonThuReminders;
+  final bool fastingWhiteDayReminders;
 
   /// Where prayer times are calculated for; `null` until the user picks a
   /// city or uses their location. Prayers only count towards the life score
@@ -181,6 +188,8 @@ class AppSettings {
     bool? habitReminders,
     bool? prayerReminders,
     bool? adhkarReminders,
+    bool? fastingMonThuReminders,
+    bool? fastingWhiteDayReminders,
     Object? prayerLocation = _unset,
     CalculationMethod? calculationMethod,
     AsrMethod? asrMethod,
@@ -222,6 +231,10 @@ class AppSettings {
     habitReminders: habitReminders ?? this.habitReminders,
     prayerReminders: prayerReminders ?? this.prayerReminders,
     adhkarReminders: adhkarReminders ?? this.adhkarReminders,
+    fastingMonThuReminders:
+        fastingMonThuReminders ?? this.fastingMonThuReminders,
+    fastingWhiteDayReminders:
+        fastingWhiteDayReminders ?? this.fastingWhiteDayReminders,
     prayerLocation: identical(prayerLocation, _unset)
         ? this.prayerLocation
         : prayerLocation as PrayerLocation?,
@@ -267,6 +280,8 @@ class AppSettings {
     'habitReminders': habitReminders,
     'prayerReminders': prayerReminders,
     'adhkarReminders': adhkarReminders,
+    'fastingMonThuReminders': fastingMonThuReminders,
+    'fastingWhiteDayReminders': fastingWhiteDayReminders,
     'prayerLocation': prayerLocation?.toJson(),
     'calculationMethod': calculationMethod.name,
     'asrMethod': asrMethod.name,
@@ -339,6 +354,14 @@ class AppSettings {
       habitReminders: flag('habitReminders', defaults.habitReminders),
       prayerReminders: flag('prayerReminders', defaults.prayerReminders),
       adhkarReminders: flag('adhkarReminders', defaults.adhkarReminders),
+      fastingMonThuReminders: flag(
+        'fastingMonThuReminders',
+        defaults.fastingMonThuReminders,
+      ),
+      fastingWhiteDayReminders: flag(
+        'fastingWhiteDayReminders',
+        defaults.fastingWhiteDayReminders,
+      ),
       prayerLocation: PrayerLocation.fromJson(json['prayerLocation']),
       calculationMethod: CalculationMethod.values.firstWhere(
         (m) => m.name == json['calculationMethod'],

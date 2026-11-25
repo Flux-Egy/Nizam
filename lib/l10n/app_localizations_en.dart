@@ -2655,4 +2655,148 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moneyDebtPerson => 'Person\'s name';
+
+  @override
+  String get hijriTitle => 'Hijri calendar';
+
+  @override
+  String hijriNextOccasion(Object days, Object name) {
+    return '$name in $days days';
+  }
+
+  @override
+  String hijriOccasionToday(Object name) {
+    return '$name is today';
+  }
+
+  @override
+  String get hijriWhiteDayToday => 'A white day: fasting is recommended';
+
+  @override
+  String get hijriTabularNote =>
+      'Dates follow the tabular civil calendar and may differ by a day from sighting-based calendars.';
+
+  @override
+  String get hijriOccasionMark => 'Occasion';
+
+  @override
+  String get hijriOccasions => 'Occasions';
+
+  @override
+  String get hijriWhiteDays => 'White days';
+
+  @override
+  String get hijriWhiteDaysHint =>
+      '13-15 of every hijri month; fasting them is recommended.';
+
+  @override
+  String get hijriMonthMuharram => 'Muharram';
+
+  @override
+  String get hijriMonthSafar => 'Safar';
+
+  @override
+  String get hijriMonthRabiAwwal => 'Rabi al-Awwal';
+
+  @override
+  String get hijriMonthRabiThani => 'Rabi al-Thani';
+
+  @override
+  String get hijriMonthJumadaAwwal => 'Jumada al-Awwal';
+
+  @override
+  String get hijriMonthJumadaThani => 'Jumada al-Thani';
+
+  @override
+  String get hijriMonthRajab => 'Rajab';
+
+  @override
+  String get hijriMonthShaban => 'Sha\'ban';
+
+  @override
+  String get hijriMonthRamadan => 'Ramadan';
+
+  @override
+  String get hijriMonthShawwal => 'Shawwal';
+
+  @override
+  String get hijriMonthDhulQidah => 'Dhul-Qi\'dah';
+
+  @override
+  String get hijriMonthDhulHijjah => 'Dhul-Hijjah';
+
+  @override
+  String get hijriOccasionNewYear => 'Islamic new year';
+
+  @override
+  String get hijriOccasionAshura => 'Ashura';
+
+  @override
+  String get hijriOccasionMawlid => 'Al-Mawlid al-Nabawi';
+
+  @override
+  String get hijriOccasionIsraMiraj => 'Isra and Mi\'raj';
+
+  @override
+  String get hijriOccasionMidShaban => 'Mid-Sha\'ban night';
+
+  @override
+  String get hijriOccasionRamadan => 'Ramadan begins';
+
+  @override
+  String get hijriOccasionLaylatAlQadr => 'Laylat al-Qadr';
+
+  @override
+  String get hijriOccasionEidFitr => 'Eid al-Fitr';
+
+  @override
+  String get hijriOccasionArafah => 'Day of Arafah';
+
+  @override
+  String get hijriOccasionEidAdha => 'Eid al-Adha';
+
+  @override
+  String get fastingReminders => 'Fasting reminders';
+
+  @override
+  String get fastingMonThu => 'Mondays and Thursdays';
+
+  @override
+  String get fastingWhiteDays => 'White days';
+
+  @override
+  String get fastingMonThuTitle => 'Fasting day';
+
+  @override
+  String get fastingMonThuBody =>
+      'Fasting today is recommended (Monday / Thursday sunnah)';
+
+  @override
+  String get fastingWhiteTitle => 'A white day';
+
+  @override
+  String get fastingWhiteBody =>
+      'One of the three white days - a good day to fast';
+
+  @override
+  String get tasbeehTitle => 'Tasbeeh';
+
+  @override
+  String get tasbeehReset => 'Reset the round';
+
+  @override
+  String get tasbeehOpenEnded => 'Open';
+
+  @override
+  String tasbeehOf(Object target) {
+    return 'of $target';
+  }
+
+  @override
+  String get tasbeehRoundDone => 'Round done!';
+
+  @override
+  String tasbeehTotal(Object count) {
+    return '$count in total';
+  }
 }

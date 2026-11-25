@@ -4674,6 +4674,270 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اسم الشخص'**
   String get moneyDebtPerson;
+
+  /// No description provided for @hijriTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقويم الهجري'**
+  String get hijriTitle;
+
+  /// No description provided for @hijriNextOccasion.
+  ///
+  /// In ar, this message translates to:
+  /// **'{name} بعد {days} يوم'**
+  String hijriNextOccasion(Object days, Object name);
+
+  /// No description provided for @hijriOccasionToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'{name} النهارده'**
+  String hijriOccasionToday(Object name);
+
+  /// No description provided for @hijriWhiteDayToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم أبيض: صيامه مستحب'**
+  String get hijriWhiteDayToday;
+
+  /// No description provided for @hijriTabularNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'التواريخ بالتقويم الحسابي وقد تختلف يومًا عن التقويم المعتمد على الرؤية.'**
+  String get hijriTabularNote;
+
+  /// No description provided for @hijriOccasionMark.
+  ///
+  /// In ar, this message translates to:
+  /// **'مناسبة'**
+  String get hijriOccasionMark;
+
+  /// No description provided for @hijriOccasions.
+  ///
+  /// In ar, this message translates to:
+  /// **'المناسبات'**
+  String get hijriOccasions;
+
+  /// No description provided for @hijriWhiteDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيام البيض'**
+  String get hijriWhiteDays;
+
+  /// No description provided for @hijriWhiteDaysHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'13 و14 و15 من كل شهر هجري، وصيامها مستحب.'**
+  String get hijriWhiteDaysHint;
+
+  /// No description provided for @hijriMonthMuharram.
+  ///
+  /// In ar, this message translates to:
+  /// **'محرم'**
+  String get hijriMonthMuharram;
+
+  /// No description provided for @hijriMonthSafar.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفر'**
+  String get hijriMonthSafar;
+
+  /// No description provided for @hijriMonthRabiAwwal.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربيع الأول'**
+  String get hijriMonthRabiAwwal;
+
+  /// No description provided for @hijriMonthRabiThani.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربيع الآخر'**
+  String get hijriMonthRabiThani;
+
+  /// No description provided for @hijriMonthJumadaAwwal.
+  ///
+  /// In ar, this message translates to:
+  /// **'جمادى الأولى'**
+  String get hijriMonthJumadaAwwal;
+
+  /// No description provided for @hijriMonthJumadaThani.
+  ///
+  /// In ar, this message translates to:
+  /// **'جمادى الآخرة'**
+  String get hijriMonthJumadaThani;
+
+  /// No description provided for @hijriMonthRajab.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجب'**
+  String get hijriMonthRajab;
+
+  /// No description provided for @hijriMonthShaban.
+  ///
+  /// In ar, this message translates to:
+  /// **'شعبان'**
+  String get hijriMonthShaban;
+
+  /// No description provided for @hijriMonthRamadan.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمضان'**
+  String get hijriMonthRamadan;
+
+  /// No description provided for @hijriMonthShawwal.
+  ///
+  /// In ar, this message translates to:
+  /// **'شوال'**
+  String get hijriMonthShawwal;
+
+  /// No description provided for @hijriMonthDhulQidah.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذو القعدة'**
+  String get hijriMonthDhulQidah;
+
+  /// No description provided for @hijriMonthDhulHijjah.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذو الحجة'**
+  String get hijriMonthDhulHijjah;
+
+  /// No description provided for @hijriOccasionNewYear.
+  ///
+  /// In ar, this message translates to:
+  /// **'رأس السنة الهجرية'**
+  String get hijriOccasionNewYear;
+
+  /// No description provided for @hijriOccasionAshura.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم عاشوراء'**
+  String get hijriOccasionAshura;
+
+  /// No description provided for @hijriOccasionMawlid.
+  ///
+  /// In ar, this message translates to:
+  /// **'المولد النبوي'**
+  String get hijriOccasionMawlid;
+
+  /// No description provided for @hijriOccasionIsraMiraj.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإسراء والمعراج'**
+  String get hijriOccasionIsraMiraj;
+
+  /// No description provided for @hijriOccasionMidShaban.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليلة النصف من شعبان'**
+  String get hijriOccasionMidShaban;
+
+  /// No description provided for @hijriOccasionRamadan.
+  ///
+  /// In ar, this message translates to:
+  /// **'بداية رمضان'**
+  String get hijriOccasionRamadan;
+
+  /// No description provided for @hijriOccasionLaylatAlQadr.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليلة القدر'**
+  String get hijriOccasionLaylatAlQadr;
+
+  /// No description provided for @hijriOccasionEidFitr.
+  ///
+  /// In ar, this message translates to:
+  /// **'عيد الفطر'**
+  String get hijriOccasionEidFitr;
+
+  /// No description provided for @hijriOccasionArafah.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم عرفة'**
+  String get hijriOccasionArafah;
+
+  /// No description provided for @hijriOccasionEidAdha.
+  ///
+  /// In ar, this message translates to:
+  /// **'عيد الأضحى'**
+  String get hijriOccasionEidAdha;
+
+  /// No description provided for @fastingReminders.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير الصيام'**
+  String get fastingReminders;
+
+  /// No description provided for @fastingMonThu.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاثنين والخميس'**
+  String get fastingMonThu;
+
+  /// No description provided for @fastingWhiteDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيام البيض'**
+  String get fastingWhiteDays;
+
+  /// No description provided for @fastingMonThuTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم صيام'**
+  String get fastingMonThuTitle;
+
+  /// No description provided for @fastingMonThuBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'صيام النهارده مستحب (سنة الاثنين والخميس)'**
+  String get fastingMonThuBody;
+
+  /// No description provided for @fastingWhiteTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم أبيض'**
+  String get fastingWhiteTitle;
+
+  /// No description provided for @fastingWhiteBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'من الأيام البيض - يوم كويس للصيام'**
+  String get fastingWhiteBody;
+
+  /// No description provided for @tasbeehTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسبحة'**
+  String get tasbeehTitle;
+
+  /// No description provided for @tasbeehReset.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصفير الجولة'**
+  String get tasbeehReset;
+
+  /// No description provided for @tasbeehOpenEnded.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوح'**
+  String get tasbeehOpenEnded;
+
+  /// No description provided for @tasbeehOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {target}'**
+  String tasbeehOf(Object target);
+
+  /// No description provided for @tasbeehRoundDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجولة خلصت!'**
+  String get tasbeehRoundDone;
+
+  /// No description provided for @tasbeehTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإجمالي {count}'**
+  String tasbeehTotal(Object count);
 }
 
 class _AppLocalizationsDelegate

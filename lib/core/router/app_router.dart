@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/adhkar/domain/dhikr.dart';
 import '../../features/adhkar/presentation/adhkar_screen.dart';
 import '../../features/deen/presentation/deen_screen.dart';
+import '../../features/deen/presentation/hijri_screen.dart';
 import '../../features/habits/presentation/habit_detail_screen.dart';
 import '../../features/habits/presentation/habits_screen.dart';
 import '../../features/growth/presentation/achievements_screen.dart';
@@ -27,6 +28,7 @@ import '../../features/stats/presentation/stats_screen.dart';
 import '../../features/study/presentation/focus_screen.dart';
 import '../../features/study/presentation/study_screen.dart';
 import '../../features/onboarding/onboarding.dart';
+import '../../features/tasbeeh/presentation/tasbeeh_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/prayer/presentation/prayer_settings_screen.dart';
 import '../../features/quran/presentation/mushaf/mushaf_index_screen.dart';
@@ -67,6 +69,8 @@ abstract final class AppRoutes {
   static const String quran = '/deen/quran';
   static const String qibla = '/deen/qibla';
   static const String mushaf = '/deen/mushaf';
+  static const String hijri = '/deen/hijri';
+  static const String tasbeeh = '/deen/tasbeeh';
   static String mushafPage(int page) => '/deen/mushaf/$page';
   static String adhkar(AdhkarCategory category) =>
       '/deen/adhkar/${category.name}';
@@ -200,6 +204,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 path: AppRoutes.deen,
                 builder: (context, state) => const DeenScreen(),
                 routes: [
+                  GoRoute(
+                    path: 'hijri',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) =>
+                        const PageBackground(child: HijriScreen()),
+                  ),
+                  GoRoute(
+                    path: 'tasbeeh',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) =>
+                        const PageBackground(child: TasbeehScreen()),
+                  ),
                   GoRoute(
                     path: 'prayer-settings',
                     parentNavigatorKey: rootKey,

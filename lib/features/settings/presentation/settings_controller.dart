@@ -60,6 +60,12 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setAdhkarReminders(bool enabled) =>
       _update(state.copyWith(adhkarReminders: enabled));
 
+  Future<void> setFastingMonThuReminders(bool enabled) =>
+      _update(state.copyWith(fastingMonThuReminders: enabled));
+
+  Future<void> setFastingWhiteDayReminders(bool enabled) =>
+      _update(state.copyWith(fastingWhiteDayReminders: enabled));
+
   /// Sets where prayer times are calculated for, and optionally the
   /// calculation method used there.
   Future<void> setPrayerLocation(

@@ -10,6 +10,7 @@ import 'core/time/day.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_options.dart';
+import 'features/deen/presentation/deen_providers.dart';
 import 'features/habits/presentation/habit_providers.dart';
 import 'features/health/presentation/health_providers.dart';
 import 'features/home/presentation/home_providers.dart';
@@ -95,6 +96,9 @@ class _NizamAppState extends ConsumerState<NizamApp> {
         await ref.read(taskControllerProvider).resyncReminders();
         await ref.read(habitControllerProvider).resyncReminders();
         await ref.read(reviewReminderProvider).sync();
+        await ref
+            .read(fastingReminderSchedulerProvider)
+            .resync(ref.read(settingsProvider), ref.read(clockProvider)());
         await prefs.setString(key, today);
       } on Object catch (error) {
         debugPrint('Could not resync reminders: $error');
