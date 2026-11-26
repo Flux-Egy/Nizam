@@ -81,6 +81,7 @@ final habitOverviewsProvider = Provider<AsyncValue<List<HabitOverview>>>((ref) {
   final today = ref.watch(todayProvider);
   final habits = ref.watch(habitsProvider);
   final logs = ref.watch(habitLogsProvider);
+  final frozen = ref.watch(settingsProvider.select((s) => s.frozenDays));
   if (habits.hasError) {
     return AsyncValue.error(habits.error!, habits.stackTrace!);
   }
@@ -89,7 +90,8 @@ final habitOverviewsProvider = Provider<AsyncValue<List<HabitOverview>>>((ref) {
   final logMap = logs.value;
   if (habitList == null || logMap == null) return const AsyncValue.loading();
   return AsyncValue.data([
-    for (final habit in habitList) buildOverview(habit, logMap, today),
+    for (final habit in habitList)
+      buildOverview(habit, logMap, today, frozenDays: frozen),
   ]);
 });
 
@@ -101,6 +103,7 @@ final habitOverviewProvider =
       final active = ref.watch(habitsProvider);
       final archived = ref.watch(archivedHabitsProvider);
       final logs = ref.watch(habitLogsProvider);
+      final frozen = ref.watch(settingsProvider.select((s) => s.frozenDays));
       final activeList = active.value;
       final archivedList = archived.value;
       final logMap = logs.value;
@@ -112,16 +115,28 @@ final habitOverviewProvider =
         ...archivedList,
       ].where((h) => h.id == id).firstOrNull;
       return AsyncValue.data(
-        habit == null ? null : buildOverview(habit, logMap, today),
+        habit == null
+            ? null
+            : buildOverview(habit, logMap, today, frozenDays: frozen),
       );
     });
 
-HabitOverview buildOverview(Habit habit, LoggedDays allLogs, DateTime today) {
+HabitOverview buildOverview(
+  Habit habit,
+  LoggedDays allLogs,
+  DateTime today, {
+  Set<String> frozenDays = const {},
+}) {
   final logs = allLogs.of(habit.id);
   return HabitOverview(
     habit: habit,
     logs: logs,
-    stats: HabitStatsCalculator.compute(habit, logs, today),
+    stats: HabitStatsCalculator.compute(
+      habit,
+      logs,
+      today,
+      frozenDays: frozenDays,
+    ),
     loggedToday: allLogs.isLogged(habit.id, today),
     dueToday: HabitStatsCalculator.isDueOn(habit, logs, today),
   );

@@ -14,7 +14,7 @@ import android.location.LocationManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Looper
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
@@ -25,7 +25,7 @@ import io.flutter.plugin.common.MethodChannel
  * It also answers the few questions Flutter cannot ask Android by itself,
  * over the "nizam/system" method channel (see lib/core/platform).
  */
-class MainActivity : FlutterActivity() {
+class MainActivity : FlutterFragmentActivity() {
     /** The Dart call waiting for the location permission prompt. */
     private var pendingLocation: MethodChannel.Result? = null
 

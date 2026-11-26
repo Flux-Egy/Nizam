@@ -2,10 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/providers.dart';
+import '../../../core/time/day.dart';
 import '../../../core/widgets/async_view.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/fade_slide_in.dart';
 import '../../../l10n/l10n.dart';
+import '../../settings/presentation/settings_controller.dart';
 import 'habit_editor_sheet.dart';
 import 'habit_providers.dart';
 import 'widgets/habit_card.dart';
@@ -23,6 +26,40 @@ class HabitsScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.habitsTitle),
         actions: [
+          Builder(
+            builder: (context) {
+              final today = ref.watch(todayProvider);
+              final off = ref.watch(
+                settingsProvider.select(
+                  (s) => s.frozenDays.contains(dayKey(today)),
+                ),
+              );
+              return IconButton(
+                key: const Key('day-off'),
+                tooltip: off ? l10n.dayOffClear : l10n.dayOffToday,
+                icon: Icon(
+                  off ? Icons.ac_unit_rounded : Icons.ac_unit_outlined,
+                ),
+                onPressed: () async {
+                  final ok = await ref
+                      .read(settingsProvider.notifier)
+                      .toggleFrozenDay(today);
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        !ok
+                            ? l10n.dayOffLimit
+                            : off
+                            ? l10n.dayOffCleared
+                            : l10n.dayOffSet,
+                      ),
+                    ),
+                  );
+                },
+              );
+            },
+          ),
           if (archived.isNotEmpty)
             IconButton(
               tooltip: l10n.archivedHabits,

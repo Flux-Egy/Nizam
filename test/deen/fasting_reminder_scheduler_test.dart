@@ -63,4 +63,20 @@ void main() {
     final ids = gateway.all.map((n) => n.id).toList();
     expect(ids.toSet().length, ids.length);
   });
+
+  test('schedules the Friday Al-Kahf reminder only when switched on', () async {
+    final gateway = FakeNotificationGateway();
+    final scheduler = FastingReminderScheduler(gateway, l10n: () => l10n);
+
+    await scheduler.resync(const AppSettings(), DateTime(2026, 1, 14, 10));
+    expect(gateway.all.where((n) => n.weekday == DateTime.friday), isEmpty);
+
+    await scheduler.resync(
+      const AppSettings(kahfReminder: true),
+      DateTime(2026, 1, 14, 10),
+    );
+    final friday = gateway.all.where((n) => n.weekday == DateTime.friday);
+    expect(friday.length, 1);
+    expect(friday.single.minutesOfDay, FastingReminderScheduler.kahfMinutesOfDay);
+  });
 }

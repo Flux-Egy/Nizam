@@ -242,4 +242,33 @@ void main() {
       expect(addDays(DateTime(2026, 4, 23), 2), DateTime(2026, 4, 25));
     });
   });
+
+  group('day off (streak freeze)', () {
+    test('a frozen missed day does not break the streak or count', () {
+      // Done 10, 11, 13, 14; the 12th is a frozen day off.
+      final s = HabitStatsCalculator.compute(
+        habit(),
+        jan([10, 11, 13, 14]),
+        today,
+        frozenDays: jan([12]),
+      );
+      expect(s.currentStreak, 4);
+      expect(s.bestStreak, 4);
+    });
+
+    test('without the freeze the same gap breaks it', () {
+      final s = stats(habit(), jan([10, 11, 13, 14]));
+      expect(s.currentStreak, 2);
+    });
+
+    test('a frozen today keeps yesterday\'s streak alive', () {
+      final s = HabitStatsCalculator.compute(
+        habit(),
+        jan([12, 13]),
+        today,
+        frozenDays: jan([14]),
+      );
+      expect(s.currentStreak, 2);
+    });
+  });
 }

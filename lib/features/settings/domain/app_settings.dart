@@ -53,6 +53,11 @@ class AppSettings {
     this.stepGoal = 8000,
     this.stepSource = 0,
     this.hiddenHomeCards = const {},
+    this.quietHours = false,
+    this.quietStartMinutes = 23 * 60,
+    this.quietEndMinutes = 6 * 60,
+    this.kahfReminder = false,
+    this.frozenDays = const {},
   });
 
   /// Which look the app uses.
@@ -183,6 +188,33 @@ class AppSettings {
   /// Home cards the user switched off (see `HomeCard`).
   final Set<String> hiddenHomeCards;
 
+  /// Quiet hours: reminders that fall inside the window arrive silently
+  /// (no sound or vibration). Prayer alerts are never silenced.
+  final bool quietHours;
+
+  /// Start of the quiet window, in minutes after midnight.
+  final int quietStartMinutes;
+
+  /// End of the quiet window, in minutes after midnight.
+  final int quietEndMinutes;
+
+  /// A Friday morning reminder to read Surat Al-Kahf.
+  final bool kahfReminder;
+
+  /// Days (`yyyy-MM-dd`) marked as a day off. Habit streaks skip them
+  /// instead of breaking.
+  final Set<String> frozenDays;
+
+  /// Whether [minutesOfDay] falls inside the quiet window. The window may
+  /// wrap past midnight (23:00 to 06:00).
+  bool isQuietAt(int minutesOfDay) {
+    if (!quietHours || quietStartMinutes == quietEndMinutes) return false;
+    if (quietStartMinutes < quietEndMinutes) {
+      return minutesOfDay >= quietStartMinutes && minutesOfDay < quietEndMinutes;
+    }
+    return minutesOfDay >= quietStartMinutes || minutesOfDay < quietEndMinutes;
+  }
+
   static const List<String> supportedLanguages = ['ar', 'en'];
 
   AppSettings copyWith({
@@ -230,6 +262,11 @@ class AppSettings {
     int? stepGoal,
     int? stepSource,
     Set<String>? hiddenHomeCards,
+    bool? quietHours,
+    int? quietStartMinutes,
+    int? quietEndMinutes,
+    bool? kahfReminder,
+    Set<String>? frozenDays,
   }) => AppSettings(
     themeStyle: themeStyle ?? this.themeStyle,
     accent: identical(accent, _unset) ? this.accent : accent as int?,
@@ -279,6 +316,11 @@ class AppSettings {
     stepGoal: stepGoal ?? this.stepGoal,
     stepSource: stepSource ?? this.stepSource,
     hiddenHomeCards: hiddenHomeCards ?? this.hiddenHomeCards,
+    quietHours: quietHours ?? this.quietHours,
+    quietStartMinutes: quietStartMinutes ?? this.quietStartMinutes,
+    quietEndMinutes: quietEndMinutes ?? this.quietEndMinutes,
+    kahfReminder: kahfReminder ?? this.kahfReminder,
+    frozenDays: frozenDays ?? this.frozenDays,
   );
 
   Map<String, Object?> toJson() => {
@@ -326,6 +368,11 @@ class AppSettings {
     'stepGoal': stepGoal,
     'stepSource': stepSource,
     'hiddenHomeCards': hiddenHomeCards.toList(),
+    'quietHours': quietHours,
+    'quietStartMinutes': quietStartMinutes,
+    'quietEndMinutes': quietEndMinutes,
+    'kahfReminder': kahfReminder,
+    'frozenDays': frozenDays.toList(),
   };
 
   /// Tolerant parser: unknown or missing values fall back to the defaults, so
@@ -431,6 +478,14 @@ class AppSettings {
       ),
       stepGoal: number('stepGoal', defaults.stepGoal),
       stepSource: number('stepSource', defaults.stepSource),
+      quietHours: flag('quietHours', defaults.quietHours),
+      quietStartMinutes: number('quietStartMinutes', defaults.quietStartMinutes),
+      quietEndMinutes: number('quietEndMinutes', defaults.quietEndMinutes),
+      kahfReminder: flag('kahfReminder', defaults.kahfReminder),
+      frozenDays: switch (json['frozenDays']) {
+        final List<Object?> list => {...list.whereType<String>()},
+        _ => defaults.frozenDays,
+      },
       hiddenHomeCards: switch (json['hiddenHomeCards']) {
         final List<Object?> list => {...list.whereType<String>()},
         _ => defaults.hiddenHomeCards,

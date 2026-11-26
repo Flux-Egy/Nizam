@@ -2105,5 +2105,24 @@
         "type": "int"
       }
     }
-  }
+  },
+  "kahfReminderTitle": "الجمعة: سورة الكهف",
+  "kahfReminderBody": "اقرأ سورة الكهف النهارده، نور لك للجمعة اللي جاية",
+  "kahfReminderSwitch": "تذكير سورة الكهف يوم الجمعة",
+  "quietHoursTitle": "ساعات الهدوء",
+  "quietHoursSubtitle": "التذكيرات في الفترة دي بتوصل من غير صوت. تنبيهات الصلاة بتفضل بصوت.",
+  "quietHoursFrom": "من",
+  "quietHoursTo": "إلى",
+  "dayOffToday": "النهارده إجازة (جمّد الستريك)",
+  "dayOffClear": "إلغاء إجازة النهارده",
+  "dayOffSet": "تمام، النهارده إجازة. الستريك مش هيتكسر.",
+  "dayOffCleared": "اتلغت الإجازة.",
+  "dayOffLimit": "تقدر تجمّد يومين بس في أي 7 أيام.",
+  "appLockBiometricReason": "افتح نظام",
+  "appLockUseBiometric": "استخدم البصمة",
+  "appLockBiometricOn": "الفتح بالبصمة أو الوش",
+  "appLockBiometricOff": "إيقاف الفتح بالبصمة",
+  "appLockBiometricUnavailable": "مفيش بصمة أو وش متسجّلين على الموبايل ده.",
+  "appLockBiometricEnabled": "الفتح بالبصمة اتفعّل. والـ PIN لسه شغال.",
+  "appLockBiometricDisabled": "الفتح بالبصمة اتقفل."
 }

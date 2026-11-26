@@ -3394,4 +3394,65 @@ class AppLocalizationsAr extends AppLocalizations {
   String screenTimeDuration(int hours, int minutes) {
     return '$hoursس $minutesد';
   }
+
+  @override
+  String get kahfReminderTitle => 'الجمعة: سورة الكهف';
+
+  @override
+  String get kahfReminderBody =>
+      'اقرأ سورة الكهف النهارده، نور لك للجمعة اللي جاية';
+
+  @override
+  String get kahfReminderSwitch => 'تذكير سورة الكهف يوم الجمعة';
+
+  @override
+  String get quietHoursTitle => 'ساعات الهدوء';
+
+  @override
+  String get quietHoursSubtitle =>
+      'التذكيرات في الفترة دي بتوصل من غير صوت. تنبيهات الصلاة بتفضل بصوت.';
+
+  @override
+  String get quietHoursFrom => 'من';
+
+  @override
+  String get quietHoursTo => 'إلى';
+
+  @override
+  String get dayOffToday => 'النهارده إجازة (جمّد الستريك)';
+
+  @override
+  String get dayOffClear => 'إلغاء إجازة النهارده';
+
+  @override
+  String get dayOffSet => 'تمام، النهارده إجازة. الستريك مش هيتكسر.';
+
+  @override
+  String get dayOffCleared => 'اتلغت الإجازة.';
+
+  @override
+  String get dayOffLimit => 'تقدر تجمّد يومين بس في أي 7 أيام.';
+
+  @override
+  String get appLockBiometricReason => 'افتح نظام';
+
+  @override
+  String get appLockUseBiometric => 'استخدم البصمة';
+
+  @override
+  String get appLockBiometricOn => 'الفتح بالبصمة أو الوش';
+
+  @override
+  String get appLockBiometricOff => 'إيقاف الفتح بالبصمة';
+
+  @override
+  String get appLockBiometricUnavailable =>
+      'مفيش بصمة أو وش متسجّلين على الموبايل ده.';
+
+  @override
+  String get appLockBiometricEnabled =>
+      'الفتح بالبصمة اتفعّل. والـ PIN لسه شغال.';
+
+  @override
+  String get appLockBiometricDisabled => 'الفتح بالبصمة اتقفل.';
 }
