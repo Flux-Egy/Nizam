@@ -16,6 +16,7 @@ import '../../prayer/presentation/prayer_labels.dart';
 import '../domain/study.dart';
 import '../../growth/presentation/growth_providers.dart';
 import '../../growth/presentation/widgets/revision_card.dart';
+import 'best_study_time_card.dart';
 import 'flashcards_card.dart';
 import 'study_extras_card.dart';
 import 'study_providers.dart';
@@ -127,6 +128,8 @@ class StudyScreen extends ConsumerWidget {
               ],
             ),
           ),
+          const SizedBox(height: 14),
+          const BestStudyTimeCard(),
           const SizedBox(height: 14),
           const RevisionCard(),
           const SizedBox(height: 14),

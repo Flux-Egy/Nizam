@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'backup/backup_service.dart';
+import 'backup/export_service.dart';
 import 'database/app_database.dart';
 import 'notifications/notification_gateway.dart';
 import 'time/day.dart';
@@ -34,6 +35,10 @@ final launchRouteProvider = Provider<String?>((ref) => null);
 
 final backupServiceProvider = Provider<BackupService>(
   (ref) => BackupService(ref.watch(appDatabaseProvider)),
+);
+
+final exportServiceProvider = Provider<ExportService>(
+  (ref) => ExportService(ref.watch(appDatabaseProvider)),
 );
 
 /// Source of "now". Tests override it to pin the date.

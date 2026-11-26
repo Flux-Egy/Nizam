@@ -3520,4 +3520,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moodHigh => 'High';
+
+  @override
+  String get bestStudyTimeTitle => 'Your best study time';
+
+  @override
+  String get bestStudyTimeEmpty =>
+      'Log a few more study sessions and I will tell you when you focus best.';
+
+  @override
+  String bestStudyTimeBody(String from, String to, int percent) {
+    return 'You study most between $from and $to ($percent% of your time). Try to put your hardest subject there.';
+  }
+
+  @override
+  String get exportCsv => 'Export as CSV';
+
+  @override
+  String get exportCsvHint =>
+      'One spreadsheet file per kind of data (open in Excel or Sheets)';
+
+  @override
+  String get exportPdf => 'PDF report';
+
+  @override
+  String get exportPdfHint => 'A one-page summary of your last 30 days';
+
+  @override
+  String get exportNothing => 'There is no data to export yet.';
+
+  @override
+  String get pdfTitle => 'Nizam: my last 30 days';
+
+  @override
+  String get pdfPrayers => 'Prayers prayed';
+
+  @override
+  String get pdfQuran => 'Quran pages';
+
+  @override
+  String get pdfStudy => 'Study minutes';
+
+  @override
+  String get pdfWorkouts => 'Workouts';
+
+  @override
+  String get pdfHabits => 'Habit check-ins';
+
+  @override
+  String get pdfTasks => 'Tasks done';
+
+  @override
+  String get pdfSleep => 'Average sleep (hours)';
+
+  @override
+  String get pdfMood => 'Average mood (1 to 5)';
+
+  @override
+  String get pdfWater => 'Glasses of water';
+
+  @override
+  String get thirtyDayTitle => '30-day challenges';
+
+  @override
+  String get thirtyDayNew => 'New challenge';
+
+  @override
+  String get thirtyDayEmptyTitle => 'Pick a 30-day challenge';
+
+  @override
+  String get thirtyDayEmptyMessage =>
+      'One tick a day for 30 days. Badges at 7, 14, 21 and 30.';
+
+  @override
+  String get thirtyDayDone => 'Done! You finished all 30 days.';
+
+  @override
+  String thirtyDayProgress(int done, int streak) {
+    return '$done of 30 days, streak $streak';
+  }
+
+  @override
+  String get thirtyDayTickToday => 'I did it today';
+
+  @override
+  String get thirtyDayTickedToday => 'Done today';
 }

@@ -1,9 +1,16 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/backup/backup_files.dart';
 import '../../../core/backup/backup_service.dart';
+import '../../../core/backup/export_service.dart';
+import '../../../core/time/day.dart';
+import '../../growth/presentation/growth_providers.dart';
 import '../../../core/providers.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/widgets/app_card.dart';
@@ -291,6 +298,20 @@ class SettingsScreen extends ConsumerWidget {
                 onTap: () => _export(context, ref, share: false),
               ),
               ListTile(
+                key: const Key('export-csv'),
+                leading: const Icon(Icons.table_chart_outlined),
+                title: Text(l10n.exportCsv),
+                subtitle: Text(l10n.exportCsvHint),
+                onTap: () => _exportCsv(context, ref),
+              ),
+              ListTile(
+                key: const Key('export-pdf'),
+                leading: const Icon(Icons.picture_as_pdf_outlined),
+                title: Text(l10n.exportPdf),
+                subtitle: Text(l10n.exportPdfHint),
+                onTap: () => _exportPdf(context, ref),
+              ),
+              ListTile(
                 leading: const Icon(Icons.settings_backup_restore_rounded),
                 title: Text(l10n.backupRestore),
                 subtitle: Text(l10n.backupRestoreHint),
@@ -388,6 +409,72 @@ class SettingsScreen extends ConsumerWidget {
       } else if (await BackupFiles.saveToDevice(json, now)) {
         messenger.showSnackBar(SnackBar(content: Text(l10n.backupSaved)));
       }
+    } on Object catch (error) {
+      messenger.showSnackBar(
+        SnackBar(content: Text('${l10n.genericError}\n$error')),
+      );
+    }
+  }
+
+  Future<void> _exportCsv(BuildContext context, WidgetRef ref) async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final files = await ref.read(exportServiceProvider).csvFiles();
+      if (files.isEmpty) {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.exportNothing)));
+        return;
+      }
+      await BackupFiles.shareFiles({
+        for (final MapEntry(:key, :value) in files.entries)
+          key: utf8.encode(value),
+      }, 'text/csv');
+    } on Object catch (error) {
+      messenger.showSnackBar(
+        SnackBar(content: Text('${l10n.genericError}\n$error')),
+      );
+    }
+  }
+
+  Future<void> _exportPdf(BuildContext context, WidgetRef ref) async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final now = ref.read(clockProvider)();
+      final from = DateTime(now.year, now.month, now.day - 29);
+      final to = DateTime(now.year, now.month, now.day);
+      final totals = await ref
+          .read(growthRepositoryProvider)
+          .period(
+            from: dayKey(from),
+            to: dayKey(to),
+            fromUtc: from.toUtc(),
+            toUtc: DateTime(to.year, to.month, to.day, 23, 59, 59).toUtc(),
+          );
+      final fmt = DateFormat.yMMMd(l10n.localeName);
+      String avg(double? v) => v == null ? '-' : v.toStringAsFixed(1);
+      final bytes = await ExportService.buildPdf(
+        title: l10n.pdfTitle,
+        subtitle: '${fmt.format(from)} - ${fmt.format(to)}',
+        rows: [
+          (l10n.pdfPrayers, '${totals.prayersPrayed}'),
+          (l10n.pdfQuran, '${totals.quranPages}'),
+          (l10n.pdfStudy, '${totals.studyMinutes}'),
+          (l10n.pdfWorkouts, '${totals.workouts}'),
+          (l10n.pdfHabits, '${totals.habitCheckIns}'),
+          (l10n.pdfTasks, '${totals.tasksDone}'),
+          (l10n.pdfSleep, avg(totals.sleepHours)),
+          (l10n.pdfMood, avg(totals.mood)),
+          (l10n.pdfWater, '${totals.waterGlasses}'),
+        ],
+        font: await rootBundle.load(
+          'assets/fonts/IBMPlexSansArabic-Regular.ttf',
+        ),
+        rtl: l10n.localeName == 'ar',
+      );
+      await BackupFiles.shareFiles({
+        'nizam-report-${dayKey(to)}.pdf': bytes,
+      }, 'application/pdf');
     } on Object catch (error) {
       messenger.showSnackBar(
         SnackBar(content: Text('${l10n.genericError}\n$error')),

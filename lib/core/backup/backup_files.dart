@@ -26,6 +26,21 @@ abstract final class BackupFiles {
     );
   }
 
+  /// Shares several generated files at once (CSV, PDF).
+  static Future<void> shareFiles(
+    Map<String, List<int>> files,
+    String mimeType,
+  ) async {
+    final directory = await getTemporaryDirectory();
+    final shared = <XFile>[];
+    for (final MapEntry(:key, :value) in files.entries) {
+      final file = File(p.join(directory.path, key));
+      await file.writeAsBytes(value);
+      shared.add(XFile(file.path, mimeType: mimeType));
+    }
+    await SharePlus.instance.share(ShareParams(files: shared));
+  }
+
   /// Lets the user choose where to save the backup on the device.
   /// Returns false if they cancelled.
   static Future<bool> saveToDevice(String json, DateTime now) async {

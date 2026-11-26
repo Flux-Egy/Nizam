@@ -6126,6 +6126,162 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'حلو'**
   String get moodHigh;
+
+  /// No description provided for @bestStudyTimeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفضل وقت للمذاكرة'**
+  String get bestStudyTimeTitle;
+
+  /// No description provided for @bestStudyTimeEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل كام جلسة مذاكرة كمان وأقولك إمتى بتركز أحسن.'**
+  String get bestStudyTimeEmpty;
+
+  /// No description provided for @bestStudyTimeBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكتر وقت بتذاكر فيه من {from} لـ {to} ({percent}% من وقتك). حاول تحط أصعب مادة فيه.'**
+  String bestStudyTimeBody(String from, String to, int percent);
+
+  /// No description provided for @exportCsv.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير CSV'**
+  String get exportCsv;
+
+  /// No description provided for @exportCsvHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف جدول لكل نوع بيانات (يفتح في Excel أو Sheets)'**
+  String get exportCsvHint;
+
+  /// No description provided for @exportPdf.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقرير PDF'**
+  String get exportPdf;
+
+  /// No description provided for @exportPdfHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص من صفحة واحدة لآخر 30 يوم'**
+  String get exportPdfHint;
+
+  /// No description provided for @exportNothing.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش بيانات تتصدّر لسه.'**
+  String get exportNothing;
+
+  /// No description provided for @pdfTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نظام: آخر 30 يوم'**
+  String get pdfTitle;
+
+  /// No description provided for @pdfPrayers.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلوات اتصلت'**
+  String get pdfPrayers;
+
+  /// No description provided for @pdfQuran.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحات القرآن'**
+  String get pdfQuran;
+
+  /// No description provided for @pdfStudy.
+  ///
+  /// In ar, this message translates to:
+  /// **'دقائق المذاكرة'**
+  String get pdfStudy;
+
+  /// No description provided for @pdfWorkouts.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمارين'**
+  String get pdfWorkouts;
+
+  /// No description provided for @pdfHabits.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيلات العادات'**
+  String get pdfHabits;
+
+  /// No description provided for @pdfTasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهام اتنجزت'**
+  String get pdfTasks;
+
+  /// No description provided for @pdfSleep.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط النوم (ساعات)'**
+  String get pdfSleep;
+
+  /// No description provided for @pdfMood.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط المزاج (من 1 لـ 5)'**
+  String get pdfMood;
+
+  /// No description provided for @pdfWater.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكواب المية'**
+  String get pdfWater;
+
+  /// No description provided for @thirtyDayTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديات 30 يوم'**
+  String get thirtyDayTitle;
+
+  /// No description provided for @thirtyDayNew.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحدي جديد'**
+  String get thirtyDayNew;
+
+  /// No description provided for @thirtyDayEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار تحدي 30 يوم'**
+  String get thirtyDayEmptyTitle;
+
+  /// No description provided for @thirtyDayEmptyMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'علامة كل يوم لمدة 30 يوم. وشارات عند 7 و14 و21 و30.'**
+  String get thirtyDayEmptyMessage;
+
+  /// No description provided for @thirtyDayDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'مبروك! خلصت الـ30 يوم كلهم.'**
+  String get thirtyDayDone;
+
+  /// No description provided for @thirtyDayProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'{done} من 30 يوم، السلسلة {streak}'**
+  String thirtyDayProgress(int done, int streak);
+
+  /// No description provided for @thirtyDayTickToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'عملتها النهارده'**
+  String get thirtyDayTickToday;
+
+  /// No description provided for @thirtyDayTickedToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتعملت النهارده'**
+  String get thirtyDayTickedToday;
 }
 
 class _AppLocalizationsDelegate

@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:go_router/go_router.dart';
+
+import '../../../core/router/app_router.dart';
 import '../../../core/theme/nizam_theme.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/fade_slide_in.dart';
@@ -23,7 +26,17 @@ class AchievementsScreen extends ConsumerWidget {
     final unlocked = badges.where((b) => b.unlocked).length;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.achievementsTitle)),
+      appBar: AppBar(
+        title: Text(l10n.achievementsTitle),
+        actions: [
+          IconButton(
+            key: const Key('open-thirty-day'),
+            tooltip: l10n.thirtyDayTitle,
+            icon: const Icon(Icons.flag_rounded),
+            onPressed: () => context.push(AppRoutes.thirtyDay),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
@@ -147,7 +160,9 @@ class _BadgeTile extends StatelessWidget {
                         ],
                       )
                     : null,
-                color: unlocked ? null : theme.colorScheme.surfaceContainerHighest,
+                color: unlocked
+                    ? null
+                    : theme.colorScheme.surfaceContainerHighest,
               ),
               child: Icon(
                 unlocked ? badge.kind.icon : Icons.lock_outline_rounded,

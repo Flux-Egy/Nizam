@@ -3539,4 +3539,89 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get moodHigh => 'حلو';
+
+  @override
+  String get bestStudyTimeTitle => 'أفضل وقت للمذاكرة';
+
+  @override
+  String get bestStudyTimeEmpty =>
+      'سجّل كام جلسة مذاكرة كمان وأقولك إمتى بتركز أحسن.';
+
+  @override
+  String bestStudyTimeBody(String from, String to, int percent) {
+    return 'أكتر وقت بتذاكر فيه من $from لـ $to ($percent% من وقتك). حاول تحط أصعب مادة فيه.';
+  }
+
+  @override
+  String get exportCsv => 'تصدير CSV';
+
+  @override
+  String get exportCsvHint =>
+      'ملف جدول لكل نوع بيانات (يفتح في Excel أو Sheets)';
+
+  @override
+  String get exportPdf => 'تقرير PDF';
+
+  @override
+  String get exportPdfHint => 'ملخص من صفحة واحدة لآخر 30 يوم';
+
+  @override
+  String get exportNothing => 'مفيش بيانات تتصدّر لسه.';
+
+  @override
+  String get pdfTitle => 'نظام: آخر 30 يوم';
+
+  @override
+  String get pdfPrayers => 'صلوات اتصلت';
+
+  @override
+  String get pdfQuran => 'صفحات القرآن';
+
+  @override
+  String get pdfStudy => 'دقائق المذاكرة';
+
+  @override
+  String get pdfWorkouts => 'تمارين';
+
+  @override
+  String get pdfHabits => 'تسجيلات العادات';
+
+  @override
+  String get pdfTasks => 'مهام اتنجزت';
+
+  @override
+  String get pdfSleep => 'متوسط النوم (ساعات)';
+
+  @override
+  String get pdfMood => 'متوسط المزاج (من 1 لـ 5)';
+
+  @override
+  String get pdfWater => 'أكواب المية';
+
+  @override
+  String get thirtyDayTitle => 'تحديات 30 يوم';
+
+  @override
+  String get thirtyDayNew => 'تحدي جديد';
+
+  @override
+  String get thirtyDayEmptyTitle => 'اختار تحدي 30 يوم';
+
+  @override
+  String get thirtyDayEmptyMessage =>
+      'علامة كل يوم لمدة 30 يوم. وشارات عند 7 و14 و21 و30.';
+
+  @override
+  String get thirtyDayDone => 'مبروك! خلصت الـ30 يوم كلهم.';
+
+  @override
+  String thirtyDayProgress(int done, int streak) {
+    return '$done من 30 يوم، السلسلة $streak';
+  }
+
+  @override
+  String get thirtyDayTickToday => 'عملتها النهارده';
+
+  @override
+  String get thirtyDayTickedToday => 'اتعملت النهارده';
 }
