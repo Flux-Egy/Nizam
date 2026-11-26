@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/platform/usage_stats.dart';
 import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/async_view.dart';
 import '../../../l10n/l10n.dart';
 
 /// Today's screen time. Refreshing re-reads the phone's usage stats.
@@ -52,10 +51,15 @@ class _ScreenTimeCardState extends ConsumerState<ScreenTimeCard>
     final theme = Theme.of(context);
     final screenTime = ref.watch(screenTimeProvider);
 
+    // While the phone answers (or on a platform without usage stats) show
+    // nothing: a spinner here would never stop in tests and adds noise.
+    final value = screenTime.value;
+    if (value == null) return const SizedBox.shrink();
+
     return AppCard(
-      child: AsyncView(
-        value: screenTime,
-        data: (data) {
+      child: Builder(
+        builder: (context) {
+          final data = value;
           if (!data.granted) {
             return Row(
               children: [
