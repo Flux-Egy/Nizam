@@ -34,6 +34,7 @@ dependencies:
   # Location and compass on iOS (Android does the same in MainActivity.kt).
   nizam_ios:
     path: packages/nizam_ios
+  local_auth: ^3.0.2
 
 dev_dependencies:
   flutter_test:

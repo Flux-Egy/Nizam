@@ -24,6 +24,13 @@ final notificationPermissionProvider = FutureProvider<bool>(
   (ref) => ref.watch(notificationGatewayProvider).hasPermission(),
 );
 
+/// Re-registers reminders so a quiet-hours change reaches the ones already
+/// scheduled.
+Future<void> _resyncAllReminders(WidgetRef ref) async {
+  await ref.read(prayerControllerProvider).resyncReminders();
+  await ref.read(healthReminderControllerProvider).resync();
+}
+
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -184,6 +191,52 @@ class SettingsScreen extends ConsumerWidget {
                   await ref.read(healthReminderControllerProvider).resync();
                 },
               ),
+              SwitchListTile(
+                secondary: const Icon(Icons.do_not_disturb_on_outlined),
+                title: Text(l10n.quietHoursTitle),
+                subtitle: Text(l10n.quietHoursSubtitle),
+                value: settings.quietHours,
+                onChanged: (enabled) async {
+                  await controller.setQuietHours(enabled: enabled);
+                  await _resyncAllReminders(ref);
+                },
+              ),
+              if (settings.quietHours) ...[
+                for (final (label, minutes, isStart) in [
+                  (l10n.quietHoursFrom, settings.quietStartMinutes, true),
+                  (l10n.quietHoursTo, settings.quietEndMinutes, false),
+                ])
+                  ListTile(
+                    key: Key(isStart ? 'quiet-start' : 'quiet-end'),
+                    contentPadding: const EdgeInsetsDirectional.only(
+                      start: 72,
+                      end: 16,
+                    ),
+                    title: Text(label),
+                    trailing: Text(
+                      TimeOfDay(
+                        hour: minutes ~/ 60,
+                        minute: minutes % 60,
+                      ).format(context),
+                    ),
+                    onTap: () async {
+                      final picked = await showTimePicker(
+                        context: context,
+                        initialTime: TimeOfDay(
+                          hour: minutes ~/ 60,
+                          minute: minutes % 60,
+                        ),
+                      );
+                      if (picked == null) return;
+                      final value = picked.hour * 60 + picked.minute;
+                      await controller.setQuietHours(
+                        startMinutes: isStart ? value : null,
+                        endMinutes: isStart ? null : value,
+                      );
+                      await _resyncAllReminders(ref);
+                    },
+                  ),
+              ],
             ],
           ),
 

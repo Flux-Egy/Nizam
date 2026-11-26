@@ -343,6 +343,15 @@ class _FastingCard extends ConsumerWidget {
             onChanged: (v) =>
                 toggle(settings.fastingMonThuReminders, v),
           ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.kahfReminderSwitch),
+            value: settings.kahfReminder,
+            onChanged: (v) async {
+              await ref.read(settingsProvider.notifier).setKahfReminder(v);
+              await _resync(ref);
+            },
+          ),
         ],
       ),
     );

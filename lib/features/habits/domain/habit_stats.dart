@@ -41,7 +41,14 @@ abstract final class HabitStatsCalculator {
   /// Size of the rolling window used for the completion percentage.
   static const int windowDays = 30;
 
-  static HabitStats compute(Habit habit, Set<String> logs, DateTime now) {
+  /// [frozenDays] are days off: a scheduled day that is frozen neither
+  /// counts nor breaks a streak.
+  static HabitStats compute(
+    Habit habit,
+    Set<String> logs,
+    DateTime now, {
+    Set<String> frozenDays = const {},
+  }) {
     final today = dateOnly(now);
     final days = logs.map(parseDayKey).where((d) => !d.isAfter(today)).toList()
       ..sort();
@@ -55,7 +62,15 @@ abstract final class HabitStatsCalculator {
     if (habit.frequency == HabitFrequency.timesPerWeek) {
       return _weeklyTarget(habit, days, start, today, loggedThisWeek);
     }
-    return _scheduledDays(habit, logs, days, start, today, loggedThisWeek);
+    return _scheduledDays(
+      habit,
+      logs,
+      days,
+      start,
+      today,
+      loggedThisWeek,
+      frozenDays,
+    );
   }
 
   /// Whether [habit] still needs attention today (used by the Home checklist
@@ -114,18 +129,21 @@ abstract final class HabitStatsCalculator {
     DateTime start,
     DateTime today,
     int loggedThisWeek,
+    Set<String> frozenDays,
   ) {
     bool done(DateTime d) => logs.contains(dayKey(d));
+    bool frozen(DateTime d) =>
+        frozenDays.contains(dayKey(d)) && !done(d);
 
     // Current streak: walk backwards. Today not being done *yet* does not
     // break the streak – the day is not over.
     var current = 0;
     var cursor = today;
-    if (habit.isScheduledOn(today) && !done(today)) {
+    if (habit.isScheduledOn(today) && !done(today) && !frozen(today)) {
       cursor = addDays(today, -1);
     }
     while (!cursor.isBefore(start)) {
-      if (habit.isScheduledOn(cursor)) {
+      if (habit.isScheduledOn(cursor) && !frozen(cursor)) {
         if (!done(cursor)) break;
         current++;
       }
@@ -136,7 +154,7 @@ abstract final class HabitStatsCalculator {
     var best = 0;
     var run = 0;
     for (var d = start; !d.isAfter(today); d = addDays(d, 1)) {
-      if (!habit.isScheduledOn(d)) continue;
+      if (!habit.isScheduledOn(d) || frozen(d)) continue;
       if (done(d)) {
         run++;
         best = math.max(best, run);

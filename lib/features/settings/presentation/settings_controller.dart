@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/platform/system_colors.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/theme_options.dart';
+import '../../../core/time/day.dart';
 import '../../prayer/domain/prayer_times.dart';
 import '../data/settings_repository.dart';
 import '../domain/app_settings.dart';
@@ -71,6 +72,41 @@ class SettingsController extends Notifier<AppSettings> {
 
   Future<void> setFajrBedtimeReminder(bool enabled) =>
       _update(state.copyWith(fajrBedtimeReminder: enabled));
+
+  /// How many days off a streak may skip in any seven days.
+  static const int maxFreezesPerWeek = 2;
+
+  /// Marks [day] (`yyyy-MM-dd`) as a day off, or clears it. Returns false
+  /// when the weekly allowance is used up.
+  Future<bool> toggleFrozenDay(DateTime day) async {
+    final key = dayKey(day);
+    final next = {...state.frozenDays};
+    if (!next.remove(key)) {
+      final recent = next.where((k) {
+        final gap = daysBetween(parseDayKey(k), day).abs();
+        return gap < 7;
+      }).length;
+      if (recent >= maxFreezesPerWeek) return false;
+      next.add(key);
+    }
+    await _update(state.copyWith(frozenDays: next));
+    return true;
+  }
+
+  Future<void> setKahfReminder(bool enabled) =>
+      _update(state.copyWith(kahfReminder: enabled));
+
+  Future<void> setQuietHours({
+    bool? enabled,
+    int? startMinutes,
+    int? endMinutes,
+  }) => _update(
+    state.copyWith(
+      quietHours: enabled,
+      quietStartMinutes: startMinutes,
+      quietEndMinutes: endMinutes,
+    ),
+  );
 
   /// Sets where prayer times are calculated for, and optionally the
   /// calculation method used there.

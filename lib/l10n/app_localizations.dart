@@ -5886,6 +5886,120 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{hours}س {minutes}د'**
   String screenTimeDuration(int hours, int minutes);
+
+  /// No description provided for @kahfReminderTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجمعة: سورة الكهف'**
+  String get kahfReminderTitle;
+
+  /// No description provided for @kahfReminderBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقرأ سورة الكهف النهارده، نور لك للجمعة اللي جاية'**
+  String get kahfReminderBody;
+
+  /// No description provided for @kahfReminderSwitch.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير سورة الكهف يوم الجمعة'**
+  String get kahfReminderSwitch;
+
+  /// No description provided for @quietHoursTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعات الهدوء'**
+  String get quietHoursTitle;
+
+  /// No description provided for @quietHoursSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التذكيرات في الفترة دي بتوصل من غير صوت. تنبيهات الصلاة بتفضل بصوت.'**
+  String get quietHoursSubtitle;
+
+  /// No description provided for @quietHoursFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'من'**
+  String get quietHoursFrom;
+
+  /// No description provided for @quietHoursTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى'**
+  String get quietHoursTo;
+
+  /// No description provided for @dayOffToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'النهارده إجازة (جمّد الستريك)'**
+  String get dayOffToday;
+
+  /// No description provided for @dayOffClear.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء إجازة النهارده'**
+  String get dayOffClear;
+
+  /// No description provided for @dayOffSet.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمام، النهارده إجازة. الستريك مش هيتكسر.'**
+  String get dayOffSet;
+
+  /// No description provided for @dayOffCleared.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتلغت الإجازة.'**
+  String get dayOffCleared;
+
+  /// No description provided for @dayOffLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقدر تجمّد يومين بس في أي 7 أيام.'**
+  String get dayOffLimit;
+
+  /// No description provided for @appLockBiometricReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح نظام'**
+  String get appLockBiometricReason;
+
+  /// No description provided for @appLockUseBiometric.
+  ///
+  /// In ar, this message translates to:
+  /// **'استخدم البصمة'**
+  String get appLockUseBiometric;
+
+  /// No description provided for @appLockBiometricOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفتح بالبصمة أو الوش'**
+  String get appLockBiometricOn;
+
+  /// No description provided for @appLockBiometricOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف الفتح بالبصمة'**
+  String get appLockBiometricOff;
+
+  /// No description provided for @appLockBiometricUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش بصمة أو وش متسجّلين على الموبايل ده.'**
+  String get appLockBiometricUnavailable;
+
+  /// No description provided for @appLockBiometricEnabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفتح بالبصمة اتفعّل. والـ PIN لسه شغال.'**
+  String get appLockBiometricEnabled;
+
+  /// No description provided for @appLockBiometricDisabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفتح بالبصمة اتقفل.'**
+  String get appLockBiometricDisabled;
 }
 
 class _AppLocalizationsDelegate

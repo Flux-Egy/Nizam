@@ -21,6 +21,10 @@ class LocalNotificationService implements NotificationGateway {
   /// taps a notification while the app is running.
   void Function(String route)? onTap;
 
+  /// Tells whether a reminder at this minute of the day should arrive
+  /// silently (quiet hours). Read at scheduling time.
+  bool Function(int minutesOfDay)? isQuiet;
+
   /// Sets up time zones and the plugin. Must be awaited before scheduling.
   ///
   /// Returns the route of the notification that launched the app, if the app
@@ -206,6 +210,9 @@ class LocalNotificationService implements NotificationGateway {
     tz.TZDateTime date,
     DateTimeComponents? repeat,
   ) async {
+    final quiet =
+        channel != NotificationChannel.prayers &&
+        (isQuiet?.call(date.hour * 60 + date.minute) ?? false);
     try {
       await _plugin.zonedSchedule(
         id: id,
@@ -217,14 +224,18 @@ class LocalNotificationService implements NotificationGateway {
         androidScheduleMode: await _scheduleMode(),
         notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
-            channel.id,
-            channel.label,
+            // Android fixes a channel's sound when it is first created, so
+            // quiet reminders live in a parallel silent channel.
+            quiet ? '${channel.id}_quiet' : channel.id,
+            quiet ? '${channel.label} (هادئ · Quiet)' : channel.label,
             channelDescription: channel.description,
-            importance: Importance.high,
-            priority: Priority.high,
+            importance: quiet ? Importance.low : Importance.high,
+            priority: quiet ? Priority.low : Priority.high,
+            playSound: !quiet,
+            enableVibration: !quiet,
             category: AndroidNotificationCategory.reminder,
           ),
-          iOS: const DarwinNotificationDetails(),
+          iOS: DarwinNotificationDetails(presentSound: !quiet),
         ),
       );
     } catch (error) {

@@ -1147,5 +1147,24 @@
         "type": "int"
       }
     }
-  }
+  },
+  "kahfReminderTitle": "Friday: Surat Al-Kahf",
+  "kahfReminderBody": "Read Al-Kahf today, it lights your week",
+  "kahfReminderSwitch": "Friday Al-Kahf reminder",
+  "quietHoursTitle": "Quiet hours",
+  "quietHoursSubtitle": "Reminders in this window arrive silently. Prayer alerts still sound.",
+  "quietHoursFrom": "From",
+  "quietHoursTo": "To",
+  "dayOffToday": "Day off today (freeze streaks)",
+  "dayOffClear": "Cancel today's day off",
+  "dayOffSet": "Day off set. Your habit streaks will not break today.",
+  "dayOffCleared": "Day off cancelled.",
+  "dayOffLimit": "You can freeze 2 days in any 7.",
+  "appLockBiometricReason": "Unlock Nizam",
+  "appLockUseBiometric": "Use fingerprint",
+  "appLockBiometricOn": "Unlock with fingerprint or face",
+  "appLockBiometricOff": "Turn off fingerprint unlock",
+  "appLockBiometricUnavailable": "No fingerprint or face is set up on this phone.",
+  "appLockBiometricEnabled": "Fingerprint unlock is on. The PIN still works.",
+  "appLockBiometricDisabled": "Fingerprint unlock is off."
 }

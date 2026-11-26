@@ -3377,4 +3377,65 @@ class AppLocalizationsEn extends AppLocalizations {
   String screenTimeDuration(int hours, int minutes) {
     return '${hours}h ${minutes}m';
   }
+
+  @override
+  String get kahfReminderTitle => 'Friday: Surat Al-Kahf';
+
+  @override
+  String get kahfReminderBody => 'Read Al-Kahf today, it lights your week';
+
+  @override
+  String get kahfReminderSwitch => 'Friday Al-Kahf reminder';
+
+  @override
+  String get quietHoursTitle => 'Quiet hours';
+
+  @override
+  String get quietHoursSubtitle =>
+      'Reminders in this window arrive silently. Prayer alerts still sound.';
+
+  @override
+  String get quietHoursFrom => 'From';
+
+  @override
+  String get quietHoursTo => 'To';
+
+  @override
+  String get dayOffToday => 'Day off today (freeze streaks)';
+
+  @override
+  String get dayOffClear => 'Cancel today\'s day off';
+
+  @override
+  String get dayOffSet =>
+      'Day off set. Your habit streaks will not break today.';
+
+  @override
+  String get dayOffCleared => 'Day off cancelled.';
+
+  @override
+  String get dayOffLimit => 'You can freeze 2 days in any 7.';
+
+  @override
+  String get appLockBiometricReason => 'Unlock Nizam';
+
+  @override
+  String get appLockUseBiometric => 'Use fingerprint';
+
+  @override
+  String get appLockBiometricOn => 'Unlock with fingerprint or face';
+
+  @override
+  String get appLockBiometricOff => 'Turn off fingerprint unlock';
+
+  @override
+  String get appLockBiometricUnavailable =>
+      'No fingerprint or face is set up on this phone.';
+
+  @override
+  String get appLockBiometricEnabled =>
+      'Fingerprint unlock is on. The PIN still works.';
+
+  @override
+  String get appLockBiometricDisabled => 'Fingerprint unlock is off.';
 }

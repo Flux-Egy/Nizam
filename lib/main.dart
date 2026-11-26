@@ -11,6 +11,7 @@ import 'core/notifications/notification_gateway.dart';
 import 'core/providers.dart';
 import 'core/router/app_router.dart';
 import 'core/time/date_formatting.dart';
+import 'features/settings/data/settings_repository.dart';
 import 'features/settings/presentation/about_screen.dart';
 
 /// App entry point: start the services the app needs, then show the UI.
@@ -26,7 +27,8 @@ Future<void> main() async {
   // time-zone database takes a moment to load) so the first screen shows
   // straight away. Until then, and if they fail to start, reminder calls
   // simply wait or do nothing.
-  final service = LocalNotificationService();
+  final service = LocalNotificationService()
+    ..isQuiet = (minutes) => SettingsRepository(prefs).load().isQuietAt(minutes);
   final launch = Completer<String?>();
   final started = service.init().then<NotificationGateway?>(
     (route) {

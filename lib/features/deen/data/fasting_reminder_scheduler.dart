@@ -24,6 +24,10 @@ class FastingReminderScheduler {
 
   static const int _mondayId = 7101;
   static const int _thursdayId = 7104;
+  static const int _fridayKahfId = 7105;
+
+  /// Friday reminder time: 9:00.
+  static const int kahfMinutesOfDay = 9 * 60;
   static const int _whiteBaseId = 7200;
 
   final NotificationGateway _gateway;
@@ -56,6 +60,18 @@ class FastingReminderScheduler {
         minutesOfDay: minutesOfDay,
         payload: payload,
         body: l10n.fastingMonThuBody,
+      );
+    }
+
+    if (settings.kahfReminder) {
+      await _gateway.scheduleWeekly(
+        id: _fridayKahfId,
+        channel: NotificationChannel.adhkar,
+        title: l10n.kahfReminderTitle,
+        weekday: DateTime.friday,
+        minutesOfDay: kahfMinutesOfDay,
+        payload: payload,
+        body: l10n.kahfReminderBody,
       );
     }
 
