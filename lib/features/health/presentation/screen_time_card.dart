@@ -80,6 +80,7 @@ class _ScreenTimeCardState extends ConsumerState<ScreenTimeCard>
                   ),
                 ),
                 FilledButton.tonal(
+                  style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
                   onPressed: UsageStats.openSettings,
                   child: Text(l10n.screenTimeGrant),
                 ),
