@@ -63,7 +63,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump this and add a step to [migration] whenever the tables change.
   @override
-  int get schemaVersion => 10;
+  int get schemaVersion => 11;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -150,6 +150,11 @@ class AppDatabase extends _$AppDatabase {
         await m.createIndex(mealPlansDay);
         await m.createTable(groceryItems);
         await m.createTable(yearlyGoals);
+      }
+      // Version 11: top-three and "not today" markers on tasks.
+      if (from < 11) {
+        await m.addColumn(tasks, tasks.topOnDay);
+        await m.addColumn(tasks, tasks.deferredOnDay);
       }
     },
     beforeOpen: (details) async {

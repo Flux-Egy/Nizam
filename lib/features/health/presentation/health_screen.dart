@@ -18,6 +18,7 @@ import '../../settings/presentation/settings_controller.dart';
 import '../data/health_sync.dart';
 import 'health_providers.dart';
 import 'step_source_sheet.dart';
+import 'screen_time_card.dart';
 
 /// The Health tab: today's rings, quick logging, steps and watch data, and
 /// the food, activity and sleep sections.
@@ -65,8 +66,12 @@ class _HealthScreenState extends ConsumerState<HealthScreen> {
     final cards = <Widget>[
       const _Rings(),
       const _QuickLog(),
-      if (source == StepSource.none) const _ConnectCard() else const _StepsCard(),
+      if (source == StepSource.none)
+        const _ConnectCard()
+      else
+        const _StepsCard(),
       const _HeartCard(),
+      const ScreenTimeCard(),
       const _Sections(),
     ];
 
@@ -172,9 +177,7 @@ class _Rings extends ConsumerWidget {
                       size: 64,
                       strokeWidth: 7,
                       child: Icon(
-                        goal > 0 && value >= goal
-                            ? Icons.check_rounded
-                            : icon,
+                        goal > 0 && value >= goal ? Icons.check_rounded : icon,
                         color: color,
                         size: 24,
                       ),
@@ -270,9 +273,8 @@ class _QuickLog extends ConsumerWidget {
                     const SizedBox(width: 6),
                     Text(
                       label,
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: Theme.of(context).textTheme.labelLarge
+                          ?.copyWith(fontWeight: FontWeight.w700),
                     ),
                   ],
                 ),
@@ -471,10 +473,34 @@ class _Sections extends StatelessWidget {
     final l10n = context.l10n;
     final colors = context.colors;
     final sections = [
-      (Icons.restaurant_rounded, l10n.nutritionTitle, l10n.sectionFoodHint, colors.orange, AppRoutes.nutrition),
-      (Icons.directions_run_rounded, l10n.bodyTitle, l10n.sectionBodyHint, colors.purple, AppRoutes.body),
-      (Icons.bedtime_rounded, l10n.sleepMoodTitle, l10n.sectionSleepHint, colors.slate, AppRoutes.sleep),
-      (Icons.directions_walk_rounded, l10n.stepsTitle, l10n.sectionStepsHint, colors.green, AppRoutes.steps),
+      (
+        Icons.restaurant_rounded,
+        l10n.nutritionTitle,
+        l10n.sectionFoodHint,
+        colors.orange,
+        AppRoutes.nutrition,
+      ),
+      (
+        Icons.directions_run_rounded,
+        l10n.bodyTitle,
+        l10n.sectionBodyHint,
+        colors.purple,
+        AppRoutes.body,
+      ),
+      (
+        Icons.bedtime_rounded,
+        l10n.sleepMoodTitle,
+        l10n.sectionSleepHint,
+        colors.slate,
+        AppRoutes.sleep,
+      ),
+      (
+        Icons.directions_walk_rounded,
+        l10n.stepsTitle,
+        l10n.sectionStepsHint,
+        colors.green,
+        AppRoutes.steps,
+      ),
     ];
     return AppCard(
       padding: const EdgeInsets.symmetric(vertical: 4),

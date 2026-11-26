@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nizam/core/notifications/notification_gateway.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nizam/features/habits/data/drift_habit_repository.dart';
 import 'package:nizam/features/settings/domain/app_settings.dart';
@@ -130,7 +131,12 @@ void main() {
 
     expect(find.text('النوم قبل 12'), findsOneWidget);
     // The suggestion comes with an 11:15 PM reminder.
-    expect(app.notifications.all.single.minutesOfDay, 23 * 60 + 15);
+    expect(
+      app.notifications.all
+          .singleWhere((n) => n.channel == NotificationChannel.habits)
+          .minutesOfDay,
+      23 * 60 + 15,
+    );
 
     // Tick today.
     await tester.tap(find.bySemanticsLabel('علّم إنها اتعملت'));

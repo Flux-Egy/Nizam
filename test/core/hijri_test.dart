@@ -66,4 +66,34 @@ void main() {
       expect(occasion.key, 'ashura');
     });
   });
+
+  test('gregorianToJdn matches the known anchor, including January', () {
+    // JDN of 1 January 2000. January and February exercise the month
+    // shift where a floor-division slip costs four years.
+    expect(gregorianToJdn(DateTime(2000, 1, 1)), 2451545);
+    expect(gregorianToJdn(DateTime(2000, 2, 29)), 2451604);
+    expect(gregorianToJdn(DateTime(2000, 3, 1)), 2451605);
+  });
+
+  test('gregorian conversion round-trips across two years', () {
+    var day = DateTime(2026, 1, 1);
+    for (var i = 0; i < 731; i++) {
+      expect(gregorianFromJdn(gregorianToJdn(day)), day);
+      day = DateTime(day.year, day.month, day.day + 1);
+    }
+  });
+
+  test('nextOccasion always finds one, whatever the month', () {
+    var day = DateTime(2026, 1, 1);
+    for (var i = 0; i < 731; i++) {
+      final (occasion, day2) = nextOccasion(day);
+      expect(day2.isBefore(day), isFalse, reason: '${occasion.key} on $day2');
+      day = DateTime(day.year, day.month, day.day + 1);
+    }
+  });
+
+  test('a January date converts to the right hijri year', () {
+    // 14 January 2026 is in Jumada al-Akhirah 1447, not 1445.
+    expect(hijriOf(DateTime(2026, 1, 14)).year, 1447);
+  });
 }

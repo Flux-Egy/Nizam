@@ -32,6 +32,9 @@ class MainActivity : FlutterActivity() {
     /** Steps and smartwatch data (Health Connect, step sensor). */
     private var health: HealthBridge? = null
 
+    /** Screen time (UsageStats). */
+    private var usage: UsageStatsBridge? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "nizam/system")
@@ -62,6 +65,7 @@ class MainActivity : FlutterActivity() {
         EventChannel(flutterEngine.dartExecutor.binaryMessenger, "nizam/compass")
             .setStreamHandler(CompassStream())
         health = HealthBridge(this, flutterEngine.dartExecutor.binaryMessenger)
+        usage = UsageStatsBridge(this, flutterEngine.dartExecutor.binaryMessenger)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -72,6 +76,7 @@ class MainActivity : FlutterActivity() {
 
     override fun onDestroy() {
         health?.dispose()
+        usage?.dispose()
         super.onDestroy()
     }
 

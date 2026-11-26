@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers.dart';
+import '../../../core/time/day.dart';
 import '../../../l10n/l10n.dart';
 import '../../settings/presentation/settings_controller.dart';
 import '../data/drift_task_repository.dart';
@@ -52,6 +53,25 @@ final todayTasksProvider = Provider<AsyncValue<List<Task>>>((ref) {
   return ref
       .watch(openTasksProvider)
       .whenData((open) => TaskFilters.today(open, today));
+});
+
+/// Today's top three picks.
+final topTodayProvider = Provider<List<Task>>((ref) {
+  final today = ref.watch(todayProvider);
+  final open = ref.watch(openTasksProvider).value ?? const <Task>[];
+  return open.where((t) => isTopOn(t, today)).toList();
+});
+
+/// Tasks marked "not today": due today or overdue but deferred for today.
+final deferredTodayProvider = Provider<List<Task>>((ref) {
+  final today = ref.watch(todayProvider);
+  final open = ref.watch(openTasksProvider).value ?? const <Task>[];
+  final day = dateOnly(today);
+  return open.where((t) {
+    if (!isDeferredOn(t, day)) return false;
+    final due = t.dueDay;
+    return due != null && !due.isAfter(day);
+  }).toList();
 });
 
 /// Open tasks due after today, followed by undated ones.

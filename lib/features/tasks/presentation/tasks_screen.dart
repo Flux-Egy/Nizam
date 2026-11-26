@@ -138,9 +138,14 @@ class _TodayViewState extends ConsumerState<_TodayView> {
                 : l10n.todayEmptyMessage,
           );
         }
+        final tops = ref.watch(topTodayProvider);
+        final deferred = ref.watch(deferredTodayProvider);
         return Column(
           children: [
             _DayProgress(done: doneToday, total: doneToday + tasks.length),
+            if (tops.isNotEmpty)
+              _TopStrip(titles: [for (final t in tops) t.title]),
+            if (deferred.isNotEmpty) _DeferredSection(tasks: deferred),
             Expanded(
               child: ReorderableListView.builder(
                 padding: const EdgeInsets.fromLTRB(12, 4, 12, 16),
@@ -329,6 +334,81 @@ class _CompletedView extends ConsumerWidget {
           },
         );
       },
+    );
+  }
+}
+
+/// The "top 3 today" strip above the list.
+class _TopStrip extends StatelessWidget {
+  const _TopStrip({required this.titles});
+
+  final List<String> titles;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 6),
+      child: Row(
+        children: [
+          Icon(Icons.star_rounded, size: 18, color: theme.colorScheme.primary),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              '${context.l10n.taskTopToday}: ${titles.join(' · ')}',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.primary,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The "not today" section: deferred tasks with a way back.
+class _DeferredSection extends ConsumerWidget {
+  const _DeferredSection({required this.tasks});
+
+  final List<Task> tasks;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.tasksNotToday(tasks.length),
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          for (final task in tasks)
+            InkWell(
+              onTap: () =>
+                  ref.read(taskControllerProvider).restoreForToday(task),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 2),
+                child: Text(
+                  task.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                    decoration: TextDecoration.lineThrough,
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

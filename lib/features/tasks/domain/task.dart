@@ -88,6 +88,8 @@ class Task {
     this.completedAt,
     this.sortOrder = 0,
     this.subtasks = const [],
+    this.topOnDay,
+    this.deferredOnDay,
   });
 
   final String id;
@@ -112,6 +114,14 @@ class Task {
 
   /// Minutes before the due moment to fire a reminder; `null` = no reminder.
   final int? reminderMinutesBefore;
+
+  /// The day (date only) this task is one of the top three; null otherwise.
+  /// Daily by design: tomorrow starts with a clean slate.
+  final DateTime? topOnDay;
+
+  /// The day (date only) this task was marked "not today"; it stays off
+  /// today's list for that day only.
+  final DateTime? deferredOnDay;
 
   /// When the task was ticked off; `null` while it is still open.
   final DateTime? completedAt;
@@ -179,6 +189,8 @@ class Task {
     int? sortOrder,
     DateTime? createdAt,
     List<Subtask>? subtasks,
+    Object? topOnDay = _unset,
+    Object? deferredOnDay = _unset,
   }) => Task(
     id: id ?? this.id,
     title: title ?? this.title,
@@ -200,5 +212,19 @@ class Task {
     sortOrder: sortOrder ?? this.sortOrder,
     createdAt: createdAt ?? this.createdAt,
     subtasks: subtasks ?? this.subtasks,
+    topOnDay: identical(topOnDay, _unset)
+        ? this.topOnDay
+        : topOnDay as DateTime?,
+    deferredOnDay: identical(deferredOnDay, _unset)
+        ? this.deferredOnDay
+        : deferredOnDay as DateTime?,
   );
 }
+
+/// True when [day] is this task's top-three day.
+bool isTopOn(Task task, DateTime day) =>
+    task.topOnDay != null && dayKey(task.topOnDay!) == dayKey(day);
+
+/// True when this task is deferred for [day].
+bool isDeferredOn(Task task, DateTime day) =>
+    task.deferredOnDay != null && dayKey(task.deferredOnDay!) == dayKey(day);

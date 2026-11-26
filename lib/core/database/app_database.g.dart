@@ -209,6 +209,28 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, TaskRow> {
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
+  static const VerificationMeta _topOnDayMeta = const VerificationMeta(
+    'topOnDay',
+  );
+  @override
+  late final GeneratedColumn<String> topOnDay = GeneratedColumn<String>(
+    'top_on_day',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deferredOnDayMeta = const VerificationMeta(
+    'deferredOnDay',
+  );
+  @override
+  late final GeneratedColumn<String> deferredOnDay = GeneratedColumn<String>(
+    'deferred_on_day',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -229,6 +251,8 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, TaskRow> {
     reminderMinutesBefore,
     completedAt,
     sortOrder,
+    topOnDay,
+    deferredOnDay,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -352,6 +376,21 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, TaskRow> {
         sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
       );
     }
+    if (data.containsKey('top_on_day')) {
+      context.handle(
+        _topOnDayMeta,
+        topOnDay.isAcceptableOrUnknown(data['top_on_day']!, _topOnDayMeta),
+      );
+    }
+    if (data.containsKey('deferred_on_day')) {
+      context.handle(
+        _deferredOnDayMeta,
+        deferredOnDay.isAcceptableOrUnknown(
+          data['deferred_on_day']!,
+          _deferredOnDayMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -439,6 +478,14 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, TaskRow> {
         DriftSqlType.int,
         data['${effectivePrefix}sort_order'],
       )!,
+      topOnDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}top_on_day'],
+      ),
+      deferredOnDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deferred_on_day'],
+      ),
     );
   }
 
@@ -478,6 +525,14 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   final int? reminderMinutesBefore;
   final DateTime? completedAt;
   final int sortOrder;
+
+  /// `yyyy-MM-dd` of the day this task is one of the top three; null when it
+  /// is not. Daily by design: tomorrow starts with a clean slate.
+  final String? topOnDay;
+
+  /// `yyyy-MM-dd` of the day this task was marked "not today". It stays off
+  /// today's list for that day only.
+  final String? deferredOnDay;
   const TaskRow({
     required this.id,
     required this.createdAt,
@@ -497,6 +552,8 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
     this.reminderMinutesBefore,
     this.completedAt,
     required this.sortOrder,
+    this.topOnDay,
+    this.deferredOnDay,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -539,6 +596,12 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
       map['completed_at'] = Variable<DateTime>(completedAt);
     }
     map['sort_order'] = Variable<int>(sortOrder);
+    if (!nullToAbsent || topOnDay != null) {
+      map['top_on_day'] = Variable<String>(topOnDay);
+    }
+    if (!nullToAbsent || deferredOnDay != null) {
+      map['deferred_on_day'] = Variable<String>(deferredOnDay);
+    }
     return map;
   }
 
@@ -570,6 +633,12 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
           ? const Value.absent()
           : Value(completedAt),
       sortOrder: Value(sortOrder),
+      topOnDay: topOnDay == null && nullToAbsent
+          ? const Value.absent()
+          : Value(topOnDay),
+      deferredOnDay: deferredOnDay == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deferredOnDay),
     );
   }
 
@@ -605,6 +674,8 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
       ),
       completedAt: serializer.fromJson<DateTime?>(json['completedAt']),
       sortOrder: serializer.fromJson<int>(json['sortOrder']),
+      topOnDay: serializer.fromJson<String?>(json['topOnDay']),
+      deferredOnDay: serializer.fromJson<String?>(json['deferredOnDay']),
     );
   }
   @override
@@ -635,6 +706,8 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
       'reminderMinutesBefore': serializer.toJson<int?>(reminderMinutesBefore),
       'completedAt': serializer.toJson<DateTime?>(completedAt),
       'sortOrder': serializer.toJson<int>(sortOrder),
+      'topOnDay': serializer.toJson<String?>(topOnDay),
+      'deferredOnDay': serializer.toJson<String?>(deferredOnDay),
     };
   }
 
@@ -657,6 +730,8 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
     Value<int?> reminderMinutesBefore = const Value.absent(),
     Value<DateTime?> completedAt = const Value.absent(),
     int? sortOrder,
+    Value<String?> topOnDay = const Value.absent(),
+    Value<String?> deferredOnDay = const Value.absent(),
   }) => TaskRow(
     id: id ?? this.id,
     createdAt: createdAt ?? this.createdAt,
@@ -678,6 +753,10 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
         : this.reminderMinutesBefore,
     completedAt: completedAt.present ? completedAt.value : this.completedAt,
     sortOrder: sortOrder ?? this.sortOrder,
+    topOnDay: topOnDay.present ? topOnDay.value : this.topOnDay,
+    deferredOnDay: deferredOnDay.present
+        ? deferredOnDay.value
+        : this.deferredOnDay,
   );
   TaskRow copyWithCompanion(TasksCompanion data) {
     return TaskRow(
@@ -711,6 +790,10 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
           ? data.completedAt.value
           : this.completedAt,
       sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+      topOnDay: data.topOnDay.present ? data.topOnDay.value : this.topOnDay,
+      deferredOnDay: data.deferredOnDay.present
+          ? data.deferredOnDay.value
+          : this.deferredOnDay,
     );
   }
 
@@ -734,7 +817,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
           ..write('recurrenceWeekdays: $recurrenceWeekdays, ')
           ..write('reminderMinutesBefore: $reminderMinutesBefore, ')
           ..write('completedAt: $completedAt, ')
-          ..write('sortOrder: $sortOrder')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('topOnDay: $topOnDay, ')
+          ..write('deferredOnDay: $deferredOnDay')
           ..write(')'))
         .toString();
   }
@@ -759,6 +844,8 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
     reminderMinutesBefore,
     completedAt,
     sortOrder,
+    topOnDay,
+    deferredOnDay,
   );
   @override
   bool operator ==(Object other) =>
@@ -781,7 +868,9 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
           other.recurrenceWeekdays == this.recurrenceWeekdays &&
           other.reminderMinutesBefore == this.reminderMinutesBefore &&
           other.completedAt == this.completedAt &&
-          other.sortOrder == this.sortOrder);
+          other.sortOrder == this.sortOrder &&
+          other.topOnDay == this.topOnDay &&
+          other.deferredOnDay == this.deferredOnDay);
 }
 
 class TasksCompanion extends UpdateCompanion<TaskRow> {
@@ -803,6 +892,8 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
   final Value<int?> reminderMinutesBefore;
   final Value<DateTime?> completedAt;
   final Value<int> sortOrder;
+  final Value<String?> topOnDay;
+  final Value<String?> deferredOnDay;
   final Value<int> rowid;
   const TasksCompanion({
     this.id = const Value.absent(),
@@ -823,6 +914,8 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
     this.reminderMinutesBefore = const Value.absent(),
     this.completedAt = const Value.absent(),
     this.sortOrder = const Value.absent(),
+    this.topOnDay = const Value.absent(),
+    this.deferredOnDay = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   TasksCompanion.insert({
@@ -844,6 +937,8 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
     this.reminderMinutesBefore = const Value.absent(),
     this.completedAt = const Value.absent(),
     this.sortOrder = const Value.absent(),
+    this.topOnDay = const Value.absent(),
+    this.deferredOnDay = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        createdAt = Value(createdAt),
@@ -871,6 +966,8 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
     Expression<int>? reminderMinutesBefore,
     Expression<DateTime>? completedAt,
     Expression<int>? sortOrder,
+    Expression<String>? topOnDay,
+    Expression<String>? deferredOnDay,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -893,6 +990,8 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
         'reminder_minutes_before': reminderMinutesBefore,
       if (completedAt != null) 'completed_at': completedAt,
       if (sortOrder != null) 'sort_order': sortOrder,
+      if (topOnDay != null) 'top_on_day': topOnDay,
+      if (deferredOnDay != null) 'deferred_on_day': deferredOnDay,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -916,6 +1015,8 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
     Value<int?>? reminderMinutesBefore,
     Value<DateTime?>? completedAt,
     Value<int>? sortOrder,
+    Value<String?>? topOnDay,
+    Value<String?>? deferredOnDay,
     Value<int>? rowid,
   }) {
     return TasksCompanion(
@@ -938,6 +1039,8 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
           reminderMinutesBefore ?? this.reminderMinutesBefore,
       completedAt: completedAt ?? this.completedAt,
       sortOrder: sortOrder ?? this.sortOrder,
+      topOnDay: topOnDay ?? this.topOnDay,
+      deferredOnDay: deferredOnDay ?? this.deferredOnDay,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1007,6 +1110,12 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
     if (sortOrder.present) {
       map['sort_order'] = Variable<int>(sortOrder.value);
     }
+    if (topOnDay.present) {
+      map['top_on_day'] = Variable<String>(topOnDay.value);
+    }
+    if (deferredOnDay.present) {
+      map['deferred_on_day'] = Variable<String>(deferredOnDay.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1034,6 +1143,8 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
           ..write('reminderMinutesBefore: $reminderMinutesBefore, ')
           ..write('completedAt: $completedAt, ')
           ..write('sortOrder: $sortOrder, ')
+          ..write('topOnDay: $topOnDay, ')
+          ..write('deferredOnDay: $deferredOnDay, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -19692,6 +19803,8 @@ typedef $$TasksTableCreateCompanionBuilder = TasksCompanion Function({
   Value<int?> reminderMinutesBefore,
   Value<DateTime?> completedAt,
   Value<int> sortOrder,
+  Value<String?> topOnDay,
+  Value<String?> deferredOnDay,
   Value<int> rowid,
 });
 typedef $$TasksTableUpdateCompanionBuilder = TasksCompanion Function({
@@ -19713,6 +19826,8 @@ typedef $$TasksTableUpdateCompanionBuilder = TasksCompanion Function({
   Value<int?> reminderMinutesBefore,
   Value<DateTime?> completedAt,
   Value<int> sortOrder,
+  Value<String?> topOnDay,
+  Value<String?> deferredOnDay,
   Value<int> rowid,
 });
 
@@ -19840,6 +19955,16 @@ class $$TasksTableFilterComposer extends Composer<_$AppDatabase, $TasksTable> {
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get topOnDay => $composableBuilder(
+    column: $table.topOnDay,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deferredOnDay => $composableBuilder(
+    column: $table.deferredOnDay,
+    builder: (column) => ColumnFilters(column),
+  );
+
   Expression<bool> subtasksRefs(
     Expression<bool> Function($$SubtasksTableFilterComposer f) f,
   ) {
@@ -19964,6 +20089,16 @@ class $$TasksTableOrderingComposer
     column: $table.sortOrder,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get topOnDay => $composableBuilder(
+    column: $table.topOnDay,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deferredOnDay => $composableBuilder(
+    column: $table.deferredOnDay,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$TasksTableAnnotationComposer
@@ -20042,6 +20177,14 @@ class $$TasksTableAnnotationComposer
   GeneratedColumn<int> get sortOrder =>
       $composableBuilder(column: $table.sortOrder, builder: (column) => column);
 
+  GeneratedColumn<String> get topOnDay =>
+      $composableBuilder(column: $table.topOnDay, builder: (column) => column);
+
+  GeneratedColumn<String> get deferredOnDay => $composableBuilder(
+    column: $table.deferredOnDay,
+    builder: (column) => column,
+  );
+
   Expression<T> subtasksRefs<T extends Object>(
     Expression<T> Function($$SubtasksTableAnnotationComposer a) f,
   ) {
@@ -20114,6 +20257,8 @@ class $$TasksTableTableManager
                 Value<int?> reminderMinutesBefore = const Value.absent(),
                 Value<DateTime?> completedAt = const Value.absent(),
                 Value<int> sortOrder = const Value.absent(),
+                Value<String?> topOnDay = const Value.absent(),
+                Value<String?> deferredOnDay = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TasksCompanion(
                 id: id,
@@ -20134,6 +20279,8 @@ class $$TasksTableTableManager
                 reminderMinutesBefore: reminderMinutesBefore,
                 completedAt: completedAt,
                 sortOrder: sortOrder,
+                topOnDay: topOnDay,
+                deferredOnDay: deferredOnDay,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -20156,6 +20303,8 @@ class $$TasksTableTableManager
                 Value<int?> reminderMinutesBefore = const Value.absent(),
                 Value<DateTime?> completedAt = const Value.absent(),
                 Value<int> sortOrder = const Value.absent(),
+                Value<String?> topOnDay = const Value.absent(),
+                Value<String?> deferredOnDay = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TasksCompanion.insert(
                 id: id,
@@ -20176,6 +20325,8 @@ class $$TasksTableTableManager
                 reminderMinutesBefore: reminderMinutesBefore,
                 completedAt: completedAt,
                 sortOrder: sortOrder,
+                topOnDay: topOnDay,
+                deferredOnDay: deferredOnDay,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

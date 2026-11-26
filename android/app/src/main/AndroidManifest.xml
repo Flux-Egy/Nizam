@@ -117,6 +117,11 @@
     <queries>
         <!-- Health Connect itself (built in on Android 14+, an app before). -->
         <package android:name="com.google.android.apps.healthdata" />
+        <!-- Screen time: the names of launchable apps, for the usage list. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>

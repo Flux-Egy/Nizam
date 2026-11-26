@@ -133,6 +133,7 @@ class TaskTile extends ConsumerWidget {
 
     return InkWell(
       onTap: () => showTaskEditor(context, task: task),
+      onLongPress: () => _showDayMenu(context, ref),
       borderRadius: BorderRadius.circular(16),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 4, vertical: compact ? 0 : 4),
@@ -169,6 +170,12 @@ class TaskTile extends ConsumerWidget {
                         runSpacing: 2,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
+                          if (isTopOn(task, today))
+                            _Detail(
+                              icon: Icons.star_rounded,
+                              label: l10n.taskTopMarker,
+                              color: scheme.primary,
+                            ),
                           if (task.dueAt != null)
                             _Detail(
                               icon: Icons.event_rounded,
@@ -204,6 +211,59 @@ class TaskTile extends ConsumerWidget {
         ),
       ),
     );
+  }
+}
+
+extension on TaskTile {
+  /// The long-press day menu: today's top three and "not today".
+  Future<void> _showDayMenu(BuildContext context, WidgetRef ref) async {
+    final l10n = context.l10n;
+    final today = ref.read(todayProvider);
+    final isTop = isTopOn(task, today);
+    final isDeferred = isDeferredOn(task, today);
+    final controller = ref.read(taskControllerProvider);
+    final open = ref.read(openTasksProvider).value ?? const <Task>[];
+    final action = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: Icon(
+                isTop ? Icons.star_rounded : Icons.star_outline_rounded,
+              ),
+              title: Text(isTop ? l10n.taskRemoveTop : l10n.taskMakeTop),
+              onTap: () => Navigator.pop(context, 'top'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.snooze_rounded),
+              title: Text(
+                isDeferred ? l10n.taskBackToday : l10n.taskNotToday,
+              ),
+              onTap: () => Navigator.pop(context, 'defer'),
+            ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+    if (action == null) return;
+    if (action == 'top') {
+      final ok = await controller.toggleTopToday(task, open);
+      if (!ok && context.mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.taskTopFull)));
+      }
+    } else if (action == 'defer') {
+      if (isDeferred) {
+        await controller.restoreForToday(task);
+      } else {
+        await controller.deferForToday(task);
+      }
+    }
   }
 }
 

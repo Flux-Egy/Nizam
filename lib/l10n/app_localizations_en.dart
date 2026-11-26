@@ -3239,4 +3239,142 @@ class AppLocalizationsEn extends AppLocalizations {
   String yearlyGoalBehind(int expected, int monthly, int weekly, String unit) {
     return 'You should be at $expected $unit by now. Target: $monthly $unit/month · $weekly/week';
   }
+
+  @override
+  String get taskTopMarker => 'Top pick';
+
+  @override
+  String get taskMakeTop => 'One of today\'s top 3';
+
+  @override
+  String get taskRemoveTop => 'Remove from top picks';
+
+  @override
+  String get taskNotToday => 'Not today';
+
+  @override
+  String get taskBackToday => 'Back on today\'s list';
+
+  @override
+  String get taskTopFull => 'The top 3 is full, remove one first';
+
+  @override
+  String get taskTopToday => 'Today\'s top 3';
+
+  @override
+  String tasksNotToday(int count) {
+    return 'Not today ($count) — tap to bring back';
+  }
+
+  @override
+  String get reportShareImage => 'Share report as image';
+
+  @override
+  String get settingsPrivacy => 'Privacy';
+
+  @override
+  String get appLockTitle => 'App lock';
+
+  @override
+  String get appLockOn => 'On — PIN required to open';
+
+  @override
+  String get appLockOff => 'Off';
+
+  @override
+  String get appLocked => 'Nizam is locked';
+
+  @override
+  String get appLockEnterCurrent => 'Enter your current PIN';
+
+  @override
+  String get appLockNewPin => 'Choose a new PIN';
+
+  @override
+  String get appLockConfirmPin => 'Enter it again to confirm';
+
+  @override
+  String get appLockPinHint => '4 digits';
+
+  @override
+  String get appLockChange => 'Change PIN';
+
+  @override
+  String get appLockRemove => 'Remove lock';
+
+  @override
+  String get appLockRemoved => 'App lock removed';
+
+  @override
+  String get appLockSet => 'App lock is on';
+
+  @override
+  String get challengeShare => 'Share challenge';
+
+  @override
+  String get challengeCompare => 'Compare with a friend';
+
+  @override
+  String get challengeCodeTitle => 'Your challenge code';
+
+  @override
+  String get challengeCodeHint => 'Send it to a friend and enter theirs here';
+
+  @override
+  String challengeShareText(String challenge, String code) {
+    return 'This week\'s Nizam challenge: $challenge. Code: $code';
+  }
+
+  @override
+  String get challengeEnterCode => 'Enter your friend\'s code';
+
+  @override
+  String get challengeCodeInvalid =>
+      'That code doesn\'t check out, verify the digits';
+
+  @override
+  String get challengeOtherWeek =>
+      'That code is for a different week; compare within the same week';
+
+  @override
+  String get challengeOtherKind =>
+      'You\'re each doing a different challenge, but here are the numbers';
+
+  @override
+  String get challengeYou => 'You';
+
+  @override
+  String get challengeFriend => 'Your friend';
+
+  @override
+  String get challengeAhead => 'You\'re ahead 🎉';
+
+  @override
+  String get challengeBehind => 'Your friend is ahead';
+
+  @override
+  String get challengeTied => 'It\'s a tie';
+
+  @override
+  String get challengeDone2 => 'OK';
+
+  @override
+  String get screenTimeTitle => 'Screen time';
+
+  @override
+  String get screenTimeGrantHint =>
+      'To show screen time, turn on usage access for Nizam in the phone settings';
+
+  @override
+  String get screenTimeGrant => 'Turn on';
+
+  @override
+  String screenTimeToday(String duration) {
+    return 'Today: $duration';
+  }
+
+  @override
+  String screenTimeDuration(int hours, int minutes) {
+    return '${hours}h ${minutes}m';
+  }
 }

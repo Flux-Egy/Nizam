@@ -3257,4 +3257,141 @@ class AppLocalizationsAr extends AppLocalizations {
   String yearlyGoalBehind(int expected, int monthly, int weekly, String unit) {
     return 'المفروض تكون وصلت $expected $unit. الهدف: $monthly $unit في الشهر · $weekly في الأسبوع';
   }
+
+  @override
+  String get taskTopMarker => 'من الأهم';
+
+  @override
+  String get taskMakeTop => 'من أهم 3 النهارده';
+
+  @override
+  String get taskRemoveTop => 'شيلها من الأهم';
+
+  @override
+  String get taskNotToday => 'مش النهارده';
+
+  @override
+  String get taskBackToday => 'ارجعها لقايمة النهارده';
+
+  @override
+  String get taskTopFull => 'الأهم 3 مليانين، شيل واحدة الأول';
+
+  @override
+  String get taskTopToday => 'أهم 3 النهارده';
+
+  @override
+  String tasksNotToday(int count) {
+    return 'مش النهارده ($count) — دوس عليها ترجع';
+  }
+
+  @override
+  String get reportShareImage => 'شارك التقرير كصورة';
+
+  @override
+  String get settingsPrivacy => 'الخصوصية';
+
+  @override
+  String get appLockTitle => 'قفل التطبيق';
+
+  @override
+  String get appLockOn => 'متفعل — رقم سري عند الفتح';
+
+  @override
+  String get appLockOff => 'مش متفعل';
+
+  @override
+  String get appLocked => 'نظام مقفول';
+
+  @override
+  String get appLockEnterCurrent => 'اكتب الرقم السري الحالي';
+
+  @override
+  String get appLockNewPin => 'اختار رقم سري جديد';
+
+  @override
+  String get appLockConfirmPin => 'اكتبه تاني للتأكيد';
+
+  @override
+  String get appLockPinHint => '٤ أرقام';
+
+  @override
+  String get appLockChange => 'غيّر الرقم السري';
+
+  @override
+  String get appLockRemove => 'شيل القفل';
+
+  @override
+  String get appLockRemoved => 'اتشال قفل التطبيق';
+
+  @override
+  String get appLockSet => 'اتفعل قفل التطبيق';
+
+  @override
+  String get challengeShare => 'شارك التحدي';
+
+  @override
+  String get challengeCompare => 'قارن مع صاحبك';
+
+  @override
+  String get challengeCodeTitle => 'كود التحدي بتاعك';
+
+  @override
+  String get challengeCodeHint => 'ابعته لصاحبك وهو يدخل كوده عندك';
+
+  @override
+  String challengeShareText(String challenge, String code) {
+    return 'تحدي الأسبوع في نظام: $challenge. الكود: $code';
+  }
+
+  @override
+  String get challengeEnterCode => 'اكتب كود صاحبك';
+
+  @override
+  String get challengeCodeInvalid => 'الكود مش صح، اتأكد من الأرقام';
+
+  @override
+  String get challengeOtherWeek =>
+      'الكود ده لأسبوع تاني، المقارنة لازم تكون في نفس الأسبوع';
+
+  @override
+  String get challengeOtherKind =>
+      'كل واحد فيكم عامل تحدي مختلف، بس دي النتيجة';
+
+  @override
+  String get challengeYou => 'إنت';
+
+  @override
+  String get challengeFriend => 'صاحبك';
+
+  @override
+  String get challengeAhead => 'إنت متقدم 🎉';
+
+  @override
+  String get challengeBehind => 'صاحبك متقدم عليك';
+
+  @override
+  String get challengeTied => 'متعادلين';
+
+  @override
+  String get challengeDone2 => 'تمام';
+
+  @override
+  String get screenTimeTitle => 'وقت الشاشة';
+
+  @override
+  String get screenTimeGrantHint =>
+      'عشان نعرض وقت الشاشة، فعّل صلاحية الوصول للاستخدام من إعدادات الموبايل';
+
+  @override
+  String get screenTimeGrant => 'فعّلها';
+
+  @override
+  String screenTimeToday(String duration) {
+    return 'النهارده: $duration';
+  }
+
+  @override
+  String screenTimeDuration(int hours, int minutes) {
+    return '$hoursس $minutesد';
+  }
 }

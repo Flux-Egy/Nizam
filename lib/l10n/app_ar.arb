@@ -2029,5 +2029,81 @@
         "type": "String"
       }
     }
+  },
+  "taskTopMarker": "من الأهم",
+  "taskMakeTop": "من أهم 3 النهارده",
+  "taskRemoveTop": "شيلها من الأهم",
+  "taskNotToday": "مش النهارده",
+  "taskBackToday": "ارجعها لقايمة النهارده",
+  "taskTopFull": "الأهم 3 مليانين، شيل واحدة الأول",
+  "taskTopToday": "أهم 3 النهارده",
+  "tasksNotToday": "مش النهارده ({count}) — دوس عليها ترجع",
+  "@tasksNotToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportShareImage": "شارك التقرير كصورة",
+  "settingsPrivacy": "الخصوصية",
+  "appLockTitle": "قفل التطبيق",
+  "appLockOn": "متفعل — رقم سري عند الفتح",
+  "appLockOff": "مش متفعل",
+  "appLocked": "نظام مقفول",
+  "appLockEnterCurrent": "اكتب الرقم السري الحالي",
+  "appLockNewPin": "اختار رقم سري جديد",
+  "appLockConfirmPin": "اكتبه تاني للتأكيد",
+  "appLockPinHint": "٤ أرقام",
+  "appLockChange": "غيّر الرقم السري",
+  "appLockRemove": "شيل القفل",
+  "appLockRemoved": "اتشال قفل التطبيق",
+  "appLockSet": "اتفعل قفل التطبيق",
+  "challengeShare": "شارك التحدي",
+  "challengeCompare": "قارن مع صاحبك",
+  "challengeCodeTitle": "كود التحدي بتاعك",
+  "challengeCodeHint": "ابعته لصاحبك وهو يدخل كوده عندك",
+  "challengeShareText": "تحدي الأسبوع في نظام: {challenge}. الكود: {code}",
+  "@challengeShareText": {
+    "placeholders": {
+      "challenge": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "challengeEnterCode": "اكتب كود صاحبك",
+  "challengeCodeInvalid": "الكود مش صح، اتأكد من الأرقام",
+  "challengeOtherWeek": "الكود ده لأسبوع تاني، المقارنة لازم تكون في نفس الأسبوع",
+  "challengeOtherKind": "كل واحد فيكم عامل تحدي مختلف، بس دي النتيجة",
+  "challengeYou": "إنت",
+  "challengeFriend": "صاحبك",
+  "challengeAhead": "إنت متقدم 🎉",
+  "challengeBehind": "صاحبك متقدم عليك",
+  "challengeTied": "متعادلين",
+  "challengeDone2": "تمام",
+  "screenTimeTitle": "وقت الشاشة",
+  "screenTimeGrantHint": "عشان نعرض وقت الشاشة، فعّل صلاحية الوصول للاستخدام من إعدادات الموبايل",
+  "screenTimeGrant": "فعّلها",
+  "screenTimeToday": "النهارده: {duration}",
+  "@screenTimeToday": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "screenTimeDuration": "{hours}س {minutes}د",
+  "@screenTimeDuration": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
   }
 }

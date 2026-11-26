@@ -47,6 +47,8 @@ void main() {
     await openSettings(tester);
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('تطوير أحمد بدر'), 300);
+    await tester.ensureVisible(find.text('تطوير أحمد بدر'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('تطوير أحمد بدر'));
     await tester.pumpAndSettle();
     expect(find.text('أحمد بدر'), findsOneWidget);

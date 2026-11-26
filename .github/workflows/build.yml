@@ -18,6 +18,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v5
 
@@ -55,6 +57,7 @@ jobs:
         if: steps.codegen.outputs.stale == 'true'
         with:
           name: generated-code
+          retention-days: 5
           path: |
             lib/core/database/app_database.g.dart
             lib/l10n/app_localizations*.dart
@@ -68,9 +71,30 @@ jobs:
       - name: Build APK
         run: flutter build apk --release
 
+      # Release assets do not count against the Actions artifact storage
+      # quota, so the APK stays downloadable even when that quota is full.
+      # Open the repository's "Releases" page (pre-releases) to get it.
+      - name: Publish the APK to a pre-release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="apk-${GITHUB_SHA::7}"
+          cp build/app/outputs/flutter-apk/app-release.apk "nizam-${GITHUB_SHA::7}.apk"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "nizam-${GITHUB_SHA::7}.apk" --clobber
+          else
+            gh release create "$tag" "nizam-${GITHUB_SHA::7}.apk" \
+              --target "$GITHUB_SHA" --prerelease \
+              --title "Nizam APK ${GITHUB_SHA::7} (${GITHUB_REF_NAME})" \
+              --notes "Debug-signed test build of ${GITHUB_REF_NAME} at ${GITHUB_SHA}."
+          fi
+
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: nizam-android-apk
+          retention-days: 5
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
 
@@ -109,4 +133,5 @@ jobs:
         if: always()
         with:
           name: screenshots
+          retention-days: 5
           path: docs/screenshots/

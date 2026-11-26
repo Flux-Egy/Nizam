@@ -5634,6 +5634,258 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المفروض تكون وصلت {expected} {unit}. الهدف: {monthly} {unit} في الشهر · {weekly} في الأسبوع'**
   String yearlyGoalBehind(int expected, int monthly, int weekly, String unit);
+
+  /// No description provided for @taskTopMarker.
+  ///
+  /// In ar, this message translates to:
+  /// **'من الأهم'**
+  String get taskTopMarker;
+
+  /// No description provided for @taskMakeTop.
+  ///
+  /// In ar, this message translates to:
+  /// **'من أهم 3 النهارده'**
+  String get taskMakeTop;
+
+  /// No description provided for @taskRemoveTop.
+  ///
+  /// In ar, this message translates to:
+  /// **'شيلها من الأهم'**
+  String get taskRemoveTop;
+
+  /// No description provided for @taskNotToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش النهارده'**
+  String get taskNotToday;
+
+  /// No description provided for @taskBackToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارجعها لقايمة النهارده'**
+  String get taskBackToday;
+
+  /// No description provided for @taskTopFull.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأهم 3 مليانين، شيل واحدة الأول'**
+  String get taskTopFull;
+
+  /// No description provided for @taskTopToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهم 3 النهارده'**
+  String get taskTopToday;
+
+  /// No description provided for @tasksNotToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش النهارده ({count}) — دوس عليها ترجع'**
+  String tasksNotToday(int count);
+
+  /// No description provided for @reportShareImage.
+  ///
+  /// In ar, this message translates to:
+  /// **'شارك التقرير كصورة'**
+  String get reportShareImage;
+
+  /// No description provided for @settingsPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخصوصية'**
+  String get settingsPrivacy;
+
+  /// No description provided for @appLockTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قفل التطبيق'**
+  String get appLockTitle;
+
+  /// No description provided for @appLockOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'متفعل — رقم سري عند الفتح'**
+  String get appLockOn;
+
+  /// No description provided for @appLockOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش متفعل'**
+  String get appLockOff;
+
+  /// No description provided for @appLocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'نظام مقفول'**
+  String get appLocked;
+
+  /// No description provided for @appLockEnterCurrent.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب الرقم السري الحالي'**
+  String get appLockEnterCurrent;
+
+  /// No description provided for @appLockNewPin.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار رقم سري جديد'**
+  String get appLockNewPin;
+
+  /// No description provided for @appLockConfirmPin.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتبه تاني للتأكيد'**
+  String get appLockConfirmPin;
+
+  /// No description provided for @appLockPinHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'٤ أرقام'**
+  String get appLockPinHint;
+
+  /// No description provided for @appLockChange.
+  ///
+  /// In ar, this message translates to:
+  /// **'غيّر الرقم السري'**
+  String get appLockChange;
+
+  /// No description provided for @appLockRemove.
+  ///
+  /// In ar, this message translates to:
+  /// **'شيل القفل'**
+  String get appLockRemove;
+
+  /// No description provided for @appLockRemoved.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتشال قفل التطبيق'**
+  String get appLockRemoved;
+
+  /// No description provided for @appLockSet.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتفعل قفل التطبيق'**
+  String get appLockSet;
+
+  /// No description provided for @challengeShare.
+  ///
+  /// In ar, this message translates to:
+  /// **'شارك التحدي'**
+  String get challengeShare;
+
+  /// No description provided for @challengeCompare.
+  ///
+  /// In ar, this message translates to:
+  /// **'قارن مع صاحبك'**
+  String get challengeCompare;
+
+  /// No description provided for @challengeCodeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود التحدي بتاعك'**
+  String get challengeCodeTitle;
+
+  /// No description provided for @challengeCodeHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابعته لصاحبك وهو يدخل كوده عندك'**
+  String get challengeCodeHint;
+
+  /// No description provided for @challengeShareText.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحدي الأسبوع في نظام: {challenge}. الكود: {code}'**
+  String challengeShareText(String challenge, String code);
+
+  /// No description provided for @challengeEnterCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب كود صاحبك'**
+  String get challengeEnterCode;
+
+  /// No description provided for @challengeCodeInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكود مش صح، اتأكد من الأرقام'**
+  String get challengeCodeInvalid;
+
+  /// No description provided for @challengeOtherWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكود ده لأسبوع تاني، المقارنة لازم تكون في نفس الأسبوع'**
+  String get challengeOtherWeek;
+
+  /// No description provided for @challengeOtherKind.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل واحد فيكم عامل تحدي مختلف، بس دي النتيجة'**
+  String get challengeOtherKind;
+
+  /// No description provided for @challengeYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنت'**
+  String get challengeYou;
+
+  /// No description provided for @challengeFriend.
+  ///
+  /// In ar, this message translates to:
+  /// **'صاحبك'**
+  String get challengeFriend;
+
+  /// No description provided for @challengeAhead.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنت متقدم 🎉'**
+  String get challengeAhead;
+
+  /// No description provided for @challengeBehind.
+  ///
+  /// In ar, this message translates to:
+  /// **'صاحبك متقدم عليك'**
+  String get challengeBehind;
+
+  /// No description provided for @challengeTied.
+  ///
+  /// In ar, this message translates to:
+  /// **'متعادلين'**
+  String get challengeTied;
+
+  /// No description provided for @challengeDone2.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمام'**
+  String get challengeDone2;
+
+  /// No description provided for @screenTimeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت الشاشة'**
+  String get screenTimeTitle;
+
+  /// No description provided for @screenTimeGrantHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'عشان نعرض وقت الشاشة، فعّل صلاحية الوصول للاستخدام من إعدادات الموبايل'**
+  String get screenTimeGrantHint;
+
+  /// No description provided for @screenTimeGrant.
+  ///
+  /// In ar, this message translates to:
+  /// **'فعّلها'**
+  String get screenTimeGrant;
+
+  /// No description provided for @screenTimeToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'النهارده: {duration}'**
+  String screenTimeToday(String duration);
+
+  /// No description provided for @screenTimeDuration.
+  ///
+  /// In ar, this message translates to:
+  /// **'{hours}س {minutes}د'**
+  String screenTimeDuration(int hours, int minutes);
 }
 
 class _AppLocalizationsDelegate

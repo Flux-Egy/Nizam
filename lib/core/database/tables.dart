@@ -46,6 +46,14 @@ class Tasks extends Table with SyncColumns {
   DateTimeColumn get completedAt => dateTime().nullable()();
   IntColumn get sortOrder => integer().withDefault(const Constant(0))();
 
+  /// `yyyy-MM-dd` of the day this task is one of the top three; null when it
+  /// is not. Daily by design: tomorrow starts with a clean slate.
+  TextColumn get topOnDay => text().nullable()();
+
+  /// `yyyy-MM-dd` of the day this task was marked "not today". It stays off
+  /// today's list for that day only.
+  TextColumn get deferredOnDay => text().nullable()();
+
   @override
   Set<Column> get primaryKey => {id};
 }

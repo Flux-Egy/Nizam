@@ -33,8 +33,12 @@ class HijriDate {
 
 /// The Julian day number of a Gregorian date (a local-midnight [DateTime]).
 int gregorianToJdn(DateTime d) {
-  final a = (d.month - 14) ~/ 12;
-  final y = d.year + 4800 + a;
+  // The standard Richards algorithm, in its non-negative form: Dart's ~/
+  // floors negative operands (unlike C's truncating division), and the
+  // flipped-sign variant (month - 14) ~/ 12 goes wrong for January and
+  // February. With (14 - month) every operand here stays positive.
+  final a = (14 - d.month) ~/ 12;
+  final y = d.year + 4800 - a;
   final m = d.month + 12 * a - 3;
   return d.day +
       (153 * m + 2) ~/ 5 +
