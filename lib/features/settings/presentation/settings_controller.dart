@@ -133,6 +133,24 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setQuranDailyPages(int pages) =>
       _update(state.copyWith(quranDailyPages: pages.clamp(0, 604)));
 
+  /// Sets or clears (`null` or 0) the limit for one expense category.
+  Future<void> setCategoryBudget(String category, int? cents) {
+    final next = {...state.categoryBudgets};
+    if (cents == null || cents <= 0) {
+      next.remove(category);
+    } else {
+      next[category] = cents;
+    }
+    return _update(state.copyWith(categoryBudgets: next));
+  }
+
+  /// Shows or hides one module (see `NizamModule`).
+  Future<void> setModuleVisible(String module, bool visible) {
+    final next = {...state.hiddenModules};
+    visible ? next.remove(module) : next.add(module);
+    return _update(state.copyWith(hiddenModules: next));
+  }
+
   /// Applies any change made with [AppSettings.copyWith].
   Future<void> change(AppSettings Function(AppSettings) update) =>
       _update(update(state));

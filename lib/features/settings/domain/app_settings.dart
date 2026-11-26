@@ -5,6 +5,10 @@ import '../../prayer/domain/prayer_times.dart';
 /// from "set to null".
 const Object _unset = Object();
 
+/// How the money section's budget works: a monthly limit (the classic
+/// behaviour), a weekly one, or no budget at all.
+enum BudgetMode { monthly, weekly, none }
+
 /// User preferences. Small and device-specific, so they live in
 /// SharedPreferences rather than in the database.
 class AppSettings {
@@ -61,6 +65,17 @@ class AppSettings {
     this.windDownReminder = false,
     this.windDownMinutes = 22 * 60,
     this.frozenDays = const {},
+    this.moneyEnabled = true,
+    this.budgetMode = BudgetMode.monthly,
+    this.weeklyBudgetCents = 0,
+    this.weekStartDay = DateTime.saturday,
+    this.categoryBudgets = const {},
+    this.moneyShowBudget = true,
+    this.moneyShowChart = true,
+    this.moneyShowGoals = true,
+    this.moneyShowDebts = true,
+    this.moneyShowRecent = true,
+    this.hiddenModules = const {},
   });
 
   /// Which look the app uses.
@@ -215,6 +230,38 @@ class AppSettings {
   /// instead of breaking.
   final Set<String> frozenDays;
 
+  /// Master switch for the whole money section. Off hides its entry points
+  /// without deleting any data.
+  final bool moneyEnabled;
+
+  /// Whether the money budget is monthly (the classic behaviour), weekly or
+  /// off. With [BudgetMode.none] the budget card and its progress bars are
+  /// hidden.
+  final BudgetMode budgetMode;
+
+  /// The weekly budget in piastres, used when [budgetMode] is weekly;
+  /// 0 = not set. Monthly budgets live in the database instead.
+  final int weeklyBudgetCents;
+
+  /// The day a budget week starts on (`DateTime.weekday`: Monday = 1 …
+  /// Sunday = 7). Saturday is the Egyptian default.
+  final int weekStartDay;
+
+  /// Optional per-category spending limits in piastres, keyed by
+  /// `ExpenseCategory.name`; only categories with a limit are present.
+  final Map<String, int> categoryBudgets;
+
+  /// Which cards the money screen shows.
+  final bool moneyShowBudget;
+  final bool moneyShowChart;
+  final bool moneyShowGoals;
+  final bool moneyShowDebts;
+  final bool moneyShowRecent;
+
+  /// Modules (see `NizamModule`) the user switched off on the Sections
+  /// settings page. Money has its own [moneyEnabled] switch instead.
+  final Set<String> hiddenModules;
+
   /// Whether [minutesOfDay] falls inside the quiet window. The window may
   /// wrap past midnight (23:00 to 06:00).
   bool isQuietAt(int minutesOfDay) {
@@ -280,6 +327,17 @@ class AppSettings {
     bool? windDownReminder,
     int? windDownMinutes,
     Set<String>? frozenDays,
+    bool? moneyEnabled,
+    BudgetMode? budgetMode,
+    int? weeklyBudgetCents,
+    int? weekStartDay,
+    Map<String, int>? categoryBudgets,
+    bool? moneyShowBudget,
+    bool? moneyShowChart,
+    bool? moneyShowGoals,
+    bool? moneyShowDebts,
+    bool? moneyShowRecent,
+    Set<String>? hiddenModules,
   }) => AppSettings(
     themeStyle: themeStyle ?? this.themeStyle,
     accent: identical(accent, _unset) ? this.accent : accent as int?,
@@ -337,6 +395,17 @@ class AppSettings {
     windDownReminder: windDownReminder ?? this.windDownReminder,
     windDownMinutes: windDownMinutes ?? this.windDownMinutes,
     frozenDays: frozenDays ?? this.frozenDays,
+    moneyEnabled: moneyEnabled ?? this.moneyEnabled,
+    budgetMode: budgetMode ?? this.budgetMode,
+    weeklyBudgetCents: weeklyBudgetCents ?? this.weeklyBudgetCents,
+    weekStartDay: weekStartDay ?? this.weekStartDay,
+    categoryBudgets: categoryBudgets ?? this.categoryBudgets,
+    moneyShowBudget: moneyShowBudget ?? this.moneyShowBudget,
+    moneyShowChart: moneyShowChart ?? this.moneyShowChart,
+    moneyShowGoals: moneyShowGoals ?? this.moneyShowGoals,
+    moneyShowDebts: moneyShowDebts ?? this.moneyShowDebts,
+    moneyShowRecent: moneyShowRecent ?? this.moneyShowRecent,
+    hiddenModules: hiddenModules ?? this.hiddenModules,
   );
 
   Map<String, Object?> toJson() => {
@@ -392,6 +461,17 @@ class AppSettings {
     'windDownReminder': windDownReminder,
     'windDownMinutes': windDownMinutes,
     'frozenDays': frozenDays.toList(),
+    'moneyEnabled': moneyEnabled,
+    'budgetMode': budgetMode.name,
+    'weeklyBudgetCents': weeklyBudgetCents,
+    'weekStartDay': weekStartDay,
+    'categoryBudgets': categoryBudgets,
+    'moneyShowBudget': moneyShowBudget,
+    'moneyShowChart': moneyShowChart,
+    'moneyShowGoals': moneyShowGoals,
+    'moneyShowDebts': moneyShowDebts,
+    'moneyShowRecent': moneyShowRecent,
+    'hiddenModules': hiddenModules.toList(),
   };
 
   /// Tolerant parser: unknown or missing values fall back to the defaults, so
@@ -517,6 +597,36 @@ class AppSettings {
       hiddenHomeCards: switch (json['hiddenHomeCards']) {
         final List<Object?> list => {...list.whereType<String>()},
         _ => defaults.hiddenHomeCards,
+      },
+      moneyEnabled: flag('moneyEnabled', defaults.moneyEnabled),
+      budgetMode: BudgetMode.values.firstWhere(
+        (m) => m.name == json['budgetMode'],
+        orElse: () => defaults.budgetMode,
+      ),
+      weeklyBudgetCents: number(
+        'weeklyBudgetCents',
+        defaults.weeklyBudgetCents,
+      ),
+      weekStartDay: switch (json['weekStartDay']) {
+        final int day when day >= 1 && day <= 7 => day,
+        _ => defaults.weekStartDay,
+      },
+      categoryBudgets: switch (json['categoryBudgets']) {
+        final Map<String, Object?> map => {
+          for (final entry in map.entries)
+            if (entry.value case final int cents when cents > 0)
+              entry.key: cents,
+        },
+        _ => defaults.categoryBudgets,
+      },
+      moneyShowBudget: flag('moneyShowBudget', defaults.moneyShowBudget),
+      moneyShowChart: flag('moneyShowChart', defaults.moneyShowChart),
+      moneyShowGoals: flag('moneyShowGoals', defaults.moneyShowGoals),
+      moneyShowDebts: flag('moneyShowDebts', defaults.moneyShowDebts),
+      moneyShowRecent: flag('moneyShowRecent', defaults.moneyShowRecent),
+      hiddenModules: switch (json['hiddenModules']) {
+        final List<Object?> list => {...list.whereType<String>()},
+        _ => defaults.hiddenModules,
       },
     );
   }

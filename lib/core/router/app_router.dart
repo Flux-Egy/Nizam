@@ -50,6 +50,8 @@ import '../../features/quran/presentation/mushaf/mushaf_reader_screen.dart';
 import '../../features/prayer/presentation/qibla_screen.dart';
 import '../../features/quran/presentation/quran_screen.dart';
 import '../../features/settings/presentation/appearance_screen.dart';
+import '../../features/settings/presentation/finance_settings_screen.dart';
+import '../../features/settings/presentation/sections_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/tasks/presentation/tasks_screen.dart';
 import '../providers.dart';
@@ -106,6 +108,8 @@ abstract final class AppRoutes {
   static const String ramadan = '/deen/ramadan';
   static const String zakat = '/deen/zakat';
   static const String appearance = '/settings/appearance';
+  static const String financeSettings = '/settings/finance';
+  static const String sections = '/settings/sections';
 }
 
 /// The app's navigation: five tabs (Home, Tasks, Habits, Health, Worship) inside a shell with a bottom bar, plus
@@ -337,6 +341,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           _page(rootKey, 'goals', (_) => const GoalsScreen()),
           _page(rootKey, 'about', (_) => const AboutScreen()),
           _page(rootKey, 'appearance', (_) => const AppearanceScreen()),
+          _page(rootKey, 'finance', (_) => const FinanceSettingsScreen()),
+          _page(rootKey, 'sections', (_) => const SectionsScreen()),
         ],
       ),
     ],

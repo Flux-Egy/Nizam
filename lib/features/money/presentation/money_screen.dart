@@ -1,10 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/router/app_router.dart';
 import '../../../core/theme/nizam_theme.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../l10n/l10n.dart';
+import '../../settings/domain/app_settings.dart';
+import '../../settings/presentation/settings_controller.dart';
 import '../domain/money.dart';
 import 'money_labels.dart';
 import 'money_providers.dart';
@@ -18,8 +22,35 @@ class MoneyScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final settings = ref.watch(settingsProvider);
+    final settingsButton = IconButton(
+      tooltip: l10n.financeSettingsTitle,
+      icon: const Icon(Icons.tune_rounded),
+      onPressed: () => context.push(AppRoutes.financeSettings),
+    );
+    if (!settings.moneyEnabled) {
+      return Scaffold(
+        appBar: AppBar(
+          title: Text(l10n.moneyTitle),
+          actions: [settingsButton],
+        ),
+        body: EmptyState(
+          icon: Icons.account_balance_wallet_outlined,
+          title: l10n.moneyDisabled,
+        ),
+      );
+    }
+    final showBudget =
+        settings.moneyShowBudget && settings.budgetMode != BudgetMode.none;
+    final cards = <Widget>[
+      if (showBudget) const _BudgetCard(),
+      if (settings.moneyShowChart) const _CategoriesCard(),
+      if (settings.moneyShowGoals) const _GoalsCard(),
+      if (settings.moneyShowDebts) const _DebtsCard(),
+      if (settings.moneyShowRecent) const _RecentExpensesCard(),
+    ];
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.moneyTitle)),
+      appBar: AppBar(title: Text(l10n.moneyTitle), actions: [settingsButton]),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => showExpenseEditor(context),
         icon: const Icon(Icons.add_rounded),
@@ -27,16 +58,11 @@ class MoneyScreen extends ConsumerWidget {
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-        children: const [
-          _BudgetCard(),
-          SizedBox(height: 12),
-          _CategoriesCard(),
-          SizedBox(height: 12),
-          _GoalsCard(),
-          SizedBox(height: 12),
-          _DebtsCard(),
-          SizedBox(height: 12),
-          _RecentExpensesCard(),
+        children: [
+          for (var i = 0; i < cards.length; i++) ...[
+            if (i > 0) const SizedBox(height: 12),
+            cards[i],
+          ],
         ],
       ),
     );
@@ -50,18 +76,25 @@ class _BudgetCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final colors = context.colors;
-    final spent = ref.watch(monthSpentProvider);
-    final budget = ref.watch(overallBudgetProvider);
-    final progress = budget == null || budget.amountCents == 0
+    final weekly = ref.watch(
+      settingsProvider.select((s) => s.budgetMode == BudgetMode.weekly),
+    );
+    final spent = ref.watch(periodSpentProvider);
+    final budgetCents = ref.watch(periodBudgetCentsProvider);
+    final monthly = ref.watch(overallBudgetProvider);
+    final progress = budgetCents == null || budgetCents == 0
         ? 0.0
-        : (spent / budget.amountCents).clamp(0.0, 1.0);
-    final over = budget != null && spent > budget.amountCents;
+        : (spent / budgetCents).clamp(0.0, 1.0);
+    final over = budgetCents != null && spent > budgetCents;
 
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SectionHeader(title: l10n.moneyThisMonth, icon: Icons.calendar_month_rounded),
+          SectionHeader(
+            title: weekly ? l10n.moneyThisWeek : l10n.moneyThisMonth,
+            icon: Icons.calendar_month_rounded,
+          ),
           const SizedBox(height: 8),
           Row(
             children: [
@@ -75,11 +108,11 @@ class _BudgetCard extends ConsumerWidget {
                           ?.copyWith(fontWeight: FontWeight.w800),
                     ),
                     Text(
-                      budget == null
+                      budgetCents == null
                           ? l10n.moneyNoBudget
                           : over
-                          ? l10n.moneyOverBudget(formatCents(spent - budget.amountCents))
-                          : l10n.moneyBudgetLeft(formatCents(budget.amountCents - spent)),
+                          ? l10n.moneyOverBudget(formatCents(spent - budgetCents))
+                          : l10n.moneyBudgetLeft(formatCents(budgetCents - spent)),
                       style: Theme.of(context).textTheme.labelLarge?.copyWith(
                         color: over ? colors.red : Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
@@ -88,16 +121,20 @@ class _BudgetCard extends ConsumerWidget {
                 ),
               ),
               IconButton(
-                tooltip: l10n.moneySetBudget,
+                tooltip: weekly ? l10n.moneySetWeeklyBudget : l10n.moneySetBudget,
                 icon: Icon(
-                  budget == null ? Icons.add_chart_rounded : Icons.edit_rounded,
+                  budgetCents == null ? Icons.add_chart_rounded : Icons.edit_rounded,
                   color: colors.green,
                 ),
-                onPressed: () => showBudgetEditor(context, current: budget),
+                onPressed: () => showBudgetEditor(
+                  context,
+                  current: monthly,
+                  weekly: weekly,
+                ),
               ),
             ],
           ),
-          if (budget != null) ...[
+          if (budgetCents != null) ...[
             const SizedBox(height: 10),
             LinearProgressIndicator(
               value: progress,
@@ -118,9 +155,13 @@ class _CategoriesCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final byCategory = ref.watch(monthByCategoryProvider);
-    final entries = byCategory.entries.toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
+    final byCategory = ref.watch(periodByCategoryProvider);
+    final limits = ref.watch(settingsProvider.select((s) => s.categoryBudgets));
+    final entries = [
+      for (final c in ExpenseCategory.values)
+        if ((byCategory[c] ?? 0) > 0 || limits.containsKey(c.name))
+          MapEntry(c, byCategory[c] ?? 0),
+    ]..sort((a, b) => b.value.compareTo(a.value));
     final total = entries.fold(0, (sum, e) => sum + e.value);
 
     return AppCard(
@@ -152,17 +193,31 @@ class _CategoriesCard extends ConsumerWidget {
                             children: [
                               Expanded(child: Text(e.key.label(l10n))),
                               Text(
-                                formatCents(e.value),
-                                style: const TextStyle(fontWeight: FontWeight.w700),
+                                limits.containsKey(e.key.name)
+                                    ? '${formatCents(e.value)} / ${formatCents(limits[e.key.name]!)}'
+                                    : formatCents(e.value),
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  color:
+                                      (limits[e.key.name] ?? 1 << 40) < e.value
+                                      ? context.colors.red
+                                      : null,
+                                ),
                               ),
                             ],
                           ),
                           const SizedBox(height: 4),
                           LinearProgressIndicator(
-                            value: total == 0 ? 0 : e.value / total,
+                            value: limits.containsKey(e.key.name)
+                                ? (e.value / limits[e.key.name]!).clamp(0.0, 1.0)
+                                : total == 0
+                                ? 0
+                                : e.value / total,
                             minHeight: 4,
                             borderRadius: BorderRadius.circular(2),
-                            color: context.colors.green,
+                            color: (limits[e.key.name] ?? 1 << 40) < e.value
+                                ? context.colors.red
+                                : context.colors.green,
                           ),
                         ],
                       ),

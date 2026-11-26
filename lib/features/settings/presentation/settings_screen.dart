@@ -112,6 +112,27 @@ class SettingsScreen extends ConsumerWidget {
             ],
           ),
 
+          // ── Sections ────────────────────────────────────────────────────
+          _Group(
+            title: l10n.sectionsTitle,
+            children: [
+              ListTile(
+                leading: const Icon(Icons.dashboard_customize_outlined),
+                title: Text(l10n.sectionsTitle),
+                subtitle: Text(l10n.sectionsSubtitle),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => context.push(AppRoutes.sections),
+              ),
+              ListTile(
+                leading: const Icon(Icons.account_balance_wallet_outlined),
+                title: Text(l10n.financeSettingsTitle),
+                subtitle: Text(l10n.financeSettingsSubtitle),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => context.push(AppRoutes.financeSettings),
+              ),
+            ],
+          ),
+
           // ── Notifications ───────────────────────────────────────────────
           _Group(
             title: l10n.settingsNotifications,

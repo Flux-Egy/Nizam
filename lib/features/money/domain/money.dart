@@ -64,6 +64,14 @@ String monthKey(DateTime day) {
   return '$y-$m';
 }
 
+/// Midnight at the start of the week containing [day], where weeks begin on
+/// [weekStartDay] (`DateTime.weekday`: Monday = 1 … Sunday = 7).
+DateTime weekStart(DateTime day, int weekStartDay) {
+  final date = DateTime(day.year, day.month, day.day);
+  final offset = (date.weekday - weekStartDay) % 7;
+  return date.subtract(Duration(days: offset));
+}
+
 class Expense {
   const Expense({
     required this.id,

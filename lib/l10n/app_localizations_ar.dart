@@ -3784,4 +3784,79 @@ class AppLocalizationsAr extends AppLocalizations {
   String voiceNoteLabel(int n) {
     return 'ملاحظة صوتية $n';
   }
+
+  @override
+  String get moneyThisWeek => 'الأسبوع ده';
+
+  @override
+  String get moneySetWeeklyBudget => 'ميزانية الأسبوع';
+
+  @override
+  String get moneyDisabled => 'قسم الفلوس مقفول. شغّله من إعدادات الفلوس.';
+
+  @override
+  String get sectionsTitle => 'الأقسام';
+
+  @override
+  String get sectionsSubtitle => 'اختار الأقسام اللي تظهر في التطبيق';
+
+  @override
+  String get sectionsHint =>
+      'اقفل أي قسم مش محتاجه. بياناتك مش بتتمسح وترجع لما تفتحه تاني.';
+
+  @override
+  String get financeSettingsTitle => 'إعدادات الفلوس';
+
+  @override
+  String get financeSettingsSubtitle =>
+      'ميزانية أسبوعية أو شهرية، حدود، وإيه اللي يظهر';
+
+  @override
+  String get financeEnable => 'قسم الفلوس';
+
+  @override
+  String get financeEnableHint => 'اقفله لو مش عايز تتابع فلوسك';
+
+  @override
+  String get financeBudgetMode => 'نظام الميزانية';
+
+  @override
+  String get financeModeMonthly => 'شهرية';
+
+  @override
+  String get financeModeWeekly => 'أسبوعية';
+
+  @override
+  String get financeModeNone => 'من غير';
+
+  @override
+  String get financeNoBudgetHint =>
+      'من غير ميزانية: مفيش كارت ميزانية ولا شريط تقدم.';
+
+  @override
+  String get financeWeekStart => 'الأسبوع يبدأ يوم';
+
+  @override
+  String get financeCategoryLimits => 'حد لكل فئة (اختياري)';
+
+  @override
+  String get financeNoLimit => 'من غير حد';
+
+  @override
+  String get financeDisplay => 'إيه اللي يظهر';
+
+  @override
+  String get financeShowBudget => 'كارت الميزانية';
+
+  @override
+  String get financeShowChart => 'الصرف حسب الفئة';
+
+  @override
+  String get financeShowGoals => 'أهداف الادخار';
+
+  @override
+  String get financeShowDebts => 'السلف والديون';
+
+  @override
+  String get financeShowRecent => 'آخر المصاريف';
 }

@@ -6558,6 +6558,150 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'ملاحظة صوتية {n}'**
   String voiceNoteLabel(int n);
+
+  /// No description provided for @moneyThisWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسبوع ده'**
+  String get moneyThisWeek;
+
+  /// No description provided for @moneySetWeeklyBudget.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميزانية الأسبوع'**
+  String get moneySetWeeklyBudget;
+
+  /// No description provided for @moneyDisabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'قسم الفلوس مقفول. شغّله من إعدادات الفلوس.'**
+  String get moneyDisabled;
+
+  /// No description provided for @sectionsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأقسام'**
+  String get sectionsTitle;
+
+  /// No description provided for @sectionsSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار الأقسام اللي تظهر في التطبيق'**
+  String get sectionsSubtitle;
+
+  /// No description provided for @sectionsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقفل أي قسم مش محتاجه. بياناتك مش بتتمسح وترجع لما تفتحه تاني.'**
+  String get sectionsHint;
+
+  /// No description provided for @financeSettingsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات الفلوس'**
+  String get financeSettingsTitle;
+
+  /// No description provided for @financeSettingsSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميزانية أسبوعية أو شهرية، حدود، وإيه اللي يظهر'**
+  String get financeSettingsSubtitle;
+
+  /// No description provided for @financeEnable.
+  ///
+  /// In ar, this message translates to:
+  /// **'قسم الفلوس'**
+  String get financeEnable;
+
+  /// No description provided for @financeEnableHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقفله لو مش عايز تتابع فلوسك'**
+  String get financeEnableHint;
+
+  /// No description provided for @financeBudgetMode.
+  ///
+  /// In ar, this message translates to:
+  /// **'نظام الميزانية'**
+  String get financeBudgetMode;
+
+  /// No description provided for @financeModeMonthly.
+  ///
+  /// In ar, this message translates to:
+  /// **'شهرية'**
+  String get financeModeMonthly;
+
+  /// No description provided for @financeModeWeekly.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوعية'**
+  String get financeModeWeekly;
+
+  /// No description provided for @financeModeNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'من غير'**
+  String get financeModeNone;
+
+  /// No description provided for @financeNoBudgetHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'من غير ميزانية: مفيش كارت ميزانية ولا شريط تقدم.'**
+  String get financeNoBudgetHint;
+
+  /// No description provided for @financeWeekStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسبوع يبدأ يوم'**
+  String get financeWeekStart;
+
+  /// No description provided for @financeCategoryLimits.
+  ///
+  /// In ar, this message translates to:
+  /// **'حد لكل فئة (اختياري)'**
+  String get financeCategoryLimits;
+
+  /// No description provided for @financeNoLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'من غير حد'**
+  String get financeNoLimit;
+
+  /// No description provided for @financeDisplay.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيه اللي يظهر'**
+  String get financeDisplay;
+
+  /// No description provided for @financeShowBudget.
+  ///
+  /// In ar, this message translates to:
+  /// **'كارت الميزانية'**
+  String get financeShowBudget;
+
+  /// No description provided for @financeShowChart.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصرف حسب الفئة'**
+  String get financeShowChart;
+
+  /// No description provided for @financeShowGoals.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهداف الادخار'**
+  String get financeShowGoals;
+
+  /// No description provided for @financeShowDebts.
+  ///
+  /// In ar, this message translates to:
+  /// **'السلف والديون'**
+  String get financeShowDebts;
+
+  /// No description provided for @financeShowRecent.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر المصاريف'**
+  String get financeShowRecent;
 }
 
 class _AppLocalizationsDelegate

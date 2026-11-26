@@ -6,6 +6,7 @@ import '../../../core/providers.dart';
 import '../../../core/theme/nizam_theme.dart';
 import '../../../core/utils/ids.dart';
 import '../../../l10n/l10n.dart';
+import '../../settings/presentation/settings_controller.dart';
 import '../domain/money.dart';
 import 'money_labels.dart';
 import 'money_providers.dart';
@@ -22,13 +23,17 @@ Future<void> showExpenseEditor(BuildContext context) {
 }
 
 /// Opens the sheet for setting the overall monthly budget.
-Future<void> showBudgetEditor(BuildContext context, {Budget? current}) {
+Future<void> showBudgetEditor(
+  BuildContext context, {
+  Budget? current,
+  bool weekly = false,
+}) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
     useRootNavigator: true,
-    builder: (_) => BudgetEditorSheet(current: current),
+    builder: (_) => BudgetEditorSheet(current: current, weekly: weekly),
   );
 }
 
@@ -174,9 +179,12 @@ class _ExpenseEditorSheetState extends ConsumerState<ExpenseEditorSheet> {
 }
 
 class BudgetEditorSheet extends ConsumerStatefulWidget {
-  const BudgetEditorSheet({super.key, this.current});
+  const BudgetEditorSheet({super.key, this.current, this.weekly = false});
 
   final Budget? current;
+
+  /// Edits the weekly budget (kept in settings) instead of the monthly one.
+  final bool weekly;
 
   @override
   ConsumerState<BudgetEditorSheet> createState() => _BudgetEditorSheetState();
@@ -189,8 +197,17 @@ class _BudgetEditorSheetState extends ConsumerState<BudgetEditorSheet> {
   void initState() {
     super.initState();
     _amount = TextEditingController(
-      text: widget.current == null ? '' : egpOf(widget.current!.amountCents).toString(),
+      text: widget.weekly
+          ? _initialWeekly()
+          : widget.current == null
+          ? ''
+          : egpOf(widget.current!.amountCents).toString(),
     );
+  }
+
+  String _initialWeekly() {
+    final cents = ref.read(settingsProvider).weeklyBudgetCents;
+    return cents <= 0 ? '' : egpOf(cents).toString();
   }
 
   @override
@@ -202,6 +219,13 @@ class _BudgetEditorSheetState extends ConsumerState<BudgetEditorSheet> {
   Future<void> _save() async {
     final cents = _parseCents(_amount.text);
     if (cents == null) return;
+    if (widget.weekly) {
+      await ref
+          .read(settingsProvider.notifier)
+          .change((s) => s.copyWith(weeklyBudgetCents: cents));
+      if (mounted) Navigator.of(context).pop();
+      return;
+    }
     await ref
         .read(moneyRepositoryProvider)
         .setBudget(
@@ -227,7 +251,10 @@ class _BudgetEditorSheetState extends ConsumerState<BudgetEditorSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l10n.moneySetBudget, style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            widget.weekly ? l10n.moneySetWeeklyBudget : l10n.moneySetBudget,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           const SizedBox(height: 12),
           TextField(
             controller: _amount,

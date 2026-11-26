@@ -3768,4 +3768,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String voiceNoteLabel(int n) {
     return 'Voice note $n';
   }
+
+  @override
+  String get moneyThisWeek => 'This week';
+
+  @override
+  String get moneySetWeeklyBudget => 'Weekly budget';
+
+  @override
+  String get moneyDisabled =>
+      'The money section is off. Turn it on in Finance settings.';
+
+  @override
+  String get sectionsTitle => 'Sections';
+
+  @override
+  String get sectionsSubtitle => 'Choose which sections the app shows';
+
+  @override
+  String get sectionsHint =>
+      'Turn off any section you do not need. Your data is kept and comes back when you turn it on.';
+
+  @override
+  String get financeSettingsTitle => 'Finance settings';
+
+  @override
+  String get financeSettingsSubtitle =>
+      'Weekly or monthly budget, limits, and what shows';
+
+  @override
+  String get financeEnable => 'Money section';
+
+  @override
+  String get financeEnableHint =>
+      'Turn it off if you do not want to track money';
+
+  @override
+  String get financeBudgetMode => 'Budget mode';
+
+  @override
+  String get financeModeMonthly => 'Monthly';
+
+  @override
+  String get financeModeWeekly => 'Weekly';
+
+  @override
+  String get financeModeNone => 'None';
+
+  @override
+  String get financeNoBudgetHint =>
+      'With no budget there is no budget card or progress bar.';
+
+  @override
+  String get financeWeekStart => 'Week starts on';
+
+  @override
+  String get financeCategoryLimits => 'Limit per category (optional)';
+
+  @override
+  String get financeNoLimit => 'No limit';
+
+  @override
+  String get financeDisplay => 'What shows';
+
+  @override
+  String get financeShowBudget => 'Budget card';
+
+  @override
+  String get financeShowChart => 'Spending by category';
+
+  @override
+  String get financeShowGoals => 'Savings goals';
+
+  @override
+  String get financeShowDebts => 'Debts';
+
+  @override
+  String get financeShowRecent => 'Recent expenses';
 }
