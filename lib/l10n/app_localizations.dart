@@ -6342,6 +6342,192 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أضف مهمة'**
   String get quickAddNotifButton;
+
+  /// No description provided for @ramadanTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع رمضان'**
+  String get ramadanTitle;
+
+  /// No description provided for @ramadanFasted.
+  ///
+  /// In ar, this message translates to:
+  /// **'صمت'**
+  String get ramadanFasted;
+
+  /// No description provided for @ramadanTaraweeh.
+  ///
+  /// In ar, this message translates to:
+  /// **'تراويح'**
+  String get ramadanTaraweeh;
+
+  /// No description provided for @ramadanDayLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم {day}'**
+  String ramadanDayLabel(int day);
+
+  /// No description provided for @ramadanDayOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'النهاردة يوم {day} من رمضان'**
+  String ramadanDayOf(int day);
+
+  /// No description provided for @ramadanStartsIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمضان باقي عليه {days} يوم'**
+  String ramadanStartsIn(int days);
+
+  /// No description provided for @ramadanSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'صمت {fasted} يوم، وصليت التراويح {taraweeh} ليلة'**
+  String ramadanSummary(int fasted, int taraweeh);
+
+  /// No description provided for @zakatTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حاسبة الزكاة'**
+  String get zakatTitle;
+
+  /// No description provided for @zakatIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب اللي معاك من سنة هجرية كاملة. سعر الدهب بالجرام النهاردة.'**
+  String get zakatIntro;
+
+  /// No description provided for @zakatCash.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكاش والمدخرات'**
+  String get zakatCash;
+
+  /// No description provided for @zakatGoldGrams.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدهب (جرام)'**
+  String get zakatGoldGrams;
+
+  /// No description provided for @zakatGoldPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعر جرام الدهب'**
+  String get zakatGoldPrice;
+
+  /// No description provided for @zakatOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'أصول تانية (بضاعة، استثمارات)'**
+  String get zakatOther;
+
+  /// No description provided for @zakatDebts.
+  ///
+  /// In ar, this message translates to:
+  /// **'ديون عليك دلوقتي'**
+  String get zakatDebts;
+
+  /// No description provided for @zakatNeedPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب سعر جرام الدهب عشان النصاب يتحسب'**
+  String get zakatNeedPrice;
+
+  /// No description provided for @zakatDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'الزكاة المستحقة: {amount}'**
+  String zakatDue(String amount);
+
+  /// No description provided for @zakatBelowNisab.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقل من النصاب ({nisab}). مفيش زكاة.'**
+  String zakatBelowNisab(String nisab);
+
+  /// No description provided for @zakatNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'النصاب 85 جرام دهب والنسبة 2.5%. ده تقدير، واسأل أهل العلم في الحالات الخاصة.'**
+  String get zakatNote;
+
+  /// No description provided for @windDownTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'روتين قبل النوم'**
+  String get windDownTitle;
+
+  /// No description provided for @windDownSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير كل ليلة تبدأ تهدّي يومك'**
+  String get windDownSubtitle;
+
+  /// No description provided for @windDownOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت التذكير'**
+  String get windDownOpen;
+
+  /// No description provided for @windDownChecklist.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح قايمة الليلة'**
+  String get windDownChecklist;
+
+  /// No description provided for @windDownIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'كام خطوة صغيرة عشان تنام أسهل.'**
+  String get windDownIntro;
+
+  /// No description provided for @windDownScreens.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيب الموبايل والشاشات'**
+  String get windDownScreens;
+
+  /// No description provided for @windDownLights.
+  ///
+  /// In ar, this message translates to:
+  /// **'قلل الإضاءة'**
+  String get windDownLights;
+
+  /// No description provided for @windDownWudu.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتوضى'**
+  String get windDownWudu;
+
+  /// No description provided for @windDownAdhkar.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار النوم'**
+  String get windDownAdhkar;
+
+  /// No description provided for @windDownAlarm.
+  ///
+  /// In ar, this message translates to:
+  /// **'ظبط منبه بكرة'**
+  String get windDownAlarm;
+
+  /// No description provided for @windDownReminderTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت تهدّي وتجهز للنوم'**
+  String get windDownReminderTitle;
+
+  /// No description provided for @windDownReminderBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيب الشاشة وابدأ روتين النوم.'**
+  String get windDownReminderBody;
+
+  /// No description provided for @widgetNoTasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش مهام النهاردة'**
+  String get widgetNoTasks;
 }
 
 class _AppLocalizationsDelegate

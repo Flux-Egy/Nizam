@@ -7,11 +7,13 @@ abstract final class HomeWidget {
   static Future<void> update({
     required String title,
     required String subtitle,
+    String tasks = '',
   }) async {
     try {
       await _channel.invokeMethod<void>('updateWidget', {
         'title': title,
         'subtitle': subtitle,
+        'tasks': tasks,
       });
     } on PlatformException {
       // A widget that cannot refresh must never break the app.

@@ -20,6 +20,9 @@ class HealthReminderScheduler {
   /// Tapping the bedtime reminder opens the health screen.
   static const String bedtimePayload = '/home/health?from=bedtime';
 
+  /// Tapping the wind-down reminder opens the routine checklist.
+  static const String windDownPayload = '/health/winddown?from=winddown';
+
   /// Water nudges run in this window, at most one every [minGapMinutes].
   static const int windowStartMinutes = 9 * 60;
   static const int windowEndMinutes = 22 * 60;
@@ -68,6 +71,21 @@ class HealthReminderScheduler {
         body: l10n.waterReminderBody(remaining),
       );
     }
+  }
+
+  /// A daily reminder to start the wind-down routine.
+  Future<void> resyncWindDown(AppSettings settings) async {
+    final l10n = _l10n();
+    await _gateway.cancelByPayloadPrefix(windDownPayload);
+    if (!settings.windDownReminder) return;
+    await _gateway.scheduleDaily(
+      id: stableNotificationId('winddown'),
+      channel: NotificationChannel.health,
+      title: l10n.windDownReminderTitle,
+      minutesOfDay: settings.windDownMinutes,
+      payload: windDownPayload,
+      body: l10n.windDownReminderBody,
+    );
   }
 
   /// Schedules tonight's bedtime reminder from tomorrow's Fajr, so a full

@@ -3658,4 +3658,111 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get quickAddNotifButton => 'أضف مهمة';
+
+  @override
+  String get ramadanTitle => 'وضع رمضان';
+
+  @override
+  String get ramadanFasted => 'صمت';
+
+  @override
+  String get ramadanTaraweeh => 'تراويح';
+
+  @override
+  String ramadanDayLabel(int day) {
+    return 'يوم $day';
+  }
+
+  @override
+  String ramadanDayOf(int day) {
+    return 'النهاردة يوم $day من رمضان';
+  }
+
+  @override
+  String ramadanStartsIn(int days) {
+    return 'رمضان باقي عليه $days يوم';
+  }
+
+  @override
+  String ramadanSummary(int fasted, int taraweeh) {
+    return 'صمت $fasted يوم، وصليت التراويح $taraweeh ليلة';
+  }
+
+  @override
+  String get zakatTitle => 'حاسبة الزكاة';
+
+  @override
+  String get zakatIntro =>
+      'اكتب اللي معاك من سنة هجرية كاملة. سعر الدهب بالجرام النهاردة.';
+
+  @override
+  String get zakatCash => 'الكاش والمدخرات';
+
+  @override
+  String get zakatGoldGrams => 'الدهب (جرام)';
+
+  @override
+  String get zakatGoldPrice => 'سعر جرام الدهب';
+
+  @override
+  String get zakatOther => 'أصول تانية (بضاعة، استثمارات)';
+
+  @override
+  String get zakatDebts => 'ديون عليك دلوقتي';
+
+  @override
+  String get zakatNeedPrice => 'اكتب سعر جرام الدهب عشان النصاب يتحسب';
+
+  @override
+  String zakatDue(String amount) {
+    return 'الزكاة المستحقة: $amount';
+  }
+
+  @override
+  String zakatBelowNisab(String nisab) {
+    return 'أقل من النصاب ($nisab). مفيش زكاة.';
+  }
+
+  @override
+  String get zakatNote =>
+      'النصاب 85 جرام دهب والنسبة 2.5%. ده تقدير، واسأل أهل العلم في الحالات الخاصة.';
+
+  @override
+  String get windDownTitle => 'روتين قبل النوم';
+
+  @override
+  String get windDownSubtitle => 'تذكير كل ليلة تبدأ تهدّي يومك';
+
+  @override
+  String get windDownOpen => 'وقت التذكير';
+
+  @override
+  String get windDownChecklist => 'افتح قايمة الليلة';
+
+  @override
+  String get windDownIntro => 'كام خطوة صغيرة عشان تنام أسهل.';
+
+  @override
+  String get windDownScreens => 'سيب الموبايل والشاشات';
+
+  @override
+  String get windDownLights => 'قلل الإضاءة';
+
+  @override
+  String get windDownWudu => 'اتوضى';
+
+  @override
+  String get windDownAdhkar => 'أذكار النوم';
+
+  @override
+  String get windDownAlarm => 'ظبط منبه بكرة';
+
+  @override
+  String get windDownReminderTitle => 'وقت تهدّي وتجهز للنوم';
+
+  @override
+  String get windDownReminderBody => 'سيب الشاشة وابدأ روتين النوم.';
+
+  @override
+  String get widgetNoTasks => 'مفيش مهام النهاردة';
 }

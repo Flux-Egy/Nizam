@@ -58,6 +58,8 @@ class AppSettings {
     this.quietEndMinutes = 6 * 60,
     this.kahfReminder = false,
     this.quickAddNotification = false,
+    this.windDownReminder = false,
+    this.windDownMinutes = 22 * 60,
     this.frozenDays = const {},
   });
 
@@ -205,6 +207,10 @@ class AppSettings {
   /// A persistent notification with a text box that adds a task.
   final bool quickAddNotification;
 
+  /// A nightly reminder to start the wind-down routine.
+  final bool windDownReminder;
+  final int windDownMinutes;
+
   /// Days (`yyyy-MM-dd`) marked as a day off. Habit streaks skip them
   /// instead of breaking.
   final Set<String> frozenDays;
@@ -271,6 +277,8 @@ class AppSettings {
     int? quietEndMinutes,
     bool? kahfReminder,
     bool? quickAddNotification,
+    bool? windDownReminder,
+    int? windDownMinutes,
     Set<String>? frozenDays,
   }) => AppSettings(
     themeStyle: themeStyle ?? this.themeStyle,
@@ -326,6 +334,8 @@ class AppSettings {
     quietEndMinutes: quietEndMinutes ?? this.quietEndMinutes,
     kahfReminder: kahfReminder ?? this.kahfReminder,
     quickAddNotification: quickAddNotification ?? this.quickAddNotification,
+    windDownReminder: windDownReminder ?? this.windDownReminder,
+    windDownMinutes: windDownMinutes ?? this.windDownMinutes,
     frozenDays: frozenDays ?? this.frozenDays,
   );
 
@@ -379,6 +389,8 @@ class AppSettings {
     'quietEndMinutes': quietEndMinutes,
     'kahfReminder': kahfReminder,
     'quickAddNotification': quickAddNotification,
+    'windDownReminder': windDownReminder,
+    'windDownMinutes': windDownMinutes,
     'frozenDays': frozenDays.toList(),
   };
 
@@ -489,6 +501,11 @@ class AppSettings {
       quietStartMinutes: number('quietStartMinutes', defaults.quietStartMinutes),
       quietEndMinutes: number('quietEndMinutes', defaults.quietEndMinutes),
       kahfReminder: flag('kahfReminder', defaults.kahfReminder),
+      windDownReminder: flag('windDownReminder', defaults.windDownReminder),
+      windDownMinutes: switch (json['windDownMinutes']) {
+        final int m when m >= 0 && m < 1440 => m,
+        _ => defaults.windDownMinutes,
+      },
       quickAddNotification: flag(
         'quickAddNotification',
         defaults.quickAddNotification,

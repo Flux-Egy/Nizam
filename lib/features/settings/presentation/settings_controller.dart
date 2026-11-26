@@ -96,6 +96,10 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setQuickAddNotification(bool enabled) =>
       _update(state.copyWith(quickAddNotification: enabled));
 
+  Future<void> setWindDown({bool? enabled, int? minutes}) => _update(
+    state.copyWith(windDownReminder: enabled, windDownMinutes: minutes),
+  );
+
   Future<void> setKahfReminder(bool enabled) =>
       _update(state.copyWith(kahfReminder: enabled));
 

@@ -3640,4 +3640,112 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quickAddNotifButton => 'Add task';
+
+  @override
+  String get ramadanTitle => 'Ramadan mode';
+
+  @override
+  String get ramadanFasted => 'Fasted';
+
+  @override
+  String get ramadanTaraweeh => 'Taraweeh';
+
+  @override
+  String ramadanDayLabel(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String ramadanDayOf(int day) {
+    return 'Today is day $day of Ramadan';
+  }
+
+  @override
+  String ramadanStartsIn(int days) {
+    return 'Ramadan starts in $days days';
+  }
+
+  @override
+  String ramadanSummary(int fasted, int taraweeh) {
+    return '$fasted days fasted, $taraweeh taraweeh nights';
+  }
+
+  @override
+  String get zakatTitle => 'Zakat calculator';
+
+  @override
+  String get zakatIntro =>
+      'Enter what you have held for a full lunar year. The gold price is per gram today.';
+
+  @override
+  String get zakatCash => 'Cash and savings';
+
+  @override
+  String get zakatGoldGrams => 'Gold (grams)';
+
+  @override
+  String get zakatGoldPrice => 'Gold price per gram';
+
+  @override
+  String get zakatOther => 'Other assets (trade goods, investments)';
+
+  @override
+  String get zakatDebts => 'Debts you owe now';
+
+  @override
+  String get zakatNeedPrice => 'Enter the gold price per gram to see the nisab';
+
+  @override
+  String zakatDue(String amount) {
+    return 'Zakat due: $amount';
+  }
+
+  @override
+  String zakatBelowNisab(String nisab) {
+    return 'Below the nisab ($nisab). No zakat due.';
+  }
+
+  @override
+  String get zakatNote =>
+      'Nisab is 85 g of gold and the rate is 2.5%. This is an estimate; ask a scholar for special cases.';
+
+  @override
+  String get windDownTitle => 'Wind-down routine';
+
+  @override
+  String get windDownSubtitle => 'A nightly reminder to start winding down';
+
+  @override
+  String get windDownOpen => 'Reminder time';
+
+  @override
+  String get windDownChecklist => 'Open tonight\'s checklist';
+
+  @override
+  String get windDownIntro => 'A few small steps so you fall asleep easier.';
+
+  @override
+  String get windDownScreens => 'Put screens away';
+
+  @override
+  String get windDownLights => 'Dim the lights';
+
+  @override
+  String get windDownWudu => 'Make wudu';
+
+  @override
+  String get windDownAdhkar => 'Read the sleep adhkar';
+
+  @override
+  String get windDownAlarm => 'Set tomorrow\'s alarm';
+
+  @override
+  String get windDownReminderTitle => 'Time to wind down';
+
+  @override
+  String get windDownReminderBody =>
+      'Put the screen away and start your bedtime routine.';
+
+  @override
+  String get widgetNoTasks => 'No tasks for today';
 }

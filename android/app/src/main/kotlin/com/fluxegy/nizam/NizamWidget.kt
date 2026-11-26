@@ -21,11 +21,12 @@ class NizamWidget : AppWidgetProvider() {
         private const val PREFS = "nizam_widget"
 
         /** Stores new text and redraws every placed widget. */
-        fun save(context: Context, title: String, subtitle: String) {
+        fun save(context: Context, title: String, subtitle: String, tasks: String) {
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .edit()
                 .putString("title", title)
                 .putString("subtitle", subtitle)
+                .putString("tasks", tasks)
                 .apply()
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, NizamWidget::class.java))
@@ -38,6 +39,9 @@ class NizamWidget : AppWidgetProvider() {
             prefs.getString("title", null)?.let { views.setTextViewText(R.id.widget_title, it) }
             prefs.getString("subtitle", null)?.let {
                 views.setTextViewText(R.id.widget_subtitle, it)
+            }
+            prefs.getString("tasks", null)?.let {
+                views.setTextViewText(R.id.widget_tasks, it)
             }
             val launch = Intent(context, MainActivity::class.java)
             val pending = PendingIntent.getActivity(

@@ -121,6 +121,11 @@ class _HabitEditorSheetState extends ConsumerState<HabitEditorSheet> {
     final scheme = theme.colorScheme;
     final color = context.colors.readable(Color(_colorValue));
     final isGood = _kind == HabitKind.good;
+    final suggestions = complementarySuggestions(
+      (ref.watch(habitsProvider).value ?? const <Habit>[]).map(
+        (h) => h.iconKey,
+      ),
+    );
 
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
@@ -141,14 +146,16 @@ class _HabitEditorSheetState extends ConsumerState<HabitEditorSheet> {
             // ── One-tap suggestions (new habits only) ─────────────────────
             if (!_isEditing) ...[
               _Label(l10n.suggestions),
+              // Habits the user already has are skipped; ones that go with
+              // them come first.
               SizedBox(
                 height: 40,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
-                  itemCount: habitSuggestions.length,
+                  itemCount: suggestions.length,
                   separatorBuilder: (_, _) => const SizedBox(width: 8),
                   itemBuilder: (context, index) {
-                    final suggestion = habitSuggestions[index];
+                    final suggestion = suggestions[index];
                     return ActionChip(
                       avatar: Icon(
                         habitIcon(suggestion.iconKey),

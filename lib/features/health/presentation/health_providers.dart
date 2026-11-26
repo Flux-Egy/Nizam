@@ -401,6 +401,7 @@ class HealthReminderController {
       now,
     );
     if (!waterOnly) {
+      await scheduler.resyncWindDown(settings);
       await scheduler.resyncBedtime(
         settings,
         _ref.read(prayerTimesProvider(addDays(_ref.read(todayProvider), 1))),

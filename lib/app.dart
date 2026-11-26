@@ -78,7 +78,11 @@ class _NizamAppState extends ConsumerState<NizamApp> {
     // Keep the home-screen widget current.
     ref.listenManual(widgetTextProvider, (previous, next) {
       if (previous == next) return;
-      HomeWidget.update(title: next.title, subtitle: next.subtitle);
+      HomeWidget.update(
+        title: next.title,
+        subtitle: next.subtitle,
+        tasks: next.tasks,
+      );
     }, fireImmediately: true);
   }
 

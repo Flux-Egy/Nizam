@@ -129,3 +129,44 @@ const List<HabitSuggestion> habitSuggestions = [
     kind: HabitKind.bad,
   ),
 ];
+
+/// Which suggestion icons go well with a habit icon the user already has.
+const Map<String, List<String>> _complements = {
+  'dumbbell': ['water', 'bedtime', 'walk'],
+  'walk': ['water', 'dumbbell'],
+  'school': ['bedtime', 'water', 'phone_off', 'walk'],
+  'book': ['phone_off', 'bedtime'],
+  'quran': ['sparkle', 'sunrise'],
+  'sparkle': ['quran', 'sunrise'],
+  'sunrise': ['bedtime', 'quran', 'sparkle'],
+  'bedtime': ['sunrise', 'phone_off'],
+  'water': ['walk', 'dumbbell'],
+  'phone': ['book', 'phone_off', 'bedtime'],
+  'social': ['school', 'book', 'phone_off'],
+  'soda': ['water', 'walk'],
+  'fastfood': ['water', 'dumbbell'],
+  'home': ['school', 'sparkle'],
+};
+
+/// The suggestions ordered for someone who already tracks habits with the
+/// icons in [ownedIconKeys]: habits they already have are dropped and the
+/// ones that complement what they have come first.
+List<HabitSuggestion> complementarySuggestions(Iterable<String> ownedIconKeys) {
+  final owned = ownedIconKeys.toSet();
+  final wanted = <String>[for (final key in owned) ...?_complements[key]];
+  int score(HabitSuggestion s) {
+    final count = wanted.where((k) => k == s.iconKey).length;
+    return -count;
+  }
+
+  final rest = habitSuggestions
+      .where((s) => !owned.contains(s.iconKey))
+      .toList();
+  // Stable sort: equal scores keep their original order.
+  final indexed = [for (var i = 0; i < rest.length; i++) (i, rest[i])];
+  indexed.sort((a, b) {
+    final c = score(a.$2).compareTo(score(b.$2));
+    return c != 0 ? c : a.$1.compareTo(b.$1);
+  });
+  return [for (final e in indexed) e.$2];
+}

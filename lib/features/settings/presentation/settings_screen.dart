@@ -199,6 +199,57 @@ class SettingsScreen extends ConsumerWidget {
                 },
               ),
               SwitchListTile(
+                key: const Key('wind-down-reminder'),
+                secondary: const Icon(Icons.bedtime_outlined),
+                title: Text(l10n.windDownTitle),
+                subtitle: Text(l10n.windDownSubtitle),
+                value: settings.windDownReminder,
+                onChanged: (enabled) async {
+                  await controller.setWindDown(enabled: enabled);
+                  if (enabled) await _requestPermission(ref);
+                  await ref.read(healthReminderControllerProvider).resync();
+                },
+              ),
+              ListTile(
+                key: const Key('open-wind-down'),
+                contentPadding: const EdgeInsetsDirectional.only(
+                  start: 72,
+                  end: 16,
+                ),
+                title: Text(l10n.windDownOpen),
+                trailing: Text(
+                  TimeOfDay(
+                    hour: settings.windDownMinutes ~/ 60,
+                    minute: settings.windDownMinutes % 60,
+                  ).format(context),
+                ),
+                onTap: () async {
+                  final picked = await showTimePicker(
+                    context: context,
+                    initialTime: TimeOfDay(
+                      hour: settings.windDownMinutes ~/ 60,
+                      minute: settings.windDownMinutes % 60,
+                    ),
+                  );
+                  if (picked != null) {
+                    await controller.setWindDown(
+                      minutes: picked.hour * 60 + picked.minute,
+                    );
+                    await ref.read(healthReminderControllerProvider).resync();
+                  }
+                },
+              ),
+              ListTile(
+                key: const Key('open-wind-down-screen'),
+                contentPadding: const EdgeInsetsDirectional.only(
+                  start: 72,
+                  end: 16,
+                ),
+                title: Text(l10n.windDownChecklist),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => context.push(AppRoutes.windDown),
+              ),
+              SwitchListTile(
                 key: const Key('quick-add-notification'),
                 secondary: const Icon(Icons.add_task_rounded),
                 title: Text(l10n.quickAddNotifTitle),

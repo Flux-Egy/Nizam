@@ -6,6 +6,9 @@ import '../../features/adhkar/domain/dhikr.dart';
 import '../../features/adhkar/presentation/adhkar_screen.dart';
 import '../../features/deen/presentation/deen_screen.dart';
 import '../../features/deen/presentation/hijri_screen.dart';
+import '../../features/deen/presentation/ramadan_screen.dart';
+import '../../features/deen/presentation/zakat_screen.dart';
+import '../../features/health/presentation/wind_down_screen.dart';
 import '../../features/habits/presentation/habit_detail_screen.dart';
 import '../../features/habits/presentation/habits_screen.dart';
 import '../../features/growth/presentation/achievements_screen.dart';
@@ -99,6 +102,9 @@ abstract final class AppRoutes {
   static const String settings = '/settings';
   static const String health = '/health';
   static const String steps = '/health/steps';
+  static const String windDown = '/health/winddown';
+  static const String ramadan = '/deen/ramadan';
+  static const String zakat = '/deen/zakat';
   static const String appearance = '/settings/appearance';
 }
 
@@ -240,7 +246,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.health,
                 builder: (context, state) => const HealthScreen(),
-                routes: [_page(rootKey, 'steps', (_) => const StepsScreen())],
+                routes: [
+                  _page(rootKey, 'steps', (_) => const StepsScreen()),
+                  _page(rootKey, 'winddown', (_) => const WindDownScreen()),
+                ],
               ),
             ],
           ),
@@ -250,6 +259,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 path: AppRoutes.deen,
                 builder: (context, state) => const DeenScreen(),
                 routes: [
+                  _page(rootKey, 'ramadan', (_) => const RamadanScreen()),
+                  _page(rootKey, 'zakat', (_) => const ZakatScreen()),
                   GoRoute(
                     path: 'hijri',
                     parentNavigatorKey: rootKey,

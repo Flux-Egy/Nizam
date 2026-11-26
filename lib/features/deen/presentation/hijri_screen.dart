@@ -1,4 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../../../core/router/app_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/providers.dart';
@@ -29,6 +31,29 @@ class HijriScreen extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
           _MonthCard(today: today, hijri: hijri),
+          const SizedBox(height: 12),
+          AppCard(
+            child: Column(
+              children: [
+                ListTile(
+                  key: const Key('open-ramadan'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.nightlight_round),
+                  title: Text(l10n.ramadanTitle),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push(AppRoutes.ramadan),
+                ),
+                ListTile(
+                  key: const Key('open-zakat'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.volunteer_activism_outlined),
+                  title: Text(l10n.zakatTitle),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push(AppRoutes.zakat),
+                ),
+              ],
+            ),
+          ),
           const SizedBox(height: 12),
           const _OccasionsCard(),
           const SizedBox(height: 12),
