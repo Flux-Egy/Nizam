@@ -55,6 +55,7 @@ jobs:
         if: steps.codegen.outputs.stale == 'true'
         with:
           name: generated-code
+          retention-days: 5
           path: |
             lib/core/database/app_database.g.dart
             lib/l10n/app_localizations*.dart
@@ -71,6 +72,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: nizam-android-apk
+          retention-days: 5
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
 
@@ -109,4 +111,5 @@ jobs:
         if: always()
         with:
           name: screenshots
+          retention-days: 5
           path: docs/screenshots/
