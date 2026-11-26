@@ -3455,4 +3455,88 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appLockBiometricDisabled => 'الفتح بالبصمة اتقفل.';
+
+  @override
+  String get diaryTemplateQuickTitle => 'أسئلة سريعة';
+
+  @override
+  String get diaryQuickQ1 => 'يومي كان عامل إزاي في جملة؟';
+
+  @override
+  String get diaryQuickQ2 => 'إيه اللي مشي كويس وإيه اللي مشيش؟';
+
+  @override
+  String get diaryQuickQ3 => 'إيه حاجة هعملها أحسن بكرة؟';
+
+  @override
+  String get diaryTemplateGratitudeTitle => 'الامتنان';
+
+  @override
+  String get diaryGratitude1 => '١. أنا ممتن لـ...';
+
+  @override
+  String get diaryGratitude2 => '٢. أنا ممتن لـ...';
+
+  @override
+  String get diaryGratitude3 => '٣. أنا ممتن لـ...';
+
+  @override
+  String get weeklyReviewTitle => 'المراجعة الأسبوعية';
+
+  @override
+  String get weeklyReviewSummary => 'آخر 7 أيام';
+
+  @override
+  String get weeklyReviewScore => 'متوسط نتيجة حياتك';
+
+  @override
+  String get weeklyReviewHabits => 'تسجيلات العادات الأسبوع ده';
+
+  @override
+  String get weeklyReviewMood => 'متوسط المزاج';
+
+  @override
+  String weeklyReviewUp(int points) {
+    return 'زيادة $points نقطة عن الأسبوع اللي قبله';
+  }
+
+  @override
+  String weeklyReviewDown(int points) {
+    return 'نقصان $points نقطة عن الأسبوع اللي قبله';
+  }
+
+  @override
+  String weeklyReviewBestDay(String day, int score) {
+    return 'أحسن يوم: $day ($score)';
+  }
+
+  @override
+  String weeklyReviewActiveDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم نشط',
+      few: '$count أيام نشطة',
+      two: 'يومين نشطين',
+      one: 'يوم نشط',
+      zero: 'مفيش أيام نشطة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weeklyReviewSince(String date) {
+    return 'الأسبوع من $date';
+  }
+
+  @override
+  String moodYearTitle(int year) {
+    return 'المزاج في $year';
+  }
+
+  @override
+  String get moodLow => 'وحش';
+
+  @override
+  String get moodHigh => 'حلو';
 }

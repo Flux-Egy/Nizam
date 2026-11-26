@@ -3438,4 +3438,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appLockBiometricDisabled => 'Fingerprint unlock is off.';
+
+  @override
+  String get diaryTemplateQuickTitle => 'Quick questions';
+
+  @override
+  String get diaryQuickQ1 => 'How was my day in one sentence?';
+
+  @override
+  String get diaryQuickQ2 => 'What went well, and what didn\'t?';
+
+  @override
+  String get diaryQuickQ3 => 'What is one thing I will do better tomorrow?';
+
+  @override
+  String get diaryTemplateGratitudeTitle => 'Gratitude';
+
+  @override
+  String get diaryGratitude1 => '1. I am grateful for...';
+
+  @override
+  String get diaryGratitude2 => '2. I am grateful for...';
+
+  @override
+  String get diaryGratitude3 => '3. I am grateful for...';
+
+  @override
+  String get weeklyReviewTitle => 'Weekly review';
+
+  @override
+  String get weeklyReviewSummary => 'Your last 7 days';
+
+  @override
+  String get weeklyReviewScore => 'Avg life score';
+
+  @override
+  String get weeklyReviewHabits => 'Habit check-ins this week';
+
+  @override
+  String get weeklyReviewMood => 'Avg mood';
+
+  @override
+  String weeklyReviewUp(int points) {
+    return 'Up $points points on the week before';
+  }
+
+  @override
+  String weeklyReviewDown(int points) {
+    return 'Down $points points on the week before';
+  }
+
+  @override
+  String weeklyReviewBestDay(String day, int score) {
+    return 'Best day: $day ($score)';
+  }
+
+  @override
+  String weeklyReviewActiveDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active days',
+      one: '1 active day',
+      zero: 'No active days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weeklyReviewSince(String date) {
+    return 'Week since $date';
+  }
+
+  @override
+  String moodYearTitle(int year) {
+    return 'Mood in $year';
+  }
+
+  @override
+  String get moodLow => 'Low';
+
+  @override
+  String get moodHigh => 'High';
 }

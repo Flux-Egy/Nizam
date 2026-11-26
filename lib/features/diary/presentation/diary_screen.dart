@@ -12,6 +12,7 @@ import '../../../core/widgets/fade_slide_in.dart';
 import '../../../core/widgets/rating_picker.dart';
 import '../../../l10n/l10n.dart';
 import '../domain/diary.dart';
+import '../domain/diary_templates.dart';
 import 'diary_providers.dart';
 import 'pin_pad.dart';
 
@@ -394,6 +395,47 @@ class _DiaryEditorScreenState extends ConsumerState<DiaryEditorScreen> {
               value: _mood,
               onChanged: (v) => setState(() => _mood = v),
             ),
+            if (_body.text.trim().isEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final template in [
+                      DiaryTemplate(
+                        title: l10n.diaryTemplateQuickTitle,
+                        prompts: [
+                          l10n.diaryQuickQ1,
+                          l10n.diaryQuickQ2,
+                          l10n.diaryQuickQ3,
+                        ],
+                      ),
+                      DiaryTemplate(
+                        title: l10n.diaryTemplateGratitudeTitle,
+                        prompts: [
+                          l10n.diaryGratitude1,
+                          l10n.diaryGratitude2,
+                          l10n.diaryGratitude3,
+                        ],
+                      ),
+                    ])
+                      ActionChip(
+                        key: Key('diary-template-${template.title}'),
+                        avatar: const Icon(Icons.edit_note_rounded, size: 18),
+                        label: Text(template.title),
+                        onPressed: () => setState(() {
+                          if (_title.text.trim().isEmpty) {
+                            _title.text = template.title;
+                          }
+                          _body.text = '${template.body}\n';
+                          _body.selection = TextSelection.collapsed(
+                            offset: _body.text.length,
+                          );
+                        }),
+                      ),
+                  ],
+                ),
+              ),
             TextField(
               controller: _body,
               autofocus: widget.entry == null,

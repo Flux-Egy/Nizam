@@ -6000,6 +6000,132 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الفتح بالبصمة اتقفل.'**
   String get appLockBiometricDisabled;
+
+  /// No description provided for @diaryTemplateQuickTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسئلة سريعة'**
+  String get diaryTemplateQuickTitle;
+
+  /// No description provided for @diaryQuickQ1.
+  ///
+  /// In ar, this message translates to:
+  /// **'يومي كان عامل إزاي في جملة؟'**
+  String get diaryQuickQ1;
+
+  /// No description provided for @diaryQuickQ2.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيه اللي مشي كويس وإيه اللي مشيش؟'**
+  String get diaryQuickQ2;
+
+  /// No description provided for @diaryQuickQ3.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيه حاجة هعملها أحسن بكرة؟'**
+  String get diaryQuickQ3;
+
+  /// No description provided for @diaryTemplateGratitudeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الامتنان'**
+  String get diaryTemplateGratitudeTitle;
+
+  /// No description provided for @diaryGratitude1.
+  ///
+  /// In ar, this message translates to:
+  /// **'١. أنا ممتن لـ...'**
+  String get diaryGratitude1;
+
+  /// No description provided for @diaryGratitude2.
+  ///
+  /// In ar, this message translates to:
+  /// **'٢. أنا ممتن لـ...'**
+  String get diaryGratitude2;
+
+  /// No description provided for @diaryGratitude3.
+  ///
+  /// In ar, this message translates to:
+  /// **'٣. أنا ممتن لـ...'**
+  String get diaryGratitude3;
+
+  /// No description provided for @weeklyReviewTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة الأسبوعية'**
+  String get weeklyReviewTitle;
+
+  /// No description provided for @weeklyReviewSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر 7 أيام'**
+  String get weeklyReviewSummary;
+
+  /// No description provided for @weeklyReviewScore.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط نتيجة حياتك'**
+  String get weeklyReviewScore;
+
+  /// No description provided for @weeklyReviewHabits.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيلات العادات الأسبوع ده'**
+  String get weeklyReviewHabits;
+
+  /// No description provided for @weeklyReviewMood.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط المزاج'**
+  String get weeklyReviewMood;
+
+  /// No description provided for @weeklyReviewUp.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيادة {points} نقطة عن الأسبوع اللي قبله'**
+  String weeklyReviewUp(int points);
+
+  /// No description provided for @weeklyReviewDown.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقصان {points} نقطة عن الأسبوع اللي قبله'**
+  String weeklyReviewDown(int points);
+
+  /// No description provided for @weeklyReviewBestDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحسن يوم: {day} ({score})'**
+  String weeklyReviewBestDay(String day, int score);
+
+  /// No description provided for @weeklyReviewActiveDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{مفيش أيام نشطة} =1{يوم نشط} =2{يومين نشطين} few{{count} أيام نشطة} other{{count} يوم نشط}}'**
+  String weeklyReviewActiveDays(int count);
+
+  /// No description provided for @weeklyReviewSince.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسبوع من {date}'**
+  String weeklyReviewSince(String date);
+
+  /// No description provided for @moodYearTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزاج في {year}'**
+  String moodYearTitle(int year);
+
+  /// No description provided for @moodLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'وحش'**
+  String get moodLow;
+
+  /// No description provided for @moodHigh.
+  ///
+  /// In ar, this message translates to:
+  /// **'حلو'**
+  String get moodHigh;
 }
 
 class _AppLocalizationsDelegate

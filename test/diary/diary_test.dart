@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nizam/core/database/app_database.dart';
 import 'package:nizam/features/diary/data/diary_repository.dart';
 import 'package:nizam/features/diary/domain/diary.dart';
+import 'package:nizam/features/diary/domain/diary_templates.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nizam/features/home/presentation/home_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -96,5 +97,25 @@ void main() {
     expect(find.text('يوم حلو الحمد لله'), findsOneWidget);
 
     await disposeNizamApp(tester, app);
+  });
+
+  test('a template puts each prompt on its own line with room to answer', () {
+    const t = DiaryTemplate(title: 'T', prompts: ['A?', 'B?']);
+    expect(t.body, 'A?\n\nB?');
+  });
+
+  testWidgets('a quick-questions template fills the new entry', (tester) async {
+    await pumpNizamApp(tester, now: now);
+    await scrollPageTo(tester, HomeScreen, find.text('اليوميات'));
+    await tester.tap(find.text('اليوميات'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('اكتب'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('diary-template-أسئلة سريعة')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('يومي كان عامل إزاي'), findsOneWidget);
+    await goBack(tester);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
   });
 }

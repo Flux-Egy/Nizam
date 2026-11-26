@@ -4,7 +4,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/time/date_formatting.dart';
 
+import 'package:go_router/go_router.dart';
+
 import '../../../core/providers.dart';
+import '../../../core/router/app_router.dart';
 import '../../../core/theme/nizam_theme.dart';
 import '../../../core/time/day.dart';
 import '../../../core/widgets/app_card.dart';
@@ -120,7 +123,17 @@ class StatsScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.statsTitle)),
+      appBar: AppBar(
+        title: Text(l10n.statsTitle),
+        actions: [
+          IconButton(
+            key: const Key('open-weekly-review'),
+            tooltip: l10n.weeklyReviewTitle,
+            icon: const Icon(Icons.event_note_rounded),
+            onPressed: () => context.push(AppRoutes.weeklyReview),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
