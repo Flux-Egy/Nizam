@@ -3624,4 +3624,38 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get thirtyDayTickedToday => 'اتعملت النهارده';
+
+  @override
+  String get goalBreakDown => 'قسّمه لمهام';
+
+  @override
+  String goalBreakDownDone(int count) {
+    return 'اتضافت مهمة فيها $count خطوة شهرية';
+  }
+
+  @override
+  String goalStepTitle(int month, int total, String unit) {
+    return 'شهر $month: وصّل لـ $total $unit';
+  }
+
+  @override
+  String get searchHint => 'ابحث في المهام والأفكار والكتب والأهداف';
+
+  @override
+  String get searchNoResults => 'مفيش نتايج';
+
+  @override
+  String get searchTitle => 'بحث';
+
+  @override
+  String get quickAddNotifTitle => 'إضافة مهمة سريعة';
+
+  @override
+  String get quickAddNotifSubtitle => 'إشعار دايم تكتب فيه مهمة وتتضاف';
+
+  @override
+  String get quickAddNotifHint => 'عنوان المهمة';
+
+  @override
+  String get quickAddNotifButton => 'أضف مهمة';
 }

@@ -1221,5 +1221,17 @@
   "thirtyDayProgress": "{done} of 30 days, streak {streak}",
   "@thirtyDayProgress": {"placeholders": {"done": {"type": "int"}, "streak": {"type": "int"}}},
   "thirtyDayTickToday": "I did it today",
-  "thirtyDayTickedToday": "Done today"
+  "thirtyDayTickedToday": "Done today",
+  "goalBreakDown": "Break into tasks",
+  "goalBreakDownDone": "Added a task with {count} monthly steps",
+  "@goalBreakDownDone": {"placeholders": {"count": {"type": "int"}}},
+  "goalStepTitle": "Month {month}: reach {total} {unit}",
+  "@goalStepTitle": {"placeholders": {"month": {"type": "int"}, "total": {"type": "int"}, "unit": {"type": "String"}}},
+  "searchHint": "Search tasks, ideas, books, goals",
+  "searchNoResults": "Nothing found",
+  "searchTitle": "Search",
+  "quickAddNotifTitle": "Quick add task",
+  "quickAddNotifSubtitle": "Add a task from a persistent notification",
+  "quickAddNotifHint": "Task title",
+  "quickAddNotifButton": "Add task"
 }

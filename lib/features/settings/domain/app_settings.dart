@@ -57,6 +57,7 @@ class AppSettings {
     this.quietStartMinutes = 23 * 60,
     this.quietEndMinutes = 6 * 60,
     this.kahfReminder = false,
+    this.quickAddNotification = false,
     this.frozenDays = const {},
   });
 
@@ -201,6 +202,9 @@ class AppSettings {
   /// A Friday morning reminder to read Surat Al-Kahf.
   final bool kahfReminder;
 
+  /// A persistent notification with a text box that adds a task.
+  final bool quickAddNotification;
+
   /// Days (`yyyy-MM-dd`) marked as a day off. Habit streaks skip them
   /// instead of breaking.
   final Set<String> frozenDays;
@@ -266,6 +270,7 @@ class AppSettings {
     int? quietStartMinutes,
     int? quietEndMinutes,
     bool? kahfReminder,
+    bool? quickAddNotification,
     Set<String>? frozenDays,
   }) => AppSettings(
     themeStyle: themeStyle ?? this.themeStyle,
@@ -320,6 +325,7 @@ class AppSettings {
     quietStartMinutes: quietStartMinutes ?? this.quietStartMinutes,
     quietEndMinutes: quietEndMinutes ?? this.quietEndMinutes,
     kahfReminder: kahfReminder ?? this.kahfReminder,
+    quickAddNotification: quickAddNotification ?? this.quickAddNotification,
     frozenDays: frozenDays ?? this.frozenDays,
   );
 
@@ -372,6 +378,7 @@ class AppSettings {
     'quietStartMinutes': quietStartMinutes,
     'quietEndMinutes': quietEndMinutes,
     'kahfReminder': kahfReminder,
+    'quickAddNotification': quickAddNotification,
     'frozenDays': frozenDays.toList(),
   };
 
@@ -482,6 +489,10 @@ class AppSettings {
       quietStartMinutes: number('quietStartMinutes', defaults.quietStartMinutes),
       quietEndMinutes: number('quietEndMinutes', defaults.quietEndMinutes),
       kahfReminder: flag('kahfReminder', defaults.kahfReminder),
+      quickAddNotification: flag(
+        'quickAddNotification',
+        defaults.quickAddNotification,
+      ),
       frozenDays: switch (json['frozenDays']) {
         final List<Object?> list => {...list.whereType<String>()},
         _ => defaults.frozenDays,

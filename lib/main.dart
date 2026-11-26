@@ -12,6 +12,9 @@ import 'core/providers.dart';
 import 'core/router/app_router.dart';
 import 'core/time/date_formatting.dart';
 import 'features/settings/data/settings_repository.dart';
+import 'features/settings/presentation/settings_controller.dart';
+import 'features/tasks/presentation/task_providers.dart';
+import 'l10n/l10n.dart';
 import 'features/settings/presentation/about_screen.dart';
 
 /// App entry point: start the services the app needs, then show the UI.
@@ -55,6 +58,25 @@ Future<void> main() async {
   // …and so does opening the app from one.
   launch.future.then((route) {
     if (route != null) container.read(appRouterProvider).go(route);
+  });
+
+  service.onQuickAdd = (title) =>
+      container.read(taskControllerProvider).quickAdd(title);
+  started.then((gateway) {
+    if (gateway == null) return;
+    container.listen<bool>(
+      settingsProvider.select((s) => s.quickAddNotification),
+      (_, on) {
+        final l10n = container.read(l10nProvider);
+        service.setQuickAdd(
+          on,
+          title: l10n.quickAddNotifTitle,
+          hint: l10n.quickAddNotifHint,
+          button: l10n.quickAddNotifButton,
+        );
+      },
+      fireImmediately: true,
+    );
   });
 
   runApp(

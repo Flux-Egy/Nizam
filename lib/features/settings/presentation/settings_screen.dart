@@ -199,6 +199,17 @@ class SettingsScreen extends ConsumerWidget {
                 },
               ),
               SwitchListTile(
+                key: const Key('quick-add-notification'),
+                secondary: const Icon(Icons.add_task_rounded),
+                title: Text(l10n.quickAddNotifTitle),
+                subtitle: Text(l10n.quickAddNotifSubtitle),
+                value: settings.quickAddNotification,
+                onChanged: (enabled) async {
+                  await controller.setQuickAddNotification(enabled);
+                  if (enabled) await _requestPermission(ref);
+                },
+              ),
+              SwitchListTile(
                 secondary: const Icon(Icons.do_not_disturb_on_outlined),
                 title: Text(l10n.quietHoursTitle),
                 subtitle: Text(l10n.quietHoursSubtitle),

@@ -93,6 +93,9 @@ class SettingsController extends Notifier<AppSettings> {
     return true;
   }
 
+  Future<void> setQuickAddNotification(bool enabled) =>
+      _update(state.copyWith(quickAddNotification: enabled));
+
   Future<void> setKahfReminder(bool enabled) =>
       _update(state.copyWith(kahfReminder: enabled));
 

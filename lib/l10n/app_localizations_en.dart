@@ -3605,4 +3605,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get thirtyDayTickedToday => 'Done today';
+
+  @override
+  String get goalBreakDown => 'Break into tasks';
+
+  @override
+  String goalBreakDownDone(int count) {
+    return 'Added a task with $count monthly steps';
+  }
+
+  @override
+  String goalStepTitle(int month, int total, String unit) {
+    return 'Month $month: reach $total $unit';
+  }
+
+  @override
+  String get searchHint => 'Search tasks, ideas, books, goals';
+
+  @override
+  String get searchNoResults => 'Nothing found';
+
+  @override
+  String get searchTitle => 'Search';
+
+  @override
+  String get quickAddNotifTitle => 'Quick add task';
+
+  @override
+  String get quickAddNotifSubtitle =>
+      'Add a task from a persistent notification';
+
+  @override
+  String get quickAddNotifHint => 'Task title';
+
+  @override
+  String get quickAddNotifButton => 'Add task';
 }

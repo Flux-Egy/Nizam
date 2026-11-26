@@ -6,6 +6,8 @@ import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/number_stepper.dart';
 import '../../../l10n/l10n.dart';
+import '../../tasks/presentation/task_providers.dart';
+import '../domain/goal_steps.dart';
 import '../domain/life.dart';
 import 'life_providers.dart';
 
@@ -180,6 +182,37 @@ class YearlyGoalsScreen extends ConsumerWidget {
                             color: Theme.of(context).colorScheme.error,
                           ),
                         ),
+                      ),
+                    if (existing != null)
+                      TextButton(
+                        key: const Key('goal-break-down'),
+                        onPressed: () async {
+                          final today = ref.read(todayProvider);
+                          final controller = ref.read(taskControllerProvider);
+                          final task = goalAsTask(
+                            existing,
+                            today,
+                            stepTitle: (s) => l10n.goalStepTitle(
+                              s.month,
+                              s.reachTotal,
+                              existing.unit,
+                            ),
+                            createdAt: DateTime.now(),
+                            sortOrder: -1,
+                          );
+                          await controller.save(task);
+                          if (context.mounted) {
+                            Navigator.pop(context);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  l10n.goalBreakDownDone(task.subtasks.length),
+                                ),
+                              ),
+                            );
+                          }
+                        },
+                        child: Text(l10n.goalBreakDown),
                       ),
                     const Spacer(),
                     FilledButton(

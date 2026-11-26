@@ -22,6 +22,7 @@ import '../../features/health/presentation/steps_screen.dart';
 import '../../features/health/presentation/nutrition_screen.dart';
 import '../../features/health/presentation/sleep_mood_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/home/presentation/search_screen.dart';
 import '../../features/money/presentation/money_screen.dart';
 import '../../features/planner/presentation/planner_screen.dart';
 import '../../features/settings/presentation/about_screen.dart';
@@ -78,6 +79,7 @@ abstract final class AppRoutes {
   static const String achievements = '/home/achievements';
   static const String report = '/home/report';
   static const String weeklyReview = '/home/week';
+  static const String search = '/home/search';
   static const String thirtyDay = '/home/challenges';
   static const String money = '/home/money';
   static const String goals = '/settings/goals';
@@ -198,6 +200,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   ),
                   _page(rootKey, 'report', (_) => const MonthlyReportScreen()),
                   _page(rootKey, 'week', (_) => const WeeklyReviewScreen()),
+                  _page(rootKey, 'search', (_) => const SearchScreen()),
                   _page(rootKey, 'challenges', (_) => const ThirtyDayScreen()),
                   _page(rootKey, 'money', (_) => const MoneyScreen()),
                 ],

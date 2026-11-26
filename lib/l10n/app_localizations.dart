@@ -6282,6 +6282,66 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اتعملت النهارده'**
   String get thirtyDayTickedToday;
+
+  /// No description provided for @goalBreakDown.
+  ///
+  /// In ar, this message translates to:
+  /// **'قسّمه لمهام'**
+  String get goalBreakDown;
+
+  /// No description provided for @goalBreakDownDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتضافت مهمة فيها {count} خطوة شهرية'**
+  String goalBreakDownDone(int count);
+
+  /// No description provided for @goalStepTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'شهر {month}: وصّل لـ {total} {unit}'**
+  String goalStepTitle(int month, int total, String unit);
+
+  /// No description provided for @searchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث في المهام والأفكار والكتب والأهداف'**
+  String get searchHint;
+
+  /// No description provided for @searchNoResults.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش نتايج'**
+  String get searchNoResults;
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحث'**
+  String get searchTitle;
+
+  /// No description provided for @quickAddNotifTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة مهمة سريعة'**
+  String get quickAddNotifTitle;
+
+  /// No description provided for @quickAddNotifSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعار دايم تكتب فيه مهمة وتتضاف'**
+  String get quickAddNotifSubtitle;
+
+  /// No description provided for @quickAddNotifHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان المهمة'**
+  String get quickAddNotifHint;
+
+  /// No description provided for @quickAddNotifButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف مهمة'**
+  String get quickAddNotifButton;
 }
 
 class _AppLocalizationsDelegate

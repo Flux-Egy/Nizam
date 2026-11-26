@@ -118,6 +118,13 @@ class _Header extends ConsumerWidget {
               ],
             ),
           ),
+          IconButton.filledTonal(
+            key: const Key('open-search'),
+            tooltip: l10n.searchTitle,
+            onPressed: () => context.push(AppRoutes.search),
+            icon: const Icon(Icons.search_rounded),
+          ),
+          const SizedBox(width: 6),
           // Settings live here now; their tab went to Health.
           IconButton.filledTonal(
             tooltip: l10n.settingsTitle,

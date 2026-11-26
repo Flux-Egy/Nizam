@@ -21,6 +21,54 @@ class LocalNotificationService implements NotificationGateway {
   /// taps a notification while the app is running.
   void Function(String route)? onTap;
 
+  /// Called with the text typed into the quick-add notification.
+  void Function(String title)? onQuickAdd;
+
+  static const int quickAddId = 7201;
+  static const String quickAddAction = 'quick_add';
+
+  /// Shows or removes the persistent "add a task" notification.
+  Future<void> setQuickAdd(
+    bool enabled, {
+    required String title,
+    required String hint,
+    required String button,
+  }) async {
+    try {
+      if (!enabled) {
+        await _plugin.cancel(id: quickAddId);
+        return;
+      }
+      await _plugin.show(
+        id: quickAddId,
+        title: title,
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            'nizam_quick_add',
+            'إضافة سريعة · Quick add',
+            channelDescription: 'إضافة مهمة من الإشعار',
+            importance: Importance.low,
+            priority: Priority.low,
+            ongoing: true,
+            autoCancel: false,
+            playSound: false,
+            enableVibration: false,
+            actions: [
+              AndroidNotificationAction(
+                quickAddAction,
+                button,
+                showsUserInterface: true,
+                inputs: [AndroidNotificationActionInput(label: hint)],
+              ),
+            ],
+          ),
+        ),
+      );
+    } catch (error) {
+      debugPrint('Could not show quick-add notification: $error');
+    }
+  }
+
   /// Tells whether a reminder at this minute of the day should arrive
   /// silently (quiet hours). Read at scheduling time.
   bool Function(int minutesOfDay)? isQuiet;
@@ -51,6 +99,11 @@ class LocalNotificationService implements NotificationGateway {
         ),
       ),
       onDidReceiveNotificationResponse: (response) {
+        if (response.actionId == quickAddAction) {
+          final text = response.input?.trim() ?? '';
+          if (text.isNotEmpty) onQuickAdd?.call(text);
+          return;
+        }
         final route = response.payload;
         if (route != null && route.isNotEmpty) onTap?.call(route);
       },

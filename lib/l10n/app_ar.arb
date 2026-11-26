@@ -2179,5 +2179,17 @@
   "thirtyDayProgress": "{done} من 30 يوم، السلسلة {streak}",
   "@thirtyDayProgress": {"placeholders": {"done": {"type": "int"}, "streak": {"type": "int"}}},
   "thirtyDayTickToday": "عملتها النهارده",
-  "thirtyDayTickedToday": "اتعملت النهارده"
+  "thirtyDayTickedToday": "اتعملت النهارده",
+  "goalBreakDown": "قسّمه لمهام",
+  "goalBreakDownDone": "اتضافت مهمة فيها {count} خطوة شهرية",
+  "@goalBreakDownDone": {"placeholders": {"count": {"type": "int"}}},
+  "goalStepTitle": "شهر {month}: وصّل لـ {total} {unit}",
+  "@goalStepTitle": {"placeholders": {"month": {"type": "int"}, "total": {"type": "int"}, "unit": {"type": "String"}}},
+  "searchHint": "ابحث في المهام والأفكار والكتب والأهداف",
+  "searchNoResults": "مفيش نتايج",
+  "searchTitle": "بحث",
+  "quickAddNotifTitle": "إضافة مهمة سريعة",
+  "quickAddNotifSubtitle": "إشعار دايم تكتب فيه مهمة وتتضاف",
+  "quickAddNotifHint": "عنوان المهمة",
+  "quickAddNotifButton": "أضف مهمة"
 }
