@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../core/platform/voice_notes.dart';
 import '../../../core/providers.dart';
 import '../../../core/time/day.dart';
 import '../../../core/utils/ids.dart';
@@ -15,6 +16,7 @@ import '../domain/diary.dart';
 import '../domain/diary_templates.dart';
 import 'diary_providers.dart';
 import 'pin_pad.dart';
+import 'voice_notes_section.dart';
 
 /// Formats an entry for sharing as plain text.
 String diaryShareText(AppLocalizations l10n, DiaryEntry entry) {
@@ -297,6 +299,7 @@ class _DiaryEditorScreenState extends ConsumerState<DiaryEditorScreen> {
       widget.entry?.day ?? dateOnly(ref.read(clockProvider)());
   late final String _id = widget.entry?.id ?? newId();
   bool _deleted = false;
+  int _voiceCount = 0;
 
   @override
   void dispose() {
@@ -321,7 +324,11 @@ class _DiaryEditorScreenState extends ConsumerState<DiaryEditorScreen> {
 
   Future<void> _save() async {
     if (_deleted) return;
-    if (_body.text.trim().isEmpty && _title.text.trim().isEmpty) return;
+    if (_body.text.trim().isEmpty &&
+        _title.text.trim().isEmpty &&
+        _voiceCount == 0) {
+      return;
+    }
     await ref.read(diaryRepositoryProvider).save(_entry);
   }
 
@@ -371,6 +378,7 @@ class _DiaryEditorScreenState extends ConsumerState<DiaryEditorScreen> {
                 onPressed: () async {
                   final navigator = Navigator.of(context);
                   _deleted = true;
+                  await VoiceNotes.deleteAllFor(_id);
                   await ref.read(diaryRepositoryProvider).delete(_id);
                   navigator.pop();
                 },
@@ -449,6 +457,10 @@ class _DiaryEditorScreenState extends ConsumerState<DiaryEditorScreen> {
                 border: InputBorder.none,
               ),
               onChanged: (_) => setState(() {}),
+            ),
+            VoiceNotesSection(
+              entryId: _id,
+              onChanged: (n) => _voiceCount = n,
             ),
             Text(
               l10n.wordCount(_entry.wordCount),

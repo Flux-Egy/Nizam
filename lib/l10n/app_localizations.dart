@@ -6528,6 +6528,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مفيش مهام النهاردة'**
   String get widgetNoTasks;
+
+  /// No description provided for @voiceNoteRecord.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل ملاحظة صوتية'**
+  String get voiceNoteRecord;
+
+  /// No description provided for @voiceNoteStop.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقف'**
+  String get voiceNoteStop;
+
+  /// No description provided for @voiceNoteFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'معرفتش أسجل. اتأكد من إذن المايك.'**
+  String get voiceNoteFailed;
+
+  /// No description provided for @voiceNotesCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} ملاحظة صوتية'**
+  String voiceNotesCount(int count);
+
+  /// No description provided for @voiceNoteLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة صوتية {n}'**
+  String voiceNoteLabel(int n);
 }
 
 class _AppLocalizationsDelegate

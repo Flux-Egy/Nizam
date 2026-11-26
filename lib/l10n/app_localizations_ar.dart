@@ -3765,4 +3765,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get widgetNoTasks => 'مفيش مهام النهاردة';
+
+  @override
+  String get voiceNoteRecord => 'سجّل ملاحظة صوتية';
+
+  @override
+  String get voiceNoteStop => 'وقف';
+
+  @override
+  String get voiceNoteFailed => 'معرفتش أسجل. اتأكد من إذن المايك.';
+
+  @override
+  String voiceNotesCount(int count) {
+    return '$count ملاحظة صوتية';
+  }
+
+  @override
+  String voiceNoteLabel(int n) {
+    return 'ملاحظة صوتية $n';
+  }
 }

@@ -3748,4 +3748,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get widgetNoTasks => 'No tasks for today';
+
+  @override
+  String get voiceNoteRecord => 'Record voice note';
+
+  @override
+  String get voiceNoteStop => 'Stop';
+
+  @override
+  String get voiceNoteFailed =>
+      'Could not record. Check the microphone permission.';
+
+  @override
+  String voiceNotesCount(int count) {
+    return '$count voice notes';
+  }
+
+  @override
+  String voiceNoteLabel(int n) {
+    return 'Voice note $n';
+  }
 }

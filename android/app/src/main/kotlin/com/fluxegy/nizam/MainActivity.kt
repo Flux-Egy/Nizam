@@ -32,6 +32,9 @@ class MainActivity : FlutterFragmentActivity() {
     /** Steps and smartwatch data (Health Connect, step sensor). */
     private var health: HealthBridge? = null
 
+    /** Diary voice notes. */
+    private var voice: VoiceBridge? = null
+
     /** Screen time (UsageStats). */
     private var usage: UsageStatsBridge? = null
 
@@ -56,6 +59,7 @@ class MainActivity : FlutterFragmentActivity() {
                             this,
                             call.argument<String>("title") ?: "",
                             call.argument<String>("subtitle") ?: "",
+                            call.argument<String>("tasks") ?: "",
                         )
                         result.success(null)
                     }
@@ -66,6 +70,7 @@ class MainActivity : FlutterFragmentActivity() {
             .setStreamHandler(CompassStream())
         health = HealthBridge(this, flutterEngine.dartExecutor.binaryMessenger)
         usage = UsageStatsBridge(this, flutterEngine.dartExecutor.binaryMessenger)
+        voice = VoiceBridge(this, flutterEngine.dartExecutor.binaryMessenger)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -77,6 +82,7 @@ class MainActivity : FlutterFragmentActivity() {
     override fun onDestroy() {
         health?.dispose()
         usage?.dispose()
+        voice?.dispose()
         super.onDestroy()
     }
 
@@ -157,6 +163,7 @@ class MainActivity : FlutterFragmentActivity() {
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (health?.onRequestPermissionsResult(requestCode) == true) return
+        if (voice?.onRequestPermissionsResult(requestCode) == true) return
         if (requestCode != LOCATION_REQUEST) return
         val result = pendingLocation ?: return
         pendingLocation = null

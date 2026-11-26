@@ -2228,5 +2228,12 @@
   "windDownAlarm": "ظبط منبه بكرة",
   "windDownReminderTitle": "وقت تهدّي وتجهز للنوم",
   "windDownReminderBody": "سيب الشاشة وابدأ روتين النوم.",
-  "widgetNoTasks": "مفيش مهام النهاردة"
+  "widgetNoTasks": "مفيش مهام النهاردة",
+  "voiceNoteRecord": "سجّل ملاحظة صوتية",
+  "voiceNoteStop": "وقف",
+  "voiceNoteFailed": "معرفتش أسجل. اتأكد من إذن المايك.",
+  "voiceNotesCount": "{count} ملاحظة صوتية",
+  "@voiceNotesCount": {"placeholders": {"count": {"type": "int"}}},
+  "voiceNoteLabel": "ملاحظة صوتية {n}",
+  "@voiceNoteLabel": {"placeholders": {"n": {"type": "int"}}}
 }

@@ -1270,5 +1270,12 @@
   "windDownAlarm": "Set tomorrow's alarm",
   "windDownReminderTitle": "Time to wind down",
   "windDownReminderBody": "Put the screen away and start your bedtime routine.",
-  "widgetNoTasks": "No tasks for today"
+  "widgetNoTasks": "No tasks for today",
+  "voiceNoteRecord": "Record voice note",
+  "voiceNoteStop": "Stop",
+  "voiceNoteFailed": "Could not record. Check the microphone permission.",
+  "voiceNotesCount": "{count} voice notes",
+  "@voiceNotesCount": {"placeholders": {"count": {"type": "int"}}},
+  "voiceNoteLabel": "Voice note {n}",
+  "@voiceNoteLabel": {"placeholders": {"n": {"type": "int"}}}
 }
