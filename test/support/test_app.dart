@@ -102,8 +102,20 @@ Future<void> disposeNizamApp(WidgetTester tester, TestApp app) async {
 
 /// Goes back one step (closes a sheet or a pushed page), as the Android
 /// back button would.
+///
+/// The app keeps a navigator per tab inside the shell, so a pushed page lives
+/// in the deepest navigator, not the root one. Popping the root there does
+/// nothing and leaves the test on the page it meant to leave.
 Future<void> goBack(WidgetTester tester) async {
-  tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+  final navigators = find.byType(Navigator).evaluate().toList();
+  for (final element in navigators.reversed) {
+    final state = (element as StatefulElement).state as NavigatorState;
+    if (state.canPop()) {
+      state.pop();
+      await tester.pumpAndSettle();
+      return;
+    }
+  }
   await tester.pumpAndSettle();
 }
 

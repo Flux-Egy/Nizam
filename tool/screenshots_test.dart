@@ -12,6 +12,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nizam/app.dart';
 import 'package:nizam/core/platform/system_compass.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nizam/core/router/app_router.dart';
+import 'package:nizam/features/adhkar/domain/dhikr.dart';
 import 'package:nizam/features/deen/presentation/deen_screen.dart';
 import 'package:nizam/features/home/presentation/home_screen.dart';
 import 'package:nizam/features/quran/data/mushaf.dart';
@@ -175,30 +178,31 @@ void main() {
       return _withRealShadows(() async {
         final app = await _start(tester, _full(style));
         final tag = style.name;
+        // One router for the whole walk; the tabs each keep a navigator.
+        final router = GoRouter.of(tester.element(find.byType(HomeScreen)));
         await _shot(tester, 'm_${tag}_home');
         await scrollPageTo(tester, HomeScreen, find.text('أقسامك'));
         await _shot(tester, 'm_${tag}_home_bottom');
 
-        await tester.tap(find.text('العبادات'));
+        // The worship pages are reached by route rather than by tapping the
+        // hub's cards: the cards move as the list grows, and a tap meant for
+        // one of them can land on its neighbour.
+        router.go(AppRoutes.deen);
+        await tester.pumpAndSettle();
         await _shot(tester, 'm_${tag}_deen');
         await scrollPageTo(tester, DeenScreen, find.text('اتجاه القبلة'));
-        await tester.ensureVisible(find.text('اتجاه القبلة'));
         await _shot(tester, 'm_${tag}_deen_bottom');
-        await tester.tap(find.text('اتجاه القبلة'));
+        router.push(AppRoutes.qibla);
+        await tester.pumpAndSettle();
         await _shot(tester, 'm_${tag}_qibla');
-        await goBack(tester);
-        await scrollPageTo(tester, DeenScreen, find.text('أذكار الصباح'));
-        await tester.ensureVisible(find.text('أذكار الصباح'));
+        router.push(AppRoutes.adhkar(AdhkarCategory.morning));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('أذكار الصباح'));
         await _shot(tester, 'm_${tag}_adhkar');
-        await goBack(tester);
-        await scrollPageTo(tester, DeenScreen, find.text('وِردي من القرآن'));
-        await tester.ensureVisible(find.text('وِردي من القرآن'));
+        router.push(AppRoutes.quran);
         await tester.pumpAndSettle();
-        await tester.tap(find.text('وِردي من القرآن'));
         await _shot(tester, 'm_${tag}_quran');
-        await goBack(tester);
+        router.go(AppRoutes.deen);
+        await tester.pumpAndSettle();
 
         for (final (module, name) in [
           ('خطة اليوم', 'planner'),
@@ -234,18 +238,15 @@ void main() {
         }
 
         // The mushaf: the index, a page in Arabic, then with translation.
-        await tester.tap(find.text('العبادات'));
+        router.push(AppRoutes.mushafPage(1));
         await tester.pumpAndSettle();
-        await scrollPageTo(tester, DeenScreen, find.text('افتح المصحف'));
-        await tester.ensureVisible(find.text('افتح المصحف'));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('افتح المصحف'));
         await _shot(tester, 'm_${tag}_mushaf_both');
         await tester.tap(find.byTooltip('عربي / ترجمة'));
         await _shot(tester, 'm_${tag}_mushaf_english');
         await tester.tap(find.byTooltip('عربي / ترجمة'));
         await _shot(tester, 'm_${tag}_mushaf_arabic');
-        await goBack(tester);
+        router.go(AppRoutes.deen);
+        await tester.pumpAndSettle();
 
         // The workout editor with a template, and the exercise library.
         await _openModule(tester, 'الجيم');
