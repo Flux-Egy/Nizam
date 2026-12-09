@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../settings/domain/nizam_module.dart';
+
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/nizam_theme.dart';
 import '../../../core/widgets/app_card.dart';
@@ -24,7 +26,7 @@ class RecoveryScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final settings = ref.watch(settingsProvider);
-    if (!settings.recoveryEnabled) {
+    if (settings.hiddenModules.contains(NizamModule.recovery.name)) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.recoveryTitle)),
         body: EmptyState(

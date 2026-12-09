@@ -3347,7 +3347,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appLockConfirmPin => 'اكتبه تاني للتأكيد';
 
   @override
-  String get appLockPinHint => '٤ أرقام';
+  String get appLockPinHint => '4 أرقام';
 
   @override
   String get appLockChange => 'غيّر الرقم السري';
@@ -3507,13 +3507,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get diaryTemplateGratitudeTitle => 'الامتنان';
 
   @override
-  String get diaryGratitude1 => '١. أنا ممتن لـ...';
+  String get diaryGratitude1 => '1. أنا ممتن لـ...';
 
   @override
-  String get diaryGratitude2 => '٢. أنا ممتن لـ...';
+  String get diaryGratitude2 => '2. أنا ممتن لـ...';
 
   @override
-  String get diaryGratitude3 => '٣. أنا ممتن لـ...';
+  String get diaryGratitude3 => '3. أنا ممتن لـ...';
 
   @override
   String get weeklyReviewTitle => 'المراجعة الأسبوعية';

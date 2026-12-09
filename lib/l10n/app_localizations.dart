@@ -5806,7 +5806,7 @@ abstract class AppLocalizations {
   /// No description provided for @appLockPinHint.
   ///
   /// In ar, this message translates to:
-  /// **'٤ أرقام'**
+  /// **'4 أرقام'**
   String get appLockPinHint;
 
   /// No description provided for @appLockChange.
@@ -6100,19 +6100,19 @@ abstract class AppLocalizations {
   /// No description provided for @diaryGratitude1.
   ///
   /// In ar, this message translates to:
-  /// **'١. أنا ممتن لـ...'**
+  /// **'1. أنا ممتن لـ...'**
   String get diaryGratitude1;
 
   /// No description provided for @diaryGratitude2.
   ///
   /// In ar, this message translates to:
-  /// **'٢. أنا ممتن لـ...'**
+  /// **'2. أنا ممتن لـ...'**
   String get diaryGratitude2;
 
   /// No description provided for @diaryGratitude3.
   ///
   /// In ar, this message translates to:
-  /// **'٣. أنا ممتن لـ...'**
+  /// **'3. أنا ممتن لـ...'**
   String get diaryGratitude3;
 
   /// No description provided for @weeklyReviewTitle.

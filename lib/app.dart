@@ -16,6 +16,7 @@ import 'features/study/presentation/study_providers.dart';
 import 'features/health/presentation/health_providers.dart';
 import 'features/home/presentation/home_providers.dart';
 import 'features/prayer/presentation/prayer_providers.dart';
+import 'features/recovery/presentation/recovery_providers.dart';
 import 'features/stats/presentation/review_reminder.dart';
 import 'features/stats/presentation/stats_providers.dart';
 import 'features/stats/presentation/widget_text.dart';
@@ -107,6 +108,9 @@ class _NizamAppState extends ConsumerState<NizamApp> {
             .read(fastingReminderSchedulerProvider)
             .resync(ref.read(settingsProvider), ref.read(clockProvider)());
         await resyncStudyReminders(ref);
+        // The risky-hour nudge moves with his own log, so it is rebuilt
+        // here too instead of only when the switch is touched.
+        await ref.read(recoveryReminderControllerProvider).resync();
         await prefs.setString(key, today);
       } on Object catch (error) {
         debugPrint('Could not resync reminders: $error');

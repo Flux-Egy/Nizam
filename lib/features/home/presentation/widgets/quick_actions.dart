@@ -7,6 +7,7 @@ import '../../../../core/providers.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/nizam_theme.dart';
 import '../../../../l10n/l10n.dart';
+import '../../../settings/domain/nizam_module.dart';
 import '../../../settings/presentation/settings_controller.dart';
 import '../../../health/presentation/health_providers.dart';
 import '../../../quran/presentation/mushaf/mushaf_providers.dart';
@@ -78,7 +79,11 @@ class QuickActions extends ConsumerWidget {
         colors.amber,
         () => context.push(AppRoutes.diary),
       ),
-      if (ref.watch(settingsProvider.select((s) => s.recoveryEnabled)))
+      if (!ref.watch(
+        settingsProvider.select(
+          (s) => s.hiddenModules.contains(NizamModule.recovery.name),
+        ),
+      ))
         (
           Icons.shield_rounded,
           l10n.recoveryUrgeNow,
