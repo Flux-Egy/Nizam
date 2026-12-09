@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_router.dart';
 import '../../../l10n/l10n.dart';
+import '../../diary/presentation/diary_providers.dart';
+import '../../habits/presentation/habit_providers.dart';
 import '../../life/presentation/life_providers.dart';
 import '../../tasks/presentation/task_providers.dart';
 import '../domain/global_search.dart';
@@ -26,6 +28,16 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     final all = <SearchHit>[
       for (final t in ref.watch(openTasksProvider).value ?? const [])
         SearchHit(kind: SearchKind.task, title: t.title),
+      for (final h in ref.watch(habitsProvider).value ?? const [])
+        SearchHit(kind: SearchKind.habit, title: h.name),
+      for (final entry in ref.watch(diaryEntriesProvider).value ?? const [])
+        if (entry.title.isNotEmpty || entry.body.isNotEmpty)
+          SearchHit(
+            kind: SearchKind.diary,
+            title: entry.title.isNotEmpty
+                ? entry.title
+                : entry.body.split('\n').first,
+          ),
       for (final i in ref.watch(ideasProvider).value ?? const [])
         SearchHit(kind: SearchKind.idea, title: i.text),
       for (final b in ref.watch(booksProvider).value ?? const [])
@@ -58,6 +70,14 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                   SearchKind.task => (
                     Icons.check_circle_outline,
                     AppRoutes.tasks,
+                  ),
+                  SearchKind.habit => (
+                    Icons.repeat_rounded,
+                    AppRoutes.habits,
+                  ),
+                  SearchKind.diary => (
+                    Icons.auto_stories_rounded,
+                    AppRoutes.diary,
                   ),
                   SearchKind.idea => (Icons.lightbulb_outline, AppRoutes.ideas),
                   SearchKind.book => (

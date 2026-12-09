@@ -1,5 +1,5 @@
 /// Where a search hit leads.
-enum SearchKind { task, idea, book, goal }
+enum SearchKind { task, habit, idea, book, goal, diary }
 
 class SearchHit {
   const SearchHit({required this.kind, required this.title});
