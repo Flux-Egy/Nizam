@@ -3,6 +3,7 @@
 //   flutter test tool/recovery_shots_test.dart --update-goldens
 //
 // The images land in docs/screenshots/ at 360 x 800 dp.
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nizam/app.dart';
 import 'package:nizam/core/database/app_database.dart';
@@ -17,6 +18,10 @@ import '../test/support/demo_data.dart';
 import '../test/support/test_app.dart';
 
 Future<void> _shot(WidgetTester tester, String name) async {
+  await tester.pumpAndSettle();
+  await tester.runAsync(
+    () => Future<void>.delayed(const Duration(milliseconds: 300)),
+  );
   await tester.pumpAndSettle();
   await expectLater(
     find.byType(NizamApp),
@@ -82,6 +87,11 @@ void main() {
   setUpAll(loadAppFonts);
 
   testWidgets('recovery screens', (tester) async {
+    // Shadows off (the test default) paints a floating button's shadow as a
+    // solid black ring, which is not what the phone shows. Turn them on
+    // before the first frame is painted.
+    debugDisableShadows = false;
+    addTearDown(() => debugDisableShadows = true);
     final db = await createDemoDatabase();
     await _seed(db);
 
