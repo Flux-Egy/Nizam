@@ -616,6 +616,41 @@ class AppLocalizationsAr extends AppLocalizations {
   String get backupRestoreHint => 'بيستبدل البيانات الحالية ببيانات الملف';
 
   @override
+  String get backupProtected => 'نسخة محمية بكلمة سر';
+
+  @override
+  String get backupProtectedHint =>
+      'الملف يتقفل بكلمة سر قبل ما يطلع من التطبيق';
+
+  @override
+  String get backupPasswordTitle => 'كلمة سر النسخة';
+
+  @override
+  String get backupPasswordMessage =>
+      'من غير كلمة السر دي محدش يفتح الملف. لو نسيتها مفيش طريقة نرجّع النسخة، فخزّنها في مكان تعرفه.';
+
+  @override
+  String get backupPasswordLabel => 'كلمة السر';
+
+  @override
+  String get backupPasswordConfirmLabel => 'اكتبها تاني';
+
+  @override
+  String get backupPasswordTooShort => 'كلمة السر 8 حروف على الأقل';
+
+  @override
+  String get backupPasswordMismatch => 'الكلمتين مش زي بعض';
+
+  @override
+  String get restorePasswordTitle => 'النسخة محمية بكلمة سر';
+
+  @override
+  String get restorePasswordMessage => 'اكتب كلمة السر اللي عملت بيها النسخة.';
+
+  @override
+  String get restoreWrongPassword => 'كلمة السر غلط، جرّب تاني';
+
+  @override
   String get restoreConfirmTitle => 'تسترجع نسخة احتياطية؟';
 
   @override

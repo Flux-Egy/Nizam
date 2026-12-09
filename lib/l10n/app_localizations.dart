@@ -1154,6 +1154,72 @@ abstract class AppLocalizations {
   /// **'بيستبدل البيانات الحالية ببيانات الملف'**
   String get backupRestoreHint;
 
+  /// No description provided for @backupProtected.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخة محمية بكلمة سر'**
+  String get backupProtected;
+
+  /// No description provided for @backupProtectedHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف يتقفل بكلمة سر قبل ما يطلع من التطبيق'**
+  String get backupProtectedHint;
+
+  /// No description provided for @backupPasswordTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة سر النسخة'**
+  String get backupPasswordTitle;
+
+  /// No description provided for @backupPasswordMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'من غير كلمة السر دي محدش يفتح الملف. لو نسيتها مفيش طريقة نرجّع النسخة، فخزّنها في مكان تعرفه.'**
+  String get backupPasswordMessage;
+
+  /// No description provided for @backupPasswordLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة السر'**
+  String get backupPasswordLabel;
+
+  /// No description provided for @backupPasswordConfirmLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتبها تاني'**
+  String get backupPasswordConfirmLabel;
+
+  /// No description provided for @backupPasswordTooShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة السر 8 حروف على الأقل'**
+  String get backupPasswordTooShort;
+
+  /// No description provided for @backupPasswordMismatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكلمتين مش زي بعض'**
+  String get backupPasswordMismatch;
+
+  /// No description provided for @restorePasswordTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'النسخة محمية بكلمة سر'**
+  String get restorePasswordTitle;
+
+  /// No description provided for @restorePasswordMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب كلمة السر اللي عملت بيها النسخة.'**
+  String get restorePasswordMessage;
+
+  /// No description provided for @restoreWrongPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة السر غلط، جرّب تاني'**
+  String get restoreWrongPassword;
+
   /// No description provided for @restoreConfirmTitle.
   ///
   /// In ar, this message translates to:

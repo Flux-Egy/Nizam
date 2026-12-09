@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/backup/backup_crypto.dart';
 import '../../../core/backup/backup_files.dart';
 import '../../../core/backup/backup_service.dart';
 import '../../../core/backup/export_service.dart';
@@ -24,6 +25,7 @@ import '../domain/app_settings.dart';
 import 'about_screen.dart';
 import 'appearance_screen.dart';
 import 'app_lock.dart';
+import 'backup_password.dart';
 import 'reminder_health_card.dart';
 import 'settings_controller.dart';
 
@@ -385,6 +387,13 @@ class SettingsScreen extends ConsumerWidget {
                 onTap: () => _export(context, ref, share: false),
               ),
               ListTile(
+                key: const Key('backup-protected'),
+                leading: const Icon(Icons.enhanced_encryption_outlined),
+                title: Text(l10n.backupProtected),
+                subtitle: Text(l10n.backupProtectedHint),
+                onTap: () => _exportProtected(context, ref),
+              ),
+              ListTile(
                 key: const Key('export-csv'),
                 leading: const Icon(Icons.table_chart_outlined),
                 title: Text(l10n.exportCsv),
@@ -503,6 +512,29 @@ class SettingsScreen extends ConsumerWidget {
     }
   }
 
+  /// The same backup, sealed under a password the user chooses.
+  Future<void> _exportProtected(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final password = await askNewBackupPassword(context);
+    if (password == null) return;
+    try {
+      final now = ref.read(clockProvider)();
+      final json = await ref
+          .read(backupServiceProvider)
+          .exportJson(settings: ref.read(settingsProvider).toJson(), now: now);
+      final sealed = await BackupCrypto.seal(json, password: password);
+      await BackupFiles.share(sealed, now);
+    } on Object catch (error) {
+      messenger.showSnackBar(
+        SnackBar(content: Text('${l10n.genericError}\n$error')),
+      );
+    }
+  }
+
   Future<void> _exportCsv(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
@@ -595,8 +627,13 @@ class SettingsScreen extends ConsumerWidget {
     if (!(confirmed ?? false)) return;
 
     try {
-      final json = await BackupFiles.pick();
-      if (json == null) return;
+      var json = await BackupFiles.pick();
+      if (json == null || !context.mounted) return;
+      if (BackupCrypto.isProtected(json)) {
+        final unlocked = await _unlock(context, json);
+        if (unlocked == null) return;
+        json = unlocked;
+      }
       final result = await ref.read(backupServiceProvider).restoreJson(json);
       if (result.settings.isNotEmpty) {
         await ref
@@ -620,6 +657,27 @@ class SettingsScreen extends ConsumerWidget {
       messenger.showSnackBar(
         SnackBar(content: Text('${l10n.genericError}\n$error')),
       );
+    }
+  }
+
+  /// Asks for the password until it opens the file, or the user gives up.
+  ///
+  /// A wrong password keeps the dialog open with the reason under the field:
+  /// closing it on every attempt would throw away the file they just picked.
+  Future<String?> _unlock(BuildContext context, String sealed) async {
+    final l10n = context.l10n;
+    String? error;
+    while (true) {
+      if (!context.mounted) return null;
+      final password = await askBackupPassword(context, error: error);
+      if (password == null) return null;
+      try {
+        return await BackupCrypto.open(sealed, password: password);
+      } on BackupCryptoException catch (e) {
+        error = e.error == BackupCryptoError.wrongPassword
+            ? l10n.restoreWrongPassword
+            : l10n.restoreInvalidFile;
+      }
     }
   }
 }

@@ -36,6 +36,7 @@ dependencies:
     path: packages/nizam_ios
   local_auth: ^3.0.2
   pdf: ^3.13.1
+  cryptography: ^2.9.0
 
 dev_dependencies:
   flutter_test:

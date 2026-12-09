@@ -601,6 +601,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupRestoreHint => 'Replaces current data with the file\'s data';
 
   @override
+  String get backupProtected => 'Password-protected backup';
+
+  @override
+  String get backupProtectedHint =>
+      'The file is locked with a password before it leaves the app';
+
+  @override
+  String get backupPasswordTitle => 'Backup password';
+
+  @override
+  String get backupPasswordMessage =>
+      'Without this password nobody can open the file. If you forget it there is no way to get the backup back, so keep it somewhere you know.';
+
+  @override
+  String get backupPasswordLabel => 'Password';
+
+  @override
+  String get backupPasswordConfirmLabel => 'Type it again';
+
+  @override
+  String get backupPasswordTooShort =>
+      'The password needs at least 8 characters';
+
+  @override
+  String get backupPasswordMismatch => 'The two passwords are not the same';
+
+  @override
+  String get restorePasswordTitle => 'This backup is password-protected';
+
+  @override
+  String get restorePasswordMessage =>
+      'Type the password you made this backup with.';
+
+  @override
+  String get restoreWrongPassword => 'Wrong password, try again';
+
+  @override
   String get restoreConfirmTitle => 'Restore a backup?';
 
   @override
