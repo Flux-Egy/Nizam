@@ -11,7 +11,8 @@ import 'notification_gateway.dart';
 /// Notifications are scheduled with the Android alarm manager, so they fire
 /// with no internet and even when the app is closed. They are re-registered
 /// automatically after a reboot (see the receivers in AndroidManifest.xml).
-class LocalNotificationService implements NotificationGateway {
+class LocalNotificationService
+    implements NotificationGateway, ReminderFailureReporter {
   LocalNotificationService();
 
   final FlutterLocalNotificationsPlugin _plugin =
@@ -25,6 +26,32 @@ class LocalNotificationService implements NotificationGateway {
   void Function(String title)? onQuickAdd;
 
   static const int quickAddId = 7201;
+
+  final ValueNotifier<Map<NotificationChannel, ReminderFailure>> _failures =
+      ValueNotifier(const {});
+
+  @override
+  ValueListenable<Map<NotificationChannel, ReminderFailure>> get failures =>
+      _failures;
+
+  void _recordFailure(NotificationChannel channel, Object error) {
+    _failures.value = {
+      ..._failures.value,
+      channel: ReminderFailure(
+        channel: channel,
+        at: DateTime.now(),
+        detail: '$error',
+      ),
+    };
+  }
+
+  void _clearFailure(NotificationChannel channel) {
+    if (!_failures.value.containsKey(channel)) return;
+    _failures.value = {
+      for (final entry in _failures.value.entries)
+        if (entry.key != channel) entry.key: entry.value,
+    };
+  }
   static const String quickAddAction = 'quick_add';
 
   /// Shows or removes the persistent "add a task" notification.
@@ -291,10 +318,13 @@ class LocalNotificationService implements NotificationGateway {
           iOS: DarwinNotificationDetails(presentSound: !quiet),
         ),
       );
+      _clearFailure(channel);
     } catch (error) {
       // A reminder that cannot be scheduled must never crash the action that
-      // triggered it (saving a task, ticking a habit…).
+      // triggered it (saving a task, ticking a habit…). It is remembered
+      // instead, and the settings page says so.
       debugPrint('Could not schedule notification $id: $error');
+      _recordFailure(channel, error);
     }
   }
 

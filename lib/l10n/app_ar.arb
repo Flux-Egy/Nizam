@@ -2528,5 +2528,16 @@
   "recoveryStepPhoneOut": "خلّي الموبايل بره أوضة النوم وانزل منبه",
   "recoveryStepSafeSearch": "اقفل البحث الآمن في جوجل ويوتيوب",
   "recoveryStepCleanFeed": "امسح أو خبّي الحسابات والجروبات اللي بتفتح الباب",
-  "recoveryStepTellSomeone": "قول لحد تثق فيه إنك بتحاول، واتفقوا إنه يسألك"
+  "recoveryStepTellSomeone": "قول لحد تثق فيه إنك بتحاول، واتفقوا إنه يسألك",
+  "reminderHealthTitle": "تذكيرات مش متسجلة",
+  "reminderHealthLine": "تذكير «{channel}» مش بيتسجل على الموبايل",
+  "@reminderHealthLine": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderHealthHint": "اتأكد إن الإشعارات مسموحة من إعدادات الموبايل، وبعدين جرّب تاني.",
+  "reminderHealthRetry": "جرّب تاني"
 }

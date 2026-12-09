@@ -4139,4 +4139,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get recoveryStepTellSomeone =>
       'Tell someone you trust that you are trying, and agree they check on you';
+
+  @override
+  String get reminderHealthTitle => 'Reminders not set';
+
+  @override
+  String reminderHealthLine(String channel) {
+    return 'The «$channel» reminder could not be set on the phone';
+  }
+
+  @override
+  String get reminderHealthHint =>
+      'Check that notifications are allowed in the phone\'s settings, then try again.';
+
+  @override
+  String get reminderHealthRetry => 'Try again';
 }

@@ -4149,4 +4149,19 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get recoveryStepTellSomeone =>
       'قول لحد تثق فيه إنك بتحاول، واتفقوا إنه يسألك';
+
+  @override
+  String get reminderHealthTitle => 'تذكيرات مش متسجلة';
+
+  @override
+  String reminderHealthLine(String channel) {
+    return 'تذكير «$channel» مش بيتسجل على الموبايل';
+  }
+
+  @override
+  String get reminderHealthHint =>
+      'اتأكد إن الإشعارات مسموحة من إعدادات الموبايل، وبعدين جرّب تاني.';
+
+  @override
+  String get reminderHealthRetry => 'جرّب تاني';
 }

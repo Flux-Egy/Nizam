@@ -1518,5 +1518,9 @@
   "recoveryStepPhoneOut": "Keep the phone out of the bedroom and use an alarm clock",
   "recoveryStepSafeSearch": "Lock SafeSearch in Google and YouTube",
   "recoveryStepCleanFeed": "Mute or remove the accounts and groups that open the door",
-  "recoveryStepTellSomeone": "Tell someone you trust that you are trying, and agree they check on you"
+  "recoveryStepTellSomeone": "Tell someone you trust that you are trying, and agree they check on you",
+  "reminderHealthTitle": "Reminders not set",
+  "reminderHealthLine": "The «{channel}» reminder could not be set on the phone",
+  "reminderHealthHint": "Check that notifications are allowed in the phone's settings, then try again.",
+  "reminderHealthRetry": "Try again"
 }

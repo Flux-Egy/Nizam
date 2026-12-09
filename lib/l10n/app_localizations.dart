@@ -7230,6 +7230,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'قول لحد تثق فيه إنك بتحاول، واتفقوا إنه يسألك'**
   String get recoveryStepTellSomeone;
+
+  /// No description provided for @reminderHealthTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكيرات مش متسجلة'**
+  String get reminderHealthTitle;
+
+  /// No description provided for @reminderHealthLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير «{channel}» مش بيتسجل على الموبايل'**
+  String reminderHealthLine(String channel);
+
+  /// No description provided for @reminderHealthHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتأكد إن الإشعارات مسموحة من إعدادات الموبايل، وبعدين جرّب تاني.'**
+  String get reminderHealthHint;
+
+  /// No description provided for @reminderHealthRetry.
+  ///
+  /// In ar, this message translates to:
+  /// **'جرّب تاني'**
+  String get reminderHealthRetry;
 }
 
 class _AppLocalizationsDelegate

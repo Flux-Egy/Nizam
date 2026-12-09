@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -29,6 +30,20 @@ final appDatabaseProvider = Provider<AppDatabase>((ref) {
 final notificationGatewayProvider = Provider<NotificationGateway>(
   (ref) => const NoopNotificationGateway(),
 );
+
+/// Reminders the phone refused to schedule, when the gateway can report them.
+final reminderFailuresProvider =
+    Provider<ValueListenable<Map<NotificationChannel, ReminderFailure>>>((ref) {
+      final gateway = ref.watch(notificationGatewayProvider);
+      // The test and no-op gateways do not report failures; the real one does.
+      if (gateway is ReminderFailureReporter) {
+        return (gateway as ReminderFailureReporter).failures;
+      }
+      return _noReminderFailures;
+    });
+
+final ValueNotifier<Map<NotificationChannel, ReminderFailure>>
+_noReminderFailures = ValueNotifier(const {});
 
 /// The route of the notification that launched the app, if any.
 final launchRouteProvider = Provider<String?>((ref) => null);

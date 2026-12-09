@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 /// The Android notification channels the app posts to. Users can mute each
 /// one separately from the system settings.
 enum NotificationChannel {
@@ -25,6 +26,34 @@ enum NotificationChannel {
   final String id;
   final String label;
   final String description;
+}
+
+/// A reminder the phone refused to schedule.
+///
+/// The user has to be told: a reminder he believes is set but will never
+/// arrive is worse than one he knows is missing.
+class ReminderFailure {
+  const ReminderFailure({
+    required this.channel,
+    required this.at,
+    required this.detail,
+  });
+
+  final NotificationChannel channel;
+  final DateTime at;
+
+  /// The platform's own words, for the report line in settings.
+  final String detail;
+}
+
+/// Implemented by gateways that can say which reminders the phone refused.
+///
+/// Kept separate from [NotificationGateway] so the test and no-op gateways
+/// stay one-liners; the settings page checks for it with `is`.
+abstract interface class ReminderFailureReporter {
+  /// One entry per channel that has a reminder the phone would not take.
+  /// A later success on the same channel clears it.
+  ValueListenable<Map<NotificationChannel, ReminderFailure>> get failures;
 }
 
 /// What the app needs from a notification system.

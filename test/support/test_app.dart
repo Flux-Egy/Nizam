@@ -51,6 +51,7 @@ Future<TestApp> pumpNizamApp(
   Stream<CompassReading> Function(double, double)? compass,
   Mushaf? mushaf,
   HealthPlatform? health,
+  FakeNotificationGateway? gateway,
   bool onboarded = true,
 }) async {
   // Lay the app out on a phone-sized screen, drawn at 2 pixels per dp.
@@ -66,7 +67,7 @@ Future<TestApp> pumpNizamApp(
   });
   final prefs = await SharedPreferences.getInstance();
   final db = database ?? createTestDatabase();
-  final notifications = FakeNotificationGateway();
+  final notifications = gateway ?? FakeNotificationGateway();
 
   await tester.pumpWidget(
     ProviderScope(

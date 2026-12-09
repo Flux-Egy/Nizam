@@ -24,6 +24,7 @@ import '../domain/app_settings.dart';
 import 'about_screen.dart';
 import 'appearance_screen.dart';
 import 'app_lock.dart';
+import 'reminder_health_card.dart';
 import 'settings_controller.dart';
 
 /// Whether the system currently lets the app post notifications.
@@ -137,6 +138,9 @@ class SettingsScreen extends ConsumerWidget {
           _Group(
             title: l10n.settingsNotifications,
             children: [
+              ReminderHealthCard(
+                onRetry: () => _resyncAllReminders(ref),
+              ),
               if (!hasPermission)
                 ListTile(
                   leading: Icon(
