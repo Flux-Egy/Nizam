@@ -290,8 +290,12 @@ class LocalNotificationService
     tz.TZDateTime date,
     DateTimeComponents? repeat,
   ) async {
+    // Quiet hours are for reminders the app chose; prayers and the risky-hour
+    // nudge are minutes the person picked themselves, and silencing them is
+    // the same as never scheduling them.
     final quiet =
         channel != NotificationChannel.prayers &&
+        channel != NotificationChannel.recovery &&
         (isQuiet?.call(date.hour * 60 + date.minute) ?? false);
     try {
       await _plugin.zonedSchedule(
