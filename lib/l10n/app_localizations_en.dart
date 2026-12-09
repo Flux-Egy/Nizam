@@ -3845,4 +3845,298 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get financeShowRecent => 'Recent expenses';
+
+  @override
+  String get recoveryTitle => 'Recovery';
+
+  @override
+  String get recoveryUrgeNow => 'I have an urge right now';
+
+  @override
+  String get recoveryStreakLabel => 'Current streak';
+
+  @override
+  String get recoveryBestStreak => 'Best streak';
+
+  @override
+  String recoveryDaysCount(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get recoveryThisWeek => 'This week';
+
+  @override
+  String recoveryUrgesCount(int count) {
+    return '$count urges';
+  }
+
+  @override
+  String recoverySlipsCount(int count) {
+    return '$count slips';
+  }
+
+  @override
+  String get recoveryResistedShare => 'Got through it';
+
+  @override
+  String get recoveryPatterns => 'Your patterns';
+
+  @override
+  String recoveryRiskyHour(String hour) {
+    return 'Riskiest hour: $hour';
+  }
+
+  @override
+  String get recoveryTopTriggers => 'What comes before it';
+
+  @override
+  String get recoveryNotEnoughData =>
+      'Log a few more before the patterns mean anything';
+
+  @override
+  String get recoveryPlan => 'Your plan';
+
+  @override
+  String get recoveryReasons => 'Why you stopped';
+
+  @override
+  String get recoveryAddReason => 'Add a reason';
+
+  @override
+  String get recoveryReasonsHint =>
+      'Write it in your own words. It shows up at the hard moment.';
+
+  @override
+  String get recoveryActions => 'Replacements under a minute';
+
+  @override
+  String get recoveryAddAction => 'Add an action';
+
+  @override
+  String get recoveryActionsHint =>
+      'Anything you can start in under a minute that breaks the moment.';
+
+  @override
+  String recoveryHelpedTimes(int count) {
+    return 'Helped $count times';
+  }
+
+  @override
+  String get recoveryFriction => 'Make it harder to reach';
+
+  @override
+  String get recoveryFrictionHint =>
+      'One-time steps that put distance between you and it.';
+
+  @override
+  String recoveryFrictionProgress(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String get recoveryHistory => 'History';
+
+  @override
+  String get recoveryHistoryEmpty => 'Nothing logged yet';
+
+  @override
+  String get recoveryUrgeTitle => 'An urge';
+
+  @override
+  String get recoveryTriggerQuestion => 'What is going on?';
+
+  @override
+  String get recoveryTriggerSkip => 'Not now';
+
+  @override
+  String get recoveryBreatheTitle => 'Take 90 seconds';
+
+  @override
+  String get recoveryBreatheHint =>
+      'In for 4, hold 4, out for 6. The timer runs by itself.';
+
+  @override
+  String get recoveryBreatheDone => 'Done';
+
+  @override
+  String get recoveryPickAction => 'Do one of these now';
+
+  @override
+  String get recoveryActionDone => 'Did it';
+
+  @override
+  String get recoveryHowIsIt => 'Is it gone?';
+
+  @override
+  String get recoveryPassed => 'Passed';
+
+  @override
+  String get recoveryStillThere => 'Still there';
+
+  @override
+  String get recoverySlipped => 'I slipped';
+
+  @override
+  String get recoveryLogSlip => 'Log a slip';
+
+  @override
+  String get recoverySlipLogged => 'Logged. Tomorrow is a new day.';
+
+  @override
+  String get recoveryUrgeLogged => 'Logged';
+
+  @override
+  String get recoveryEmergency => 'If it is strong';
+
+  @override
+  String get recoveryRememberThis => 'Remember this';
+
+  @override
+  String get recoveryNoReasonYet =>
+      'No reason written yet. Add one in the section.';
+
+  @override
+  String get recoveryNightReminder => 'Risky-hour reminder';
+
+  @override
+  String get recoveryNightReminderHint =>
+      'A daily nudge at the hour your own log says is riskiest.';
+
+  @override
+  String get recoveryDisabled =>
+      'The recovery section is switched off in settings';
+
+  @override
+  String get recoveryPrivacyHint =>
+      'Everything here stays on the phone. If you want, lock the app with a fingerprint or PIN in settings.';
+
+  @override
+  String get recoveryOpenPrivacy => 'Open settings';
+
+  @override
+  String get recoveryToday => 'Today';
+
+  @override
+  String get recoveryDelete => 'Delete';
+
+  @override
+  String get recoveryIntensityQuestion => 'How strong?';
+
+  @override
+  String get recoveryIntensityLight => 'Light';
+
+  @override
+  String get recoveryIntensityMedium => 'Medium';
+
+  @override
+  String get recoveryIntensityStrong => 'Strong';
+
+  @override
+  String get recoveryNoteHint => 'Note (optional)';
+
+  @override
+  String get recoverySave => 'Save';
+
+  @override
+  String get recoveryCancel => 'Cancel';
+
+  @override
+  String get recoveryStartFresh => 'Start fresh';
+
+  @override
+  String get recoveryStreakRestart =>
+      'The streak starts again from here. No lectures.';
+
+  @override
+  String get recoveryHoursTitle => 'Urges across the day';
+
+  @override
+  String get recoveryNoLogsYet =>
+      'Nothing logged yet. Patterns show up here once you do.';
+
+  @override
+  String recoveryLoggedAt(String when) {
+    return '$when';
+  }
+
+  @override
+  String get recoveryAddOwn => 'Add your own';
+
+  @override
+  String get recoveryTriggerAlone => 'Alone';
+
+  @override
+  String get recoveryTriggerBored => 'Bored';
+
+  @override
+  String get recoveryTriggerStressed => 'Stressed';
+
+  @override
+  String get recoveryTriggerLateNight => 'Late at night';
+
+  @override
+  String get recoveryTriggerPhoneInBed => 'Phone in bed';
+
+  @override
+  String get recoveryTriggerImages => 'Images or videos';
+
+  @override
+  String get recoveryTriggerSocialMedia => 'Social media';
+
+  @override
+  String get recoveryTriggerTired => 'Tired';
+
+  @override
+  String get recoveryTriggerOther => 'Something else';
+
+  @override
+  String get recoveryActionWater => 'A glass of cold water';
+
+  @override
+  String get recoveryActionLeave => 'Leave the phone and go to another room';
+
+  @override
+  String get recoveryActionPushups => '10 push-ups';
+
+  @override
+  String get recoveryActionWudu => 'Wudu and two rak\'ah';
+
+  @override
+  String get recoveryActionWalk => 'Walk outside for 5 minutes';
+
+  @override
+  String get recoveryActionShower => 'A cold shower';
+
+  @override
+  String get recoveryActionWrite => 'Write what you feel in the diary';
+
+  @override
+  String get recoveryActionCall => 'Call a friend';
+
+  @override
+  String get recoveryStepAppTimers =>
+      'Set app timers on social apps from the phone settings';
+
+  @override
+  String get recoveryStepBlockSites =>
+      'Turn on a family filter (Cloudflare Family or NextDNS) on the phone and Wi-Fi';
+
+  @override
+  String get recoveryStepGrayscale => 'Turn on grayscale, it kills the pull';
+
+  @override
+  String get recoveryStepPhoneOut =>
+      'Keep the phone out of the bedroom and use an alarm clock';
+
+  @override
+  String get recoveryStepSafeSearch => 'Lock SafeSearch in Google and YouTube';
+
+  @override
+  String get recoveryStepCleanFeed =>
+      'Mute or remove the accounts and groups that open the door';
+
+  @override
+  String get recoveryStepTellSomeone =>
+      'Tell someone you trust that you are trying, and agree they check on you';
 }

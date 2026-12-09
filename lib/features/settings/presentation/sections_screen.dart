@@ -18,6 +18,7 @@ String moduleLabel(AppLocalizations l10n, NizamModule module) =>
       NizamModule.report => l10n.reportTitle,
       NizamModule.diary => l10n.diaryTitle,
       NizamModule.life => l10n.lifeTitle,
+      NizamModule.recovery => l10n.recoveryTitle,
     };
 
 /// One switch per module, so the app only shows what the user wants.

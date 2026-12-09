@@ -6,6 +6,7 @@ import '../../features/health/domain/activity.dart';
 import '../../features/health/domain/health.dart';
 import '../../features/money/domain/money.dart';
 import '../../features/prayer/domain/prayer.dart';
+import '../../features/recovery/domain/recovery.dart';
 import '../../features/tasks/domain/task.dart';
 
 /// Columns every synced table shares.
@@ -546,6 +547,53 @@ class YearlyGoals extends Table with SyncColumns {
   IntColumn get target => integer().withDefault(const Constant(0))();
   TextColumn get unit => text().withDefault(const Constant(''))();
   IntColumn get current => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// One logged moment in the recovery section: an urge (with how it ended) or
+/// a slip logged on its own.
+@DataClassName('RecoveryEventRow')
+@TableIndex(name: 'recovery_events_at', columns: {#at})
+class RecoveryEvents extends Table with SyncColumns {
+  TextColumn get kind => textEnum<RecoveryEventKind>()();
+  DateTimeColumn get at => dateTime()();
+
+  /// `yyyy-MM-dd`, local.
+  TextColumn get day => text()();
+  TextColumn get intensity => textEnum<RecoveryIntensity>()();
+  TextColumn get trigger => textEnum<RecoveryTrigger>().nullable()();
+  TextColumn get outcome => textEnum<RecoveryOutcome>().nullable()();
+
+  /// The replacement action he used, by label key or his own words.
+  TextColumn get actionTaken => text().withDefault(const Constant(''))();
+  TextColumn get note => text().withDefault(const Constant(''))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// A reason to stay off it, or an action to do instead. Built-in actions are
+/// seeded once and keep their key as [label] so they can be translated.
+@DataClassName('RecoveryPlanRow')
+class RecoveryPlanItems extends Table with SyncColumns {
+  TextColumn get kind => textEnum<RecoveryPlanKind>()();
+  TextColumn get label => text()();
+  BoolColumn get builtin => boolean().withDefault(const Constant(false))();
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+  IntColumn get timesUsed => integer().withDefault(const Constant(0))();
+  IntColumn get timesHelped => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// The one-time "make it harder to reach" checklist.
+@DataClassName('RecoveryStepRow')
+class RecoverySteps extends Table with SyncColumns {
+  TextColumn get stepKey => text()();
+  BoolColumn get done => boolean().withDefault(const Constant(false))();
 
   @override
   Set<Column> get primaryKey => {id};

@@ -3859,4 +3859,294 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get financeShowRecent => 'آخر المصاريف';
+
+  @override
+  String get recoveryTitle => 'الإقلاع';
+
+  @override
+  String get recoveryUrgeNow => 'عندي رغبة دلوقتي';
+
+  @override
+  String get recoveryStreakLabel => 'السلسلة الحالية';
+
+  @override
+  String get recoveryBestStreak => 'أحسن سلسلة';
+
+  @override
+  String recoveryDaysCount(int days) {
+    return '$days يوم';
+  }
+
+  @override
+  String get recoveryThisWeek => 'الأسبوع ده';
+
+  @override
+  String recoveryUrgesCount(int count) {
+    return '$count رغبة';
+  }
+
+  @override
+  String recoverySlipsCount(int count) {
+    return '$count مرة وقعت';
+  }
+
+  @override
+  String get recoveryResistedShare => 'عدّت من غير ما تقع';
+
+  @override
+  String get recoveryPatterns => 'أنماطك';
+
+  @override
+  String recoveryRiskyHour(String hour) {
+    return 'أكتر وقت خطر: $hour';
+  }
+
+  @override
+  String get recoveryTopTriggers => 'أكتر حاجة بتسبقها';
+
+  @override
+  String get recoveryNotEnoughData =>
+      'لسه محتاج تسجل كام مرة عشان تطلع الأنماط';
+
+  @override
+  String get recoveryPlan => 'خطتك';
+
+  @override
+  String get recoveryReasons => 'ليه بطلت';
+
+  @override
+  String get recoveryAddReason => 'ضيف سبب';
+
+  @override
+  String get recoveryReasonsHint =>
+      'اكتب سببك بكلامك، هيظهرلك في اللحظة الصعبة.';
+
+  @override
+  String get recoveryActions => 'بدائل أقل من دقيقة';
+
+  @override
+  String get recoveryAddAction => 'ضيف بديل';
+
+  @override
+  String get recoveryActionsHint =>
+      'أي حاجة تعملها في أقل من دقيقة وتكسر اللحظة.';
+
+  @override
+  String recoveryHelpedTimes(int count) {
+    return 'نفع $count مرة';
+  }
+
+  @override
+  String get recoveryFriction => 'قلل الوصول';
+
+  @override
+  String get recoveryFrictionHint => 'خطوات تعملها مرة واحدة تخلي الوصول أصعب.';
+
+  @override
+  String recoveryFrictionProgress(int done, int total) {
+    return '$done من $total';
+  }
+
+  @override
+  String get recoveryHistory => 'السجل';
+
+  @override
+  String get recoveryHistoryEmpty => 'مفيش حاجة متسجلة لسه';
+
+  @override
+  String get recoveryUrgeTitle => 'لحظة رغبة';
+
+  @override
+  String get recoveryTriggerQuestion => 'إيه اللي جاي في دماغك؟';
+
+  @override
+  String get recoveryTriggerSkip => 'مش مهم دلوقتي';
+
+  @override
+  String get recoveryBreatheTitle => 'خد 90 ثانية';
+
+  @override
+  String get recoveryBreatheHint =>
+      'شهيق 4 ثواني، حبس 4، زفير 6. العداد بيخلص لوحده.';
+
+  @override
+  String get recoveryBreatheDone => 'خلصت';
+
+  @override
+  String get recoveryPickAction => 'اعمل حاجة منهم دلوقتي';
+
+  @override
+  String get recoveryActionDone => 'عملتها';
+
+  @override
+  String get recoveryHowIsIt => 'الرغبة راحت؟';
+
+  @override
+  String get recoveryPassed => 'عدّت';
+
+  @override
+  String get recoveryStillThere => 'لسه موجودة';
+
+  @override
+  String get recoverySlipped => 'وقعت';
+
+  @override
+  String get recoveryLogSlip => 'سجل إنك وقعت';
+
+  @override
+  String get recoverySlipLogged => 'متسجل. بكرة يوم جديد.';
+
+  @override
+  String get recoveryUrgeLogged => 'متسجل';
+
+  @override
+  String get recoveryEmergency => 'لو الرغبة قوية';
+
+  @override
+  String get recoveryRememberThis => 'افتكر ده';
+
+  @override
+  String get recoveryNoReasonYet => 'لسه مفيش سبب مكتوب. اكتب واحد في القسم.';
+
+  @override
+  String get recoveryNightReminder => 'تذكير وقت الخطر';
+
+  @override
+  String get recoveryNightReminderHint =>
+      'تنبيه يومي في الوقت اللي بيطلع من سجلك إنه أخطر.';
+
+  @override
+  String get recoveryDisabled => 'قسم الإقلاع مقفول من الإعدادات';
+
+  @override
+  String get recoveryPrivacyHint =>
+      'كل حاجة هنا على الموبايل بس. لو حابب، اقفل التطبيق ببصمة أو PIN من الإعدادات.';
+
+  @override
+  String get recoveryOpenPrivacy => 'افتح الإعدادات';
+
+  @override
+  String get recoveryToday => 'النهارده';
+
+  @override
+  String get recoveryDelete => 'امسح';
+
+  @override
+  String get recoveryIntensityQuestion => 'قوية قد إيه؟';
+
+  @override
+  String get recoveryIntensityLight => 'خفيفة';
+
+  @override
+  String get recoveryIntensityMedium => 'متوسطة';
+
+  @override
+  String get recoveryIntensityStrong => 'قوية';
+
+  @override
+  String get recoveryNoteHint => 'ملاحظة (اختياري)';
+
+  @override
+  String get recoverySave => 'حفظ';
+
+  @override
+  String get recoveryCancel => 'إلغاء';
+
+  @override
+  String get recoveryStartFresh => 'ابدأ من جديد';
+
+  @override
+  String get recoveryStreakRestart =>
+      'السلسلة بتبدأ من جديد من هنا. مفيش كلام محاضرات.';
+
+  @override
+  String get recoveryHoursTitle => 'الرغبات على مدار اليوم';
+
+  @override
+  String get recoveryNoLogsYet =>
+      'لسه مفيش سجل. أول ما تسجل، الأنماط هتظهر هنا.';
+
+  @override
+  String recoveryLoggedAt(String when) {
+    return '$when';
+  }
+
+  @override
+  String get recoveryAddOwn => 'ضيف بتاعك';
+
+  @override
+  String get recoveryTriggerAlone => 'لوحدي';
+
+  @override
+  String get recoveryTriggerBored => 'ملل';
+
+  @override
+  String get recoveryTriggerStressed => 'توتر';
+
+  @override
+  String get recoveryTriggerLateNight => 'وقت متأخر';
+
+  @override
+  String get recoveryTriggerPhoneInBed => 'الموبايل في السرير';
+
+  @override
+  String get recoveryTriggerImages => 'صور أو فيديوهات';
+
+  @override
+  String get recoveryTriggerSocialMedia => 'سوشيال ميديا';
+
+  @override
+  String get recoveryTriggerTired => 'تعبان';
+
+  @override
+  String get recoveryTriggerOther => 'حاجة تانية';
+
+  @override
+  String get recoveryActionWater => 'كوباية مية ساقعة';
+
+  @override
+  String get recoveryActionLeave => 'اقفل الموبايل واقعد في أوضة تانية';
+
+  @override
+  String get recoveryActionPushups => '10 ضغط';
+
+  @override
+  String get recoveryActionWudu => 'اتوضي وصلي ركعتين';
+
+  @override
+  String get recoveryActionWalk => 'اخرج مشي 5 دقايق';
+
+  @override
+  String get recoveryActionShower => 'دش بمية ساقعة';
+
+  @override
+  String get recoveryActionWrite => 'اكتب اللي حاسه في اليوميات';
+
+  @override
+  String get recoveryActionCall => 'كلم حد من صحابك';
+
+  @override
+  String get recoveryStepAppTimers =>
+      'حط وقت استخدام لتطبيقات السوشيال من إعدادات الموبايل';
+
+  @override
+  String get recoveryStepBlockSites =>
+      'فعّل فلتر عائلي (زي Cloudflare Family أو NextDNS) على الموبايل والواي فاي';
+
+  @override
+  String get recoveryStepGrayscale => 'شغّل الوضع الرمادي، بيقلل الإغراء';
+
+  @override
+  String get recoveryStepPhoneOut => 'خلّي الموبايل بره أوضة النوم وانزل منبه';
+
+  @override
+  String get recoveryStepSafeSearch => 'اقفل البحث الآمن في جوجل ويوتيوب';
+
+  @override
+  String get recoveryStepCleanFeed =>
+      'امسح أو خبّي الحسابات والجروبات اللي بتفتح الباب';
+
+  @override
+  String get recoveryStepTellSomeone =>
+      'قول لحد تثق فيه إنك بتحاول، واتفقوا إنه يسألك';
 }

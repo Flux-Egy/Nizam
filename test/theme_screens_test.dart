@@ -106,6 +106,7 @@ void main() {
           'الإنجازات',
           'تقرير الشهر',
           'اليوميات',
+          'الإقلاع',
         ]) {
           await scrollPageTo(tester, HomeScreen, find.text(module));
           await tester.tap(find.text(module));

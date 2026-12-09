@@ -1181,23 +1181,74 @@
   "weeklyReviewHabits": "Habit check-ins this week",
   "weeklyReviewMood": "Avg mood",
   "weeklyReviewUp": "Up {points} points on the week before",
-  "@weeklyReviewUp": {"placeholders": {"points": {"type": "int"}}},
+  "@weeklyReviewUp": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
   "weeklyReviewDown": "Down {points} points on the week before",
-  "@weeklyReviewDown": {"placeholders": {"points": {"type": "int"}}},
+  "@weeklyReviewDown": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
   "weeklyReviewBestDay": "Best day: {day} ({score})",
-  "@weeklyReviewBestDay": {"placeholders": {"day": {"type": "String"}, "score": {"type": "int"}}},
+  "@weeklyReviewBestDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
   "weeklyReviewActiveDays": "{count, plural, =0{No active days} =1{1 active day} other{{count} active days}}",
-  "@weeklyReviewActiveDays": {"placeholders": {"count": {"type": "int"}}},
+  "@weeklyReviewActiveDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "weeklyReviewSince": "Week since {date}",
-  "@weeklyReviewSince": {"placeholders": {"date": {"type": "String"}}},
+  "@weeklyReviewSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "moodYearTitle": "Mood in {year}",
-  "@moodYearTitle": {"placeholders": {"year": {"type": "int"}}},
+  "@moodYearTitle": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
   "moodLow": "Low",
   "moodHigh": "High",
   "bestStudyTimeTitle": "Your best study time",
   "bestStudyTimeEmpty": "Log a few more study sessions and I will tell you when you focus best.",
   "bestStudyTimeBody": "You study most between {from} and {to} ({percent}% of your time). Try to put your hardest subject there.",
-  "@bestStudyTimeBody": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}, "percent": {"type": "int"}}},
+  "@bestStudyTimeBody": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "exportCsv": "Export as CSV",
   "exportCsvHint": "One spreadsheet file per kind of data (open in Excel or Sheets)",
   "exportPdf": "PDF report",
@@ -1219,14 +1270,41 @@
   "thirtyDayEmptyMessage": "One tick a day for 30 days. Badges at 7, 14, 21 and 30.",
   "thirtyDayDone": "Done! You finished all 30 days.",
   "thirtyDayProgress": "{done} of 30 days, streak {streak}",
-  "@thirtyDayProgress": {"placeholders": {"done": {"type": "int"}, "streak": {"type": "int"}}},
+  "@thirtyDayProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "streak": {
+        "type": "int"
+      }
+    }
+  },
   "thirtyDayTickToday": "I did it today",
   "thirtyDayTickedToday": "Done today",
   "goalBreakDown": "Break into tasks",
   "goalBreakDownDone": "Added a task with {count} monthly steps",
-  "@goalBreakDownDone": {"placeholders": {"count": {"type": "int"}}},
+  "@goalBreakDownDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "goalStepTitle": "Month {month}: reach {total} {unit}",
-  "@goalStepTitle": {"placeholders": {"month": {"type": "int"}, "total": {"type": "int"}, "unit": {"type": "String"}}},
+  "@goalStepTitle": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "searchHint": "Search tasks, ideas, books, goals",
   "searchNoResults": "Nothing found",
   "searchTitle": "Search",
@@ -1238,13 +1316,40 @@
   "ramadanFasted": "Fasted",
   "ramadanTaraweeh": "Taraweeh",
   "ramadanDayLabel": "Day {day}",
-  "@ramadanDayLabel": {"placeholders": {"day": {"type": "int"}}},
+  "@ramadanDayLabel": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "ramadanDayOf": "Today is day {day} of Ramadan",
-  "@ramadanDayOf": {"placeholders": {"day": {"type": "int"}}},
+  "@ramadanDayOf": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "ramadanStartsIn": "Ramadan starts in {days} days",
-  "@ramadanStartsIn": {"placeholders": {"days": {"type": "int"}}},
+  "@ramadanStartsIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "ramadanSummary": "{fasted} days fasted, {taraweeh} taraweeh nights",
-  "@ramadanSummary": {"placeholders": {"fasted": {"type": "int"}, "taraweeh": {"type": "int"}}},
+  "@ramadanSummary": {
+    "placeholders": {
+      "fasted": {
+        "type": "int"
+      },
+      "taraweeh": {
+        "type": "int"
+      }
+    }
+  },
   "zakatTitle": "Zakat calculator",
   "zakatIntro": "Enter what you have held for a full lunar year. The gold price is per gram today.",
   "zakatCash": "Cash and savings",
@@ -1254,9 +1359,21 @@
   "zakatDebts": "Debts you owe now",
   "zakatNeedPrice": "Enter the gold price per gram to see the nisab",
   "zakatDue": "Zakat due: {amount}",
-  "@zakatDue": {"placeholders": {"amount": {"type": "String"}}},
+  "@zakatDue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "zakatBelowNisab": "Below the nisab ({nisab}). No zakat due.",
-  "@zakatBelowNisab": {"placeholders": {"nisab": {"type": "String"}}},
+  "@zakatBelowNisab": {
+    "placeholders": {
+      "nisab": {
+        "type": "String"
+      }
+    }
+  },
   "zakatNote": "Nisab is 85 g of gold and the rate is 2.5%. This is an estimate; ask a scholar for special cases.",
   "windDownTitle": "Wind-down routine",
   "windDownSubtitle": "A nightly reminder to start winding down",
@@ -1275,9 +1392,21 @@
   "voiceNoteStop": "Stop",
   "voiceNoteFailed": "Could not record. Check the microphone permission.",
   "voiceNotesCount": "{count} voice notes",
-  "@voiceNotesCount": {"placeholders": {"count": {"type": "int"}}},
+  "@voiceNotesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "voiceNoteLabel": "Voice note {n}",
-  "@voiceNoteLabel": {"placeholders": {"n": {"type": "int"}}},
+  "@voiceNoteLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "moneyThisWeek": "This week",
   "moneySetWeeklyBudget": "Weekly budget",
   "moneyDisabled": "The money section is off. Turn it on in Finance settings.",
@@ -1301,5 +1430,93 @@
   "financeShowChart": "Spending by category",
   "financeShowGoals": "Savings goals",
   "financeShowDebts": "Debts",
-  "financeShowRecent": "Recent expenses"
+  "financeShowRecent": "Recent expenses",
+  "recoveryTitle": "Recovery",
+  "recoveryUrgeNow": "I have an urge right now",
+  "recoveryStreakLabel": "Current streak",
+  "recoveryBestStreak": "Best streak",
+  "recoveryDaysCount": "{days} days",
+  "recoveryThisWeek": "This week",
+  "recoveryUrgesCount": "{count} urges",
+  "recoverySlipsCount": "{count} slips",
+  "recoveryResistedShare": "Got through it",
+  "recoveryPatterns": "Your patterns",
+  "recoveryRiskyHour": "Riskiest hour: {hour}",
+  "recoveryTopTriggers": "What comes before it",
+  "recoveryNotEnoughData": "Log a few more before the patterns mean anything",
+  "recoveryPlan": "Your plan",
+  "recoveryReasons": "Why you stopped",
+  "recoveryAddReason": "Add a reason",
+  "recoveryReasonsHint": "Write it in your own words. It shows up at the hard moment.",
+  "recoveryActions": "Replacements under a minute",
+  "recoveryAddAction": "Add an action",
+  "recoveryActionsHint": "Anything you can start in under a minute that breaks the moment.",
+  "recoveryHelpedTimes": "Helped {count} times",
+  "recoveryFriction": "Make it harder to reach",
+  "recoveryFrictionHint": "One-time steps that put distance between you and it.",
+  "recoveryFrictionProgress": "{done} of {total}",
+  "recoveryHistory": "History",
+  "recoveryHistoryEmpty": "Nothing logged yet",
+  "recoveryUrgeTitle": "An urge",
+  "recoveryTriggerQuestion": "What is going on?",
+  "recoveryTriggerSkip": "Not now",
+  "recoveryBreatheTitle": "Take 90 seconds",
+  "recoveryBreatheHint": "In for 4, hold 4, out for 6. The timer runs by itself.",
+  "recoveryBreatheDone": "Done",
+  "recoveryPickAction": "Do one of these now",
+  "recoveryActionDone": "Did it",
+  "recoveryHowIsIt": "Is it gone?",
+  "recoveryPassed": "Passed",
+  "recoveryStillThere": "Still there",
+  "recoverySlipped": "I slipped",
+  "recoveryLogSlip": "Log a slip",
+  "recoverySlipLogged": "Logged. Tomorrow is a new day.",
+  "recoveryUrgeLogged": "Logged",
+  "recoveryEmergency": "If it is strong",
+  "recoveryRememberThis": "Remember this",
+  "recoveryNoReasonYet": "No reason written yet. Add one in the section.",
+  "recoveryNightReminder": "Risky-hour reminder",
+  "recoveryNightReminderHint": "A daily nudge at the hour your own log says is riskiest.",
+  "recoveryDisabled": "The recovery section is switched off in settings",
+  "recoveryPrivacyHint": "Everything here stays on the phone. If you want, lock the app with a fingerprint or PIN in settings.",
+  "recoveryOpenPrivacy": "Open settings",
+  "recoveryToday": "Today",
+  "recoveryDelete": "Delete",
+  "recoveryIntensityQuestion": "How strong?",
+  "recoveryIntensityLight": "Light",
+  "recoveryIntensityMedium": "Medium",
+  "recoveryIntensityStrong": "Strong",
+  "recoveryNoteHint": "Note (optional)",
+  "recoverySave": "Save",
+  "recoveryCancel": "Cancel",
+  "recoveryStartFresh": "Start fresh",
+  "recoveryStreakRestart": "The streak starts again from here. No lectures.",
+  "recoveryHoursTitle": "Urges across the day",
+  "recoveryNoLogsYet": "Nothing logged yet. Patterns show up here once you do.",
+  "recoveryLoggedAt": "{when}",
+  "recoveryAddOwn": "Add your own",
+  "recoveryTriggerAlone": "Alone",
+  "recoveryTriggerBored": "Bored",
+  "recoveryTriggerStressed": "Stressed",
+  "recoveryTriggerLateNight": "Late at night",
+  "recoveryTriggerPhoneInBed": "Phone in bed",
+  "recoveryTriggerImages": "Images or videos",
+  "recoveryTriggerSocialMedia": "Social media",
+  "recoveryTriggerTired": "Tired",
+  "recoveryTriggerOther": "Something else",
+  "recoveryActionWater": "A glass of cold water",
+  "recoveryActionLeave": "Leave the phone and go to another room",
+  "recoveryActionPushups": "10 push-ups",
+  "recoveryActionWudu": "Wudu and two rak'ah",
+  "recoveryActionWalk": "Walk outside for 5 minutes",
+  "recoveryActionShower": "A cold shower",
+  "recoveryActionWrite": "Write what you feel in the diary",
+  "recoveryActionCall": "Call a friend",
+  "recoveryStepAppTimers": "Set app timers on social apps from the phone settings",
+  "recoveryStepBlockSites": "Turn on a family filter (Cloudflare Family or NextDNS) on the phone and Wi-Fi",
+  "recoveryStepGrayscale": "Turn on grayscale, it kills the pull",
+  "recoveryStepPhoneOut": "Keep the phone out of the bedroom and use an alarm clock",
+  "recoveryStepSafeSearch": "Lock SafeSearch in Google and YouTube",
+  "recoveryStepCleanFeed": "Mute or remove the accounts and groups that open the door",
+  "recoveryStepTellSomeone": "Tell someone you trust that you are trying, and agree they check on you"
 }

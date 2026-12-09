@@ -19614,6 +19614,1901 @@ class YearlyGoalsCompanion extends UpdateCompanion<YearlyGoalRow> {
   }
 }
 
+class $RecoveryEventsTable extends RecoveryEvents
+    with TableInfo<$RecoveryEventsTable, RecoveryEventRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RecoveryEventsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isDirtyMeta = const VerificationMeta(
+    'isDirty',
+  );
+  @override
+  late final GeneratedColumn<bool> isDirty = GeneratedColumn<bool>(
+    'is_dirty',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_dirty" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<RecoveryEventKind, String> kind =
+      GeneratedColumn<String>(
+        'kind',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<RecoveryEventKind>($RecoveryEventsTable.$converterkind);
+  static const VerificationMeta _atMeta = const VerificationMeta('at');
+  @override
+  late final GeneratedColumn<DateTime> at = GeneratedColumn<DateTime>(
+    'at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dayMeta = const VerificationMeta('day');
+  @override
+  late final GeneratedColumn<String> day = GeneratedColumn<String>(
+    'day',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<RecoveryIntensity, String>
+  intensity = GeneratedColumn<String>(
+    'intensity',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<RecoveryIntensity>($RecoveryEventsTable.$converterintensity);
+  @override
+  late final GeneratedColumnWithTypeConverter<RecoveryTrigger?, String>
+  trigger = GeneratedColumn<String>(
+    'trigger',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<RecoveryTrigger?>($RecoveryEventsTable.$convertertriggern);
+  @override
+  late final GeneratedColumnWithTypeConverter<RecoveryOutcome?, String>
+  outcome = GeneratedColumn<String>(
+    'outcome',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<RecoveryOutcome?>($RecoveryEventsTable.$converteroutcomen);
+  static const VerificationMeta _actionTakenMeta = const VerificationMeta(
+    'actionTaken',
+  );
+  @override
+  late final GeneratedColumn<String> actionTaken = GeneratedColumn<String>(
+    'action_taken',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    isDirty,
+    kind,
+    at,
+    day,
+    intensity,
+    trigger,
+    outcome,
+    actionTaken,
+    note,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'recovery_events';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RecoveryEventRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('is_dirty')) {
+      context.handle(
+        _isDirtyMeta,
+        isDirty.isAcceptableOrUnknown(data['is_dirty']!, _isDirtyMeta),
+      );
+    }
+    if (data.containsKey('at')) {
+      context.handle(_atMeta, at.isAcceptableOrUnknown(data['at']!, _atMeta));
+    } else if (isInserting) {
+      context.missing(_atMeta);
+    }
+    if (data.containsKey('day')) {
+      context.handle(
+        _dayMeta,
+        day.isAcceptableOrUnknown(data['day']!, _dayMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dayMeta);
+    }
+    if (data.containsKey('action_taken')) {
+      context.handle(
+        _actionTakenMeta,
+        actionTaken.isAcceptableOrUnknown(
+          data['action_taken']!,
+          _actionTakenMeta,
+        ),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RecoveryEventRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RecoveryEventRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      isDirty: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_dirty'],
+      )!,
+      kind: $RecoveryEventsTable.$converterkind.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}kind'],
+        )!,
+      ),
+      at: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}at'],
+      )!,
+      day: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}day'],
+      )!,
+      intensity: $RecoveryEventsTable.$converterintensity.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}intensity'],
+        )!,
+      ),
+      trigger: $RecoveryEventsTable.$convertertriggern.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}trigger'],
+        ),
+      ),
+      outcome: $RecoveryEventsTable.$converteroutcomen.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}outcome'],
+        ),
+      ),
+      actionTaken: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}action_taken'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      )!,
+    );
+  }
+
+  @override
+  $RecoveryEventsTable createAlias(String alias) {
+    return $RecoveryEventsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<RecoveryEventKind, String, String> $converterkind =
+      const EnumNameConverter<RecoveryEventKind>(RecoveryEventKind.values);
+  static JsonTypeConverter2<RecoveryIntensity, String, String>
+  $converterintensity = const EnumNameConverter<RecoveryIntensity>(
+    RecoveryIntensity.values,
+  );
+  static JsonTypeConverter2<RecoveryTrigger, String, String> $convertertrigger =
+      const EnumNameConverter<RecoveryTrigger>(RecoveryTrigger.values);
+  static JsonTypeConverter2<RecoveryTrigger?, String?, String?>
+  $convertertriggern = JsonTypeConverter2.asNullable($convertertrigger);
+  static JsonTypeConverter2<RecoveryOutcome, String, String> $converteroutcome =
+      const EnumNameConverter<RecoveryOutcome>(RecoveryOutcome.values);
+  static JsonTypeConverter2<RecoveryOutcome?, String?, String?>
+  $converteroutcomen = JsonTypeConverter2.asNullable($converteroutcome);
+}
+
+class RecoveryEventRow extends DataClass
+    implements Insertable<RecoveryEventRow> {
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final bool isDirty;
+  final RecoveryEventKind kind;
+  final DateTime at;
+
+  /// `yyyy-MM-dd`, local.
+  final String day;
+  final RecoveryIntensity intensity;
+  final RecoveryTrigger? trigger;
+  final RecoveryOutcome? outcome;
+
+  /// The replacement action he used, by label key or his own words.
+  final String actionTaken;
+  final String note;
+  const RecoveryEventRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.isDirty,
+    required this.kind,
+    required this.at,
+    required this.day,
+    required this.intensity,
+    this.trigger,
+    this.outcome,
+    required this.actionTaken,
+    required this.note,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['is_dirty'] = Variable<bool>(isDirty);
+    {
+      map['kind'] = Variable<String>(
+        $RecoveryEventsTable.$converterkind.toSql(kind),
+      );
+    }
+    map['at'] = Variable<DateTime>(at);
+    map['day'] = Variable<String>(day);
+    {
+      map['intensity'] = Variable<String>(
+        $RecoveryEventsTable.$converterintensity.toSql(intensity),
+      );
+    }
+    if (!nullToAbsent || trigger != null) {
+      map['trigger'] = Variable<String>(
+        $RecoveryEventsTable.$convertertriggern.toSql(trigger),
+      );
+    }
+    if (!nullToAbsent || outcome != null) {
+      map['outcome'] = Variable<String>(
+        $RecoveryEventsTable.$converteroutcomen.toSql(outcome),
+      );
+    }
+    map['action_taken'] = Variable<String>(actionTaken);
+    map['note'] = Variable<String>(note);
+    return map;
+  }
+
+  RecoveryEventsCompanion toCompanion(bool nullToAbsent) {
+    return RecoveryEventsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      isDirty: Value(isDirty),
+      kind: Value(kind),
+      at: Value(at),
+      day: Value(day),
+      intensity: Value(intensity),
+      trigger: trigger == null && nullToAbsent
+          ? const Value.absent()
+          : Value(trigger),
+      outcome: outcome == null && nullToAbsent
+          ? const Value.absent()
+          : Value(outcome),
+      actionTaken: Value(actionTaken),
+      note: Value(note),
+    );
+  }
+
+  factory RecoveryEventRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RecoveryEventRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      isDirty: serializer.fromJson<bool>(json['isDirty']),
+      kind: $RecoveryEventsTable.$converterkind.fromJson(
+        serializer.fromJson<String>(json['kind']),
+      ),
+      at: serializer.fromJson<DateTime>(json['at']),
+      day: serializer.fromJson<String>(json['day']),
+      intensity: $RecoveryEventsTable.$converterintensity.fromJson(
+        serializer.fromJson<String>(json['intensity']),
+      ),
+      trigger: $RecoveryEventsTable.$convertertriggern.fromJson(
+        serializer.fromJson<String?>(json['trigger']),
+      ),
+      outcome: $RecoveryEventsTable.$converteroutcomen.fromJson(
+        serializer.fromJson<String?>(json['outcome']),
+      ),
+      actionTaken: serializer.fromJson<String>(json['actionTaken']),
+      note: serializer.fromJson<String>(json['note']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'isDirty': serializer.toJson<bool>(isDirty),
+      'kind': serializer.toJson<String>(
+        $RecoveryEventsTable.$converterkind.toJson(kind),
+      ),
+      'at': serializer.toJson<DateTime>(at),
+      'day': serializer.toJson<String>(day),
+      'intensity': serializer.toJson<String>(
+        $RecoveryEventsTable.$converterintensity.toJson(intensity),
+      ),
+      'trigger': serializer.toJson<String?>(
+        $RecoveryEventsTable.$convertertriggern.toJson(trigger),
+      ),
+      'outcome': serializer.toJson<String?>(
+        $RecoveryEventsTable.$converteroutcomen.toJson(outcome),
+      ),
+      'actionTaken': serializer.toJson<String>(actionTaken),
+      'note': serializer.toJson<String>(note),
+    };
+  }
+
+  RecoveryEventRow copyWith({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    bool? isDirty,
+    RecoveryEventKind? kind,
+    DateTime? at,
+    String? day,
+    RecoveryIntensity? intensity,
+    Value<RecoveryTrigger?> trigger = const Value.absent(),
+    Value<RecoveryOutcome?> outcome = const Value.absent(),
+    String? actionTaken,
+    String? note,
+  }) => RecoveryEventRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    isDirty: isDirty ?? this.isDirty,
+    kind: kind ?? this.kind,
+    at: at ?? this.at,
+    day: day ?? this.day,
+    intensity: intensity ?? this.intensity,
+    trigger: trigger.present ? trigger.value : this.trigger,
+    outcome: outcome.present ? outcome.value : this.outcome,
+    actionTaken: actionTaken ?? this.actionTaken,
+    note: note ?? this.note,
+  );
+  RecoveryEventRow copyWithCompanion(RecoveryEventsCompanion data) {
+    return RecoveryEventRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      isDirty: data.isDirty.present ? data.isDirty.value : this.isDirty,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      at: data.at.present ? data.at.value : this.at,
+      day: data.day.present ? data.day.value : this.day,
+      intensity: data.intensity.present ? data.intensity.value : this.intensity,
+      trigger: data.trigger.present ? data.trigger.value : this.trigger,
+      outcome: data.outcome.present ? data.outcome.value : this.outcome,
+      actionTaken: data.actionTaken.present
+          ? data.actionTaken.value
+          : this.actionTaken,
+      note: data.note.present ? data.note.value : this.note,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecoveryEventRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('isDirty: $isDirty, ')
+          ..write('kind: $kind, ')
+          ..write('at: $at, ')
+          ..write('day: $day, ')
+          ..write('intensity: $intensity, ')
+          ..write('trigger: $trigger, ')
+          ..write('outcome: $outcome, ')
+          ..write('actionTaken: $actionTaken, ')
+          ..write('note: $note')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    isDirty,
+    kind,
+    at,
+    day,
+    intensity,
+    trigger,
+    outcome,
+    actionTaken,
+    note,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RecoveryEventRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.isDirty == this.isDirty &&
+          other.kind == this.kind &&
+          other.at == this.at &&
+          other.day == this.day &&
+          other.intensity == this.intensity &&
+          other.trigger == this.trigger &&
+          other.outcome == this.outcome &&
+          other.actionTaken == this.actionTaken &&
+          other.note == this.note);
+}
+
+class RecoveryEventsCompanion extends UpdateCompanion<RecoveryEventRow> {
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<bool> isDirty;
+  final Value<RecoveryEventKind> kind;
+  final Value<DateTime> at;
+  final Value<String> day;
+  final Value<RecoveryIntensity> intensity;
+  final Value<RecoveryTrigger?> trigger;
+  final Value<RecoveryOutcome?> outcome;
+  final Value<String> actionTaken;
+  final Value<String> note;
+  final Value<int> rowid;
+  const RecoveryEventsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.isDirty = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.at = const Value.absent(),
+    this.day = const Value.absent(),
+    this.intensity = const Value.absent(),
+    this.trigger = const Value.absent(),
+    this.outcome = const Value.absent(),
+    this.actionTaken = const Value.absent(),
+    this.note = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RecoveryEventsCompanion.insert({
+    required String id,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.isDirty = const Value.absent(),
+    required RecoveryEventKind kind,
+    required DateTime at,
+    required String day,
+    required RecoveryIntensity intensity,
+    this.trigger = const Value.absent(),
+    this.outcome = const Value.absent(),
+    this.actionTaken = const Value.absent(),
+    this.note = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       kind = Value(kind),
+       at = Value(at),
+       day = Value(day),
+       intensity = Value(intensity);
+  static Insertable<RecoveryEventRow> custom({
+    Expression<String>? id,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<bool>? isDirty,
+    Expression<String>? kind,
+    Expression<DateTime>? at,
+    Expression<String>? day,
+    Expression<String>? intensity,
+    Expression<String>? trigger,
+    Expression<String>? outcome,
+    Expression<String>? actionTaken,
+    Expression<String>? note,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (isDirty != null) 'is_dirty': isDirty,
+      if (kind != null) 'kind': kind,
+      if (at != null) 'at': at,
+      if (day != null) 'day': day,
+      if (intensity != null) 'intensity': intensity,
+      if (trigger != null) 'trigger': trigger,
+      if (outcome != null) 'outcome': outcome,
+      if (actionTaken != null) 'action_taken': actionTaken,
+      if (note != null) 'note': note,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RecoveryEventsCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<bool>? isDirty,
+    Value<RecoveryEventKind>? kind,
+    Value<DateTime>? at,
+    Value<String>? day,
+    Value<RecoveryIntensity>? intensity,
+    Value<RecoveryTrigger?>? trigger,
+    Value<RecoveryOutcome?>? outcome,
+    Value<String>? actionTaken,
+    Value<String>? note,
+    Value<int>? rowid,
+  }) {
+    return RecoveryEventsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      isDirty: isDirty ?? this.isDirty,
+      kind: kind ?? this.kind,
+      at: at ?? this.at,
+      day: day ?? this.day,
+      intensity: intensity ?? this.intensity,
+      trigger: trigger ?? this.trigger,
+      outcome: outcome ?? this.outcome,
+      actionTaken: actionTaken ?? this.actionTaken,
+      note: note ?? this.note,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (isDirty.present) {
+      map['is_dirty'] = Variable<bool>(isDirty.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(
+        $RecoveryEventsTable.$converterkind.toSql(kind.value),
+      );
+    }
+    if (at.present) {
+      map['at'] = Variable<DateTime>(at.value);
+    }
+    if (day.present) {
+      map['day'] = Variable<String>(day.value);
+    }
+    if (intensity.present) {
+      map['intensity'] = Variable<String>(
+        $RecoveryEventsTable.$converterintensity.toSql(intensity.value),
+      );
+    }
+    if (trigger.present) {
+      map['trigger'] = Variable<String>(
+        $RecoveryEventsTable.$convertertriggern.toSql(trigger.value),
+      );
+    }
+    if (outcome.present) {
+      map['outcome'] = Variable<String>(
+        $RecoveryEventsTable.$converteroutcomen.toSql(outcome.value),
+      );
+    }
+    if (actionTaken.present) {
+      map['action_taken'] = Variable<String>(actionTaken.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecoveryEventsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('isDirty: $isDirty, ')
+          ..write('kind: $kind, ')
+          ..write('at: $at, ')
+          ..write('day: $day, ')
+          ..write('intensity: $intensity, ')
+          ..write('trigger: $trigger, ')
+          ..write('outcome: $outcome, ')
+          ..write('actionTaken: $actionTaken, ')
+          ..write('note: $note, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RecoveryPlanItemsTable extends RecoveryPlanItems
+    with TableInfo<$RecoveryPlanItemsTable, RecoveryPlanRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RecoveryPlanItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isDirtyMeta = const VerificationMeta(
+    'isDirty',
+  );
+  @override
+  late final GeneratedColumn<bool> isDirty = GeneratedColumn<bool>(
+    'is_dirty',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_dirty" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<RecoveryPlanKind, String> kind =
+      GeneratedColumn<String>(
+        'kind',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<RecoveryPlanKind>($RecoveryPlanItemsTable.$converterkind);
+  static const VerificationMeta _labelMeta = const VerificationMeta('label');
+  @override
+  late final GeneratedColumn<String> label = GeneratedColumn<String>(
+    'label',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _builtinMeta = const VerificationMeta(
+    'builtin',
+  );
+  @override
+  late final GeneratedColumn<bool> builtin = GeneratedColumn<bool>(
+    'builtin',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("builtin" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _timesUsedMeta = const VerificationMeta(
+    'timesUsed',
+  );
+  @override
+  late final GeneratedColumn<int> timesUsed = GeneratedColumn<int>(
+    'times_used',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _timesHelpedMeta = const VerificationMeta(
+    'timesHelped',
+  );
+  @override
+  late final GeneratedColumn<int> timesHelped = GeneratedColumn<int>(
+    'times_helped',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    isDirty,
+    kind,
+    label,
+    builtin,
+    sortOrder,
+    timesUsed,
+    timesHelped,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'recovery_plan_items';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RecoveryPlanRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('is_dirty')) {
+      context.handle(
+        _isDirtyMeta,
+        isDirty.isAcceptableOrUnknown(data['is_dirty']!, _isDirtyMeta),
+      );
+    }
+    if (data.containsKey('label')) {
+      context.handle(
+        _labelMeta,
+        label.isAcceptableOrUnknown(data['label']!, _labelMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_labelMeta);
+    }
+    if (data.containsKey('builtin')) {
+      context.handle(
+        _builtinMeta,
+        builtin.isAcceptableOrUnknown(data['builtin']!, _builtinMeta),
+      );
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    }
+    if (data.containsKey('times_used')) {
+      context.handle(
+        _timesUsedMeta,
+        timesUsed.isAcceptableOrUnknown(data['times_used']!, _timesUsedMeta),
+      );
+    }
+    if (data.containsKey('times_helped')) {
+      context.handle(
+        _timesHelpedMeta,
+        timesHelped.isAcceptableOrUnknown(
+          data['times_helped']!,
+          _timesHelpedMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RecoveryPlanRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RecoveryPlanRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      isDirty: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_dirty'],
+      )!,
+      kind: $RecoveryPlanItemsTable.$converterkind.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}kind'],
+        )!,
+      ),
+      label: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}label'],
+      )!,
+      builtin: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}builtin'],
+      )!,
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+      timesUsed: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}times_used'],
+      )!,
+      timesHelped: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}times_helped'],
+      )!,
+    );
+  }
+
+  @override
+  $RecoveryPlanItemsTable createAlias(String alias) {
+    return $RecoveryPlanItemsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<RecoveryPlanKind, String, String> $converterkind =
+      const EnumNameConverter<RecoveryPlanKind>(RecoveryPlanKind.values);
+}
+
+class RecoveryPlanRow extends DataClass implements Insertable<RecoveryPlanRow> {
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final bool isDirty;
+  final RecoveryPlanKind kind;
+  final String label;
+  final bool builtin;
+  final int sortOrder;
+  final int timesUsed;
+  final int timesHelped;
+  const RecoveryPlanRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.isDirty,
+    required this.kind,
+    required this.label,
+    required this.builtin,
+    required this.sortOrder,
+    required this.timesUsed,
+    required this.timesHelped,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['is_dirty'] = Variable<bool>(isDirty);
+    {
+      map['kind'] = Variable<String>(
+        $RecoveryPlanItemsTable.$converterkind.toSql(kind),
+      );
+    }
+    map['label'] = Variable<String>(label);
+    map['builtin'] = Variable<bool>(builtin);
+    map['sort_order'] = Variable<int>(sortOrder);
+    map['times_used'] = Variable<int>(timesUsed);
+    map['times_helped'] = Variable<int>(timesHelped);
+    return map;
+  }
+
+  RecoveryPlanItemsCompanion toCompanion(bool nullToAbsent) {
+    return RecoveryPlanItemsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      isDirty: Value(isDirty),
+      kind: Value(kind),
+      label: Value(label),
+      builtin: Value(builtin),
+      sortOrder: Value(sortOrder),
+      timesUsed: Value(timesUsed),
+      timesHelped: Value(timesHelped),
+    );
+  }
+
+  factory RecoveryPlanRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RecoveryPlanRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      isDirty: serializer.fromJson<bool>(json['isDirty']),
+      kind: $RecoveryPlanItemsTable.$converterkind.fromJson(
+        serializer.fromJson<String>(json['kind']),
+      ),
+      label: serializer.fromJson<String>(json['label']),
+      builtin: serializer.fromJson<bool>(json['builtin']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
+      timesUsed: serializer.fromJson<int>(json['timesUsed']),
+      timesHelped: serializer.fromJson<int>(json['timesHelped']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'isDirty': serializer.toJson<bool>(isDirty),
+      'kind': serializer.toJson<String>(
+        $RecoveryPlanItemsTable.$converterkind.toJson(kind),
+      ),
+      'label': serializer.toJson<String>(label),
+      'builtin': serializer.toJson<bool>(builtin),
+      'sortOrder': serializer.toJson<int>(sortOrder),
+      'timesUsed': serializer.toJson<int>(timesUsed),
+      'timesHelped': serializer.toJson<int>(timesHelped),
+    };
+  }
+
+  RecoveryPlanRow copyWith({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    bool? isDirty,
+    RecoveryPlanKind? kind,
+    String? label,
+    bool? builtin,
+    int? sortOrder,
+    int? timesUsed,
+    int? timesHelped,
+  }) => RecoveryPlanRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    isDirty: isDirty ?? this.isDirty,
+    kind: kind ?? this.kind,
+    label: label ?? this.label,
+    builtin: builtin ?? this.builtin,
+    sortOrder: sortOrder ?? this.sortOrder,
+    timesUsed: timesUsed ?? this.timesUsed,
+    timesHelped: timesHelped ?? this.timesHelped,
+  );
+  RecoveryPlanRow copyWithCompanion(RecoveryPlanItemsCompanion data) {
+    return RecoveryPlanRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      isDirty: data.isDirty.present ? data.isDirty.value : this.isDirty,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      label: data.label.present ? data.label.value : this.label,
+      builtin: data.builtin.present ? data.builtin.value : this.builtin,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+      timesUsed: data.timesUsed.present ? data.timesUsed.value : this.timesUsed,
+      timesHelped: data.timesHelped.present
+          ? data.timesHelped.value
+          : this.timesHelped,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecoveryPlanRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('isDirty: $isDirty, ')
+          ..write('kind: $kind, ')
+          ..write('label: $label, ')
+          ..write('builtin: $builtin, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('timesUsed: $timesUsed, ')
+          ..write('timesHelped: $timesHelped')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    isDirty,
+    kind,
+    label,
+    builtin,
+    sortOrder,
+    timesUsed,
+    timesHelped,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RecoveryPlanRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.isDirty == this.isDirty &&
+          other.kind == this.kind &&
+          other.label == this.label &&
+          other.builtin == this.builtin &&
+          other.sortOrder == this.sortOrder &&
+          other.timesUsed == this.timesUsed &&
+          other.timesHelped == this.timesHelped);
+}
+
+class RecoveryPlanItemsCompanion extends UpdateCompanion<RecoveryPlanRow> {
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<bool> isDirty;
+  final Value<RecoveryPlanKind> kind;
+  final Value<String> label;
+  final Value<bool> builtin;
+  final Value<int> sortOrder;
+  final Value<int> timesUsed;
+  final Value<int> timesHelped;
+  final Value<int> rowid;
+  const RecoveryPlanItemsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.isDirty = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.label = const Value.absent(),
+    this.builtin = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    this.timesUsed = const Value.absent(),
+    this.timesHelped = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RecoveryPlanItemsCompanion.insert({
+    required String id,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.isDirty = const Value.absent(),
+    required RecoveryPlanKind kind,
+    required String label,
+    this.builtin = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    this.timesUsed = const Value.absent(),
+    this.timesHelped = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       kind = Value(kind),
+       label = Value(label);
+  static Insertable<RecoveryPlanRow> custom({
+    Expression<String>? id,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<bool>? isDirty,
+    Expression<String>? kind,
+    Expression<String>? label,
+    Expression<bool>? builtin,
+    Expression<int>? sortOrder,
+    Expression<int>? timesUsed,
+    Expression<int>? timesHelped,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (isDirty != null) 'is_dirty': isDirty,
+      if (kind != null) 'kind': kind,
+      if (label != null) 'label': label,
+      if (builtin != null) 'builtin': builtin,
+      if (sortOrder != null) 'sort_order': sortOrder,
+      if (timesUsed != null) 'times_used': timesUsed,
+      if (timesHelped != null) 'times_helped': timesHelped,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RecoveryPlanItemsCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<bool>? isDirty,
+    Value<RecoveryPlanKind>? kind,
+    Value<String>? label,
+    Value<bool>? builtin,
+    Value<int>? sortOrder,
+    Value<int>? timesUsed,
+    Value<int>? timesHelped,
+    Value<int>? rowid,
+  }) {
+    return RecoveryPlanItemsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      isDirty: isDirty ?? this.isDirty,
+      kind: kind ?? this.kind,
+      label: label ?? this.label,
+      builtin: builtin ?? this.builtin,
+      sortOrder: sortOrder ?? this.sortOrder,
+      timesUsed: timesUsed ?? this.timesUsed,
+      timesHelped: timesHelped ?? this.timesHelped,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (isDirty.present) {
+      map['is_dirty'] = Variable<bool>(isDirty.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(
+        $RecoveryPlanItemsTable.$converterkind.toSql(kind.value),
+      );
+    }
+    if (label.present) {
+      map['label'] = Variable<String>(label.value);
+    }
+    if (builtin.present) {
+      map['builtin'] = Variable<bool>(builtin.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    if (timesUsed.present) {
+      map['times_used'] = Variable<int>(timesUsed.value);
+    }
+    if (timesHelped.present) {
+      map['times_helped'] = Variable<int>(timesHelped.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecoveryPlanItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('isDirty: $isDirty, ')
+          ..write('kind: $kind, ')
+          ..write('label: $label, ')
+          ..write('builtin: $builtin, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('timesUsed: $timesUsed, ')
+          ..write('timesHelped: $timesHelped, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RecoveryStepsTable extends RecoverySteps
+    with TableInfo<$RecoveryStepsTable, RecoveryStepRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RecoveryStepsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isDirtyMeta = const VerificationMeta(
+    'isDirty',
+  );
+  @override
+  late final GeneratedColumn<bool> isDirty = GeneratedColumn<bool>(
+    'is_dirty',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_dirty" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _stepKeyMeta = const VerificationMeta(
+    'stepKey',
+  );
+  @override
+  late final GeneratedColumn<String> stepKey = GeneratedColumn<String>(
+    'step_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _doneMeta = const VerificationMeta('done');
+  @override
+  late final GeneratedColumn<bool> done = GeneratedColumn<bool>(
+    'done',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("done" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    isDirty,
+    stepKey,
+    done,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'recovery_steps';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RecoveryStepRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('is_dirty')) {
+      context.handle(
+        _isDirtyMeta,
+        isDirty.isAcceptableOrUnknown(data['is_dirty']!, _isDirtyMeta),
+      );
+    }
+    if (data.containsKey('step_key')) {
+      context.handle(
+        _stepKeyMeta,
+        stepKey.isAcceptableOrUnknown(data['step_key']!, _stepKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stepKeyMeta);
+    }
+    if (data.containsKey('done')) {
+      context.handle(
+        _doneMeta,
+        done.isAcceptableOrUnknown(data['done']!, _doneMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RecoveryStepRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RecoveryStepRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      isDirty: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_dirty'],
+      )!,
+      stepKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}step_key'],
+      )!,
+      done: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}done'],
+      )!,
+    );
+  }
+
+  @override
+  $RecoveryStepsTable createAlias(String alias) {
+    return $RecoveryStepsTable(attachedDatabase, alias);
+  }
+}
+
+class RecoveryStepRow extends DataClass implements Insertable<RecoveryStepRow> {
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final bool isDirty;
+  final String stepKey;
+  final bool done;
+  const RecoveryStepRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.isDirty,
+    required this.stepKey,
+    required this.done,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['is_dirty'] = Variable<bool>(isDirty);
+    map['step_key'] = Variable<String>(stepKey);
+    map['done'] = Variable<bool>(done);
+    return map;
+  }
+
+  RecoveryStepsCompanion toCompanion(bool nullToAbsent) {
+    return RecoveryStepsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      isDirty: Value(isDirty),
+      stepKey: Value(stepKey),
+      done: Value(done),
+    );
+  }
+
+  factory RecoveryStepRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RecoveryStepRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      isDirty: serializer.fromJson<bool>(json['isDirty']),
+      stepKey: serializer.fromJson<String>(json['stepKey']),
+      done: serializer.fromJson<bool>(json['done']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'isDirty': serializer.toJson<bool>(isDirty),
+      'stepKey': serializer.toJson<String>(stepKey),
+      'done': serializer.toJson<bool>(done),
+    };
+  }
+
+  RecoveryStepRow copyWith({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    bool? isDirty,
+    String? stepKey,
+    bool? done,
+  }) => RecoveryStepRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    isDirty: isDirty ?? this.isDirty,
+    stepKey: stepKey ?? this.stepKey,
+    done: done ?? this.done,
+  );
+  RecoveryStepRow copyWithCompanion(RecoveryStepsCompanion data) {
+    return RecoveryStepRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      isDirty: data.isDirty.present ? data.isDirty.value : this.isDirty,
+      stepKey: data.stepKey.present ? data.stepKey.value : this.stepKey,
+      done: data.done.present ? data.done.value : this.done,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecoveryStepRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('isDirty: $isDirty, ')
+          ..write('stepKey: $stepKey, ')
+          ..write('done: $done')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, createdAt, updatedAt, deletedAt, isDirty, stepKey, done);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RecoveryStepRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.isDirty == this.isDirty &&
+          other.stepKey == this.stepKey &&
+          other.done == this.done);
+}
+
+class RecoveryStepsCompanion extends UpdateCompanion<RecoveryStepRow> {
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<bool> isDirty;
+  final Value<String> stepKey;
+  final Value<bool> done;
+  final Value<int> rowid;
+  const RecoveryStepsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.isDirty = const Value.absent(),
+    this.stepKey = const Value.absent(),
+    this.done = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RecoveryStepsCompanion.insert({
+    required String id,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.isDirty = const Value.absent(),
+    required String stepKey,
+    this.done = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       stepKey = Value(stepKey);
+  static Insertable<RecoveryStepRow> custom({
+    Expression<String>? id,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<bool>? isDirty,
+    Expression<String>? stepKey,
+    Expression<bool>? done,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (isDirty != null) 'is_dirty': isDirty,
+      if (stepKey != null) 'step_key': stepKey,
+      if (done != null) 'done': done,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RecoveryStepsCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<bool>? isDirty,
+    Value<String>? stepKey,
+    Value<bool>? done,
+    Value<int>? rowid,
+  }) {
+    return RecoveryStepsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      isDirty: isDirty ?? this.isDirty,
+      stepKey: stepKey ?? this.stepKey,
+      done: done ?? this.done,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (isDirty.present) {
+      map['is_dirty'] = Variable<bool>(isDirty.value);
+    }
+    if (stepKey.present) {
+      map['step_key'] = Variable<String>(stepKey.value);
+    }
+    if (done.present) {
+      map['done'] = Variable<bool>(done.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecoveryStepsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('isDirty: $isDirty, ')
+          ..write('stepKey: $stepKey, ')
+          ..write('done: $done, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -19651,6 +21546,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $MealPlansTable mealPlans = $MealPlansTable(this);
   late final $GroceryItemsTable groceryItems = $GroceryItemsTable(this);
   late final $YearlyGoalsTable yearlyGoals = $YearlyGoalsTable(this);
+  late final $RecoveryEventsTable recoveryEvents = $RecoveryEventsTable(this);
+  late final $RecoveryPlanItemsTable recoveryPlanItems =
+      $RecoveryPlanItemsTable(this);
+  late final $RecoveryStepsTable recoverySteps = $RecoveryStepsTable(this);
   late final Index tasksDueAt = Index(
     'tasks_due_at',
     'CREATE INDEX tasks_due_at ON tasks (due_at)',
@@ -19723,6 +21622,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'meal_plans_day',
     'CREATE INDEX meal_plans_day ON meal_plans (day)',
   );
+  late final Index recoveryEventsAt = Index(
+    'recovery_events_at',
+    'CREATE INDEX recovery_events_at ON recovery_events (at)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -19760,6 +21663,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     mealPlans,
     groceryItems,
     yearlyGoals,
+    recoveryEvents,
+    recoveryPlanItems,
+    recoverySteps,
     tasksDueAt,
     subtasksTaskId,
     habitLogsHabitDay,
@@ -19778,6 +21684,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     timetableWeekday,
     subjectNotesSubject,
     mealPlansDay,
+    recoveryEventsAt,
   ];
   @override
   DriftDatabaseOptions get options =>
@@ -30321,6 +32228,961 @@ typedef $$YearlyGoalsTableProcessedTableManager =
       YearlyGoalRow,
       PrefetchHooks Function()
     >;
+typedef $$RecoveryEventsTableCreateCompanionBuilder =
+    RecoveryEventsCompanion Function({
+      required String id,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<bool> isDirty,
+      required RecoveryEventKind kind,
+      required DateTime at,
+      required String day,
+      required RecoveryIntensity intensity,
+      Value<RecoveryTrigger?> trigger,
+      Value<RecoveryOutcome?> outcome,
+      Value<String> actionTaken,
+      Value<String> note,
+      Value<int> rowid,
+    });
+typedef $$RecoveryEventsTableUpdateCompanionBuilder =
+    RecoveryEventsCompanion Function({
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<bool> isDirty,
+      Value<RecoveryEventKind> kind,
+      Value<DateTime> at,
+      Value<String> day,
+      Value<RecoveryIntensity> intensity,
+      Value<RecoveryTrigger?> trigger,
+      Value<RecoveryOutcome?> outcome,
+      Value<String> actionTaken,
+      Value<String> note,
+      Value<int> rowid,
+    });
+
+class $$RecoveryEventsTableFilterComposer
+    extends Composer<_$AppDatabase, $RecoveryEventsTable> {
+  $$RecoveryEventsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDirty => $composableBuilder(
+    column: $table.isDirty,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<RecoveryEventKind, RecoveryEventKind, String>
+  get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<DateTime> get at => $composableBuilder(
+    column: $table.at,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<RecoveryIntensity, RecoveryIntensity, String>
+  get intensity => $composableBuilder(
+    column: $table.intensity,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<RecoveryTrigger?, RecoveryTrigger, String>
+  get trigger => $composableBuilder(
+    column: $table.trigger,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<RecoveryOutcome?, RecoveryOutcome, String>
+  get outcome => $composableBuilder(
+    column: $table.outcome,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get actionTaken => $composableBuilder(
+    column: $table.actionTaken,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RecoveryEventsTableOrderingComposer
+    extends Composer<_$AppDatabase, $RecoveryEventsTable> {
+  $$RecoveryEventsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDirty => $composableBuilder(
+    column: $table.isDirty,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get at => $composableBuilder(
+    column: $table.at,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get intensity => $composableBuilder(
+    column: $table.intensity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get trigger => $composableBuilder(
+    column: $table.trigger,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get outcome => $composableBuilder(
+    column: $table.outcome,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get actionTaken => $composableBuilder(
+    column: $table.actionTaken,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RecoveryEventsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RecoveryEventsTable> {
+  $$RecoveryEventsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDirty =>
+      $composableBuilder(column: $table.isDirty, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<RecoveryEventKind, String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get at =>
+      $composableBuilder(column: $table.at, builder: (column) => column);
+
+  GeneratedColumn<String> get day =>
+      $composableBuilder(column: $table.day, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<RecoveryIntensity, String> get intensity =>
+      $composableBuilder(column: $table.intensity, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<RecoveryTrigger?, String> get trigger =>
+      $composableBuilder(column: $table.trigger, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<RecoveryOutcome?, String> get outcome =>
+      $composableBuilder(column: $table.outcome, builder: (column) => column);
+
+  GeneratedColumn<String> get actionTaken => $composableBuilder(
+    column: $table.actionTaken,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+}
+
+class $$RecoveryEventsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RecoveryEventsTable,
+          RecoveryEventRow,
+          $$RecoveryEventsTableFilterComposer,
+          $$RecoveryEventsTableOrderingComposer,
+          $$RecoveryEventsTableAnnotationComposer,
+          $$RecoveryEventsTableCreateCompanionBuilder,
+          $$RecoveryEventsTableUpdateCompanionBuilder,
+          (
+            RecoveryEventRow,
+            BaseReferences<
+              _$AppDatabase,
+              $RecoveryEventsTable,
+              RecoveryEventRow
+            >,
+          ),
+          RecoveryEventRow,
+          PrefetchHooks Function()
+        > {
+  $$RecoveryEventsTableTableManager(
+    _$AppDatabase db,
+    $RecoveryEventsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RecoveryEventsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RecoveryEventsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RecoveryEventsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<bool> isDirty = const Value.absent(),
+                Value<RecoveryEventKind> kind = const Value.absent(),
+                Value<DateTime> at = const Value.absent(),
+                Value<String> day = const Value.absent(),
+                Value<RecoveryIntensity> intensity = const Value.absent(),
+                Value<RecoveryTrigger?> trigger = const Value.absent(),
+                Value<RecoveryOutcome?> outcome = const Value.absent(),
+                Value<String> actionTaken = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RecoveryEventsCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                isDirty: isDirty,
+                kind: kind,
+                at: at,
+                day: day,
+                intensity: intensity,
+                trigger: trigger,
+                outcome: outcome,
+                actionTaken: actionTaken,
+                note: note,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<bool> isDirty = const Value.absent(),
+                required RecoveryEventKind kind,
+                required DateTime at,
+                required String day,
+                required RecoveryIntensity intensity,
+                Value<RecoveryTrigger?> trigger = const Value.absent(),
+                Value<RecoveryOutcome?> outcome = const Value.absent(),
+                Value<String> actionTaken = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RecoveryEventsCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                isDirty: isDirty,
+                kind: kind,
+                at: at,
+                day: day,
+                intensity: intensity,
+                trigger: trigger,
+                outcome: outcome,
+                actionTaken: actionTaken,
+                note: note,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RecoveryEventsTable, RecoveryEventRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RecoveryEventsTable,
+                    RecoveryEventRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RecoveryEventsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RecoveryEventsTable,
+      RecoveryEventRow,
+      $$RecoveryEventsTableFilterComposer,
+      $$RecoveryEventsTableOrderingComposer,
+      $$RecoveryEventsTableAnnotationComposer,
+      $$RecoveryEventsTableCreateCompanionBuilder,
+      $$RecoveryEventsTableUpdateCompanionBuilder,
+      (
+        RecoveryEventRow,
+        BaseReferences<_$AppDatabase, $RecoveryEventsTable, RecoveryEventRow>,
+      ),
+      RecoveryEventRow,
+      PrefetchHooks Function()
+    >;
+typedef $$RecoveryPlanItemsTableCreateCompanionBuilder =
+    RecoveryPlanItemsCompanion Function({
+      required String id,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<bool> isDirty,
+      required RecoveryPlanKind kind,
+      required String label,
+      Value<bool> builtin,
+      Value<int> sortOrder,
+      Value<int> timesUsed,
+      Value<int> timesHelped,
+      Value<int> rowid,
+    });
+typedef $$RecoveryPlanItemsTableUpdateCompanionBuilder =
+    RecoveryPlanItemsCompanion Function({
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<bool> isDirty,
+      Value<RecoveryPlanKind> kind,
+      Value<String> label,
+      Value<bool> builtin,
+      Value<int> sortOrder,
+      Value<int> timesUsed,
+      Value<int> timesHelped,
+      Value<int> rowid,
+    });
+
+class $$RecoveryPlanItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $RecoveryPlanItemsTable> {
+  $$RecoveryPlanItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDirty => $composableBuilder(
+    column: $table.isDirty,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<RecoveryPlanKind, RecoveryPlanKind, String>
+  get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get label => $composableBuilder(
+    column: $table.label,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get builtin => $composableBuilder(
+    column: $table.builtin,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get timesUsed => $composableBuilder(
+    column: $table.timesUsed,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get timesHelped => $composableBuilder(
+    column: $table.timesHelped,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RecoveryPlanItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $RecoveryPlanItemsTable> {
+  $$RecoveryPlanItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDirty => $composableBuilder(
+    column: $table.isDirty,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get label => $composableBuilder(
+    column: $table.label,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get builtin => $composableBuilder(
+    column: $table.builtin,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get timesUsed => $composableBuilder(
+    column: $table.timesUsed,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get timesHelped => $composableBuilder(
+    column: $table.timesHelped,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RecoveryPlanItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RecoveryPlanItemsTable> {
+  $$RecoveryPlanItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDirty =>
+      $composableBuilder(column: $table.isDirty, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<RecoveryPlanKind, String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get label =>
+      $composableBuilder(column: $table.label, builder: (column) => column);
+
+  GeneratedColumn<bool> get builtin =>
+      $composableBuilder(column: $table.builtin, builder: (column) => column);
+
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  GeneratedColumn<int> get timesUsed =>
+      $composableBuilder(column: $table.timesUsed, builder: (column) => column);
+
+  GeneratedColumn<int> get timesHelped => $composableBuilder(
+    column: $table.timesHelped,
+    builder: (column) => column,
+  );
+}
+
+class $$RecoveryPlanItemsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RecoveryPlanItemsTable,
+          RecoveryPlanRow,
+          $$RecoveryPlanItemsTableFilterComposer,
+          $$RecoveryPlanItemsTableOrderingComposer,
+          $$RecoveryPlanItemsTableAnnotationComposer,
+          $$RecoveryPlanItemsTableCreateCompanionBuilder,
+          $$RecoveryPlanItemsTableUpdateCompanionBuilder,
+          (
+            RecoveryPlanRow,
+            BaseReferences<
+              _$AppDatabase,
+              $RecoveryPlanItemsTable,
+              RecoveryPlanRow
+            >,
+          ),
+          RecoveryPlanRow,
+          PrefetchHooks Function()
+        > {
+  $$RecoveryPlanItemsTableTableManager(
+    _$AppDatabase db,
+    $RecoveryPlanItemsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RecoveryPlanItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RecoveryPlanItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RecoveryPlanItemsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<bool> isDirty = const Value.absent(),
+                Value<RecoveryPlanKind> kind = const Value.absent(),
+                Value<String> label = const Value.absent(),
+                Value<bool> builtin = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+                Value<int> timesUsed = const Value.absent(),
+                Value<int> timesHelped = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RecoveryPlanItemsCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                isDirty: isDirty,
+                kind: kind,
+                label: label,
+                builtin: builtin,
+                sortOrder: sortOrder,
+                timesUsed: timesUsed,
+                timesHelped: timesHelped,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<bool> isDirty = const Value.absent(),
+                required RecoveryPlanKind kind,
+                required String label,
+                Value<bool> builtin = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+                Value<int> timesUsed = const Value.absent(),
+                Value<int> timesHelped = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RecoveryPlanItemsCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                isDirty: isDirty,
+                kind: kind,
+                label: label,
+                builtin: builtin,
+                sortOrder: sortOrder,
+                timesUsed: timesUsed,
+                timesHelped: timesHelped,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RecoveryPlanItemsTable, RecoveryPlanRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RecoveryPlanItemsTable,
+                    RecoveryPlanRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RecoveryPlanItemsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RecoveryPlanItemsTable,
+      RecoveryPlanRow,
+      $$RecoveryPlanItemsTableFilterComposer,
+      $$RecoveryPlanItemsTableOrderingComposer,
+      $$RecoveryPlanItemsTableAnnotationComposer,
+      $$RecoveryPlanItemsTableCreateCompanionBuilder,
+      $$RecoveryPlanItemsTableUpdateCompanionBuilder,
+      (
+        RecoveryPlanRow,
+        BaseReferences<_$AppDatabase, $RecoveryPlanItemsTable, RecoveryPlanRow>,
+      ),
+      RecoveryPlanRow,
+      PrefetchHooks Function()
+    >;
+typedef $$RecoveryStepsTableCreateCompanionBuilder =
+    RecoveryStepsCompanion Function({
+      required String id,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<bool> isDirty,
+      required String stepKey,
+      Value<bool> done,
+      Value<int> rowid,
+    });
+typedef $$RecoveryStepsTableUpdateCompanionBuilder =
+    RecoveryStepsCompanion Function({
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<bool> isDirty,
+      Value<String> stepKey,
+      Value<bool> done,
+      Value<int> rowid,
+    });
+
+class $$RecoveryStepsTableFilterComposer
+    extends Composer<_$AppDatabase, $RecoveryStepsTable> {
+  $$RecoveryStepsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDirty => $composableBuilder(
+    column: $table.isDirty,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get stepKey => $composableBuilder(
+    column: $table.stepKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get done => $composableBuilder(
+    column: $table.done,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RecoveryStepsTableOrderingComposer
+    extends Composer<_$AppDatabase, $RecoveryStepsTable> {
+  $$RecoveryStepsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDirty => $composableBuilder(
+    column: $table.isDirty,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get stepKey => $composableBuilder(
+    column: $table.stepKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get done => $composableBuilder(
+    column: $table.done,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RecoveryStepsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RecoveryStepsTable> {
+  $$RecoveryStepsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDirty =>
+      $composableBuilder(column: $table.isDirty, builder: (column) => column);
+
+  GeneratedColumn<String> get stepKey =>
+      $composableBuilder(column: $table.stepKey, builder: (column) => column);
+
+  GeneratedColumn<bool> get done =>
+      $composableBuilder(column: $table.done, builder: (column) => column);
+}
+
+class $$RecoveryStepsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RecoveryStepsTable,
+          RecoveryStepRow,
+          $$RecoveryStepsTableFilterComposer,
+          $$RecoveryStepsTableOrderingComposer,
+          $$RecoveryStepsTableAnnotationComposer,
+          $$RecoveryStepsTableCreateCompanionBuilder,
+          $$RecoveryStepsTableUpdateCompanionBuilder,
+          (
+            RecoveryStepRow,
+            BaseReferences<_$AppDatabase, $RecoveryStepsTable, RecoveryStepRow>,
+          ),
+          RecoveryStepRow,
+          PrefetchHooks Function()
+        > {
+  $$RecoveryStepsTableTableManager(_$AppDatabase db, $RecoveryStepsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RecoveryStepsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RecoveryStepsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RecoveryStepsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<bool> isDirty = const Value.absent(),
+                Value<String> stepKey = const Value.absent(),
+                Value<bool> done = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RecoveryStepsCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                isDirty: isDirty,
+                stepKey: stepKey,
+                done: done,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<bool> isDirty = const Value.absent(),
+                required String stepKey,
+                Value<bool> done = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RecoveryStepsCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                isDirty: isDirty,
+                stepKey: stepKey,
+                done: done,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RecoveryStepsTable, RecoveryStepRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RecoveryStepsTable,
+                    RecoveryStepRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RecoveryStepsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RecoveryStepsTable,
+      RecoveryStepRow,
+      $$RecoveryStepsTableFilterComposer,
+      $$RecoveryStepsTableOrderingComposer,
+      $$RecoveryStepsTableAnnotationComposer,
+      $$RecoveryStepsTableCreateCompanionBuilder,
+      $$RecoveryStepsTableUpdateCompanionBuilder,
+      (
+        RecoveryStepRow,
+        BaseReferences<_$AppDatabase, $RecoveryStepsTable, RecoveryStepRow>,
+      ),
+      RecoveryStepRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -30389,4 +33251,10 @@ class $AppDatabaseManager {
       $$GroceryItemsTableTableManager(_db, _db.groceryItems);
   $$YearlyGoalsTableTableManager get yearlyGoals =>
       $$YearlyGoalsTableTableManager(_db, _db.yearlyGoals);
+  $$RecoveryEventsTableTableManager get recoveryEvents =>
+      $$RecoveryEventsTableTableManager(_db, _db.recoveryEvents);
+  $$RecoveryPlanItemsTableTableManager get recoveryPlanItems =>
+      $$RecoveryPlanItemsTableTableManager(_db, _db.recoveryPlanItems);
+  $$RecoveryStepsTableTableManager get recoverySteps =>
+      $$RecoveryStepsTableTableManager(_db, _db.recoverySteps);
 }

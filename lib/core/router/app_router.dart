@@ -27,6 +27,10 @@ import '../../features/health/presentation/sleep_mood_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/home/presentation/search_screen.dart';
 import '../../features/money/presentation/money_screen.dart';
+import '../../features/recovery/presentation/recovery_friction_screen.dart';
+import '../../features/recovery/presentation/recovery_history_screen.dart';
+import '../../features/recovery/presentation/recovery_screen.dart';
+import '../../features/recovery/presentation/urge_screen.dart';
 import '../../features/planner/presentation/planner_screen.dart';
 import '../../features/settings/presentation/about_screen.dart';
 import '../../features/settings/presentation/goals_screen.dart';
@@ -87,6 +91,10 @@ abstract final class AppRoutes {
   static const String search = '/home/search';
   static const String thirtyDay = '/home/challenges';
   static const String money = '/home/money';
+  static const String recovery = '/home/recovery';
+  static const String recoveryUrge = '/home/recovery/urge';
+  static const String recoveryHistory = '/home/recovery/history';
+  static const String recoveryFriction = '/home/recovery/friction';
   static const String goals = '/settings/goals';
   static const String about = '/settings/about';
   static const String tasks = '/tasks';
@@ -213,6 +221,25 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   _page(rootKey, 'search', (_) => const SearchScreen()),
                   _page(rootKey, 'challenges', (_) => const ThirtyDayScreen()),
                   _page(rootKey, 'money', (_) => const MoneyScreen()),
+                  GoRoute(
+                    path: 'recovery',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) =>
+                        const PageBackground(child: RecoveryScreen()),
+                    routes: [
+                      _page(rootKey, 'urge', (_) => const UrgeScreen()),
+                      _page(
+                        rootKey,
+                        'history',
+                        (_) => const RecoveryHistoryScreen(),
+                      ),
+                      _page(
+                        rootKey,
+                        'friction',
+                        (_) => const RecoveryFrictionScreen(),
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ],

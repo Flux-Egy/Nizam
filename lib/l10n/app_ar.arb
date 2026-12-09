@@ -2146,16 +2146,67 @@
   "moodYearTitle": "المزاج في {year}",
   "moodLow": "وحش",
   "moodHigh": "حلو",
-  "@weeklyReviewUp": {"placeholders": {"points": {"type": "int"}}},
-  "@weeklyReviewDown": {"placeholders": {"points": {"type": "int"}}},
-  "@weeklyReviewBestDay": {"placeholders": {"day": {"type": "String"}, "score": {"type": "int"}}},
-  "@weeklyReviewActiveDays": {"placeholders": {"count": {"type": "int"}}},
-  "@weeklyReviewSince": {"placeholders": {"date": {"type": "String"}}},
-  "@moodYearTitle": {"placeholders": {"year": {"type": "int"}}},
+  "@weeklyReviewUp": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "@weeklyReviewDown": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "@weeklyReviewBestDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "@weeklyReviewActiveDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@weeklyReviewSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@moodYearTitle": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
   "bestStudyTimeTitle": "أفضل وقت للمذاكرة",
   "bestStudyTimeEmpty": "سجّل كام جلسة مذاكرة كمان وأقولك إمتى بتركز أحسن.",
   "bestStudyTimeBody": "أكتر وقت بتذاكر فيه من {from} لـ {to} ({percent}% من وقتك). حاول تحط أصعب مادة فيه.",
-  "@bestStudyTimeBody": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}, "percent": {"type": "int"}}},
+  "@bestStudyTimeBody": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "exportCsv": "تصدير CSV",
   "exportCsvHint": "ملف جدول لكل نوع بيانات (يفتح في Excel أو Sheets)",
   "exportPdf": "تقرير PDF",
@@ -2177,14 +2228,41 @@
   "thirtyDayEmptyMessage": "علامة كل يوم لمدة 30 يوم. وشارات عند 7 و14 و21 و30.",
   "thirtyDayDone": "مبروك! خلصت الـ30 يوم كلهم.",
   "thirtyDayProgress": "{done} من 30 يوم، السلسلة {streak}",
-  "@thirtyDayProgress": {"placeholders": {"done": {"type": "int"}, "streak": {"type": "int"}}},
+  "@thirtyDayProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "streak": {
+        "type": "int"
+      }
+    }
+  },
   "thirtyDayTickToday": "عملتها النهارده",
   "thirtyDayTickedToday": "اتعملت النهارده",
   "goalBreakDown": "قسّمه لمهام",
   "goalBreakDownDone": "اتضافت مهمة فيها {count} خطوة شهرية",
-  "@goalBreakDownDone": {"placeholders": {"count": {"type": "int"}}},
+  "@goalBreakDownDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "goalStepTitle": "شهر {month}: وصّل لـ {total} {unit}",
-  "@goalStepTitle": {"placeholders": {"month": {"type": "int"}, "total": {"type": "int"}, "unit": {"type": "String"}}},
+  "@goalStepTitle": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "searchHint": "ابحث في المهام والأفكار والكتب والأهداف",
   "searchNoResults": "مفيش نتايج",
   "searchTitle": "بحث",
@@ -2196,13 +2274,40 @@
   "ramadanFasted": "صمت",
   "ramadanTaraweeh": "تراويح",
   "ramadanDayLabel": "يوم {day}",
-  "@ramadanDayLabel": {"placeholders": {"day": {"type": "int"}}},
+  "@ramadanDayLabel": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "ramadanDayOf": "النهاردة يوم {day} من رمضان",
-  "@ramadanDayOf": {"placeholders": {"day": {"type": "int"}}},
+  "@ramadanDayOf": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "ramadanStartsIn": "رمضان باقي عليه {days} يوم",
-  "@ramadanStartsIn": {"placeholders": {"days": {"type": "int"}}},
+  "@ramadanStartsIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "ramadanSummary": "صمت {fasted} يوم، وصليت التراويح {taraweeh} ليلة",
-  "@ramadanSummary": {"placeholders": {"fasted": {"type": "int"}, "taraweeh": {"type": "int"}}},
+  "@ramadanSummary": {
+    "placeholders": {
+      "fasted": {
+        "type": "int"
+      },
+      "taraweeh": {
+        "type": "int"
+      }
+    }
+  },
   "zakatTitle": "حاسبة الزكاة",
   "zakatIntro": "اكتب اللي معاك من سنة هجرية كاملة. سعر الدهب بالجرام النهاردة.",
   "zakatCash": "الكاش والمدخرات",
@@ -2212,9 +2317,21 @@
   "zakatDebts": "ديون عليك دلوقتي",
   "zakatNeedPrice": "اكتب سعر جرام الدهب عشان النصاب يتحسب",
   "zakatDue": "الزكاة المستحقة: {amount}",
-  "@zakatDue": {"placeholders": {"amount": {"type": "String"}}},
+  "@zakatDue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "zakatBelowNisab": "أقل من النصاب ({nisab}). مفيش زكاة.",
-  "@zakatBelowNisab": {"placeholders": {"nisab": {"type": "String"}}},
+  "@zakatBelowNisab": {
+    "placeholders": {
+      "nisab": {
+        "type": "String"
+      }
+    }
+  },
   "zakatNote": "النصاب 85 جرام دهب والنسبة 2.5%. ده تقدير، واسأل أهل العلم في الحالات الخاصة.",
   "windDownTitle": "روتين قبل النوم",
   "windDownSubtitle": "تذكير كل ليلة تبدأ تهدّي يومك",
@@ -2233,9 +2350,21 @@
   "voiceNoteStop": "وقف",
   "voiceNoteFailed": "معرفتش أسجل. اتأكد من إذن المايك.",
   "voiceNotesCount": "{count} ملاحظة صوتية",
-  "@voiceNotesCount": {"placeholders": {"count": {"type": "int"}}},
+  "@voiceNotesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "voiceNoteLabel": "ملاحظة صوتية {n}",
-  "@voiceNoteLabel": {"placeholders": {"n": {"type": "int"}}},
+  "@voiceNoteLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "moneyThisWeek": "الأسبوع ده",
   "moneySetWeeklyBudget": "ميزانية الأسبوع",
   "moneyDisabled": "قسم الفلوس مقفول. شغّله من إعدادات الفلوس.",
@@ -2259,5 +2388,145 @@
   "financeShowChart": "الصرف حسب الفئة",
   "financeShowGoals": "أهداف الادخار",
   "financeShowDebts": "السلف والديون",
-  "financeShowRecent": "آخر المصاريف"
+  "financeShowRecent": "آخر المصاريف",
+  "recoveryTitle": "الإقلاع",
+  "recoveryUrgeNow": "عندي رغبة دلوقتي",
+  "recoveryStreakLabel": "السلسلة الحالية",
+  "recoveryBestStreak": "أحسن سلسلة",
+  "recoveryDaysCount": "{days} يوم",
+  "@recoveryDaysCount": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryThisWeek": "الأسبوع ده",
+  "recoveryUrgesCount": "{count} رغبة",
+  "@recoveryUrgesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recoverySlipsCount": "{count} مرة وقعت",
+  "@recoverySlipsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryResistedShare": "عدّت من غير ما تقع",
+  "recoveryPatterns": "أنماطك",
+  "recoveryRiskyHour": "أكتر وقت خطر: {hour}",
+  "@recoveryRiskyHour": {
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      }
+    }
+  },
+  "recoveryTopTriggers": "أكتر حاجة بتسبقها",
+  "recoveryNotEnoughData": "لسه محتاج تسجل كام مرة عشان تطلع الأنماط",
+  "recoveryPlan": "خطتك",
+  "recoveryReasons": "ليه بطلت",
+  "recoveryAddReason": "ضيف سبب",
+  "recoveryReasonsHint": "اكتب سببك بكلامك، هيظهرلك في اللحظة الصعبة.",
+  "recoveryActions": "بدائل أقل من دقيقة",
+  "recoveryAddAction": "ضيف بديل",
+  "recoveryActionsHint": "أي حاجة تعملها في أقل من دقيقة وتكسر اللحظة.",
+  "recoveryHelpedTimes": "نفع {count} مرة",
+  "@recoveryHelpedTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryFriction": "قلل الوصول",
+  "recoveryFrictionHint": "خطوات تعملها مرة واحدة تخلي الوصول أصعب.",
+  "recoveryFrictionProgress": "{done} من {total}",
+  "@recoveryFrictionProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryHistory": "السجل",
+  "recoveryHistoryEmpty": "مفيش حاجة متسجلة لسه",
+  "recoveryUrgeTitle": "لحظة رغبة",
+  "recoveryTriggerQuestion": "إيه اللي جاي في دماغك؟",
+  "recoveryTriggerSkip": "مش مهم دلوقتي",
+  "recoveryBreatheTitle": "خد 90 ثانية",
+  "recoveryBreatheHint": "شهيق 4 ثواني، حبس 4، زفير 6. العداد بيخلص لوحده.",
+  "recoveryBreatheDone": "خلصت",
+  "recoveryPickAction": "اعمل حاجة منهم دلوقتي",
+  "recoveryActionDone": "عملتها",
+  "recoveryHowIsIt": "الرغبة راحت؟",
+  "recoveryPassed": "عدّت",
+  "recoveryStillThere": "لسه موجودة",
+  "recoverySlipped": "وقعت",
+  "recoveryLogSlip": "سجل إنك وقعت",
+  "recoverySlipLogged": "متسجل. بكرة يوم جديد.",
+  "recoveryUrgeLogged": "متسجل",
+  "recoveryEmergency": "لو الرغبة قوية",
+  "recoveryRememberThis": "افتكر ده",
+  "recoveryNoReasonYet": "لسه مفيش سبب مكتوب. اكتب واحد في القسم.",
+  "recoveryNightReminder": "تذكير وقت الخطر",
+  "recoveryNightReminderHint": "تنبيه يومي في الوقت اللي بيطلع من سجلك إنه أخطر.",
+  "recoveryDisabled": "قسم الإقلاع مقفول من الإعدادات",
+  "recoveryPrivacyHint": "كل حاجة هنا على الموبايل بس. لو حابب، اقفل التطبيق ببصمة أو PIN من الإعدادات.",
+  "recoveryOpenPrivacy": "افتح الإعدادات",
+  "recoveryToday": "النهارده",
+  "recoveryDelete": "امسح",
+  "recoveryIntensityQuestion": "قوية قد إيه؟",
+  "recoveryIntensityLight": "خفيفة",
+  "recoveryIntensityMedium": "متوسطة",
+  "recoveryIntensityStrong": "قوية",
+  "recoveryNoteHint": "ملاحظة (اختياري)",
+  "recoverySave": "حفظ",
+  "recoveryCancel": "إلغاء",
+  "recoveryStartFresh": "ابدأ من جديد",
+  "recoveryStreakRestart": "السلسلة بتبدأ من جديد من هنا. مفيش كلام محاضرات.",
+  "recoveryHoursTitle": "الرغبات على مدار اليوم",
+  "recoveryNoLogsYet": "لسه مفيش سجل. أول ما تسجل، الأنماط هتظهر هنا.",
+  "recoveryLoggedAt": "{when}",
+  "@recoveryLoggedAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "recoveryAddOwn": "ضيف بتاعك",
+  "recoveryTriggerAlone": "لوحدي",
+  "recoveryTriggerBored": "ملل",
+  "recoveryTriggerStressed": "توتر",
+  "recoveryTriggerLateNight": "وقت متأخر",
+  "recoveryTriggerPhoneInBed": "الموبايل في السرير",
+  "recoveryTriggerImages": "صور أو فيديوهات",
+  "recoveryTriggerSocialMedia": "سوشيال ميديا",
+  "recoveryTriggerTired": "تعبان",
+  "recoveryTriggerOther": "حاجة تانية",
+  "recoveryActionWater": "كوباية مية ساقعة",
+  "recoveryActionLeave": "اقفل الموبايل واقعد في أوضة تانية",
+  "recoveryActionPushups": "10 ضغط",
+  "recoveryActionWudu": "اتوضي وصلي ركعتين",
+  "recoveryActionWalk": "اخرج مشي 5 دقايق",
+  "recoveryActionShower": "دش بمية ساقعة",
+  "recoveryActionWrite": "اكتب اللي حاسه في اليوميات",
+  "recoveryActionCall": "كلم حد من صحابك",
+  "recoveryStepAppTimers": "حط وقت استخدام لتطبيقات السوشيال من إعدادات الموبايل",
+  "recoveryStepBlockSites": "فعّل فلتر عائلي (زي Cloudflare Family أو NextDNS) على الموبايل والواي فاي",
+  "recoveryStepGrayscale": "شغّل الوضع الرمادي، بيقلل الإغراء",
+  "recoveryStepPhoneOut": "خلّي الموبايل بره أوضة النوم وانزل منبه",
+  "recoveryStepSafeSearch": "اقفل البحث الآمن في جوجل ويوتيوب",
+  "recoveryStepCleanFeed": "امسح أو خبّي الحسابات والجروبات اللي بتفتح الباب",
+  "recoveryStepTellSomeone": "قول لحد تثق فيه إنك بتحاول، واتفقوا إنه يسألك"
 }

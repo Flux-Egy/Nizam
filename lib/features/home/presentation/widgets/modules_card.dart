@@ -28,6 +28,7 @@ class ModulesCard extends ConsumerWidget {
       (NizamModule.diary, Icons.auto_stories_rounded, l10n.diaryTitle, AppRoutes.diary, colors.purple),
       (null, Icons.account_balance_wallet_rounded, l10n.moneyTitle, AppRoutes.money, colors.green),
       (NizamModule.life, Icons.favorite_rounded, l10n.lifeTitle, AppRoutes.life, colors.purple),
+      (NizamModule.recovery, Icons.shield_rounded, l10n.recoveryTitle, AppRoutes.recovery, colors.blue),
     ];
     final modules = [
       for (final (module, icon, label, route, color) in all)

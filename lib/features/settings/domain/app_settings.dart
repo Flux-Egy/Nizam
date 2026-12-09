@@ -65,6 +65,9 @@ class AppSettings {
     this.windDownReminder = false,
     this.windDownMinutes = 22 * 60,
     this.frozenDays = const {},
+    this.recoveryEnabled = true,
+    this.recoveryNightReminder = false,
+    this.recoveryReminderMinutes = 22 * 60 + 30,
     this.moneyEnabled = true,
     this.budgetMode = BudgetMode.monthly,
     this.weeklyBudgetCents = 0,
@@ -232,6 +235,15 @@ class AppSettings {
 
   /// Master switch for the whole money section. Off hides its entry points
   /// without deleting any data.
+  /// The recovery section on the Home shortcuts and its own page.
+  final bool recoveryEnabled;
+
+  /// A daily nudge at the hour his own log says is riskiest.
+  final bool recoveryNightReminder;
+
+  /// Where that nudge fires before there is enough log to pick an hour.
+  final int recoveryReminderMinutes;
+
   final bool moneyEnabled;
 
   /// Whether the money budget is monthly (the classic behaviour), weekly or
@@ -327,6 +339,9 @@ class AppSettings {
     bool? windDownReminder,
     int? windDownMinutes,
     Set<String>? frozenDays,
+    bool? recoveryEnabled,
+    bool? recoveryNightReminder,
+    int? recoveryReminderMinutes,
     bool? moneyEnabled,
     BudgetMode? budgetMode,
     int? weeklyBudgetCents,
@@ -395,6 +410,9 @@ class AppSettings {
     windDownReminder: windDownReminder ?? this.windDownReminder,
     windDownMinutes: windDownMinutes ?? this.windDownMinutes,
     frozenDays: frozenDays ?? this.frozenDays,
+    recoveryEnabled: recoveryEnabled ?? this.recoveryEnabled,
+    recoveryNightReminder: recoveryNightReminder ?? this.recoveryNightReminder,
+    recoveryReminderMinutes: recoveryReminderMinutes ?? this.recoveryReminderMinutes,
     moneyEnabled: moneyEnabled ?? this.moneyEnabled,
     budgetMode: budgetMode ?? this.budgetMode,
     weeklyBudgetCents: weeklyBudgetCents ?? this.weeklyBudgetCents,
@@ -461,6 +479,9 @@ class AppSettings {
     'windDownReminder': windDownReminder,
     'windDownMinutes': windDownMinutes,
     'frozenDays': frozenDays.toList(),
+    'recoveryEnabled': recoveryEnabled,
+    'recoveryNightReminder': recoveryNightReminder,
+    'recoveryReminderMinutes': recoveryReminderMinutes,
     'moneyEnabled': moneyEnabled,
     'budgetMode': budgetMode.name,
     'weeklyBudgetCents': weeklyBudgetCents,
@@ -598,6 +619,15 @@ class AppSettings {
         final List<Object?> list => {...list.whereType<String>()},
         _ => defaults.hiddenHomeCards,
       },
+      recoveryEnabled: flag('recoveryEnabled', defaults.recoveryEnabled),
+      recoveryNightReminder: flag(
+        'recoveryNightReminder',
+        defaults.recoveryNightReminder,
+      ),
+      recoveryReminderMinutes: number(
+        'recoveryReminderMinutes',
+        defaults.recoveryReminderMinutes,
+      ),
       moneyEnabled: flag('moneyEnabled', defaults.moneyEnabled),
       budgetMode: BudgetMode.values.firstWhere(
         (m) => m.name == json['budgetMode'],

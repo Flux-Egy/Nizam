@@ -6702,6 +6702,534 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'آخر المصاريف'**
   String get financeShowRecent;
+
+  /// No description provided for @recoveryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإقلاع'**
+  String get recoveryTitle;
+
+  /// No description provided for @recoveryUrgeNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'عندي رغبة دلوقتي'**
+  String get recoveryUrgeNow;
+
+  /// No description provided for @recoveryStreakLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'السلسلة الحالية'**
+  String get recoveryStreakLabel;
+
+  /// No description provided for @recoveryBestStreak.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحسن سلسلة'**
+  String get recoveryBestStreak;
+
+  /// No description provided for @recoveryDaysCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{days} يوم'**
+  String recoveryDaysCount(int days);
+
+  /// No description provided for @recoveryThisWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسبوع ده'**
+  String get recoveryThisWeek;
+
+  /// No description provided for @recoveryUrgesCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} رغبة'**
+  String recoveryUrgesCount(int count);
+
+  /// No description provided for @recoverySlipsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} مرة وقعت'**
+  String recoverySlipsCount(int count);
+
+  /// No description provided for @recoveryResistedShare.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدّت من غير ما تقع'**
+  String get recoveryResistedShare;
+
+  /// No description provided for @recoveryPatterns.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنماطك'**
+  String get recoveryPatterns;
+
+  /// No description provided for @recoveryRiskyHour.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكتر وقت خطر: {hour}'**
+  String recoveryRiskyHour(String hour);
+
+  /// No description provided for @recoveryTopTriggers.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكتر حاجة بتسبقها'**
+  String get recoveryTopTriggers;
+
+  /// No description provided for @recoveryNotEnoughData.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه محتاج تسجل كام مرة عشان تطلع الأنماط'**
+  String get recoveryNotEnoughData;
+
+  /// No description provided for @recoveryPlan.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطتك'**
+  String get recoveryPlan;
+
+  /// No description provided for @recoveryReasons.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليه بطلت'**
+  String get recoveryReasons;
+
+  /// No description provided for @recoveryAddReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف سبب'**
+  String get recoveryAddReason;
+
+  /// No description provided for @recoveryReasonsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب سببك بكلامك، هيظهرلك في اللحظة الصعبة.'**
+  String get recoveryReasonsHint;
+
+  /// No description provided for @recoveryActions.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدائل أقل من دقيقة'**
+  String get recoveryActions;
+
+  /// No description provided for @recoveryAddAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف بديل'**
+  String get recoveryAddAction;
+
+  /// No description provided for @recoveryActionsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أي حاجة تعملها في أقل من دقيقة وتكسر اللحظة.'**
+  String get recoveryActionsHint;
+
+  /// No description provided for @recoveryHelpedTimes.
+  ///
+  /// In ar, this message translates to:
+  /// **'نفع {count} مرة'**
+  String recoveryHelpedTimes(int count);
+
+  /// No description provided for @recoveryFriction.
+  ///
+  /// In ar, this message translates to:
+  /// **'قلل الوصول'**
+  String get recoveryFriction;
+
+  /// No description provided for @recoveryFrictionHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطوات تعملها مرة واحدة تخلي الوصول أصعب.'**
+  String get recoveryFrictionHint;
+
+  /// No description provided for @recoveryFrictionProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'{done} من {total}'**
+  String recoveryFrictionProgress(int done, int total);
+
+  /// No description provided for @recoveryHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل'**
+  String get recoveryHistory;
+
+  /// No description provided for @recoveryHistoryEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش حاجة متسجلة لسه'**
+  String get recoveryHistoryEmpty;
+
+  /// No description provided for @recoveryUrgeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لحظة رغبة'**
+  String get recoveryUrgeTitle;
+
+  /// No description provided for @recoveryTriggerQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيه اللي جاي في دماغك؟'**
+  String get recoveryTriggerQuestion;
+
+  /// No description provided for @recoveryTriggerSkip.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش مهم دلوقتي'**
+  String get recoveryTriggerSkip;
+
+  /// No description provided for @recoveryBreatheTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خد 90 ثانية'**
+  String get recoveryBreatheTitle;
+
+  /// No description provided for @recoveryBreatheHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'شهيق 4 ثواني، حبس 4، زفير 6. العداد بيخلص لوحده.'**
+  String get recoveryBreatheHint;
+
+  /// No description provided for @recoveryBreatheDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلصت'**
+  String get recoveryBreatheDone;
+
+  /// No description provided for @recoveryPickAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعمل حاجة منهم دلوقتي'**
+  String get recoveryPickAction;
+
+  /// No description provided for @recoveryActionDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'عملتها'**
+  String get recoveryActionDone;
+
+  /// No description provided for @recoveryHowIsIt.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرغبة راحت؟'**
+  String get recoveryHowIsIt;
+
+  /// No description provided for @recoveryPassed.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدّت'**
+  String get recoveryPassed;
+
+  /// No description provided for @recoveryStillThere.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه موجودة'**
+  String get recoveryStillThere;
+
+  /// No description provided for @recoverySlipped.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقعت'**
+  String get recoverySlipped;
+
+  /// No description provided for @recoveryLogSlip.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل إنك وقعت'**
+  String get recoveryLogSlip;
+
+  /// No description provided for @recoverySlipLogged.
+  ///
+  /// In ar, this message translates to:
+  /// **'متسجل. بكرة يوم جديد.'**
+  String get recoverySlipLogged;
+
+  /// No description provided for @recoveryUrgeLogged.
+  ///
+  /// In ar, this message translates to:
+  /// **'متسجل'**
+  String get recoveryUrgeLogged;
+
+  /// No description provided for @recoveryEmergency.
+  ///
+  /// In ar, this message translates to:
+  /// **'لو الرغبة قوية'**
+  String get recoveryEmergency;
+
+  /// No description provided for @recoveryRememberThis.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتكر ده'**
+  String get recoveryRememberThis;
+
+  /// No description provided for @recoveryNoReasonYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مفيش سبب مكتوب. اكتب واحد في القسم.'**
+  String get recoveryNoReasonYet;
+
+  /// No description provided for @recoveryNightReminder.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير وقت الخطر'**
+  String get recoveryNightReminder;
+
+  /// No description provided for @recoveryNightReminderHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيه يومي في الوقت اللي بيطلع من سجلك إنه أخطر.'**
+  String get recoveryNightReminderHint;
+
+  /// No description provided for @recoveryDisabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'قسم الإقلاع مقفول من الإعدادات'**
+  String get recoveryDisabled;
+
+  /// No description provided for @recoveryPrivacyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل حاجة هنا على الموبايل بس. لو حابب، اقفل التطبيق ببصمة أو PIN من الإعدادات.'**
+  String get recoveryPrivacyHint;
+
+  /// No description provided for @recoveryOpenPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح الإعدادات'**
+  String get recoveryOpenPrivacy;
+
+  /// No description provided for @recoveryToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'النهارده'**
+  String get recoveryToday;
+
+  /// No description provided for @recoveryDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'امسح'**
+  String get recoveryDelete;
+
+  /// No description provided for @recoveryIntensityQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'قوية قد إيه؟'**
+  String get recoveryIntensityQuestion;
+
+  /// No description provided for @recoveryIntensityLight.
+  ///
+  /// In ar, this message translates to:
+  /// **'خفيفة'**
+  String get recoveryIntensityLight;
+
+  /// No description provided for @recoveryIntensityMedium.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسطة'**
+  String get recoveryIntensityMedium;
+
+  /// No description provided for @recoveryIntensityStrong.
+  ///
+  /// In ar, this message translates to:
+  /// **'قوية'**
+  String get recoveryIntensityStrong;
+
+  /// No description provided for @recoveryNoteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة (اختياري)'**
+  String get recoveryNoteHint;
+
+  /// No description provided for @recoverySave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get recoverySave;
+
+  /// No description provided for @recoveryCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get recoveryCancel;
+
+  /// No description provided for @recoveryStartFresh.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ من جديد'**
+  String get recoveryStartFresh;
+
+  /// No description provided for @recoveryStreakRestart.
+  ///
+  /// In ar, this message translates to:
+  /// **'السلسلة بتبدأ من جديد من هنا. مفيش كلام محاضرات.'**
+  String get recoveryStreakRestart;
+
+  /// No description provided for @recoveryHoursTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرغبات على مدار اليوم'**
+  String get recoveryHoursTitle;
+
+  /// No description provided for @recoveryNoLogsYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مفيش سجل. أول ما تسجل، الأنماط هتظهر هنا.'**
+  String get recoveryNoLogsYet;
+
+  /// No description provided for @recoveryLoggedAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'{when}'**
+  String recoveryLoggedAt(String when);
+
+  /// No description provided for @recoveryAddOwn.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف بتاعك'**
+  String get recoveryAddOwn;
+
+  /// No description provided for @recoveryTriggerAlone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحدي'**
+  String get recoveryTriggerAlone;
+
+  /// No description provided for @recoveryTriggerBored.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملل'**
+  String get recoveryTriggerBored;
+
+  /// No description provided for @recoveryTriggerStressed.
+  ///
+  /// In ar, this message translates to:
+  /// **'توتر'**
+  String get recoveryTriggerStressed;
+
+  /// No description provided for @recoveryTriggerLateNight.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت متأخر'**
+  String get recoveryTriggerLateNight;
+
+  /// No description provided for @recoveryTriggerPhoneInBed.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموبايل في السرير'**
+  String get recoveryTriggerPhoneInBed;
+
+  /// No description provided for @recoveryTriggerImages.
+  ///
+  /// In ar, this message translates to:
+  /// **'صور أو فيديوهات'**
+  String get recoveryTriggerImages;
+
+  /// No description provided for @recoveryTriggerSocialMedia.
+  ///
+  /// In ar, this message translates to:
+  /// **'سوشيال ميديا'**
+  String get recoveryTriggerSocialMedia;
+
+  /// No description provided for @recoveryTriggerTired.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعبان'**
+  String get recoveryTriggerTired;
+
+  /// No description provided for @recoveryTriggerOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'حاجة تانية'**
+  String get recoveryTriggerOther;
+
+  /// No description provided for @recoveryActionWater.
+  ///
+  /// In ar, this message translates to:
+  /// **'كوباية مية ساقعة'**
+  String get recoveryActionWater;
+
+  /// No description provided for @recoveryActionLeave.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقفل الموبايل واقعد في أوضة تانية'**
+  String get recoveryActionLeave;
+
+  /// No description provided for @recoveryActionPushups.
+  ///
+  /// In ar, this message translates to:
+  /// **'10 ضغط'**
+  String get recoveryActionPushups;
+
+  /// No description provided for @recoveryActionWudu.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتوضي وصلي ركعتين'**
+  String get recoveryActionWudu;
+
+  /// No description provided for @recoveryActionWalk.
+  ///
+  /// In ar, this message translates to:
+  /// **'اخرج مشي 5 دقايق'**
+  String get recoveryActionWalk;
+
+  /// No description provided for @recoveryActionShower.
+  ///
+  /// In ar, this message translates to:
+  /// **'دش بمية ساقعة'**
+  String get recoveryActionShower;
+
+  /// No description provided for @recoveryActionWrite.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب اللي حاسه في اليوميات'**
+  String get recoveryActionWrite;
+
+  /// No description provided for @recoveryActionCall.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلم حد من صحابك'**
+  String get recoveryActionCall;
+
+  /// No description provided for @recoveryStepAppTimers.
+  ///
+  /// In ar, this message translates to:
+  /// **'حط وقت استخدام لتطبيقات السوشيال من إعدادات الموبايل'**
+  String get recoveryStepAppTimers;
+
+  /// No description provided for @recoveryStepBlockSites.
+  ///
+  /// In ar, this message translates to:
+  /// **'فعّل فلتر عائلي (زي Cloudflare Family أو NextDNS) على الموبايل والواي فاي'**
+  String get recoveryStepBlockSites;
+
+  /// No description provided for @recoveryStepGrayscale.
+  ///
+  /// In ar, this message translates to:
+  /// **'شغّل الوضع الرمادي، بيقلل الإغراء'**
+  String get recoveryStepGrayscale;
+
+  /// No description provided for @recoveryStepPhoneOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلّي الموبايل بره أوضة النوم وانزل منبه'**
+  String get recoveryStepPhoneOut;
+
+  /// No description provided for @recoveryStepSafeSearch.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقفل البحث الآمن في جوجل ويوتيوب'**
+  String get recoveryStepSafeSearch;
+
+  /// No description provided for @recoveryStepCleanFeed.
+  ///
+  /// In ar, this message translates to:
+  /// **'امسح أو خبّي الحسابات والجروبات اللي بتفتح الباب'**
+  String get recoveryStepCleanFeed;
+
+  /// No description provided for @recoveryStepTellSomeone.
+  ///
+  /// In ar, this message translates to:
+  /// **'قول لحد تثق فيه إنك بتحاول، واتفقوا إنه يسألك'**
+  String get recoveryStepTellSomeone;
 }
 
 class _AppLocalizationsDelegate

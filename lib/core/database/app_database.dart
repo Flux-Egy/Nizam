@@ -7,6 +7,7 @@ import '../../features/health/domain/activity.dart';
 import '../../features/health/domain/health.dart';
 import '../../features/money/domain/money.dart';
 import '../../features/prayer/domain/prayer.dart';
+import '../../features/recovery/domain/recovery.dart';
 import '../../features/tasks/domain/task.dart';
 import 'tables.dart';
 
@@ -52,6 +53,9 @@ part 'app_database.g.dart';
     MealPlans,
     GroceryItems,
     YearlyGoals,
+    RecoveryEvents,
+    RecoveryPlanItems,
+    RecoverySteps,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -63,7 +67,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump this and add a step to [migration] whenever the tables change.
   @override
-  int get schemaVersion => 11;
+  int get schemaVersion => 12;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -155,6 +159,13 @@ class AppDatabase extends _$AppDatabase {
       if (from < 11) {
         await m.addColumn(tasks, tasks.topOnDay);
         await m.addColumn(tasks, tasks.deferredOnDay);
+      }
+      // Version 12: the recovery section (urges, slips, plan and checklist).
+      if (from < 12) {
+        await m.createTable(recoveryEvents);
+        await m.createIndex(recoveryEventsAt);
+        await m.createTable(recoveryPlanItems);
+        await m.createTable(recoverySteps);
       }
     },
     beforeOpen: (details) async {
